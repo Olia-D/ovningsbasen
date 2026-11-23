@@ -67,6 +67,7 @@
   if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
   function speakBtn(text, lang, label) {
     if (!('speechSynthesis' in window)) return '';
+    if (!(lang === 'en' && label)) return ''; // no read-aloud: Lev reads himself; only English word pronunciation stays
     var en = lang === 'en';
     return '<button class="speak' + (label ? ' speak-lbl' : '') + '" type="button" data-say="' + esc(text) + '"' + (en ? ' data-lang="en"' : '') + ' aria-label="' + (en ? 'Lyssna på engelska' : 'Läs upp') + '">🔊' + (label ? ' ' + esc(label) : '') + '</button>';
   }
@@ -248,35 +249,102 @@
 
   // ---------- question rendering (shared by learn "try" and tests) ----------
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  // ---------- wrong answers get a nudge – the answer itself is never shown ----------
+  function plainTxt(s) { return String(s == null ? '' : s).replace(/\[\[~?|~?\]\]|\*\*/g, '').toLowerCase(); }
+  function answersOf(q) { return q.type === 'single' ? [q.options[q.answer]] : q.type === 'multi' ? q.answer.map(function (i) { return q.options[i]; }) : q.answer; }
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  function impliesAnswer(t, a, typed) {
+    // "4 + 4 + 4" or "3 gånger 3" that adds up to a number answer; "tre fjärdedelar" or "4 av 6" for a fraction answer
+    var num = /^\d+$/.test(a) ? +a : null, fr = a.match(/^(\d+)\/(\d+)$/), hit = false;
+    if (num != null) {
+      (t.match(/\d+(\s*\+\s*\d+)+/g) || []).forEach(function (m) { if (m.split('+').reduce(function (x, y) { return x + (+y); }, 0) === num) hit = true; });
+      (t.match(/\d+\s*(?:gånger|×|\*|x)\s*\d+/g) || []).forEach(function (m) { var p = m.match(/\d+/g); if (p[0] * p[1] === num) hit = true; });
+    }
+    if (fr) {
+      var n = +fr[1], d = +fr[2];
+      if (t.indexOf(fracWords(n, d).toLowerCase()) >= 0) hit = true;
+      (t.match(/\d+\s+av\s+\d+/g) || []).forEach(function (m) { var p = m.match(/\d+/g), g1 = gcd(+p[0], +p[1]) || 1, g2 = gcd(n, d) || 1; if (+p[1] && p[0] / g1 === n / g2 && p[1] / g1 === d / g2) hit = true; });
+    }
+    if (fr) (t.match(/\d+\s*\/\s*\d+/g) || []).forEach(function (m) { var p = m.match(/\d+/g), n2 = +p[0], d2 = +p[1]; if (d2 && n2 * +fr[2] === d2 * +fr[1] && m.replace(/\s/g, '') !== typed) hit = true; });
+    var pc = a.match(/^(\d+)\s*%$/);
+    if (pc && new RegExp('(^|\\D)' + pc[1] + '\\s*%').test(t)) hit = true;
+    return hit;
+  }
+  function hasAnswer(q, txt, typed) {
+    if (!txt) return false;
+    var t = plainTxt(txt);
+    return answersOf(q).some(function (a) {
+      if (impliesAnswer(t, plainTxt(a).trim(), typed)) return true;
+      a = plainTxt(a).replace(/[.!?]+$/, '').trim(); if (!a) return false;
+      if (/^[\d\/ %,]+$/.test(a)) return new RegExp('(^|[^\\d/])' + a.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') + '(?![\\d/])').test(t);
+      if (t.indexOf(a) >= 0) return true;
+      var la = a.replace(/[^\p{L}\d]/gu, ''); // also catch spelled-out answers like s-n-a-c-k
+      return la.length >= 3 && t.replace(/[^\p{L}\d]/gu, '').indexOf(la) >= 0;
+    });
+  }
+  function safe(q, t, typed) { return t && !hasAnswer(q, t, typed) ? t : ''; }
+  function digitsEx(q) { var ans = String(q.answer[0]).replace(/\D/g, ''); return ['7', '12', '4', '9'].filter(function (x) { return x !== ans; })[0]; }
+  function nudgeFor(q, res) {
+    var tk = res.key != null ? String(res.key).replace(/\s/g, '') : undefined;
+    var wf = safe(q, q.wrongFeedback && res.key != null && q.wrongFeedback[res.key], tk);
+    var extra = safe(q, q.nudge, tk) || safe(q, q.hint, tk);
+    if (q.type === 'text' && !q.input) {
+      var a = String(q.answer[0]), words = a.split(/\s+/).length, letters = a.replace(/[^\p{L}]/gu, '').length;
+      if (q.strict && res.key && res.key.length >= 3 && lev(res.key, norm(a)) <= 2) return wf || 'Nästan! Bara lite fel i stavningen. Titta noga på varje bokstav.';
+      if (q.strict) return wf || 'Tänk på hur ordet låter' + (words > 1 ? ' (det är ' + words + ' ord)' : '') + '. Du kan lyssna på ordet på korten i Lär dig.';
+      return wf || extra || 'Läs frågan en gång till och tänk på vad du lärde dig på korten.';
+    }
+    if (q.input === 'number') return wf || extra || safe(q, /%|procent/i.test(q.q) ? 'Tänk: 50 % är hälften, 25 % är en fjärdedel och 100 % är allt.' : '', tk) || 'Läs frågan en gång till. Rita gärna en bild. Vilket räknesätt behövs?';
+    if (q.input === 'fraction') {
+      if (wf || extra) return wf || extra;
+      if (/störst|minst/i.test(q.q)) return 'Jämför bitarnas storlek, eller jämför med en halv.';
+      if (/enklaste form/i.test(q.q) && !/andel|pilen|pizza|kvar/i.test(q.q)) return 'Vilket tal kan både täljaren och nämnaren delas med?';
+      return 'Räkna igen: nämnaren är alla delar, täljaren är delarna som frågan gäller.' + (/enklaste form/i.test(q.q) ? ' Glöm inte att förkorta om det går.' : '');
+    }
+    if (q.type === 'multi') return wf || extra || 'Minst ett av dina val stämmer inte. Läs varje alternativ noga.';
+    return wf || extra || 'Titta noga en gång till och välj ett annat svar.';
+  }
   function renderQuestion(q, box, onDone, opts) {
     if (q.type === 'mission') return renderMission(q, box, onDone, opts);
     opts = opts || {};
     var order = (q.type === 'single' || q.type === 'multi') ? (q.keepOrder ? q.options.map(function (_, i) { return i; }) : shuffle(q.options.map(function (_, i) { return i; }))) : null;
     var name = 'q' + Math.random().toString(36).slice(2, 8);
     var need = q.type === 'multi' ? q.answer.length : 1;
-    var say = q.q + (order ? '. ' + order.map(function (oi, k) { return 'Svar ' + (k + 1) + ': ' + q.options[oi]; }).join('. ') : '');
-    var html = '<div class="qrow"><div class="q">' + fmt(q.q) + '</div>' + speakBtn(say) + '</div>' + visual(q.visual);
+    var html = '<div class="qrow"><div class="q">' + fmt(q.q) + '</div></div>' + visual(q.visual);
     if (q.type === 'multi') html += '<p class="hint-count" aria-live="polite">Välj ' + need + ' svar.</p>';
+    var btnHtml = '<button class="btn check" type="button" disabled>Kolla</button>';
     if (order) {
       html += '<div class="opts' + (q.options.length === 4 && q.options.every(function (o) { return String(o).length < 22; }) ? ' two' : '') + '" role="' + (q.type === 'multi' ? 'group' : 'radiogroup') + '" aria-label="Svarsalternativ">';
       order.forEach(function (oi) {
         html += '<label class="opt" data-i="' + oi + '"><input type="' + (q.type === 'multi' ? 'checkbox' : 'radio') + '" name="' + name + '" value="' + oi + '"><span class="otext">' + fmt(q.options[oi]) + '</span><span class="mark" aria-hidden="true"></span></label>';
       });
-      html += '</div>';
+      html += '</div><div class="row end">' + btnHtml + '</div>';
     } else if (q.input === 'fraction') {
-      html += '<div class="fracin"><input inputmode="numeric" pattern="[0-9]*" aria-label="Täljare" class="fn" autocomplete="off"><div class="bar"></div><input inputmode="numeric" pattern="[0-9]*" aria-label="Nämnare" class="fd" autocomplete="off"></div>';
+      html += '<div class="ansrow"><div class="fracin"><input inputmode="numeric" pattern="[0-9]*" aria-label="Täljare" class="fn" autocomplete="off"><div class="bar"></div><input inputmode="numeric" pattern="[0-9]*" aria-label="Nämnare" class="fd" autocomplete="off"></div>' + btnHtml + '</div>';
     } else {
-      html += '<input class="txt" ' + (q.input === 'number' ? 'inputmode="numeric"' : 'autocapitalize="off" autocorrect="off" spellcheck="false"') + ' autocomplete="off" aria-label="Skriv ditt svar" placeholder="Skriv ditt svar här">';
+      html += '<div class="ansrow"><input class="txt" ' + (q.input === 'number' ? 'inputmode="numeric"' : 'autocapitalize="off" autocorrect="off" spellcheck="false"') + ' autocomplete="off" aria-label="Skriv ditt svar" placeholder="Skriv ditt svar">' + btnHtml + '</div>';
     }
     if (q.hint) html += '<details class="note hint"><summary>Behöver du en ledtråd?</summary>' + fmt(q.hint) + '</details>';
-    html += '<div class="fbwrap" aria-live="polite"></div><div class="row end"><button class="btn check" type="button" disabled>Kolla svaret</button></div>';
+    html += '<div class="fbwrap" aria-live="polite"></div>';
     box.innerHTML = html;
 
     // ignore taps for a moment so a double-tap on the previous button can't pick an answer
     box.classList.add('guard');
     setTimeout(function () { box.classList.remove('guard'); }, 450);
 
-    var checkBtn = box.querySelector('.check'), fbw = box.querySelector('.fbwrap'), countEl = box.querySelector('.hint-count'), answered = false;
+    // The answer is never shown. A wrong answer gets a hint and the question stays until it is right;
+    // only the first try counts as "rätt".
+    var checkBtn = box.querySelector('.check'), fbw = box.querySelector('.fbwrap'), countEl = box.querySelector('.hint-count'), answered = false, miss = 0, lastVal = null, tried = [];
+    function markTried(i) { var l = box.querySelector('.opt[data-i="' + i + '"]'); if (!l) return; var x = l.querySelector('input'); x.checked = false; x.disabled = true; l.classList.add('tried'); l.classList.remove('sel'); l.querySelector('.mark').textContent = '✗'; }
+    function showMiss(nudge) {
+      var link = miss >= 3 && opts.cardLink ? '<p style="margin:8px 0 0"><a class="btn secondary small" href="' + opts.cardLink + '">📘 Titta på kortet igen</a></p>' : '';
+      fbw.innerHTML = '<div class="fb again pop"><span class="head">' + (miss === 1 ? 'Inte riktigt – försök igen! 🔍' : 'Inte än – du klarar det! 🔍') + '</span>' + fmt(nudge) + link + '</div>';
+    }
+    if (opts.resume && opts.resume.miss) {
+      miss = opts.resume.miss; lastVal = opts.resume.val; tried = (opts.resume.tried || []).slice();
+      tried.forEach(markTried);
+      showMiss(nudgeFor(q, { key: null }));
+    }
     function current() {
       if (order) return Array.prototype.map.call(box.querySelectorAll('input:checked'), function (i) { return +i.value; });
       if (q.input === 'fraction') { var n = box.querySelector('.fn').value.trim(), d = box.querySelector('.fd').value.trim(); return (n && d) ? n + '/' + d : ''; }
@@ -289,12 +357,15 @@
         checkBtn.disabled = c.length !== need;
         Array.prototype.forEach.call(box.querySelectorAll('input'), function (i) { i.disabled = !i.checked && c.length >= need; });
         var left = need - c.length;
-        countEl.textContent = left > 0 ? 'Välj ' + left + (c.length ? ' till.' : ' svar.') : 'Klart! Tryck på Kolla svaret.';
+        countEl.textContent = left > 0 ? 'Välj ' + left + (c.length ? ' till.' : ' svar.') : 'Klart! Tryck på Kolla.';
       } else checkBtn.disabled = Array.isArray(c) ? c.length === 0 : !String(c).trim();
       if (order) Array.prototype.forEach.call(box.querySelectorAll('.opt'), function (l) { l.classList.toggle('sel', l.querySelector('input').checked); });
     }
     box.addEventListener('input', refresh);
-    box.addEventListener('change', refresh);
+    box.addEventListener('change', function (e) {
+      refresh();
+      if (order && !checkBtn.disabled) { try { checkBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (err) { } }
+    });
     box.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' || checkBtn.disabled || answered || e.target.tagName !== 'INPUT') return;
       e.preventDefault(); checkBtn.click();
@@ -305,27 +376,37 @@
       if (q.type === 'single') res = { status: c[0] === q.answer ? 'ok' : 'no', key: String(c[0]) };
       else if (q.type === 'multi') res = { status: sameSet(c, q.answer) ? 'ok' : 'no', key: c.slice().sort().join(',') };
       else res = checkText(q, c);
-      if (countEl && res.status !== 'digits') countEl.remove();
-      if (res.status === 'digits') { fbw.innerHTML = '<div class="fb near pop"><span class="head">Skriv svaret med siffror</span>Till exempel: 5</div>'; return; }
+      if (res.status === 'digits') { fbw.innerHTML = '<div class="fb near pop"><span class="head">Skriv svaret med siffror</span>Till exempel: ' + digitsEx(q) + '</div>'; return; }
+      var valKey = Array.isArray(c) ? c.slice().sort().join(',') : norm(c);
+      if (res.status === 'no' && lastVal != null && valKey === lastVal) {
+        if (!fbw.querySelector('.samenote')) fbw.insertAdjacentHTML('beforeend', '<p class="note samenote pop" style="margin:6px 0 0">Ändra ditt svar först 🙂</p>');
+        return;
+      }
+      if (res.status === 'no') {
+        miss++; lastVal = valKey;
+        if (q.type === 'single') { tried.push(c[0]); markTried(c[0]); }
+        else if (q.type === 'multi') Array.prototype.forEach.call(box.querySelectorAll('input'), function (i) { i.checked = false; i.disabled = false; });
+        showMiss(nudgeFor(q, miss === 1 ? res : { key: miss === 2 ? res.key : null }));
+        if (opts.onMiss) opts.onMiss({ miss: miss, val: valKey, tried: tried.slice() });
+        if (!order) { var f = box.querySelector('.txt') || box.querySelector('.fn'); try { f.focus({ preventScroll: true }); f.select(); } catch (e) { } }
+        refresh();
+        try { fbw.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { }
+        return;
+      }
+      if (countEl) countEl.remove();
       answered = true;
       Array.prototype.forEach.call(box.querySelectorAll('input'), function (i) { i.disabled = true; });
       if (order) Array.prototype.forEach.call(box.querySelectorAll('.opt'), function (l) {
-        var i = +l.getAttribute('data-i'), isRight = q.type === 'single' ? i === q.answer : q.answer.indexOf(i) >= 0, picked = l.querySelector('input').checked, mk = l.querySelector('.mark');
-        if (isRight && picked) { l.classList.add('right'); mk.textContent = '✓ Ditt svar'; }
-        else if (isRight) { l.classList.add('right', 'missed'); mk.textContent = '✓ Rätt svar'; }
-        else if (picked) { l.classList.add('wrong'); mk.textContent = '✗ Ditt svar'; }
+        if (l.querySelector('input').checked) { l.classList.add('right'); l.querySelector('.mark').textContent = '✓ Ditt svar'; }
       });
-      var custom = res.status === 'no' && q.wrongFeedback && res.key != null && q.wrongFeedback[res.key];
-      var msg;
-      if (res.status === 'ok') msg = '<span class="head">' + pick(['Rätt! 🎉', 'Snyggt! ⭐', 'Precis! 🚀', 'Helt rätt! 💪']) + '</span>' + (q.explain ? fmt(q.explain) : '');
-      else if (res.status === 'near') msg = '<span class="head">Nästan rätt – räknas som rätt! 👍</span>Det stavas: <b>' + esc(res.shown) + '</b>' + (q.explain ? '<br>' + fmt(q.explain) : '');
-      else msg = '<span class="head">Inte riktigt – bra försök!</span>' + (custom ? fmt(custom) + '<br>' : '') + 'Rätt svar: <b>' + fmt(answerText(q)) + '</b>' + (q.explain ? '<br>' + fmt(q.explain) : '');
-      var sayFb = (res.status === 'ok' ? 'Rätt! ' : res.status === 'near' ? 'Nästan rätt. Det stavas ' + res.shown + '. ' : 'Inte riktigt. ' + (custom || '') + ' Rätt svar: ' + answerText(q) + '. ') + (q.explain || '');
-      fbw.innerHTML = '<div class="fb ' + (res.status === 'ok' ? 'ok' : res.status === 'near' ? 'near' : 'no') + ' pop">' + msg + '<div class="row end" style="margin-top:6px">' + speakBtn(sayFb) + '</div></div>';
+      var first = miss === 0, msg;
+      if (res.status === 'near') msg = '<span class="head">Nästan rätt – räknas som rätt! 👍</span>Det stavas: <b>' + esc(res.shown) + '</b>' + (q.explain ? '<br>' + fmt(q.explain) : '');
+      else msg = '<span class="head">' + (first ? pick(['Rätt! 🎉', 'Snyggt! ⭐', 'Precis! 🚀', 'Helt rätt! 💪']) : 'Rätt! Bra kämpat 💪') + '</span>' + (q.explain ? fmt(q.explain) : '');
+      fbw.innerHTML = '<div class="fb ok pop">' + msg + '</div>';
       checkBtn.remove();
-      onDone(res.status !== 'no', fbw);
+      onDone(first, fbw, undefined, !first);
     });
-    var first = box.querySelector('input'); if (first && q.type === 'text' && opts.autofocus !== false) setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) { } }, 50);
+    var firstIn = box.querySelector('input'); if (firstIn && q.type === 'text' && opts.autofocus !== false) setTimeout(function () { try { firstIn.focus(); } catch (e) { } }, 60);
   }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
@@ -470,8 +551,8 @@
     box.innerHTML = '<p class="sprompt">' + fmt(st.prompt || 'Gör hoppet på tallinjen.') + '</p>' + startHtml +
       '<div class="nlwrap"></div><p class="note jlog" aria-live="polite"></p>' +
       '<div class="nl-ctrl"' + (st.askStart ? ' hidden' : '') + '><div class="dirs"><button type="button" class="dirbtn" data-d="-1">⬅ ' + esc(down) + '</button><button type="button" class="dirbtn" data-d="1">' + esc(up) + ' ➡</button></div>' +
-      '<label class="jsize">Hur många steg? <input class="txt small jn" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label>' +
-      '<div class="row"><button type="button" class="btn small jump">Hoppa!</button><button type="button" class="btn ghost undo">↶ Ångra</button><button type="button" class="btn small secondary nldone">Klar</button></div></div>' +
+      '<p class="jsize">Hur många steg?</p><div class="ansrow jrow"><input class="txt small jn" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Hur många steg?"><button type="button" class="btn small jump">Hoppa</button></div>' +
+      '<div class="row"><button type="button" class="btn ghost undo">↶ Ångra</button></div></div>' +
       '<div class="sfb" aria-live="polite"></div>';
     var fb = box.querySelector('.sfb');
     if (!st.askStart) pos = st.start;
@@ -495,17 +576,16 @@
         var to = pos + dir * n;
         if (to < st.min || to > st.max) { fb.innerHTML = '<div class="fb near pop">Det hoppet går utanför tallinjen. Kolla talet en gång till.</div>'; return; }
         jumps.push({ from: pos, to: to }); pos = to; fb.innerHTML = ''; box.querySelector('.jn').value = ''; draw();
-        if (pos === end) { fb.innerHTML = '<div class="fb ok pop"><span class="head">Snyggt hoppat! 🚀</span>' + fmt(st.why || '') + '</div>'; finish(false); }
+        if (pos === end) { fb.innerHTML = '<div class="fb ok pop"><span class="head">Snyggt hoppat! 🚀</span>' + fmt(st.why || '') + '</div>'; finish(false); return; }
+        var sg = end > st.start ? 1 : -1;
+        if ((pos - end) * sg > 0) fb.innerHTML = '<div class="fb near pop">Du hoppade för långt – förbi rätt ställe. Tryck ↶ Ångra och prova igen.</div>';
+        else if ((pos - st.start) * sg < 0) fb.innerHTML = '<div class="fb near pop">Åt vilket håll? Läs berättelsen igen. Tryck ↶ Ångra och prova igen.</div>';
+        else fb.innerHTML = '<div class="fb again pop">Du står på ' + fmtNum(pos) + '. Hoppa vidare!</div>';
         return;
       }
       if (t.classList.contains('undo')) { var j = jumps.pop(); if (j) pos = j.from; fb.innerHTML = ''; draw(); return; }
-      if (t.classList.contains('nldone')) {
-        if (!jumps.length) { fb.innerHTML = '<div class="fb near pop">Gör minst ett hopp först.</div>'; return; }
-        if (pos === end) {
-          fb.innerHTML = '<div class="fb ok pop"><span class="head">Snyggt hoppat! 🚀</span>' + fmt(st.why || '') + '</div>'; finish(false);
-        } else fb.innerHTML = '<div class="fb near pop">Du hamnade på ' + fmtNum(pos) + '. ' + fmt(st.wrong || (mode === 'target' ? 'Hoppa tills du står på målet.' : 'Läs igen: åt vilket håll, och hur många steg?')) + ' Tryck ↶ Ångra och prova igen.</div>';
-      }
     });
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.classList.contains('jn')) { e.preventDefault(); box.querySelector('.jump').click(); } });
     function finish(helped) {
       finished = true;
       Array.prototype.forEach.call(box.querySelectorAll('button,input'), function (b) { b.disabled = true; });
@@ -544,7 +624,7 @@
     }
     box.innerHTML = '<p class="sprompt">' + fmt(st.prompt || 'Bygg modellen: tryck på ett tal, sedan på rätt ruta. Det du ska ta reda på blir **?**') + '</p>' +
       '<div class="chips">' + chips.map(function (c) { return '<button type="button" class="chip" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
-      '<div class="bmwrap"></div><div class="row end"><button type="button" class="btn small secondary bmdone">Klar</button></div><div class="sfb" aria-live="polite"></div>';
+      '<div class="bmwrap"></div><div class="row end"><button type="button" class="btn small bmdone">Kolla modellen</button></div><div class="sfb" aria-live="polite"></div>';
     var fb = box.querySelector('.sfb');
     box.addEventListener('click', function (e) {
       if (finished) return;
@@ -579,7 +659,7 @@
         return '<td><select data-r="' + i + '" data-c="' + j + '" aria-label="' + esc(r + ' ' + c.name) + '"><option value="">–</option>' + c.options.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select></td>';
       }).join('') + '</tr>';
     });
-    h += '</tbody></table></div><div class="row end"><button type="button" class="btn small secondary tdone">Klar</button></div><div class="sfb" aria-live="polite"></div>';
+    h += '</tbody></table></div><div class="row end"><button type="button" class="btn small tdone">Kolla tabellen</button></div><div class="sfb" aria-live="polite"></div>';
     box.innerHTML = h;
     var fb = box.querySelector('.sfb');
     box.querySelector('.tdone').addEventListener('click', function () {
@@ -604,8 +684,8 @@
     var box = ctx.stepBox, finished = false, tries = 0;
     box.innerHTML = '<p class="sprompt">' + fmt(st.prompt || 'Nu räknar du. Titta på din modell.') + '</p>' +
       (st.expr ? '<p class="expr">' + fmt(st.expr) + '</p>' : '') +
-      '<label class="calcrow">Svar: ' + (st.allowNeg ? numInput('cn') : '<input class="txt small cn" inputmode="numeric" pattern="[0-9]*" autocomplete="off">') + (st.unit ? ' <span class="unit">' + esc(st.unit) + '</span>' : '') + '</label>' +
-      '<div class="row end"><button type="button" class="btn small ccheck">Kolla svaret</button></div><div class="sfb" aria-live="polite"></div>';
+      '<div class="calcrow"><label>Svar: ' + (st.allowNeg ? numInput('cn') : '<input class="txt small cn" inputmode="numeric" pattern="[0-9]*" autocomplete="off">') + (st.unit ? ' <span class="unit">' + esc(st.unit) + '</span>' : '') + '</label><button type="button" class="btn small ccheck">Kolla</button></div>' +
+      '<div class="sfb" aria-live="polite"></div>';
     var fb = box.querySelector('.sfb'), inp = box.querySelector('.cn');
     function check() {
       if (finished) return;
@@ -615,7 +695,7 @@
       else {
         tries++;
         var custom = st.wrongFeedback && st.wrongFeedback[String(+v)];
-        fb.innerHTML = '<div class="fb near pop">' + fmt(custom || (tries === 1 ? 'Inte riktigt. Titta på modellen igen – vad visar den?' : 'Fortfarande inte. Tryck på **Visa mig** om du vill se hur man gör.')) + '</div>';
+        fb.innerHTML = '<div class="fb near pop">' + fmt(custom || (tries === 1 ? 'Inte riktigt. Titta på modellen igen – vad visar den?' : 'Fortfarande inte. Tryck på **💡 Ledtråd** om du vill ha ett tips.')) + '</div>';
       }
     }
     box.querySelector('.ccheck').addEventListener('click', check);
@@ -627,14 +707,14 @@
   var STEPNAME = { tap: 'Hitta frågan', word: 'Hitta nyckelordet', tool: 'Välj verktyg', numberline: 'Bygg på tallinjen', bar: 'Bygg modellen', table: 'Fyll i tabellen', calc: 'Räkna' };
   function renderMission(q, box, onDone, opts) {
     opts = opts || {};
-    var demo = !!q.demo, t0 = Date.now(), helpedAny = false, idx = -1;
+    var demo = !!q.demo, t0 = Date.now(), helpedAny = !!(opts.resume && opts.resume.helped && !q.demo), idx = -1;
     var sentences = q.sentences || [];
     var panel = '<div class="story">' + (q.title ? '<div class="mtitle">' + fmt(q.title) + '</div>' : '') +
       (sentences.length ? '<p class="sents">' + sentences.map(function (s, i) { return '<button type="button" class="sent" data-s="' + i + '" disabled>' + fmt(s) + '</button>'; }).join(' ') + '</p>' : '') +
       (q.clues ? '<ul class="clues">' + q.clues.map(function (c, i) { return '<li><label><input type="checkbox" class="clue-ck"> <span>' + fmt(c) + '</span></label></li>'; }).join('') + '</ul>' : '') +
       (q.visual ? visual(q.visual) : '') +
       '<div class="row end">' + speakBtn((q.title ? q.title + '. ' : '') + sentences.join(' ') + (q.clues ? ' Ledtrådar: ' + q.clues.join(' ') : '')) + '</div></div>';
-    box.innerHTML = panel + '<ol class="msteps" aria-label="Steg"></ol><div class="stepbox"></div><div class="mfoot row between"><span class="note mprog"></span>' + (demo ? '' : '<button type="button" class="btn ghost showme">💡 Visa mig</button>') + '</div><div class="mdone"></div>';
+    box.innerHTML = panel + '<ol class="msteps" aria-label="Steg"></ol><div class="stepbox"></div><div class="mfoot row between"><span class="note mprog"></span>' + (demo ? '' : '<button type="button" class="btn ghost showme">💡 Ledtråd</button>') + '</div><div class="mdone"></div>';
     var ctx = { panel: box.querySelector('.story'), stepBox: box.querySelector('.stepbox'), sentences: sentences, result: {}, onSent: null };
     box.querySelector('.story').addEventListener('click', function (e) { var b = e.target.closest('.sent'); if (b && ctx.onSent) ctx.onSent(+b.getAttribute('data-s')); });
     Array.prototype.forEach.call(box.querySelectorAll('.clue-ck'), function (c) { c.addEventListener('change', function () { c.closest('li').classList.toggle('used', c.checked); }); });
@@ -644,6 +724,27 @@
     function stepName(s, i) { return (hideAhead && i > 0 && idx < 1) ? 'Steg ' + (i + 1) : (s.label || STEPNAME[s.kind] || 'Steg'); }
     var current = null, showBtn = box.querySelector('.showme'), stepFin = true, completed = false;
     function guard() { box.classList.add('guard'); setTimeout(function () { box.classList.remove('guard'); }, 450); }
+    var finalAns = (function () { var c = q.steps.filter(function (x) { return x.kind === 'calc'; }).pop(); return c ? c.answer.map(normNum) : []; })();
+    function noAnswer(t) { if (!t) return ''; var n = normNum(String(t).replace(/−/g, '-')); return finalAns.some(function (a) { return new RegExp('(^|[^\\d])' + a.replace('-', '\\-') + '(?![\\d])').test(n); }) ? '' : t; }
+    function plainHint(t) { return t ? String(t).replace(/^Inte det ordet\.\s*/, '').replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1**$2**') : ''; }
+    function stepHint(st) {
+      var H = {
+        tap: st.wrong || 'Frågan är meningen som frågar något – ofta slutar den med **?**',
+        word: plainHint(st.wrong) || 'Leta efter ordet som berättar vad som händer eller vad vi jämför.',
+        tool: st.hint || 'Tallinje: upp och ner, plus och minus. Tabell: många ledtrådar att pussla ihop. Stapelmodell: delar och helhet, eller att jämföra.',
+        numberline: noAnswer(st.hint) || 'Läs berättelsen igen: åt vilket håll ska du hoppa, och hur många steg?',
+        bar: noAnswer(st.wrong) || 'Läs berättelsen igen: vad är helheten, och vad är delarna? Det du inte vet blir **?**',
+        table: 'Börja med ledtråden som säger något säkert. Bocka av den när du har använt den.',
+        calc: 'Titta på din modell. Vilket räknesätt visar den? Räkna ett steg i taget.'
+      };
+      return H[st.kind] || 'Läs berättelsen en gång till.';
+    }
+    function headerOffset() { var t = document.querySelector('.top'); return (t ? t.offsetHeight : 0) + 12; }
+    function bringIntoView(el, focusFirst) {
+      if (!el) return;
+      try { window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - headerOffset()), behavior: 'smooth' }); } catch (e) { }
+      if (focusFirst) { var f = el.querySelector('input:not([disabled]), select:not([disabled]), button:not([disabled])'); if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) { } }, 350); }
+    }
     function next() {
       idx++;
       guard();
@@ -652,7 +753,6 @@
       box.querySelector('.mprog').textContent = 'Steg ' + (idx + 1) + ' av ' + q.steps.length;
       var st = q.steps[idx], div = document.createElement('div');
       div.className = 'mstep pop'; ctx.stepBox.appendChild(div);
-      if (idx > 0) { try { div.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { } }
       ctx.stepBox = div; ctx.onSent = null;
       stepFin = false;
       var stepDone = function (helped) {
@@ -661,11 +761,20 @@
         var b = document.createElement('div'); b.className = 'row end';
         b.innerHTML = '<button type="button" class="btn small nextstep">' + (idx + 1 < q.steps.length ? 'Nästa steg →' : 'Klart! →') + '</button>';
         div.appendChild(b);
-        var used = false; b.querySelector('button').addEventListener('click', function () { if (used) return; used = true; ctx.stepBox = box.querySelector('.stepbox'); next(); });
+        var used = false; b.querySelector('button').addEventListener('click', function () {
+          if (used) return; used = true;
+          // fold the finished step: keep its model (the next step may need it), hide its controls and the button
+          div.classList.add('past'); b.remove();
+          div.insertAdjacentHTML('afterbegin', '<p class="steptag">✓ ' + esc(stepName(st, idx)) + '</p>');
+          ctx.stepBox = box.querySelector('.stepbox'); next();
+        });
+        try { b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { }
         if (showBtn) showBtn.hidden = true;
       };
       current = STEP[st.kind](st, ctx, stepDone);
+      current.hint = function () { helpedAny = true; if (opts.onMiss && !demo) opts.onMiss({ helped: true }); var f = div.querySelector('.sfb'); if (f) f.innerHTML = '<div class="fb again pop"><span class="head">💡 Ledtråd</span>' + fmt(stepHint(st)) + '</div>'; };
       if (showBtn) showBtn.hidden = false;
+      if (idx > 0 && !demo) bringIntoView(div, true);
       if (demo) { setTimeout(function () { if (!stepFin) current.show(); }, 30); }
     }
     function complete() {
@@ -675,8 +784,9 @@
       var ms = Date.now() - t0;
       box.querySelector('.mdone').innerHTML = '<div class="fb ok pop"><span class="head">' + (demo ? 'Så löser man den! 💡' : helpedAny ? 'Uppdraget klart! 🎖️' : 'Uppdraget klart – helt själv! 🏅') + '</span>' + fmt(q.explain || '') + '</div>';
       onDone(!helpedAny, box.querySelector('.mdone'), ms);
+      try { box.querySelector('.mdone').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { }
     }
-    if (showBtn) showBtn.addEventListener('click', function () { if (current && !stepFin && !completed) current.show(); });
+    if (showBtn) showBtn.addEventListener('click', function () { if (current && !stepFin && !completed) current.hint(); });
     next();
   }
 
@@ -824,7 +934,7 @@
         var b = this; b.disabled = true; app.querySelector('#msg').innerHTML = '<p class="note">Kopplar…</p>';
         pull(c).then(function (remote) {
           if (!remote) { app.querySelector('#msg').innerHTML = '<p class="lostline">Hittar ingen sparning för den koden.</p>'; b.disabled = false; return; }
-          lsSet(CKEY, c);
+          lsSet(CKEY, c); lsSet('ovb-sync-off', '');
           return syncNow().then(function () { location.replace('#/sync'); });
         }).catch(function (e) { app.querySelector('#msg').innerHTML = '<p class="lostline">' + errText(e) + '</p>'; b.disabled = false; });
       });
@@ -837,7 +947,7 @@
         '<input class="txt" id="codein" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" aria-label="Synk-kod"><div class="row end" style="margin-top:10px"><button class="btn" type="button" id="go">Koppla</button></div></div>');
       app.querySelector('#create').addEventListener('click', function () {
         var b = this, c = newCode(); b.disabled = true;
-        push(c, progress).then(function () { lsSet(CKEY, c); syncState.last = new Date(); viewSync(); })
+        push(c, progress).then(function () { lsSet(CKEY, c); lsSet('ovb-sync-off', ''); syncState.last = new Date(); viewSync(); })
           .catch(function (e) { app.querySelector('#msg').innerHTML = '<p class="lostline">' + errText(e) + '</p>'; b.disabled = false; });
       });
       app.querySelector('#go').addEventListener('click', function () {
@@ -866,7 +976,7 @@
       else prompt('Kopiera länken:', link);
     });
     var sh = app.querySelector('#share'); if (sh) sh.addEventListener('click', function () { navigator.share({ title: 'Övningsbasen – synk', url: link }).catch(function () { }); });
-    app.querySelector('#off').addEventListener('click', function () { lsSet(CKEY, ''); syncState.last = null; viewSync(); });
+    app.querySelector('#off').addEventListener('click', function () { lsSet(CKEY, ''); lsSet('ovb-sync-off', '1'); syncState.last = null; viewSync(); });
   }
 
   // ---------- progress helpers (read-only peek never creates records) ----------
@@ -1246,19 +1356,19 @@
         (c.try ? '<div class="try"><h4>' + (c.try.demo ? 'Titta så här! 👀' : 'Prova själv!') + '</h4><div class="trybox"></div></div>' : '') + '</div>' +
         '<div class="row between">' +
         (idx > 0 ? '<a class="btn secondary" href="#/a/' + a.id + '/t/' + t.id + '/learn/' + (idx - 1) + '">← Bakåt</a>' : '<span></span>') +
-        (last ? '<a class="btn next" href="#/a/' + a.id + '/t/' + t.id + '/test">' + (a.kind === 'missions' ? 'Klar! Till uppdragen →' : 'Klar! Till testet →') + '</a>' : '<a class="btn" href="#/a/' + a.id + '/t/' + t.id + '/learn/' + (idx + 1) + '">Nästa →</a>') +
+        (last ? '<a class="btn next" href="#/a/' + a.id + '/t/' + t.id + (readSession(a.id, t.id, true) ? '/retry' : '/test') + '">' + (a.kind === 'missions' ? 'Klar! Till uppdragen →' : 'Klar! Till testet →') + '</a>' : '<a class="btn" href="#/a/' + a.id + '/t/' + t.id + '/learn/' + (idx + 1) + '">Nästa →</a>') +
         '</div>';
       setView(html);
       if (c.try) {
         var tb = app.querySelector('.trybox');
         var runTry = function () {
-          renderQuestion(c.try, tb, function (ok, fbw) {
-            if (ok) return;
+          renderQuestion(c.try, tb, function (ok, fbw, ms, second) {
+            if (ok || second) return;
             var r = document.createElement('div'); r.className = 'row end';
             r.innerHTML = '<button class="btn secondary small again" type="button">' + (c.try.demo ? 'Titta igen' : 'Försök igen') + '</button>';
             fbw.parentNode.appendChild(r);
             r.querySelector('button').addEventListener('click', runTry);
-          }, { autofocus: false });
+          }, { autofocus: false, learn: true });
         };
         runTry();
       }
@@ -1269,11 +1379,11 @@
   // quiz session survives reloads (iPad Safari reloads background tabs)
   var SKEY = 'ovb-session-v1';
   function saveSession() {
-    try { sessionStorage.setItem(SKEY, JSON.stringify({ aid: session.a.id, tid: session.tid, idxs: session.idxs, pos: session.pos, right: session.right, missed: session.missed, retry: session.retry })); } catch (e) { }
+    try { sessionStorage.setItem(SKEY, JSON.stringify({ aid: session.a.id, tid: session.tid, idxs: session.idxs, pos: session.pos, right: session.right, second: session.second, missed: session.missed, retry: session.retry, twinRun: session.twinRun, att: session.att || null })); } catch (e) { }
   }
   function clearSession() { try { sessionStorage.removeItem(SKEY); } catch (e) { } }
-  function readSession(aid, tid) {
-    try { var s = JSON.parse(sessionStorage.getItem(SKEY)); if (s && s.aid === aid && s.tid === tid && !s.retry && s.pos <= s.idxs.length) return s; } catch (e) { }
+  function readSession(aid, tid, wantRetry) {
+    try { var s = JSON.parse(sessionStorage.getItem(SKEY)); if (s && s.aid === aid && s.tid === tid && !!s.retry === !!wantRetry && s.pos <= s.idxs.length) return s; } catch (e) { }
     return null;
   }
 
@@ -1284,11 +1394,14 @@
       if (!all) throw new Error('Hittar inte testet');
       focusMode(true); setPos(aid, tid);
       if (onlyIdx === 'missed') { var mm = (peek(aid + '/' + tid).missed || []).filter(function (i) { return i < all.length; }); onlyIdx = mm.length ? mm : null; }
-      var saved = onlyIdx ? null : readSession(aid, tid);
+      var saved = readSession(aid, tid, !!onlyIdx);
       var idxs = onlyIdx || all.map(function (_, i) { return i; });
       if (!onlyIdx && !saved && a.kind !== 'missions' && rec(a.id + '/' + tid).best != null && idxs.length > 3) idxs = idxs.slice(0, 2).concat(shuffle(idxs.slice(2)));
-      session = { t: t, a: a, tid: tid, title: tid === 'mixed' ? (a.mixedTitle || 'Blandat test') : t.title, all: all, idxs: idxs, pos: 0, right: 0, missed: [], retry: !!onlyIdx };
-      if (saved && saved.idxs.every(function (i) { return i < all.length; })) { session.idxs = saved.idxs; session.pos = saved.pos; session.right = saved.right; session.missed = saved.missed; session.retry = saved.retry; }
+      // every new session uses the other variant (original or twin) than the one shown last time
+      var twinRun = a.kind !== 'missions' && peek(a.id + '/' + tid).shown === 0;
+      session = { t: t, a: a, tid: tid, title: tid === 'mixed' ? (a.mixedTitle || 'Blandat test') : t.title, all: all, idxs: idxs, pos: 0, right: 0, second: 0, missed: [], retry: !!onlyIdx, twinRun: twinRun };
+      if (saved && saved.idxs.every(function (i) { return i < all.length; })) { session.idxs = saved.idxs; session.pos = saved.pos; session.right = saved.right; session.missed = saved.missed; session.retry = saved.retry; session.second = saved.second || 0; session.twinRun = !!saved.twinRun; session.att = saved.att || null; }
+      else if (a.kind !== 'missions') { rec(a.id + '/' + tid).shown = twinRun ? 1 : 0; saveProgress(); } // a restart (Avbryt) gets the other variant
       renderQuizStep();
     }).catch(showError);
   }
@@ -1297,15 +1410,19 @@
     var s = session, n = s.idxs.length;
     if (s.pos >= n) return renderQuizEnd();
     saveSession();
-    var base = s.all[s.idxs[s.pos]], q = (s.retry && base.twin) ? base.twin : base;
+    var base = s.all[s.idxs[s.pos]], useTwin = !!base.twin && !!s.twinRun, q = useTwin ? base.twin : base;
     var html = '<div class="row between"><a class="crumb cancel" href="#/a/' + s.a.id + '">← Avbryt</a><span class="note">' + (s.retry ? 'Öva igen · ' : '') + esc(s.title) + '</span></div>' +
       '<div class="progress" aria-hidden="true"><i style="width:' + Math.round(100 * s.pos / n) + '%"></i></div>' +
       '<p class="note" style="margin:0 0 4px">' + (s.a.kind === 'missions' ? 'Uppdrag ' : 'Fråga ') + (s.pos + 1) + ' av ' + n + '</p>' +
       '<div class="card qbox pop"></div>';
     setView(html);
     app.querySelector('.qbox').setAttribute('data-idx', s.idxs[s.pos]);
-    renderQuestion(q, app.querySelector('.qbox'), function (ok, fbw, ms) {
+    if (useTwin) app.querySelector('.qbox').setAttribute('data-twin', '1');
+    var resume = s.att && s.att.pos === s.pos ? s.att : null;
+    renderQuestion(q, app.querySelector('.qbox'), function (ok, fbw, ms, second) {
       if (ok) s.right++; else s.missed.push(s.idxs[s.pos]);
+      if (second) s.second = (s.second || 0) + 1;
+      s.att = null;
       if (ms) { var tr = rec(s.a.id + '/' + s.tid + '#' + s.idxs[s.pos]); tr.times = (tr.times || []).concat([Math.round(ms / 1000)]).slice(-20); tr.self = (tr.self || []).concat([ok ? 1 : 0]).slice(-20); saveProgress(); }
       s.pos++; saveSession(); // answer is locked in even if the page reloads now
       var b = document.createElement('div'); b.className = 'row end';
@@ -1315,7 +1432,7 @@
       nb.addEventListener('click', function () { if (used) return; used = true; renderQuizStep(); });
       try { nb.focus({ preventScroll: true }); } catch (e) { }
       try { b.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { }
-    });
+    }, { resume: resume, cardLink: s.tid === 'mixed' ? '#/a/' + s.a.id : '#/a/' + s.a.id + '/t/' + s.tid + '/learn/0', onMiss: function (st) { st.pos = s.pos; s.att = st; saveSession(); } });
   }
 
   function renderQuizEnd() {
@@ -1323,7 +1440,9 @@
     clearSession();
     try { history.replaceState(null, '', '#/a/' + s.a.id); } catch (e) { }
     var isM = s.a.kind === 'missions';
-    var gained = isM ? n * (s.retry ? 5 : 10) : s.right * (s.retry ? 5 : 10);
+    // points: full only for a first run or a new best; retakes and practice give a little, so memorising doesn't pay
+    var prevBest = r.best, sec = s.second || 0;
+    var gained = isM ? n * (s.retry ? 5 : 10) : s.retry ? s.right * 3 + sec : (prevBest == null ? s.right * 10 : Math.max(0, s.right - prevBest) * 10 + s.right * 2) + sec * 2;
     addXP(gained);
     var before = rankOf(progress.xp - gained)[1], after = rankOf(progress.xp)[1];
     var stars = null, ratio = s.right / n;
@@ -1342,7 +1461,7 @@
     var retryLabel = m === 1 ? 'Öva igen på frågan' : 'Öva igen på ' + m + ' frågor';
     var learnBtn = (m && s.t) ? '<a class="btn' + (ratio < 0.5 ? '' : ' secondary') + ' wide" href="#/a/' + s.a.id + '/t/' + s.t.id + '/learn/0">📘 Repetera Lär dig</a>' : '';
     var retryBtn = m ? '<button class="btn' + (ratio < 0.5 ? ' secondary' : '') + ' wide retry" type="button">' + retryLabel + '</button>' : '';
-    var html = '<div class="card result pop"><div class="big">' + big + '</div><p class="score">' + s.right + ' av ' + n + ' rätt</p>' +
+    var html = '<div class="card result pop"><div class="big">' + big + '</div><p class="score">' + s.right + ' av ' + n + ' rätt</p>' + (s.second ? '<p class="note">+ ' + s.second + ' rätt efter fler försök</p>' : '') +
       (stars != null ? '<p>' + starHTML(stars) + '</p>' : '') + '<p class="lead">' + msg + '</p>' +
       '<p><span class="badge">+' + gained + ' m djupare</span></p>' +
       (before !== after ? '<p class="lead">🎖️ Ny grad: <b>' + after + '</b>!</p>' : '') +
@@ -1354,7 +1473,7 @@
     if (isM) {
       var mm = s.missed.length;
       html = '<div class="card result pop"><div class="big">🎖️</div><p class="score">' + n + ' uppdrag klara!</p>' +
-        '<p class="lead">' + (s.right === n ? 'Alla helt själv – riktigt starkt! 🏅' : s.right > 0 ? s.right + ' av dem helt själv. Bra jobbat!' : 'Du tog hjälp av Visa mig – det är så man lär sig. Bra jobbat!') + '</p>' +
+        '<p class="lead">' + (s.right === n ? 'Alla helt själv – riktigt starkt! 🏅' : s.right > 0 ? s.right + ' av dem helt själv. Bra jobbat!' : 'Du tog hjälp av en ledtråd – det är så man lär sig. Bra jobbat!') + '</p>' +
         '<p><span class="badge">+' + gained + ' m djupare</span></p>' + (before !== after ? '<p class="lead">🎖️ Ny grad: <b>' + after + '</b>!</p>' : '') + '</div>' +
         (!s.retry ? '<p class="note" style="text-align:center">🎖️ Bra jobbat! Ta en paus när du vill.</p>' : '') +
         '<div class="stack">' + (mm ? '<button class="btn wide retry" type="button">' + (mm === 1 ? 'Gör om uppdraget där du tog hjälp' : 'Gör om de ' + mm + ' där du tog hjälp') + '</button>' : '') +
@@ -1362,7 +1481,7 @@
     }
     setView(html);
     var rb = app.querySelector('.retry');
-    if (rb) rb.addEventListener('click', function () { startQuiz(s.a.id, s.tid, s.missed.slice()); });
+    if (rb) rb.addEventListener('click', function () { location.hash = '#/a/' + s.a.id + (s.tid === 'mixed' ? '/mixed/retry' : '/t/' + s.tid + '/retry'); });
   }
 
   function storageBanner() {
@@ -1408,5 +1527,9 @@
   migrateXP(progress); // xp is kept per device so two devices' points add up when synced
   renderRank();
   route();
+  // Zero-setup sync: with a familyCode in sync-config.js every device joins automatically (unless it was disconnected on purpose).
+  if (SYNC && !syncCode() && SYNC.familyCode && !lsGet('ovb-sync-off') && cleanCode(SYNC.familyCode)) lsSet(CKEY, cleanCode(SYNC.familyCode));
   if (SYNC && syncCode()) syncAndRefresh();
+  setInterval(function () { if (SYNC && syncCode() && document.visibilityState === 'visible') syncAndRefresh(); }, 60000);
+  window.addEventListener('online', function () { if (SYNC && syncCode()) syncAndRefresh(); });
 })();

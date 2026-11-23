@@ -8,33 +8,104 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 manifest = json.loads((ROOT / "content/manifest.json").read_text())
 errors, problems = [], []
 
-def answer(page, q, box, correct=True):
+import re
+def _plain(x): return re.sub(r"\[\[~?|~?\]\]|\*\*", "", str(x)).lower()
+def _answers(q):
+    if q["type"] == "single": return [q["options"][q["answer"]]]
+    if q["type"] == "multi": return [q["options"][i] for i in q["answer"]]
+    return q["answer"]
+ORD = {2: "halv", 3: "tredjedel", 4: "fjärdedel", 5: "femtedel", 6: "sjättedel", 8: "åttondel", 10: "tiondel"}
+NUMW = ["noll", "en", "två", "tre", "fyra", "fem", "sex", "sju", "åtta", "nio", "tio"]
+def _implies(t, a):
+    if re.fullmatch(r"\d+", a):
+        n = int(a)
+        for m in re.findall(r"\d+(?:\s*\+\s*\d+)+", t):
+            if sum(int(x) for x in m.split("+")) == n: return True
+        for x, y in re.findall(r"(\d+)\s*(?:gånger|×|x|\*)\s*(\d+)", t):
+            if int(x) * int(y) == n: return True
+    m = re.fullmatch(r"(\d+)/(\d+)", a)
+    if m:
+        n, d = int(m.group(1)), int(m.group(2))
+        if d in ORD and n < len(NUMW) and n > 1 and (NUMW[n] + " " + ORD[d] + "ar") in t: return True
+        from math import gcd
+        for x, y in re.findall(r"(\d+)\s+av\s+(\d+)", t):
+            x, y = int(x), int(y)
+            if y and x * d == y * n: return True
+    return False
+def reveals_answer(q, text):
+    """Anti-hack check: feedback after a wrong answer must never contain or spell out the answer."""
+    t = _plain(text)
+    for a in _answers(q):
+        a = _plain(a).rstrip(".!?").strip()
+        if not a: continue
+        if _implies(t, a): return True
+        if re.fullmatch(r"[\d/ %,]+", a):
+            if re.search(r"(^|[^\d/])" + re.escape(a) + r"(?![\d/])", t): return True
+        elif a in t: return True
+        else:
+            la = re.sub(r"[^\w]|_", "", a)
+            if len(la) >= 3 and la in re.sub(r"[^\w]|_", "", t): return True
+    return False
+
+def shown(box, base):
+    return base["twin"] if box.get_attribute("data-twin") == "1" and base.get("twin") else base
+
+def _fill(box, q, correct, tried):
     t = q["type"]
     if t == "single":
-        idx = q["answer"] if correct else next(i for i in range(len(q["options"])) if i != q["answer"])
-        box.locator(f'.opt[data-i="{idx}"]').click()
-    elif t == "multi":
-        idxs = q["answer"] if correct else [i for i in range(len(q["options"])) if i not in q["answer"]][:len(q["answer"])]
-        for i in idxs:
-            box.locator(f'.opt[data-i="{i}"]').click()
-    else:
-        val = q["answer"][0] if correct else "999"
-        if q.get("input") == "fraction":
-            n, d = (val.split("/") + ["1"])[:2] if "/" in val else (val, "1")
-            box.locator(".fn").fill(n); box.locator(".fd").fill(d)
+        if correct: idx = q["answer"]
         else:
-            box.locator(".txt").fill(val)
+            wrong = [i for i in range(len(q["options"])) if i != q["answer"] and i not in tried]
+            idx = wrong[0] if wrong else q["answer"]
+        tried.append(idx)
+        box.locator(f'.opt[data-i="{idx}"]').click()
+        return idx == q["answer"]
+    if t == "multi":
+        wrong = [i for i in range(len(q["options"])) if i not in q["answer"]]
+        idxs = q["answer"] if correct else (wrong[:len(q["answer"])] if not tried else (q["answer"][:len(q["answer"]) - 1] + wrong[:1]))
+        tried.append(1)
+        for i in idxs: box.locator(f'.opt[data-i="{i}"]').click()
+        return correct
+    val = q["answer"][0] if correct else ("999" if not tried else "998")
+    tried.append(1)
+    if q.get("input") == "fraction":
+        n, d = (val.split("/") + ["1"])[:2] if "/" in val else (val, "1")
+        box.locator(".fn").fill(n); box.locator(".fd").fill(d)
+    else:
+        box.locator(".txt").fill(val)
+    return correct
+
+def answer(page, q, box, correct=True):
+    """correct=True: right on the first try. correct=False: one wrong try (checks the nudge never reveals
+    the answer and the question stays locked), then the right answer."""
+    tried = []
+    if not correct:
+        _fill(box, q, False, tried)
+        btn = box.locator(".check")
+        if btn.is_disabled():
+            problems.append(f"check button disabled after answering: {q['q'][:60]}"); return None
+        btn.click()
+        fb = box.locator(".fb").last
+        cls = fb.get_attribute("class") or ""
+        if " again" not in cls: problems.append(f"no retry after a wrong answer (expected lock until right): {q['q'][:60]} [{cls}]")
+        if reveals_answer(q, fb.inner_text()):
+            problems.append(f"HACK: answer revealed after a wrong answer: {q['q'][:60]}")
+        if box.locator(".opt.right, .opt.missed").count():
+            problems.append(f"HACK: right option marked after a wrong answer: {q['q'][:60]}")
+        if box.locator(".nextq").count() or page.locator(".nextq").count():
+            problems.append(f"question not locked after a wrong answer: {q['q'][:60]}")
+        if q["type"] == "multi":
+            pass
+    _fill(box, q, True, tried)
     btn = box.locator(".check")
     if btn.is_disabled():
-        problems.append(f"check button disabled after answering: {q['q'][:60]}")
-        return None
+        problems.append(f"check button disabled after answering: {q['q'][:60]}"); return None
     btn.click()
-    fb = box.locator(".fb")
-    cls = fb.get_attribute("class")
+    fb = box.locator(".fb").last
+    cls = fb.get_attribute("class") or ""
     ok = (" ok" in cls) or (" near" in cls)
-    if ok != correct:
-        problems.append(f"expected {'correct' if correct else 'wrong'} but got {cls}: {q['q'][:60]}")
-    return ok
+    if not ok: problems.append(f"expected correct but got {cls}: {q['q'][:60]}")
+    return ok and correct
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
@@ -61,7 +132,7 @@ with sync_playwright() as p:
                     page.goto(f"{BASE}/#/s/{a['subject']}"); page.wait_for_selector(".navi"); page.goto(f"{BASE}/#/a/{a['id']}"); page.wait_for_selector("h1"); page.goto(f"{BASE}/#/a/{a['id']}/t/{t['id']}/test"); page.wait_for_selector(".qbox")
                     for k in range(len(t["test"])):
                         box = page.locator(".qbox")
-                        q = t["test"][int(box.get_attribute("data-idx"))]
+                        q = shown(box, t["test"][int(box.get_attribute("data-idx"))])
                         answer(page, q, box, correct=not (mode == "first-wrong" and k == 0))
                         sw = page.evaluate("document.documentElement.scrollWidth"); cw = page.evaluate("document.documentElement.clientWidth")
                         if sw > cw + 2: problems.append(f"horizontal overflow {vp['width']}px on test {t['id']} q{k+1}")
@@ -72,14 +143,14 @@ with sync_playwright() as p:
                     if not score.startswith(f"{exp} av"): problems.append(f"score {score} expected {exp} ({t['id']},{mode})")
                     if mode == "first-wrong":
                         page.locator(".retry").click(); page.wait_for_selector(".qbox")
-                        rq = t["test"][int(page.locator(".qbox").get_attribute("data-idx"))]
-                        answer(page, rq.get("twin", rq), page.locator(".qbox"), True); page.locator(".nextq").click()
+                        rbox = page.locator(".qbox"); rq = shown(rbox, t["test"][int(rbox.get_attribute("data-idx"))])
+                        answer(page, rq, rbox, True); page.locator(".nextq").click()
                         page.wait_for_selector(".result")
             if data.get("mixed"):
                 page.goto(f"{BASE}/#/s/{a['subject']}"); page.wait_for_selector(".navi")
                 page.goto(f"{BASE}/#/a/{a['id']}/mixed"); page.wait_for_selector(".qbox")
                 for _ in data["mixed"]:
-                    q = data["mixed"][int(page.locator(".qbox").get_attribute("data-idx"))]
+                    q = shown(page.locator(".qbox"), data["mixed"][int(page.locator(".qbox").get_attribute("data-idx"))])
                     answer(page, q, page.locator(".qbox"), True); page.locator(".nextq").click()
                 page.wait_for_selector(".result")
             page.goto(f"{BASE}/#/s/{a['subject']}"); page.wait_for_selector(".navi"); page.goto(f"{BASE}/#/a/{a['id']}"); page.wait_for_selector(".stars")

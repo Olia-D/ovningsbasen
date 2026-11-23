@@ -111,7 +111,7 @@
       "wrongFeedback": {
        "3/9": "Rätt andel! Men förkorta: dela båda med 3.",
        "3/6": "Nämnaren ska vara **alla** kulor: 9.",
-       "1/2": "Nämnaren ska vara **alla** kulor: 9. Det blir 3/9."
+       "1/2": "Nämnaren ska vara **alla** kulor – räkna dem. Förkorta sedan bråket."
       }
      }
     },
@@ -282,7 +282,7 @@
      "wrongFeedback": {
       "2/8": "Rätt andel! Men förkorta: dela båda med 2.",
       "2/6": "Nämnaren ska vara **alla** kulor: 8.",
-      "1/3": "Nämnaren ska vara alla kulor: 8. Det blir 2/8 – förkorta det."
+      "1/3": "Nämnaren ska vara alla kulor – räkna dem. Förkorta sedan bråket."
      },
      "twin": {
       "type": "text",
@@ -800,8 +800,8 @@
      "wrongFeedback": {
       "6/8": "6/8 är kvar efter första gången. Sedan äter någon hälften av det.",
       "3/4": "3/4 är kvar efter första gången. Sedan äter någon hälften av det.",
-      "1/4": "Du tog hälften av **hela** pizzan. Ta hälften av det som är **kvar** (6 bitar).",
-      "2/8": "Du tog hälften av **hela** pizzan. Ta hälften av det som är **kvar** (6 bitar)."
+      "1/4": "Du tog hälften av **hela** pizzan. Ta hälften av det som är **kvar**.",
+      "2/8": "Du tog hälften av **hela** pizzan. Ta hälften av det som är **kvar**."
      },
      "twin": {
       "type": "text",
@@ -1278,7 +1278,7 @@
       "answer": [
        "3/5"
       ],
-      "hint": "Är 3/5 mer eller mindre än hälften?",
+      "hint": "Jämför båda bråken med en halv.",
       "explain": "Hälften av 5 är två och en halv. 3 bitar är mer än hälften, så 3/5 är störst.",
       "wrongFeedback": {
        "1/2": "Hälften av 5 är två och en halv. 3 bitar är mer än hälften."
@@ -1370,17 +1370,17 @@
      },
      "try": {
       "type": "single",
-      "q": "Hur många procent är 3/4?",
+      "q": "Hur många procent är 2/4?",
       "options": [
-       "75 %",
-       "34 %",
+       "50 %",
+       "24 %",
        "25 %"
       ],
       "answer": 0,
-      "explain": "3 fjärdedelar = 25 + 25 + 25 = 75 %.",
+      "explain": "2 fjärdedelar = 25 + 25 = 50 %. Samma som hälften!",
       "wrongFeedback": {
-       "1": "Man kan inte bara sätta ihop siffrorna. 3 fjärdedelar = 25 + 25 + 25 = 75 %.",
-       "2": "25 % är bara en fjärdedel. Du ska ta tre."
+       "1": "Man kan inte bara sätta ihop siffrorna. Varje fjärdedel är 25 %.",
+       "2": "25 % är bara en fjärdedel. Här är det två fjärdedelar."
       }
      }
     },
@@ -1405,7 +1405,7 @@
       "explain": "25 % = 1/4. 20 delat med 4 = 5.",
       "wrongFeedback": {
        "80": "Du räknade gånger. 25 % är en fjärdedel – dela med 4.",
-       "10": "10 är 50 %, alltså hälften. 25 % är hälften av det."
+       "10": "10 är 50 % av 20. Vad är 25 % jämfört med 50 %?"
       }
      }
     },

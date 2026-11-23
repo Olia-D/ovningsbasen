@@ -1,5 +1,5 @@
 """Automated walkthrough of mission assignments: solves every mission step by step (self path),
-then once with 'Visa mig' (helped path), checks JS errors and overflow.
+then once with '💡 Ledtråd' before each step (helped path), checks JS errors and overflow.
 Usage: python3 -I tests/missions.py http://localhost:8765"""
 import json, sys, pathlib
 from playwright.sync_api import sync_playwright
@@ -31,7 +31,6 @@ def solve_step(page, st, box):
             s.locator(f'.dirbtn[data-d="{1 if j > 0 else -1}"]').click()
             s.locator(".jn").fill(str(abs(j)))
             s.locator(".jump").click()
-        if s.locator(".nldone").is_enabled(): s.locator(".nldone").click()
     elif k == "bar":
         s = box.locator(".mstep").last
         for slot, val in st["slots"].items():
@@ -58,8 +57,15 @@ def run_mission(page, q, helped=False):
     for i, st in enumerate(q["steps"]):
         if helped:
             box.locator(".showme").click()
-        else:
-            solve_step(page, st, box)
+            hint = box.locator(".mstep").last.locator(".sfb").inner_text()
+            calc = [x for x in q["steps"] if x["kind"] == "calc"]
+            if calc:
+                import re
+                for a in calc[-1]["answer"]:
+                    a = a.replace("-", "−") if a.startswith("-") else a
+                    if re.search(r"(^|[^\d])" + re.escape(a.lstrip("−")) + r"(?!\d)", hint) and a.lstrip("−") not in " ".join(q.get("sentences", [])):
+                        problems.append(f"HACK: Ledtråd reveals the answer {a}: {hint[:80]}")
+        solve_step(page, st, box)
         nb = box.locator(".mstep").last.locator(".nextstep")
         if nb.count() == 0:
             problems.append(f"no next-step button after {st['kind']}: {q['sentences'][:1]}")
