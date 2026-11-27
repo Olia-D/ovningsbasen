@@ -1,0 +1,1930 @@
+{
+ "id": "svenska-substantiv-v49",
+ "subject": "svenska",
+ "subjectName": "Svenska",
+ "title": "Läxförhör: substantiv",
+ "icon": "🏷️",
+ "intro": "Hej, kadett! Torsdag 3 december är det **läxförhör om substantiv**.\nHär tränar du på det som står i läxan: vad ett substantiv är, singular och plural, obestämd och bestämd form.\nVälj en del när du har tid – en sak i taget!",
+ "topics": [
+  {
+   "id": "vad-ar-substantiv",
+   "title": "Vad är ett substantiv?",
+   "learn": [
+    {
+     "title": "Substantiv = ord för saker, djur och människor",
+     "text": "**Substantiv** är ord för **saker, människor, djur, växter och ämnen**. Ett ämne är det som saker är gjorda av, till exempel metall eller vatten.\nsvärd ⚔️, drottning 👑, hund 🐕, blomma 🌸, metall 🔩",
+     "visual": {
+      "type": "set",
+      "items": [
+       "⚔️",
+       "👑",
+       "🐕",
+       "🌸",
+       "🔩"
+      ],
+      "label": "svärd, drottning, hund, blomma, metall",
+      "caption": "sak · människa · djur · växt · ämne"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket av orden är ett substantiv – en sak?",
+      "options": [
+       "tåg",
+       "snabb",
+       "cykla",
+       "inuti"
+      ],
+      "answer": 0,
+      "explain": "**Tåg** är en sak – ett substantiv: ett tåg. 🚆",
+      "wrongFeedback": {
+       "1": "Snabb beskriver hur något är. Det är inte ett substantiv.",
+       "2": "Cykla är något man gör.",
+       "3": "Inuti säger var något är."
+      },
+      "nudge": "Testa varje ord: kan du sätta **en**, **ett** eller **flera** framför? Då är det ett substantiv."
+     }
+    },
+    {
+     "title": "Testa med en, ett eller flera",
+     "text": "Kan du sätta **en**, **ett** eller **flera** framför ordet? Då är det ett substantiv!\n✅ en båt, ett hus, flera mössor\n❌ en simma, ett snabb – det låter fel. Inte substantiv!",
+     "visual": {
+      "type": "emoji",
+      "text": "🚤 🏠",
+      "caption": "en båt · ett hus"
+     },
+     "try": {
+      "type": "multi",
+      "q": "Vilka två ord är substantiv? Testa med en eller ett.",
+      "options": [
+       "raket",
+       "flyga",
+       "stjärna",
+       "blå"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "En raket och en stjärna – båda är substantiv. 🚀⭐",
+      "nudge": "Testa varje ord: kan du sätta **en**, **ett** eller **flera** framför? Då är det ett substantiv."
+     }
+    },
+    {
+     "title": "Namn är också substantiv",
+     "text": "Namn på **personer, städer, länder** – och till och med skepp – är också substantiv.\nDe skrivs med **stor bokstav**: Stockholm, Sverige, skeppet Vasa. ⛵\nObs! Ordet som står först i en mening eller rad har också stor bokstav. *Hundra* är ändå inget namn – det är ett räkneord.",
+     "visual": {
+      "type": "emoji",
+      "text": "🏙️ 🗺️ ⛵",
+      "caption": "Stockholm · Sverige · Vasa"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket ord är ett namn – alltså ett substantiv med stor bokstav?",
+      "options": [
+       "Göteborg",
+       "glad",
+       "hoppar",
+       "bakom"
+      ],
+      "answer": 0,
+      "explain": "**Göteborg** är namnet på en stad. Namn är substantiv!",
+      "wrongFeedback": {
+       "1": "Glad beskriver hur någon är.",
+       "2": "Hoppar är något man gör.",
+       "3": "Bakom säger var något är."
+      },
+      "nudge": "Leta efter ordet som är ett namn på en plats."
+     }
+    },
+    {
+     "title": "Hitta substantiven i en mening",
+     "text": "Leta efter ord som är **saker, människor, djur eller platser**.\n*Piloten flyger flygplanet över havet.*\nHär finns tre substantiv: **piloten**, **flygplanet** och **havet**. ✈️🌊",
+     "visual": {
+      "type": "emoji",
+      "text": "🧑‍✈️ ✈️ 🌊"
+     },
+     "try": {
+      "type": "text",
+      "q": "Skriv substantivet i meningen: *Katten sover.* 🐈",
+      "answer": [
+       "katten",
+       "katt"
+      ],
+      "explain": "**Katten** är ett djur – ett substantiv.",
+      "wrongFeedback": {
+       "sover": "Sover är något man gör. Testa det andra ordet med en framför."
+      },
+      "nudge": "Fråga dig: vilket ord kan man sätta en eller ett framför?"
+     }
+    },
+    {
+     "title": "Det här är INTE substantiv",
+     "text": "🏃 Ord för vad man **gör**: simma, gömma, cyklade\n🎨 Ord som **beskriver**: blå, snabb\n📍 Ord som säger **var**: bakom, ovanpå, framför, genom\n🔢 **Räkneord**: fem, hundra",
+     "visual": {
+      "type": "emoji",
+      "text": "🏃 🎨 📍 🔢",
+      "caption": "gör · beskriver · var · räkneord"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket av de här orden är **inte** ett substantiv?",
+      "options": [
+       "genom",
+       "kedja",
+       "telefon",
+       "häst"
+      ],
+      "answer": 0,
+      "explain": "**Genom** säger var något är. En kedja, en telefon och en häst är substantiv.",
+      "wrongFeedback": {
+       "1": "En kedja – det fungerar! Kedja är ett substantiv.",
+       "2": "En telefon – det fungerar! Telefon är ett substantiv.",
+       "3": "En häst – det fungerar! Häst är ett substantiv."
+      },
+      "nudge": "Testa varje ord: kan du sätta **en**, **ett** eller **flera** framför? Det ord som inte fungerar är svaret."
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Vilket ord är ett substantiv?",
+     "options": [
+      "ubåt",
+      "dyka",
+      "mörk",
+      "nere"
+     ],
+     "answer": 0,
+     "explain": "**Ubåt** är en sak: en ubåt. 🚢",
+     "wrongFeedback": {
+      "1": "Dyka är något man gör.",
+      "2": "Mörk beskriver hur något är.",
+      "3": "Nere säger var något är."
+     },
+     "nudge": "Testa varje ord: kan du sätta **en**, **ett** eller **flera** framför? Då är det ett substantiv.",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord är ett substantiv?",
+      "options": [
+       "spade",
+       "gräva",
+       "hård",
+       "ovanpå"
+      ],
+      "answer": 0,
+      "explain": "**Spade** är en sak: en spade. 🪏",
+      "wrongFeedback": {
+       "1": "Gräva är något man gör.",
+       "2": "Hård beskriver hur något är.",
+       "3": "Ovanpå säger var något är."
+      },
+      "nudge": "Testa varje ord: kan du sätta **en**, **ett** eller **flera** framför? Då är det ett substantiv."
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två ord är substantiv? Välj 2.",
+     "options": [
+      "lok",
+      "åka",
+      "räls",
+      "snabbt"
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "Ett lok och en räls är substantiv. 🚂",
+     "nudge": "Testa varje ord: kan du sätta **en**, **ett** eller **flera** framför? Då är det ett substantiv.",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två ord är substantiv? Välj 2.",
+      "options": [
+       "pilot",
+       "flög",
+       "flygplan",
+       "högt"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "En pilot och ett flygplan är substantiv. ✈️",
+      "nudge": "Testa varje ord: kan du sätta **en**, **ett** eller **flera** framför? Då är det ett substantiv."
+     }
+    },
+    {
+     "type": "text",
+     "q": "Skriv substantivet i meningen: *Raketen lyfter.* 🚀",
+     "answer": [
+      "raketen",
+      "raket"
+     ],
+     "explain": "**Raketen** är en sak – ett substantiv.",
+     "wrongFeedback": {
+      "lyfter": "Lyfter är något man gör. Testa det andra ordet."
+     },
+     "nudge": "Vilket ord kan man sätta en eller ett framför?",
+     "twin": {
+      "type": "text",
+      "q": "Skriv substantivet i meningen: *Tåget tutar.* 🚆",
+      "answer": [
+       "tåget",
+       "tåg"
+      ],
+      "explain": "**Tåget** är en sak – ett substantiv.",
+      "wrongFeedback": {
+       "tutar": "Tutar är något man gör. Testa det andra ordet."
+      },
+      "nudge": "Vilket ord kan man sätta en eller ett framför?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket ord är **inte** ett substantiv?",
+     "options": [
+      "bakom",
+      "fisk",
+      "Stockholm",
+      "telefon"
+     ],
+     "answer": 0,
+     "explain": "**Bakom** säger var något är. Fisk, Stockholm och telefon är substantiv.",
+     "wrongFeedback": {
+      "1": "En fisk – det fungerar! Fisk är ett substantiv.",
+      "2": "Stockholm är namnet på en stad – och namn är substantiv!",
+      "3": "En telefon – det fungerar! Telefon är ett substantiv."
+     },
+     "nudge": "Testa varje ord: kan du sätta **en**, **ett** eller **flera** framför? Det ord som inte fungerar är svaret.",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord är **inte** ett substantiv?",
+      "options": [
+       "simma",
+       "kedja",
+       "Sverige",
+       "häst"
+      ],
+      "answer": 0,
+      "explain": "**Simma** är något man gör. Kedja, Sverige och häst är substantiv.",
+      "wrongFeedback": {
+       "1": "En kedja – det fungerar! Kedja är ett substantiv.",
+       "2": "Sverige är namnet på ett land – och namn är substantiv!",
+       "3": "En häst – det fungerar! Häst är ett substantiv."
+      },
+      "nudge": "Testa varje ord: kan du sätta **en**, **ett** eller **flera** framför? Det ord som inte fungerar är svaret."
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två ord i meningen är substantiv? *Kaptenen styr skeppet snabbt.* Välj 2.",
+     "options": [
+      "Kaptenen",
+      "styr",
+      "skeppet",
+      "snabbt"
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "**Kaptenen** (en människa) och **skeppet** (en sak) är substantiv. ⚓",
+     "nudge": "Testa varje ord: kan du sätta **en**, **ett** eller **flera** framför? Då är det ett substantiv.",
+     "keepOrder": true,
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två ord i meningen är substantiv? *Roboten bygger ett torn.* Välj 2.",
+      "options": [
+       "Roboten",
+       "bygger",
+       "ett",
+       "torn"
+      ],
+      "answer": [
+       0,
+       3
+      ],
+      "explain": "**Roboten** och **torn** är substantiv. *Ett* står framför substantivet torn. 🤖🏰",
+      "nudge": "Testa varje ord: kan du sätta **en**, **ett** eller **flera** framför? Då är det ett substantiv.",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "text",
+     "q": "Vilket ord i raden är ett substantiv? Skriv det: *cykla – glad – pussel – bakom*",
+     "answer": [
+      "pussel"
+     ],
+     "explain": "**Pussel** är en sak: ett pussel. 🧩",
+     "wrongFeedback": {
+      "cykla": "Cykla är något man gör.",
+      "glad": "Glad beskriver hur någon är.",
+      "bakom": "Bakom säger var något är."
+     },
+     "nudge": "Testa varje ord: kan du sätta **en**, **ett** eller **flera** framför? Då är det ett substantiv.",
+     "twin": {
+      "type": "text",
+      "q": "Vilket ord i raden är ett substantiv? Skriv det: *hoppa – snäll – sked – framför*",
+      "answer": [
+       "sked"
+      ],
+      "explain": "**Sked** är en sak: en sked. 🥄",
+      "wrongFeedback": {
+       "hoppa": "Hoppa är något man gör.",
+       "snäll": "Snäll beskriver hur någon är.",
+       "framför": "Framför säger var något är."
+      },
+      "nudge": "Testa varje ord: kan du sätta **en**, **ett** eller **flera** framför? Då är det ett substantiv."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Hur många substantiv finns i meningen? *Draken flyger över berget.* 🐉",
+     "options": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "**Draken** och **berget** är substantiv. Flyger är något man gör och över säger var.",
+     "wrongFeedback": {
+      "1": "Det finns fler. Testa en eller ett framför varje ord.",
+      "2": "Ett av orden du räknade är inte ett substantiv. Testa en eller ett framför varje ord igen.",
+      "3": "Ett av orden du räknade är inte ett substantiv. Testa en eller ett framför varje ord igen."
+     },
+     "nudge": "Gå igenom orden ett i taget. Kan du sätta en eller ett framför?",
+     "twin": {
+      "type": "single",
+      "q": "Hur många substantiv finns i meningen? *Båten seglar genom kanalen och under bron.* ⛵",
+      "options": [
+       "3",
+       "2",
+       "4",
+       "1"
+      ],
+      "answer": 0,
+      "explain": "**Båten**, **kanalen** och **bron** är substantiv. Seglar är något man gör. Genom, och, under är inte substantiv.",
+      "wrongFeedback": {
+       "1": "Det finns fler. Testa en eller ett framför varje ord.",
+       "2": "Ett av orden du räknade är inte ett substantiv. Testa en eller ett framför varje ord igen."
+      },
+      "nudge": "Gå igenom orden ett i taget. Kan du sätta en eller ett framför?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket ord är ett substantiv för ett **ämne** (ett material)?",
+     "options": [
+      "guld",
+      "glänsa",
+      "dyr",
+      "tung"
+     ],
+     "answer": 0,
+     "explain": "**Guld** är ett ämne – ett substantiv. 🪙",
+     "wrongFeedback": {
+      "1": "Glänsa är något man gör.",
+      "2": "Dyr beskriver hur något är.",
+      "3": "Tung beskriver hur något är."
+     },
+     "nudge": "Ett ämne är något saker kan vara gjorda av. Vilket ord är det?",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord är ett substantiv för ett **ämne**?",
+      "options": [
+       "vatten",
+       "rinna",
+       "blöt",
+       "kall"
+      ],
+      "answer": 0,
+      "explain": "**Vatten** är ett ämne – ett substantiv. 💧",
+      "wrongFeedback": {
+       "1": "Rinna är något man gör.",
+       "2": "Blöt beskriver hur något är.",
+       "3": "Kall beskriver hur något är."
+      },
+      "nudge": "Ett ämne är något saker kan vara gjorda av, som metall. Vilket ord är inte något man gör eller hur något är?"
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Som i läxan: vilka två är substantiv? *Tusen – Malmö – båt – bakom – åkte* Välj 2.",
+     "options": [
+      "Tusen",
+      "Malmö",
+      "båt",
+      "bakom",
+      "åkte"
+     ],
+     "answer": [
+      1,
+      2
+     ],
+     "explain": "**Malmö** (ett namn) och **båt** är substantiv. *Tusen* är ett räkneord – det har stor bokstav bara för att det står först.",
+     "nudge": "Testa en, ett eller flera framför varje ord. Stor bokstav först i raden betyder inte alltid namn.",
+     "keepOrder": true,
+     "twin": {
+      "type": "multi",
+      "q": "Som i läxan: vilka två är substantiv? *Tolv – Lund – buss – genom – hoppade* Välj 2.",
+      "options": [
+       "Tolv",
+       "Lund",
+       "buss",
+       "genom",
+       "hoppade"
+      ],
+      "answer": [
+       1,
+       2
+      ],
+      "explain": "**Lund** (ett namn) och **buss** är substantiv. *Tolv* är ett räkneord – det har stor bokstav bara för att det står först.",
+      "nudge": "Testa en, ett eller flera framför varje ord. Stor bokstav först i raden betyder inte alltid namn.",
+      "keepOrder": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "singular-plural",
+   "title": "Singular och plural",
+   "learn": [
+    {
+     "title": "Singular = en",
+     "text": "**Singular** (ental) betyder **en** sak.\nDå står det **en** eller **ett** framför: en båt, ett hus.",
+     "visual": {
+      "type": "set",
+      "items": [
+       "🚤"
+      ],
+      "label": "en båt",
+      "caption": "en båt = singular"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket står i singular?",
+      "options": [
+       "ett tåg",
+       "flera tåg",
+       "bilar",
+       "stjärnor"
+      ],
+      "answer": 0,
+      "explain": "**Ett tåg** – ett betyder att det bara är ett. Singular!",
+      "wrongFeedback": {
+       "1": "Flera betyder mer än ett – det är plural."
+      },
+      "nudge": "Leta efter en eller ett framför ordet."
+     }
+    },
+    {
+     "title": "Plural = flera",
+     "text": "**Plural** (flertal) betyder **flera**.\nflera båtar, två hus, många mössor",
+     "visual": {
+      "type": "set",
+      "items": [
+       "🚤",
+       "🚤",
+       "🚤"
+      ],
+      "label": "flera båtar",
+      "caption": "flera båtar = plural"
+     },
+     "try": {
+      "type": "multi",
+      "q": "Vilka två ord är plural – alltså flera? Välj 2.",
+      "options": [
+       "mattor",
+       "stol",
+       "bollar",
+       "penna"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "**Mattor** och **bollar** är plural – flera mattor, flera bollar.",
+      "nudge": "Sätt **flera** framför varje ord. Vilka låter rätt utan att du ändrar ordet?"
+     }
+    },
+    {
+     "title": "Pluraländelser",
+     "text": "I plural får ordet ofta en **ändelse** i slutet:\n**-or** grottor · **-ar** båtar · **-er** katter · **-n** äpplen, fågelbon",
+     "visual": {
+      "type": "table",
+      "cols": [
+       {
+        "name": "Singular"
+       },
+       {
+        "name": "Plural"
+       }
+      ],
+      "rows": [
+       "-or",
+       "-ar",
+       "-er",
+       "-n"
+      ],
+      "answer": [
+       [
+        "en grotta",
+        "flera grottor"
+       ],
+       [
+        "en båt",
+        "flera båtar"
+       ],
+       [
+        "en katt",
+        "flera katter"
+       ],
+       [
+        "ett äpple",
+        "flera äpplen"
+       ]
+      ]
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv i plural: en hund → flera ___ 🐕",
+      "answer": [
+       "hundar",
+       "flera hundar"
+      ],
+      "explain": "en hund → flera **hundar** (-ar)",
+      "wrongFeedback": {
+       "hunder": "Nästan! Säg det högt med en annan ändelse.",
+       "hundor": "Nästan! Säg det högt med en annan ändelse.",
+       "hund": "Det där är singular. Lägg till en ändelse.",
+       "hundarna": "Det där är bestämd form (*de där …*). Vilken form passar efter **flera**?"
+      },
+      "nudge": "Säg **flera …** högt. Vilken ändelse låter rätt: -or, -ar, -er, -n – eller ingen ändelse alls?"
+     }
+    },
+    {
+     "title": "Vissa ord ändras inte",
+     "text": "En del ord ser **likadana** ut i singular och plural:\nett hus – flera hus\nett tåg – flera tåg\nett svärd – flera svärd\nDå är det **en/ett** eller **flera** som visar hur många.\nLurigt i läxan: *tak* kan vara ett tak eller flera tak!",
+     "visual": {
+      "type": "emoji",
+      "text": "🏠 → 🏠🏠🏠",
+      "caption": "ett hus → flera hus"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vad heter **ett lok** i plural?",
+      "options": [
+       "flera lok",
+       "flera loker",
+       "flera lokar",
+       "flera loken"
+      ],
+      "answer": 0,
+      "explain": "ett lok → flera **lok**. Ordet ändras inte! 🚂",
+      "wrongFeedback": {
+       "3": "Ändelsen -en gör ordet bestämt (de där). Efter flera används den vanliga formen."
+      },
+      "nudge": "Säg alla alternativ högt. Vilket låter rätt efter **flera**?"
+     }
+    },
+    {
+     "title": "Ord som byter vokal",
+     "text": "Några ord byter **vokal** i plural:\nett land – flera länder\nen bok – flera böcker\nen stad – flera städer\nen fot – flera fötter",
+     "visual": {
+      "type": "emoji",
+      "text": "📕 → 📚",
+      "caption": "en bok → flera böcker"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket ord är plural av **en tand**? 🦷",
+      "options": [
+       "tänder",
+       "tandar",
+       "tander",
+       "tändar"
+      ],
+      "answer": 0,
+      "explain": "en tand → flera **tänder**. Vokalen byts: a blir ä.",
+      "wrongFeedback": {
+       "1": "Det låter inte rätt. Det här ordet byter vokal i plural.",
+       "2": "Titta på vokalen – den byts i plural."
+      },
+      "nudge": "Säg alla alternativ högt. Vilket har du hört förut?"
+     }
+    },
+    {
+     "title": "Lurigt! -an och -en",
+     "text": "Ord som slutar på **-an** eller **-en** kan vara **singular**!\n**klockan** = den där klockan (bara en) ⏰\nMen **katterna** slutar på -na = de där katterna (flera) 🐈🐈\nFråga dig: är det **en** eller **flera**?",
+     "visual": {
+      "type": "emoji",
+      "text": "⏰ · 🐈🐈",
+      "caption": "klockan = en · katterna = flera"
+     },
+     "try": {
+      "type": "multi",
+      "q": "Vilka två ord står i singular? Välj 2.",
+      "options": [
+       "klockan",
+       "katterna",
+       "raketen",
+       "bollarna"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "**Klockan** och **raketen** är bara en. Katterna och bollarna är flera.",
+      "nudge": "Fråga dig för varje ord: är det en eller flera?"
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Vilket ord står i plural?",
+     "options": [
+      "ubåtar",
+      "ubåten",
+      "pilot",
+      "vagnen"
+     ],
+     "answer": 0,
+     "explain": "**Ubåtar** – flera ubåtar. Plural!",
+     "wrongFeedback": {
+      "1": "Det är bara en (den där). Singular.",
+      "2": "Det är bara en. Singular.",
+      "3": "Det är bara en (den där). Singular."
+     },
+     "nudge": "Fråga dig för varje ord: är det en eller flera?",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord står i plural?",
+      "options": [
+       "stjärnor",
+       "stjärnan",
+       "måne",
+       "planeten"
+      ],
+      "answer": 0,
+      "explain": "**Stjärnor** – flera stjärnor. Plural!",
+      "wrongFeedback": {
+       "1": "Det är bara en (den där). Singular.",
+       "2": "Det är bara en. Singular.",
+       "3": "Det är bara en (den där). Singular."
+      },
+      "nudge": "Fråga dig för varje ord: är det en eller flera?"
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Skriv i plural: en stol → flera ___ 🪑",
+     "answer": [
+      "stolar",
+      "flera stolar"
+     ],
+     "explain": "en stol → flera **stolar** (-ar)",
+     "wrongFeedback": {
+      "stoler": "Nästan! Prova en annan ändelse och säg det högt.",
+      "stolor": "Nästan! Prova en annan ändelse och säg det högt.",
+      "stol": "Det där är singular. Lägg till en ändelse.",
+      "stolarna": "Det där är bestämd form (*de där …*). Vilken form passar efter **flera**?",
+      "stolen": "Det där är bara en stol (den där). Skriv plural."
+     },
+     "nudge": "Säg **flera …** högt. Vilken ändelse låter rätt: -or, -ar, -er, -n – eller ingen ändelse alls?",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv i plural: en blomma → flera ___ 🌸",
+      "answer": [
+       "blommor",
+       "flera blommor"
+      ],
+      "explain": "en blomma → flera **blommor** (-or)",
+      "wrongFeedback": {
+       "blommar": "Det betyder att en blomma slår ut! 🌸 Prova en annan ändelse.",
+       "blomor": "Nästan! Titta på mitten av ordet.",
+       "blommer": "Nästan! Prova en annan ändelse och säg det högt.",
+       "blomma": "Det där är singular. Byt ändelse.",
+       "blommorna": "Det där är bestämd form (*de där …*). Vilken form passar efter **flera**?"
+      },
+      "nudge": "Säg **flera …** högt. Vilken ändelse låter rätt: -or, -ar, -er, -n – eller ingen ändelse alls?"
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två ord står i plural? Välj 2.",
+     "options": [
+      "bollar",
+      "papperskorg",
+      "bilar",
+      "linjal"
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "**Bollar** och **bilar** är plural.",
+     "nudge": "Fråga dig för varje ord: är det en eller flera?",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två ord står i plural? Välj 2.",
+      "options": [
+       "knivar",
+       "tallrik",
+       "gafflar",
+       "sked"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "**Knivar** och **gafflar** är plural. 🍴",
+      "nudge": "Fråga dig för varje ord: är det en eller flera?"
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Två av orden kan stå i plural fast de inte får någon ändelse. Vilka? *dörr – tak – golv – vägg* Välj 2.",
+     "options": [
+      "tak",
+      "golv",
+      "dörr",
+      "vägg"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "Ett tak – flera **tak**, ett golv – flera **golv**. Dörr och vägg får ändelse: dörrar, väggar.",
+     "nudge": "Säg **flera …** framför varje ord. Vilka låter rätt utan att du ändrar ordet?",
+     "twin": {
+      "type": "multi",
+      "q": "Två av orden kan stå i plural fast de inte får någon ändelse. Vilka? *glas – blad – tallrik – gaffel* Välj 2.",
+      "options": [
+       "glas",
+       "blad",
+       "tallrik",
+       "gaffel"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explain": "Ett glas – flera **glas**, ett blad – flera **blad**. Tallrik och gaffel ändras: tallrikar, gafflar.",
+      "nudge": "Säg **flera …** framför varje ord. Vilka låter rätt utan att du ändrar ordet?"
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Skriv i plural: ett äpple → flera ___ 🍎",
+     "answer": [
+      "äpplen",
+      "flera äpplen"
+     ],
+     "explain": "ett äpple → flera **äpplen** (-n)",
+     "wrongFeedback": {
+      "äpplar": "Nästan! Prova en annan ändelse och säg det högt.",
+      "äppler": "Nästan! Prova en annan ändelse och säg det högt.",
+      "äpple": "Det där är singular. Lägg till en ändelse.",
+      "äplen": "Nästan! Titta på mitten av ordet.",
+      "äpplena": "Det där är bestämd form (*de där …*). Vilken form passar efter **flera**?"
+     },
+     "nudge": "Säg **flera …** högt. Vilken ändelse låter rätt: -or, -ar, -er, -n – eller ingen ändelse alls?",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv i plural: ett bi → flera ___ 🐝",
+      "answer": [
+       "bin",
+       "flera bin"
+      ],
+      "explain": "ett bi → flera **bin** (-n)",
+      "wrongFeedback": {
+       "bier": "Nästan! Prova en annan ändelse och säg det högt.",
+       "biar": "Nästan! Prova en annan ändelse och säg det högt.",
+       "bi": "Det där är singular. Lägg till en ändelse.",
+       "bina": "Det där är bestämd form (*de där …*). Vilken form passar efter **flera**?"
+      },
+      "nudge": "Säg **flera …** högt. Vilken ändelse låter rätt: -or, -ar, -er, -n – eller ingen ändelse alls?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket ord står i singular?",
+     "options": [
+      "tunneln",
+      "tunnlarna",
+      "vagnarna",
+      "bilar"
+     ],
+     "answer": 0,
+     "explain": "**Tunneln** är bara en tunnel – singular, fast den slutar på -n!",
+     "wrongFeedback": {
+      "1": "Det är flera (de där). Plural.",
+      "2": "Det är flera (de där). Plural.",
+      "3": "Det är flera. Plural."
+     },
+     "nudge": "Fråga dig för varje ord: är det en eller flera?",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord står i singular?",
+      "options": [
+       "båten",
+       "båtarna",
+       "mattor",
+       "hundarna"
+      ],
+      "answer": 0,
+      "explain": "**Båten** är bara en båt – singular, fast den slutar på -en!",
+      "wrongFeedback": {
+       "1": "Det är flera (de där). Plural.",
+       "2": "Det är flera. Plural.",
+       "3": "Det är flera (de där). Plural."
+      },
+      "nudge": "Fråga dig för varje ord: är det en eller flera?"
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Skriv i plural: ett land → flera ___ 🗺️",
+     "answer": [
+      "länder",
+      "flera länder"
+     ],
+     "explain": "ett land → flera **länder**. a blir ä!",
+     "wrongFeedback": {
+      "landar": "Landar gör ett flygplan! ✈️ Det här ordet byter vokal i plural.",
+      "lander": "Nästan! Titta på första vokalen.",
+      "land": "Det där är singular.",
+      "länderna": "Det där är bestämd form (*de där …*). Vilken form passar efter **flera**?"
+     },
+     "nudge": "Det här ordet byter vokal i plural. Säg **flera …** högt.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv i plural: en bok → flera ___ 📚",
+      "answer": [
+       "böcker",
+       "flera böcker"
+      ],
+      "explain": "en bok → flera **böcker**. o blir ö!",
+      "wrongFeedback": {
+       "bokar": "Det låter inte rätt. Det här ordet byter vokal i plural.",
+       "böker": "Nästan! Titta på mitten av ordet.",
+       "boker": "Nästan! Titta på vokalen.",
+       "bok": "Det där är singular.",
+       "böckerna": "Det där är bestämd form (*de där …*). Vilken form passar efter **flera**?"
+      },
+      "nudge": "Det här ordet byter vokal i plural. Säg **flera …** högt."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilken ändelse får **en lampa** i plural? 💡",
+     "options": [
+      "-or",
+      "-ar",
+      "-er",
+      "-n"
+     ],
+     "answer": 0,
+     "explain": "en lampa → flera lampor (**-or**)",
+     "wrongFeedback": {
+      "1": "Säg *flera lamp…* med den ändelsen. Låter det rätt?",
+      "2": "Säg *flera lamp…* med den ändelsen. Låter det rätt?",
+      "3": "Säg *flera lamp…* med den ändelsen. Låter det rätt?"
+     },
+     "nudge": "Ta bort a:et och säg **flera lamp…** högt med varje ändelse. Vilken låter rätt?",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Vilken ändelse får **en vagn** i plural? 🚃",
+      "options": [
+       "-or",
+       "-ar",
+       "-er",
+       "-n"
+      ],
+      "answer": 1,
+      "explain": "en vagn → flera vagnar (**-ar**)",
+      "wrongFeedback": {
+       "0": "Säg *flera vagn…* med den ändelsen. Låter det rätt?",
+       "2": "Säg *flera vagn…* med den ändelsen. Låter det rätt?",
+       "3": "Säg *flera vagn…* med den ändelsen. Låter det rätt?"
+      },
+      "nudge": "Säg **flera vagn…** högt med varje ändelse. Vilken låter rätt?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två ord ser likadana ut i singular och plural? Välj 2.",
+     "options": [
+      "hus",
+      "bil",
+      "svärd",
+      "katt"
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "Ett hus – flera hus, ett svärd – flera svärd. ⚔️",
+     "nudge": "Säg **en/ett …** och sedan **flera …** för varje ord. Ändras ordet?",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två ord ser likadana ut i singular och plural? Välj 2.",
+      "options": [
+       "torn",
+       "stol",
+       "block",
+       "hund"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "Ett torn – flera torn, ett block – flera block. 🧱",
+      "nudge": "Säg **en/ett …** och sedan **flera …** för varje ord. Ändras ordet?"
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Skriv i singular: flera hundar → en ___ 🐕",
+     "answer": [
+      "hund",
+      "en hund"
+     ],
+     "explain": "flera hundar → en **hund**",
+     "wrongFeedback": {
+      "hunden": "Det där är bestämd form (*den där …*). Vilken form passar efter **en**?",
+      "hundarna": "Det där är plural. Hur låter det om det bara är en?",
+      "hundar": "Det där är plural. Ta bort ändelsen."
+     },
+     "nudge": "Tänk: hur låter ordet om det bara är **en** eller **ett**? Ta bort pluraländelsen.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv i singular: flera katter → en ___ 🐈",
+      "answer": [
+       "katt",
+       "en katt"
+      ],
+      "explain": "flera katter → en **katt**",
+      "wrongFeedback": {
+       "katten": "Det där är bestämd form (*den där …*). Vilken form passar efter **en**?",
+       "katter": "Det där är plural. Ta bort ändelsen.",
+       "kat": "Nästan! Titta på slutet av ordet.",
+       "katterna": "Det där är plural. Hur låter det om det bara är en?"
+      },
+      "nudge": "Tänk: hur låter ordet om det bara är **en** eller **ett**? Ta bort pluraländelsen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "obestamd-bestamd",
+   "title": "Obestämd och bestämd form",
+   "learn": [
+    {
+     "title": "Obestämd form",
+     "text": "**Obestämd form** är när vi inte menar någon speciell sak.\n*en båt, flera båtar* – vilken båt som helst! 🚤",
+     "visual": {
+      "type": "emoji",
+      "text": "🚤 🚤 🚤",
+      "caption": "en båt – vilken som helst"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket står i obestämd form?",
+      "options": [
+       "en sten",
+       "stenen",
+       "stenarna",
+       "tornet"
+      ],
+      "answer": 0,
+      "explain": "**En sten** – vilken sten som helst. Obestämd form!",
+      "wrongFeedback": {
+       "1": "Stenen betyder *den där stenen* – en speciell.",
+       "2": "Stenarna betyder *de där stenarna* – speciella.",
+       "3": "Tornet betyder *det där tornet* – ett speciellt."
+      },
+      "nudge": "Leta efter ordet som betyder vilken som helst, inte den där."
+     }
+    },
+    {
+     "title": "Bestämd form",
+     "text": "**Bestämd form** är när vi menar en **speciell** sak – *den där* (eller *de där* om det är flera).\n*båten, båtarna* 👉🚤\nI bestämd form får ordet en extra ändelse som betyder *den där* eller *de där*.",
+     "visual": {
+      "type": "emoji",
+      "text": "👉 🚤",
+      "caption": "båten = den där båten"
+     },
+     "try": {
+      "type": "multi",
+      "q": "Vilka två ord står i bestämd form? Välj 2.",
+      "options": [
+       "stenen",
+       "sten",
+       "stenarna",
+       "stenar"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "**Stenen** och **stenarna** betyder den där och de där – bestämd form.",
+      "nudge": "Sätt *den där* eller *de där* framför. Vilka ord har en ändelse som betyder just det?"
+     }
+    },
+    {
+     "title": "En-ord och ett-ord",
+     "text": "**En**-ord får **-en**: en båt → båten\n**Ett**-ord får **-et**: ett hus → huset\nSlutar ordet på en vokal? Lägg bara till **-n** eller **-t**: en grotta → grottan, ett äpple → äpplet",
+     "visual": {
+      "type": "table",
+      "cols": [
+       {
+        "name": "Obestämd"
+       },
+       {
+        "name": "Bestämd"
+       }
+      ],
+      "rows": [
+       "en-ord",
+       "ett-ord"
+      ],
+      "answer": [
+       [
+        "en båt",
+        "båten"
+       ],
+       [
+        "ett hus",
+        "huset"
+       ]
+      ]
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv i bestämd form singular: ett tåg → ___ 🚆",
+      "answer": [
+       "tåget"
+      ],
+      "explain": "ett tåg → **tåget** (ett-ord får -et)",
+      "wrongFeedback": {
+       "tågen": "Det där är många tåg (de där). Här är det bara ett.",
+       "tåg": "Det där är obestämd form. Lägg till en ändelse.",
+       "tågent": "Nästan! Titta på slutet av ordet.",
+       "tågett": "Nästan! Titta på slutet av ordet."
+      },
+      "nudge": "Är det ett **en**-ord eller ett **ett**-ord? En-ord får -en (eller -n), ett-ord får -et (eller -t)."
+     }
+    },
+    {
+     "title": "Fyra former",
+     "text": "Ett substantiv kan stå i **fyra** former:\nbåt – båten – båtar – båtarna\nSingular eller plural? Obestämd eller bestämd?",
+     "visual": {
+      "type": "table",
+      "cols": [
+       {
+        "name": "Obestämd"
+       },
+       {
+        "name": "Bestämd"
+       }
+      ],
+      "rows": [
+       "Singular",
+       "Plural"
+      ],
+      "answer": [
+       [
+        "en båt",
+        "båten"
+       ],
+       [
+        "flera båtar",
+        "båtarna"
+       ]
+      ]
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilken form saknas? stol – stolen – stolar – ___ 🪑",
+      "options": [
+       "stolarna",
+       "stolerna",
+       "stolen",
+       "stolarne"
+      ],
+      "answer": 0,
+      "explain": "stol – stolen – stolar – **stolarna**",
+      "wrongFeedback": {
+       "2": "Stolen finns redan – det är bestämd singular.",
+       "1": "Titta på pluralformen: stolar. Bygg vidare på den."
+      },
+      "nudge": "Ta pluralformen och gör den bestämd (de där)."
+     }
+    },
+    {
+     "title": "Bestämd form i plural",
+     "text": "Bestämd form plural = *de där*.\nDe flesta ord får **-na**: båtar → båtarna, katter → katterna\n**Ett**-ord som inte ändras i plural får **-en**: hus → husen, torn → tornen",
+     "visual": {
+      "type": "table",
+      "cols": [
+       {
+        "name": "Plural"
+       },
+       {
+        "name": "Bestämd plural"
+       }
+      ],
+      "rows": [
+       "-na",
+       "-en"
+      ],
+      "answer": [
+       [
+        "båtar",
+        "båtarna"
+       ],
+       [
+        "hus",
+        "husen"
+       ]
+      ]
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv i bestämd form plural: flera bilar → ___ 🚗",
+      "answer": [
+       "bilarna"
+      ],
+      "explain": "flera bilar → **bilarna**",
+      "wrongFeedback": {
+       "bilarne": "Nästan! Titta på sista bokstaven.",
+       "bilarn": "Nästan! Det fattas en bokstav på slutet.",
+       "bilen": "Det där är bara en bil. Här är det många.",
+       "bilar": "Det där är obestämd form. Lägg till ändelsen för bestämd plural.",
+       "bilerna": "Nästan! Titta på mitten av ordet."
+      },
+      "nudge": "Börja med plural (flera …). Lägg sedan till ändelsen för bestämd form plural – titta på kort 5."
+     }
+    },
+    {
+     "title": "Läxans tabell",
+     "text": "Några ord byter vokal i plural – och vokalen stannar i båda pluralformerna:\nbok – boken – böcker – böckerna",
+     "visual": {
+      "type": "table",
+      "cols": [
+       {
+        "name": "Obestämd"
+       },
+       {
+        "name": "Bestämd"
+       }
+      ],
+      "rows": [
+       "Singular",
+       "Plural"
+      ],
+      "answer": [
+       [
+        "en bok",
+        "boken"
+       ],
+       [
+        "flera böcker",
+        "böckerna"
+       ]
+      ]
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilken form saknas? torn – tornet – ___ – tornen 🏰",
+      "options": [
+       "torn",
+       "tornar",
+       "torner",
+       "törner"
+      ],
+      "answer": 0,
+      "explain": "torn – tornet – **torn** – tornen. Ordet ändras inte i plural!",
+      "wrongFeedback": {
+       "1": "Säg det högt efter **flera**. Låter det rätt?",
+       "2": "Säg det högt efter **flera**. Låter det rätt?",
+       "3": "Det här ordet byter inte vokal."
+      },
+      "nudge": "Säg **flera …** högt. Behövs det någon ändelse alls?"
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Vilket ord står i bestämd form?",
+     "options": [
+      "vagnen",
+      "vagn",
+      "vagnar",
+      "en vagn"
+     ],
+     "answer": 0,
+     "explain": "**Vagnen** = den där vagnen. Bestämd form! 🚃",
+     "wrongFeedback": {
+      "1": "Vilken vagn som helst – obestämd form.",
+      "2": "Vilka vagnar som helst – obestämd form.",
+      "3": "En framför betyder vilken som helst – obestämd form."
+     },
+     "nudge": "Sätt *den där* framför. Vilket ord har en ändelse som betyder just det?",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord står i bestämd form?",
+      "options": [
+       "spåret",
+       "spår",
+       "ett spår",
+       "flera spår"
+      ],
+      "answer": 0,
+      "explain": "**Spåret** = det där spåret. Bestämd form! 🛤️",
+      "wrongFeedback": {
+       "1": "Vilket spår som helst – obestämd form.",
+       "2": "Ett framför betyder vilket som helst – obestämd form.",
+       "3": "Flera framför betyder vilka som helst – obestämd form."
+      },
+      "nudge": "Sätt *det där* framför. Vilket ord har en ändelse som betyder just det?"
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Skriv i bestämd form singular: en bil → ___ 🚗",
+     "answer": [
+      "bilen"
+     ],
+     "explain": "en bil → **bilen** (en-ord får -en)",
+     "wrongFeedback": {
+      "bilet": "Nästan! Är det ett en-ord eller ett ett-ord? Testa: en … eller ett …?",
+      "bil": "Det där är obestämd form. Lägg till en ändelse.",
+      "bilarna": "Det där är många bilar. Här är det bara en.",
+      "biln": "Nästan! Det fattas en bokstav.",
+      "bilar": "Det där är plural. Här är det bara en."
+     },
+     "nudge": "Är det ett **en**-ord eller ett **ett**-ord? En-ord får -en (eller -n), ett-ord får -et (eller -t).",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv i bestämd form singular: en raket → ___ 🚀",
+      "answer": [
+       "raketen"
+      ],
+      "explain": "en raket → **raketen** (en-ord får -en)",
+      "wrongFeedback": {
+       "raketet": "Nästan! Är det ett en-ord eller ett ett-ord? Testa: en … eller ett …?",
+       "raket": "Det där är obestämd form. Lägg till en ändelse.",
+       "raketerna": "Det där är många raketer. Här är det bara en.",
+       "raketn": "Nästan! Det fattas en bokstav.",
+       "raketer": "Det där är plural. Här är det bara en."
+      },
+      "nudge": "Är det ett **en**-ord eller ett **ett**-ord? En-ord får -en (eller -n), ett-ord får -et (eller -t)."
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Skriv i bestämd form singular: ett skepp → ___ ⛵",
+     "answer": [
+      "skeppet"
+     ],
+     "explain": "ett skepp → **skeppet** (ett-ord får -et)",
+     "wrongFeedback": {
+      "skeppen": "Det där är många skepp (de där). Här är det bara ett.",
+      "skepet": "Nästan! Titta på mitten av ordet.",
+      "skepp": "Det där är obestämd form. Lägg till en ändelse.",
+      "skeppt": "Nästan! Det fattas en bokstav.",
+      "skeppett": "Nästan! Titta på slutet av ordet."
+     },
+     "nudge": "Är det ett **en**-ord eller ett **ett**-ord? En-ord får -en (eller -n), ett-ord får -et (eller -t).",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv i bestämd form singular: ett block → ___ 🧱",
+      "answer": [
+       "blocket"
+      ],
+      "explain": "ett block → **blocket** (ett-ord får -et)",
+      "wrongFeedback": {
+       "blocken": "Det där är många block (de där). Här är det bara ett.",
+       "blocet": "Nästan! Titta på mitten av ordet.",
+       "block": "Det där är obestämd form. Lägg till en ändelse.",
+       "blockt": "Nästan! Det fattas en bokstav.",
+       "blockett": "Nästan! Titta på slutet av ordet."
+      },
+      "nudge": "Är det ett **en**-ord eller ett **ett**-ord? En-ord får -en (eller -n), ett-ord får -et (eller -t)."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket ord står i bestämd form plural?",
+     "options": [
+      "hundarna",
+      "hundar",
+      "hunden",
+      "hund"
+     ],
+     "answer": 0,
+     "explain": "**Hundarna** = de där hundarna. Bestämd form plural! 🐕🐕",
+     "wrongFeedback": {
+      "1": "Plural – men vilka som helst. Obestämd form.",
+      "2": "Bestämd – men bara en hund. Singular.",
+      "3": "Bara en, vilken som helst. Obestämd singular."
+     },
+     "nudge": "Sätt *de där* framför. Vilket ord betyder just det?",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord står i bestämd form plural?",
+      "options": [
+       "planeterna",
+       "planeter",
+       "planeten",
+       "planet"
+      ],
+      "answer": 0,
+      "explain": "**Planeterna** = de där planeterna. Bestämd form plural! 🪐",
+      "wrongFeedback": {
+       "1": "Plural – men vilka som helst. Obestämd form.",
+       "2": "Bestämd – men bara en planet. Singular.",
+       "3": "Bara en, vilken som helst. Obestämd singular."
+      },
+      "nudge": "Sätt *de där* framför. Vilket ord betyder just det?"
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Skriv i bestämd form plural: flera hamnar → ___ ⚓",
+     "answer": [
+      "hamnarna"
+     ],
+     "explain": "flera hamnar → **hamnarna**",
+     "wrongFeedback": {
+      "hamnarne": "Nästan! Titta på sista bokstaven.",
+      "hamnarn": "Nästan! Det fattas en bokstav på slutet.",
+      "hamnar": "Det där är obestämd form. Lägg till ändelsen för bestämd plural.",
+      "hamnen": "Det där är bara en hamn. Här är det många.",
+      "hamnerna": "Nästan! Titta på mitten av ordet."
+     },
+     "nudge": "Börja med plural (flera …). Lägg sedan till ändelsen för bestämd form plural – titta på kort 5.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv i bestämd form plural: flera stjärnor → ___ ⭐",
+      "answer": [
+       "stjärnorna"
+      ],
+      "explain": "flera stjärnor → **stjärnorna**",
+      "wrongFeedback": {
+       "stjärnorne": "Nästan! Titta på sista bokstaven.",
+       "stjärnorn": "Nästan! Det fattas en bokstav på slutet.",
+       "stjärnor": "Det där är obestämd form. Lägg till ändelsen för bestämd plural.",
+       "stjärnan": "Det där är bara en stjärna. Här är det många.",
+       "stjärnarna": "Nästan! Titta på mitten av ordet."
+      },
+      "nudge": "Börja med plural (flera …). Lägg sedan till ändelsen för bestämd form plural – titta på kort 5."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilken form saknas? bord – bordet – bord – ___",
+     "options": [
+      "borden",
+      "bordena",
+      "bordarna",
+      "borderna"
+     ],
+     "answer": 0,
+     "explain": "bord – bordet – bord – **borden**. Ett-ord som inte ändras i plural får -en.",
+     "wrongFeedback": {
+      "1": "Titta på kort 5: ord som inte ändras i plural får en annan ändelse.",
+      "2": "Plural är *bord*, inte bordar. Bygg på den formen."
+     },
+     "nudge": "Ordet ändras inte i plural. Vilken ändelse får sådana ord i bestämd plural?",
+     "twin": {
+      "type": "single",
+      "q": "Vilken form saknas? torn – tornet – torn – ___ 🏰",
+      "options": [
+       "tornen",
+       "tornena",
+       "tornarna",
+       "tornerna"
+      ],
+      "answer": 0,
+      "explain": "torn – tornet – torn – **tornen**. Ett-ord som inte ändras i plural får -en.",
+      "wrongFeedback": {
+       "1": "Titta på kort 5: ord som inte ändras i plural får en annan ändelse.",
+       "2": "Plural är *torn*, inte tornar. Bygg på den formen."
+      },
+      "nudge": "Ordet ändras inte i plural. Vilken ändelse får sådana ord i bestämd plural?"
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Läxans tabell: du ser bara **böckerna**. Skriv obestämd form plural: flera ___ 📚",
+     "answer": [
+      "böcker",
+      "flera böcker"
+     ],
+     "explain": "bok – boken – **böcker** – böckerna",
+     "wrongFeedback": {
+      "böckerna": "Det ordet står redan i frågan. Ta bort ändelsen för *de där*.",
+      "bokar": "Det låter inte rätt. Det här ordet byter vokal i plural.",
+      "boker": "Nästan! Pluralformerna byter vokal.",
+      "böker": "Nästan! Titta på mitten av ordet.",
+      "bok": "Det där är singular. Här är det flera.",
+      "boken": "Det där är bara en bok (den där)."
+     },
+     "nudge": "Ta bort ändelsen som betyder *de där*.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Läxans tabell: du ser bara **länder**. Skriv bestämd form singular: det där ___ 🗺️",
+      "answer": [
+       "landet",
+       "det där landet"
+      ],
+      "explain": "land – **landet** – länder – länderna",
+      "wrongFeedback": {
+       "ländet": "Nästan! I singular byter ordet inte vokal.",
+       "landen": "Är det ett en-ord eller ett ett-ord? Testa: en … eller ett …?",
+       "länderna": "Det där är flera länder. Här är det bara ett.",
+       "land": "Det där är obestämd form. Lägg till en ändelse."
+      },
+      "nudge": "Gör först singular (ett …). Är det ett en-ord eller ett ett-ord?"
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två ord står i obestämd form? Välj 2.",
+     "options": [
+      "piloter",
+      "piloten",
+      "pilot",
+      "piloterna"
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "**Piloter** och **pilot** – vilka som helst. Obestämd form! 🧑‍✈️",
+     "nudge": "Vilka ord saknar ändelsen som betyder den där eller de där?",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två ord står i obestämd form? Välj 2.",
+      "options": [
+       "robotar",
+       "roboten",
+       "robot",
+       "robotarna"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "**Robotar** och **robot** – vilka som helst. Obestämd form! 🤖",
+      "nudge": "Vilka ord saknar ändelsen som betyder den där eller de där?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vad heter **ett äpple** i bestämd form singular? 🍎",
+     "options": [
+      "äpplet",
+      "äpplen",
+      "äpplena",
+      "äppleet"
+     ],
+     "answer": 0,
+     "explain": "ett äpple → **äpplet**. Ordet slutar på vokal, så det får bara -t.",
+     "wrongFeedback": {
+      "1": "Det där är plural – flera äpplen.",
+      "2": "Det där är bestämd plural – de där äpplena.",
+      "3": "Ordet slutar redan på en vokal. Då behövs bara en bokstav."
+     },
+     "nudge": "Ett-ord som slutar på vokal får bara en bokstav i bestämd form. Titta på kort 3.",
+     "twin": {
+      "type": "single",
+      "q": "Vad heter **en flicka** i bestämd form singular?",
+      "options": [
+       "flickan",
+       "flickaen",
+       "flickor",
+       "flickorna"
+      ],
+      "answer": 0,
+      "explain": "en flicka → **flickan**. Ordet slutar på -a, så det får bara -n.",
+      "wrongFeedback": {
+       "1": "Ordet slutar redan på en vokal. Då behövs bara en bokstav.",
+       "2": "Det där är plural – flera flickor.",
+       "3": "Det där är bestämd plural – de där flickorna."
+      },
+      "nudge": "En-ord som slutar på -a får bara en bokstav i bestämd form. Titta på kort 3."
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Fyll i läxans tabell: land – landet – länder – ___ 🗺️",
+     "answer": [
+      "länderna"
+     ],
+     "explain": "land – landet – länder – **länderna**",
+     "wrongFeedback": {
+      "landerna": "Nästan! Pluralformerna byter vokal. Titta på tredje ordet.",
+      "landarna": "Nästan! Bygg på pluralformen som står i tabellen.",
+      "ländern": "Nästan! Det fattas en bokstav på slutet.",
+      "länder": "Det ordet finns redan i tabellen. Gör det bestämt (de där).",
+      "landet": "Det ordet finns redan i tabellen."
+     },
+     "nudge": "Ta pluralformen i tabellen och gör den bestämd (de där).",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i läxans tabell: stad – staden – städer – ___ 🏙️",
+      "answer": [
+       "städerna"
+      ],
+      "explain": "stad – staden – städer – **städerna**",
+      "wrongFeedback": {
+       "staderna": "Nästan! Pluralformerna byter vokal. Titta på tredje ordet.",
+       "stadarna": "Nästan! Bygg på pluralformen som står i tabellen.",
+       "städern": "Nästan! Det fattas en bokstav på slutet.",
+       "städer": "Det ordet finns redan i tabellen. Gör det bestämt (de där).",
+       "staden": "Det ordet finns redan i tabellen."
+      },
+      "nudge": "Ta pluralformen i tabellen och gör den bestämd (de där)."
+     }
+    }
+   ]
+  }
+ ],
+ "mixed": [
+  {
+   "type": "single",
+   "q": "Vad betyder **plural**?",
+   "options": [
+    "flera",
+    "en",
+    "den där",
+    "vilken som helst"
+   ],
+   "answer": 0,
+   "explain": "**Plural** (flertal) = flera. Singular (ental) = en.",
+   "wrongFeedback": {
+    "1": "Det är singular (ental).",
+    "2": "Den där betyder bestämd form.",
+    "3": "Vilken som helst betyder obestämd form."
+   },
+   "nudge": "Titta på korten i delen Singular och plural.",
+   "keepOrder": true,
+   "twin": {
+    "type": "single",
+    "q": "Vad betyder **bestämd form**?",
+    "options": [
+     "vilken sak som helst",
+     "en speciell sak – den där",
+     "flera saker",
+     "bara en sak"
+    ],
+    "answer": 1,
+    "explain": "Bestämd form = en speciell sak: *båten* = den där båten.",
+    "wrongFeedback": {
+     "0": "Vilken som helst betyder obestämd form.",
+     "2": "Flera betyder plural.",
+     "3": "En betyder singular."
+    },
+    "nudge": "Titta på korten i delen Obestämd och bestämd form.",
+    "keepOrder": true
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Skriv i plural: en planet → flera ___ 🪐",
+   "answer": [
+    "planeter",
+    "flera planeter"
+   ],
+   "explain": "en planet → flera **planeter** (-er)",
+   "wrongFeedback": {
+    "planetar": "Nästan! Prova en annan ändelse och säg det högt.",
+    "planetor": "Nästan! Prova en annan ändelse och säg det högt.",
+    "planet": "Det där är singular. Lägg till en ändelse.",
+    "planeterna": "Det där är bestämd form (*de där …*). Vilken form passar efter **flera**?",
+    "planeten": "Det där är bara en planet (den där)."
+   },
+   "nudge": "Säg **flera …** högt. Vilken ändelse låter rätt: -or, -ar, -er, -n – eller ingen ändelse alls?",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Skriv i plural: en kloss → flera ___ 🧱",
+    "answer": [
+     "klossar",
+     "flera klossar"
+    ],
+    "explain": "en kloss → flera **klossar** (-ar)",
+    "wrongFeedback": {
+     "klosser": "Nästan! Prova en annan ändelse och säg det högt.",
+     "klossor": "Nästan! Prova en annan ändelse och säg det högt.",
+     "kloss": "Det där är singular. Lägg till en ändelse.",
+     "klosar": "Nästan! Titta på mitten av ordet.",
+     "klossarna": "Det där är bestämd form (*de där …*). Vilken form passar efter **flera**?"
+    },
+    "nudge": "Säg **flera …** högt. Vilken ändelse låter rätt: -or, -ar, -er, -n – eller ingen ändelse alls?"
+   }
+  },
+  {
+   "type": "multi",
+   "q": "Vilka två ord står i plural? Välj 2.",
+   "options": [
+    "kranar",
+    "tåget",
+    "flygplanen",
+    "piloten"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "**Kranar** och **flygplanen** är plural. Flygplanen = de där flygplanen – plural, fast i bestämd form!",
+   "nudge": "Fråga dig för varje ord: är det en eller flera? Bestämd form kan också vara plural.",
+   "twin": {
+    "type": "multi",
+    "q": "Vilka två ord står i plural? Välj 2.",
+    "options": [
+     "raketerna",
+     "stjärnan",
+     "månar",
+     "planeten"
+    ],
+    "answer": [
+     0,
+     2
+    ],
+    "explain": "**Raketerna** och **månar** är plural. Raketerna = de där raketerna – plural, fast i bestämd form!",
+    "nudge": "Fråga dig för varje ord: är det en eller flera? Bestämd form kan också vara plural."
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Skriv i bestämd form singular: en hamn → ___ ⚓",
+   "answer": [
+    "hamnen"
+   ],
+   "explain": "en hamn → **hamnen** (en-ord får -en)",
+   "wrongFeedback": {
+    "hamnet": "Nästan! Är det ett en-ord eller ett ett-ord? Testa: en … eller ett …?",
+    "hamn": "Det där är obestämd form. Lägg till en ändelse.",
+    "hamnar": "Det där är plural. Här är det bara en.",
+    "hamnarna": "Det där är många hamnar. Här är det bara en."
+   },
+   "nudge": "Är det ett **en**-ord eller ett **ett**-ord? En-ord får -en (eller -n), ett-ord får -et (eller -t).",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Skriv i bestämd form singular: ett spår → ___ 🛤️",
+    "answer": [
+     "spåret"
+    ],
+    "explain": "ett spår → **spåret** (ett-ord får -et)",
+    "wrongFeedback": {
+     "spåren": "Det där är många spår (de där). Här är det bara ett.",
+     "spår": "Det där är obestämd form. Lägg till en ändelse.",
+     "spårt": "Nästan! Det fattas en bokstav.",
+     "spårett": "Nästan! Titta på slutet av ordet."
+    },
+    "nudge": "Är det ett **en**-ord eller ett **ett**-ord? En-ord får -en (eller -n), ett-ord får -et (eller -t)."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Hur många substantiv finns i meningen? *Roboten lagar raketen på Mars.* 🤖🚀",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ],
+   "answer": 0,
+   "explain": "**Roboten**, **raketen** och **Mars** är substantiv. Mars är ett namn – namn är substantiv!",
+   "wrongFeedback": {
+    "1": "Glömde du ett namn? Namn är också substantiv.",
+    "2": "Ett av orden du räknade är inte ett substantiv. Testa en eller ett framför varje ord igen."
+   },
+   "nudge": "Gå igenom orden ett i taget. Glöm inte namn!",
+   "twin": {
+    "type": "single",
+    "q": "Hur många substantiv finns i meningen? *Piloten landar flygplanet.* ✈️",
+    "options": [
+     "2",
+     "1",
+     "3",
+     "4"
+    ],
+    "answer": 0,
+    "explain": "**Piloten** och **flygplanet** är substantiv. Landar är något man gör.",
+    "wrongFeedback": {
+     "1": "Det finns fler. Testa en eller ett framför varje ord.",
+     "2": "Ett av orden du räknade är inte ett substantiv. Testa en eller ett framför varje ord igen."
+    },
+    "nudge": "Gå igenom orden ett i taget. Kan du sätta en eller ett framför?"
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Skriv i bestämd form plural: flera svärd → ___ ⚔️",
+   "answer": [
+    "svärden"
+   ],
+   "explain": "flera svärd → **svärden**",
+   "wrongFeedback": {
+    "svärdena": "Nästan! Ord som inte ändras i plural får en annan ändelse.",
+    "svärdarna": "Plural är *svärd*, inte svärdar. Bygg på den formen.",
+    "svärdet": "Det där är bara ett svärd (det där). Här är det många.",
+    "svärd": "Det där är obestämd form. Lägg till en ändelse."
+   },
+   "nudge": "Börja med plural (flera …). Lägg sedan till ändelsen för bestämd form plural – titta på kort 5.",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Skriv i bestämd form plural: flera vagnar → ___ 🚃",
+    "answer": [
+     "vagnarna"
+    ],
+    "explain": "flera vagnar → **vagnarna**",
+    "wrongFeedback": {
+     "vagnarne": "Nästan! Titta på sista bokstaven.",
+     "vagnarn": "Nästan! Det fattas en bokstav på slutet.",
+     "vagnar": "Det där är obestämd form. Lägg till ändelsen för bestämd plural.",
+     "vagnen": "Det där är bara en vagn. Här är det många.",
+     "vagnerna": "Nästan! Titta på mitten av ordet."
+    },
+    "nudge": "Börja med plural (flera …). Lägg sedan till ändelsen för bestämd form plural – titta på kort 5."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vilken form är **raketerna**? 🚀🚀",
+   "options": [
+    "singular, obestämd",
+    "singular, bestämd",
+    "plural, obestämd",
+    "plural, bestämd"
+   ],
+   "answer": 3,
+   "explain": "**Raketerna** = de där raketerna: plural och bestämd form.",
+   "wrongFeedback": {
+    "0": "Fråga dig båda sakerna igen: en eller flera? Vilken som helst eller den/de där?",
+    "1": "Fråga dig båda sakerna igen: en eller flera? Vilken som helst eller den/de där?",
+    "2": "Fråga dig båda sakerna igen: en eller flera? Vilken som helst eller den/de där?"
+   },
+   "nudge": "Fråga dig två saker: en eller flera? Vilken som helst eller den/de där?",
+   "keepOrder": true,
+   "twin": {
+    "type": "single",
+    "q": "Vilken form är **en grotta**? 🕳️",
+    "options": [
+     "singular, obestämd",
+     "singular, bestämd",
+     "plural, obestämd",
+     "plural, bestämd"
+    ],
+    "answer": 0,
+    "explain": "**En grotta** = en, vilken som helst: singular och obestämd form.",
+    "wrongFeedback": {
+     "1": "Fråga dig båda sakerna igen: en eller flera? Vilken som helst eller den/de där?",
+     "2": "Fråga dig båda sakerna igen: en eller flera? Vilken som helst eller den/de där?",
+     "3": "Fråga dig båda sakerna igen: en eller flera? Vilken som helst eller den/de där?"
+    },
+    "nudge": "Fråga dig två saker: en eller flera? Vilken som helst eller den/de där?",
+    "keepOrder": true
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Fyll i tabellen: katt – katten – katter – ___ 🐈",
+   "answer": [
+    "katterna"
+   ],
+   "explain": "katt – katten – katter – **katterna**",
+   "wrongFeedback": {
+    "kattarna": "Nästan! Bygg på pluralformen som står i tabellen.",
+    "katterne": "Nästan! Titta på sista bokstaven.",
+    "kattern": "Nästan! Det fattas en bokstav på slutet.",
+    "katter": "Det ordet finns redan i tabellen. Gör det bestämt (de där).",
+    "katten": "Det ordet finns redan i tabellen."
+   },
+   "nudge": "Ta pluralformen i tabellen och gör den bestämd (de där).",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Fyll i tabellen: grotta – grottan – grottor – ___ 🕳️",
+    "answer": [
+     "grottorna"
+    ],
+    "explain": "grotta – grottan – grottor – **grottorna**",
+    "wrongFeedback": {
+     "grottarna": "Nästan! Bygg på pluralformen som står i tabellen.",
+     "grottorne": "Nästan! Titta på sista bokstaven.",
+     "grottorn": "Nästan! Det fattas en bokstav på slutet.",
+     "grottor": "Det ordet finns redan i tabellen. Gör det bestämt (de där).",
+     "grottan": "Det ordet finns redan i tabellen."
+    },
+    "nudge": "Ta pluralformen i tabellen och gör den bestämd (de där)."
+   }
+  },
+  {
+   "type": "multi",
+   "q": "Vilka två ord är **inte** substantiv? Välj 2.",
+   "options": [
+    "bakom",
+    "Sverige",
+    "cyklade",
+    "kedja"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "**Bakom** säger var och **cyklade** är något man gjorde. Sverige och kedja är substantiv.",
+   "nudge": "Testa med **en**, **ett** eller **flera** framför. Men kom ihåg: namn är alltid substantiv! De två ord som inte är substantiv är svaren.",
+   "twin": {
+    "type": "multi",
+    "q": "Vilka två ord är **inte** substantiv? Välj 2.",
+    "options": [
+     "genom",
+     "Göteborg",
+     "fastnade",
+     "telefon"
+    ],
+    "answer": [
+     0,
+     2
+    ],
+    "explain": "**Genom** säger var och **fastnade** är något som hände. Göteborg och telefon är substantiv.",
+    "nudge": "Testa med **en**, **ett** eller **flera** framför. Men kom ihåg: namn är alltid substantiv! De två ord som inte är substantiv är svaren."
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Skriv i plural: en hand → flera ___ ✋",
+   "answer": [
+    "händer",
+    "flera händer"
+   ],
+   "explain": "en hand → flera **händer**. a blir ä!",
+   "wrongFeedback": {
+    "handar": "Det låter inte rätt. Det här ordet byter vokal i plural.",
+    "hander": "Nästan! Titta på första vokalen.",
+    "hand": "Det där är singular.",
+    "händerna": "Det där är bestämd form (*de där …*). Vilken form passar efter **flera**?"
+   },
+   "nudge": "Det här ordet byter vokal i plural. Säg **flera …** högt.",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Skriv i plural: en natt → flera ___ 🌙",
+    "answer": [
+     "nätter",
+     "flera nätter"
+    ],
+    "explain": "en natt → flera **nätter**. a blir ä!",
+    "wrongFeedback": {
+     "nattar": "Det låter inte rätt. Det här ordet byter vokal i plural.",
+     "natter": "Nästan! Titta på första vokalen.",
+     "natt": "Det där är singular.",
+     "näter": "Nästan! Titta på mitten av ordet.",
+     "nätterna": "Det där är bestämd form (*de där …*). Vilken form passar efter **flera**?"
+    },
+    "nudge": "Det här ordet byter vokal i plural. Säg **flera …** högt."
+   }
+  }
+ ]
+}

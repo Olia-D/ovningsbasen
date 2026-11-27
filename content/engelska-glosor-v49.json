@@ -1,0 +1,1258 @@
+{
+ "id": "engelska-glosor-v49",
+ "subject": "engelska",
+ "subjectName": "Engelska",
+ "title": "Glosor: på restaurangen",
+ "icon": "🦘",
+ "intro": "Hej, kadett! Veckans glosor handlar om **mat på restaurang**.\nLär dig 5 ord i taget och tryck på 🔊 för att höra hur orden låter.\nGlosorna ska du kunna på måndag!",
+ "answerLang": "en",
+ "topics": [
+  {
+   "id": "ord-1-5",
+   "title": "Ord 1–5",
+   "learn": [
+    {
+     "title": "[[Delicious]] = delikat",
+     "text": "Mat som smakar **jättegott** är delikat. På engelska: **[[delicious]]**.\nTips: ordet har tre vokaler i rad nära slutet: **iou**. Och **c** i mitten: deli-c-ious.",
+     "visual": {
+      "type": "word",
+      "emoji": "😋",
+      "en": "delicious",
+      "sv": "delikat"
+     },
+     "example": {
+      "en": "This pizza is **delicious**!",
+      "sv": "Den här pizzan är delikat!"
+     },
+     "try": {
+      "type": "single",
+      "q": "Pizzan på kortet är **[[delicious]]**. Vad betyder det? 🍕",
+      "options": [
+       "delikat",
+       "kryddig",
+       "konstig",
+       "seg"
+      ],
+      "answer": 0,
+      "explain": "[[delicious]] = delikat, alltså jättegott! 😋",
+      "wrongFeedback": {
+       "1": "Kryddig var en glosa i vecka 47.",
+       "2": "Konstig var en glosa i vecka 48.",
+       "3": "Seg var en glosa i vecka 47."
+      },
+      "nudge": "Titta på bilden och exempelmeningen på kortet igen."
+     }
+    },
+    {
+     "title": "[[Starter]] = förrätt",
+     "text": "På restaurangen äter man ofta en **förrätt** först – en liten rätt, som soppa eller sallad. På engelska: **[[starter]]**.\nTips: [[start]] betyder börja. [[starter]] är det man **börjar** måltiden med.",
+     "visual": {
+      "type": "word",
+      "emoji": "🥗",
+      "en": "starter",
+      "sv": "förrätt"
+     },
+     "example": {
+      "en": "We had soup as a **starter**.",
+      "sv": "Vi åt soppa som förrätt."
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Minns du kort 1? Fyll i: [[Yum! This ice cream is ___!]] (delikat) 🍨",
+      "answer": [
+       "delicious"
+      ],
+      "explain": "delikat = [[delicious]]",
+      "wrongFeedback": {
+       "delicous": "Nästan! Det fattas en bokstav nära slutet av ordet. Titta på kortet med 😋.",
+       "delisious": "Nästan! Ljudet i mitten stavas inte med s. Titta på kortet med 😋.",
+       "delicius": "Nästan! Det fattas en bokstav i slutet av ordet.",
+       "dilicious": "Nästan! Titta på den andra bokstaven.",
+       "delishus": "Nästan! Det låter så, men på engelska stavas ordet annorlunda. Titta på kortet med 😋.",
+       "delicios": "Nästan! Titta noga på slutet av ordet.",
+       "delikat": "Det är svenska! Skriv det engelska ordet.",
+       "tasty": "[[tasty]] betyder också gott – bra! Men veckans glosa är ett annat ord.",
+       "yummy": "[[yummy]] betyder mums – bra! Men veckans glosa är ett annat ord."
+      },
+      "nudge": "Tänk på kortet med 😋. Säg ordet tyst för dig själv och skriv ljud för ljud."
+     }
+    },
+    {
+     "title": "[[Served with]] = serveras med",
+     "text": "På menyn står det vad maten **serveras med**, alltså vad som ligger bredvid på tallriken. På engelska: **[[served with]]**.\nTips: två ord. Det första slutar med **ed**.",
+     "visual": {
+      "type": "word",
+      "emoji": "🍽️",
+      "en": "served with",
+      "sv": "serveras med"
+     },
+     "example": {
+      "en": "The fish is **served with** potatoes.",
+      "sv": "Fisken serveras med potatis."
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket passar? [[The burger is ___ a salad.]] 🍔🥗",
+      "options": [
+       "[[served with]]",
+       "[[different]]",
+       "[[the final one]]",
+       "[[strawberry]]"
+      ],
+      "answer": 0,
+      "explain": "[[The burger is served with a salad]] = Hamburgaren serveras med en sallad.",
+      "nudge": "Läs meningen och tänk på vad den betyder. Vilket ord passar in?"
+     }
+    },
+    {
+     "title": "[[Main course]] = huvudrätt",
+     "text": "**Huvudrätten** är den stora rätten mitt i måltiden.\nFörrätt → **huvudrätt** → efterrätt.\nPå engelska: **[[main course]]**. Tips: [[course]] stavas med **ou**.",
+     "visual": {
+      "type": "word",
+      "emoji": "🍝",
+      "en": "main course",
+      "sv": "huvudrätt"
+     },
+     "example": {
+      "en": "Pasta is my favourite **main course**.",
+      "sv": "Pasta är min favorithuvudrätt."
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Minns du kort 2? Fyll i: [[Salad is my ___. Then I eat pizza.]] (förrätt) 🥗",
+      "answer": [
+       "starter"
+      ],
+      "explain": "förrätt = [[starter]]",
+      "wrongFeedback": {
+       "startar": "Nästan! Titta på bokstaven före sista r.",
+       "starte": "Nästan! Det fattas en bokstav på slutet.",
+       "start": "Nästan! Ordet är lite längre.",
+       "stater": "Nästan! Det fattas en bokstav i mitten.",
+       "startter": "Nästan! Det är en bokstav för mycket i mitten.",
+       "appetizer": "Så säger man ofta i USA. Veckans glosa är ett annat ord.",
+       "appetiser": "Så säger man också – bra! Men veckans glosa är ett annat ord.",
+       "förrätt": "Det är svenska! Skriv det engelska ordet."
+      },
+      "nudge": "Tänk på kortet med 🥗 – det man äter först på restaurangen. Skriv ljud för ljud."
+     }
+    },
+    {
+     "title": "[[Chips]] = pommes frites",
+     "text": "I Storbritannien heter **pommes frites** **[[chips]]**.\nObs! Chips i påse heter [[crisps]] där.\nEn känd brittisk rätt är [[fish and chips]]: fisk med pommes frites.",
+     "visual": {
+      "type": "word",
+      "emoji": "🍟",
+      "en": "chips",
+      "sv": "pommes frites"
+     },
+     "example": {
+      "en": "Fish and **chips** is a famous British dish.",
+      "sv": "Fish and chips (fisk med pommes frites) är en känd brittisk rätt."
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Minns du kort 4? Fyll i: [[The ___ ___ is fish and potatoes.]] (huvudrätten) 🐟",
+      "answer": [
+       "main course"
+      ],
+      "explain": "huvudrätt = [[main course]]",
+      "wrongFeedback": {
+       "main cource": "Nästan! Titta på bokstaven före sista e.",
+       "main corse": "Nästan! Det fattas en bokstav i andra ordet.",
+       "main coarse": "Nästan! Titta på vokalerna i andra ordet.",
+       "main curse": "Nästan! Det fattas en bokstav i andra ordet.",
+       "mane course": "Nästan! Titta på första ordet. Det stavas inte som det låter.",
+       "maincourse": "Nästan! Det ska vara mellanslag mellan orden.",
+       "main": "Nästan! Glosan har två ord.",
+       "main dish": "Bra engelska! Men veckans glosa är ett annat ord."
+      },
+      "nudge": "Glosan har två ord. Tänk på kortet med 🍝."
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Vad betyder **[[main course]]**?",
+     "options": [
+      "huvudrätt",
+      "förrätt",
+      "efterrätt",
+      "mellanmål"
+     ],
+     "answer": 0,
+     "explain": "[[main course]] = huvudrätt, den stora rätten. 🍝",
+     "wrongFeedback": {
+      "1": "Förrätten är en annan av veckans glosor.",
+      "3": "Mellanmål var [[snack]] i vecka 48."
+     },
+     "nudge": "Tänk på kortet med 🍝. Läs alla alternativ noga.",
+     "twin": {
+      "type": "single",
+      "q": "Vad betyder **[[starter]]**?",
+      "options": [
+       "förrätt",
+       "huvudrätt",
+       "starta",
+       "efterrätt"
+      ],
+      "answer": 0,
+      "explain": "[[starter]] = förrätt – det man börjar måltiden med.",
+      "wrongFeedback": {
+       "2": "Det låter som starta, men glosan handlar om mat på restaurang. 🍽️",
+       "1": "Huvudrätten är en annan av veckans glosor."
+      },
+      "nudge": "Tänk på kortet med 🥗. Läs alla alternativ noga."
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Skriv på engelska: **delikat** (jättegott 😋)",
+     "answer": [
+      "delicious"
+     ],
+     "explain": "delikat = [[delicious]]",
+     "wrongFeedback": {
+      "delicous": "Nästan! Det fattas en bokstav nära slutet av ordet. Titta på kortet med 😋.",
+      "delisious": "Nästan! Ljudet i mitten stavas inte med s. Titta på kortet med 😋.",
+      "delicius": "Nästan! Det fattas en bokstav i slutet av ordet.",
+      "dilicious": "Nästan! Titta på den andra bokstaven.",
+      "delishus": "Nästan! Det låter så, men på engelska stavas ordet annorlunda. Titta på kortet med 😋.",
+      "delicios": "Nästan! Titta noga på slutet av ordet.",
+      "delikat": "Det är svenska! Skriv det engelska ordet.",
+      "tasty": "[[tasty]] betyder också gott – bra! Men veckans glosa är ett annat ord.",
+      "yummy": "[[yummy]] betyder mums – bra! Men veckans glosa är ett annat ord."
+     },
+     "nudge": "Tänk på kortet med 😋. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[The pancakes are ___ ___ jam.]] (serveras med) 🥞",
+      "answer": [
+       "served with"
+      ],
+      "explain": "serveras med = [[served with]]",
+      "wrongFeedback": {
+       "serve with": "Nästan! Det fattas en bokstav i första ordet.",
+       "servd with": "Nästan! Det fattas en bokstav i första ordet.",
+       "serwed with": "Nästan! Titta på bokstav nummer fyra i första ordet.",
+       "served whit": "Nästan! Titta på ordningen av bokstäverna i andra ordet.",
+       "served wiht": "Nästan! Titta på ordningen av bokstäverna i andra ordet.",
+       "served wit": "Nästan! Det fattas en bokstav i andra ordet.",
+       "servedwith": "Nästan! Det ska vara mellanslag mellan orden.",
+       "served": "Nästan! Glosan har två ord.",
+       "with": "Nästan! Glosan har två ord."
+      },
+      "nudge": "Glosan har två ord. Tänk på kortet med 🍽️."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket passar? [[The chicken is ___ rice.]] 🍗🍚",
+     "options": [
+      "[[served with]]",
+      "[[a piece of]]",
+      "[[smell good]]",
+      "[[a little bit]]"
+     ],
+     "answer": 0,
+     "explain": "[[The chicken is served with rice]] = Kycklingen serveras med ris.",
+     "nudge": "Läs meningen och tänk på vad den betyder. Vilket ord passar in?",
+     "twin": {
+      "type": "single",
+      "q": "Vilket passar? [[I'd like a burger and ___, please.]] 🍔",
+      "options": [
+       "[[chips]]",
+       "[[worm]]",
+       "[[flavour]]",
+       "[[country]]"
+      ],
+      "answer": 0,
+      "explain": "[[I'd like a burger and chips, please]] = Jag skulle vilja ha en hamburgare och pommes frites, tack.",
+      "nudge": "Läs meningen och tänk på vad den betyder. Vilket ord passar in?"
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Skriv på engelska: **förrätt** 🥣",
+     "answer": [
+      "starter"
+     ],
+     "explain": "förrätt = [[starter]]",
+     "wrongFeedback": {
+      "startar": "Nästan! Titta på bokstaven före sista r.",
+      "starte": "Nästan! Det fattas en bokstav på slutet.",
+      "start": "Nästan! Ordet är lite längre.",
+      "stater": "Nästan! Det fattas en bokstav i mitten.",
+      "startter": "Nästan! Det är en bokstav för mycket i mitten.",
+      "appetizer": "Så säger man ofta i USA. Veckans glosa är ett annat ord.",
+      "appetiser": "Så säger man också – bra! Men veckans glosa är ett annat ord.",
+      "förrätt": "Det är svenska! Skriv det engelska ordet."
+     },
+     "nudge": "Tänk på kortet med 🥗 – det man äter först på restaurangen. Skriv ljud för ljud.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Pasta is my favourite ___ ___.]] (huvudrätt) 🍝",
+      "answer": [
+       "main course"
+      ],
+      "explain": "huvudrätt = [[main course]]",
+      "wrongFeedback": {
+       "main cource": "Nästan! Titta på bokstaven före sista e.",
+       "main corse": "Nästan! Det fattas en bokstav i andra ordet.",
+       "main coarse": "Nästan! Titta på vokalerna i andra ordet.",
+       "main curse": "Nästan! Det fattas en bokstav i andra ordet.",
+       "mane course": "Nästan! Titta på första ordet. Det stavas inte som det låter.",
+       "maincourse": "Nästan! Det ska vara mellanslag mellan orden.",
+       "main": "Nästan! Glosan har två ord.",
+       "main dish": "Bra engelska! Men veckans glosa är ett annat ord."
+      },
+      "nudge": "Glosan har två ord. Tänk på kortet med 🍝."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vad heter **huvudrätt** på engelska?",
+     "options": [
+      "[[main course]]",
+      "[[flavour]]",
+      "[[snack]]",
+      "[[the final one]]"
+     ],
+     "answer": 0,
+     "explain": "huvudrätt = [[main course]]",
+     "wrongFeedback": {
+      "2": "[[snack]] är mellanmål – något litet.",
+      "1": "[[flavour]] betyder smak.",
+      "3": "[[the final one]] betyder den sista."
+     },
+     "nudge": "Tänk på kortet med 🍝. Läs alla alternativ noga.",
+     "twin": {
+      "type": "single",
+      "q": "Vad heter **pommes frites** på brittisk engelska? 🍟",
+      "options": [
+       "[[chips]]",
+       "[[crisps]]",
+       "[[snack]]",
+       "[[strawberry]]"
+      ],
+      "answer": 0,
+      "explain": "pommes frites = [[chips]] i Storbritannien. Chips i påse = [[crisps]].",
+      "wrongFeedback": {
+       "1": "[[crisps]] är tunna, knapriga potatisflarn i påse. 🥔",
+       "2": "[[snack]] är mellanmål."
+      },
+      "nudge": "Tänk på kortet med 🍟. Läs alla alternativ noga."
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Skriv på engelska: **pommes frites** 🍟 (brittisk engelska, som på kortet)",
+     "answer": [
+      "chips"
+     ],
+     "explain": "pommes frites = [[chips]]",
+     "wrongFeedback": {
+      "fries": "[[fries]] säger man i USA. I Storbritannien heter pommes frites något annat.",
+      "french fries": "[[French fries]] säger man i USA. I Storbritannien heter pommes frites något annat.",
+      "pommes frites": "Det är svenska! Skriv det brittiska ordet.",
+      "pommes": "Det är svenska! Skriv det brittiska ordet.",
+      "chip": "Nästan! Det är många pommes frites – ordet står i plural.",
+      "tjips": "Nästan! Ljudet tj stavas annorlunda på engelska.",
+      "ships": "[[~ships~]] betyder skepp! ⛴️ Titta på början av ordet.",
+      "crisps": "[[crisps]] är tunna potatisflarn i påse. Pommes frites heter något annat."
+     },
+     "nudge": "Tänk på kortet med 🍟. På brittisk engelska har pommes frites ett eget ord.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[This chocolate cake is ___!]] (delikat) 🍰",
+      "answer": [
+       "delicious"
+      ],
+      "explain": "delikat = [[delicious]]",
+      "wrongFeedback": {
+       "delicous": "Nästan! Det fattas en bokstav nära slutet av ordet. Titta på kortet med 😋.",
+       "delisious": "Nästan! Ljudet i mitten stavas inte med s. Titta på kortet med 😋.",
+       "delicius": "Nästan! Det fattas en bokstav i slutet av ordet.",
+       "dilicious": "Nästan! Titta på den andra bokstaven.",
+       "delishus": "Nästan! Det låter så, men på engelska stavas ordet annorlunda. Titta på kortet med 😋.",
+       "delicios": "Nästan! Titta noga på slutet av ordet.",
+       "delikat": "Det är svenska! Skriv det engelska ordet.",
+       "tasty": "[[tasty]] betyder också gott – bra! Men veckans glosa är ett annat ord.",
+       "yummy": "[[yummy]] betyder mums – bra! Men veckans glosa är ett annat ord."
+      },
+      "nudge": "Tänk på kortet med 😋. Säg ordet tyst för dig själv och skriv ljud för ljud."
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två är rätt översatta? Välj 2.",
+     "options": [
+      "[[main course]] = huvudrätt",
+      "[[served with]] = serveras med",
+      "[[main course]] = förrätt",
+      "[[served with]] = smakar gott"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "[[main course]] = huvudrätt och [[served with]] = serveras med.",
+     "nudge": "Tänk på korten med 🍝 och 🍽️. Varje ord kan bara betyda en sak här.",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två är rätt översatta? Välj 2.",
+      "options": [
+       "[[starter]] = förrätt",
+       "[[chips]] = pommes frites",
+       "[[starter]] = efterrätt",
+       "[[chips]] = godis"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explain": "[[starter]] = förrätt och [[chips]] = pommes frites.",
+      "nudge": "Tänk på korten med 🥗 och 🍟. Varje ord kan bara betyda en sak här."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Repetition från vecka 48: Vad betyder **[[oven]]**?",
+     "options": [
+      "ugn",
+      "spis",
+      "kylskåp",
+      "kastrull"
+     ],
+     "answer": 0,
+     "explain": "[[oven]] = ugn. Bra att du minns gamla glosor! 🍕🔥",
+     "wrongFeedback": {
+      "1": "Spis heter [[stove]]."
+     },
+     "nudge": "Tänk på kortet med 🍕🔥 från vecka 48.",
+     "twin": {
+      "type": "single",
+      "q": "Repetition från vecka 47: Vad betyder **[[spicy]]**?",
+      "options": [
+       "kryddig",
+       "salt",
+       "söt",
+       "sur"
+      ],
+      "answer": 0,
+      "explain": "[[spicy]] = kryddig. Bra att du minns gamla glosor! 🌶️",
+      "wrongFeedback": {
+       "1": "Salt var [[salty]] i vecka 47."
+      },
+      "nudge": "Tänk på kortet med 🌶️ från vecka 47."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ord-6-10",
+   "title": "Ord 6–10",
+   "learn": [
+    {
+     "title": "[[Kangaroo]] = känguru",
+     "text": "En **känguru** hoppar på sina starka bakben. Kängurur kommer från **Australien**. På engelska: **[[kangaroo]]**.\nTips: ordet slutar med **oo**.",
+     "visual": {
+      "type": "word",
+      "emoji": "🦘",
+      "en": "kangaroo",
+      "sv": "känguru"
+     },
+     "example": {
+      "en": "A **kangaroo** can jump very far.",
+      "sv": "En känguru kan hoppa väldigt långt."
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Minns du ord 1–5? Fyll i: [[I would like a hot dog and ___.]] (pommes frites) 🌭",
+      "answer": [
+       "chips"
+      ],
+      "explain": "pommes frites = [[chips]]",
+      "wrongFeedback": {
+       "fries": "[[fries]] säger man i USA. I Storbritannien heter pommes frites något annat.",
+       "french fries": "[[French fries]] säger man i USA. I Storbritannien heter pommes frites något annat.",
+       "pommes frites": "Det är svenska! Skriv det brittiska ordet.",
+       "pommes": "Det är svenska! Skriv det brittiska ordet.",
+       "chip": "Nästan! Det är många pommes frites – ordet står i plural.",
+       "tjips": "Nästan! Ljudet tj stavas annorlunda på engelska.",
+       "ships": "[[~ships~]] betyder skepp! ⛴️ Titta på början av ordet.",
+       "crisps": "[[crisps]] är tunna potatisflarn i påse. Pommes frites heter något annat."
+      },
+      "nudge": "Tänk på kortet med 🍟 i ord 1–5."
+     }
+    },
+    {
+     "title": "[[Steak]] = stek",
+     "text": "En **stek** är en tjock bit kött som man steker. På engelska: **[[steak]]**.\nObs! [[steak]] stavas med **ea**, fast det låter som ej.",
+     "visual": {
+      "type": "word",
+      "emoji": "🥩",
+      "en": "steak",
+      "sv": "stek"
+     },
+     "example": {
+      "en": "The chef cooks a **steak** in the pan.",
+      "sv": "Kocken steker en stek i stekpannan."
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Minns du kort 1? Fyll i: [[The ___ jumps over the fence.]] (kängurun) 🦘",
+      "answer": [
+       "kangaroo"
+      ],
+      "explain": "känguru = [[kangaroo]]",
+      "wrongFeedback": {
+       "kanguru": "Det är svenska! Det engelska ordet stavas annorlunda.",
+       "kangeroo": "Nästan! Titta på vokalen i mitten.",
+       "kangaro": "Nästan! Det fattas en bokstav på slutet.",
+       "kangoroo": "Nästan! Titta på vokalen i mitten.",
+       "kangarooo": "Nästan! Det är en bokstav för mycket på slutet.",
+       "cangaroo": "Nästan! Titta på första bokstaven.",
+       "kangaru": "Nästan! Slutet låter som u, men stavas annorlunda."
+      },
+      "nudge": "Tänk på kortet med 🦘. Säg ordet högt och skriv ljud för ljud."
+     }
+    },
+    {
+     "title": "[[Wonderful]] = underbar",
+     "text": "Något som är **underbart** är jättebra och fint. På engelska: **[[wonderful]]**.\nTips: [[wonder]] + [[ful]]. Obs! Bara **ett l** på slutet.",
+     "visual": {
+      "type": "word",
+      "emoji": "🌟",
+      "en": "wonderful",
+      "sv": "underbar"
+     },
+     "example": {
+      "en": "What a **wonderful** day!",
+      "sv": "Vilken underbar dag!"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket passar? [[I eat my ___ with chips.]] 🥩🍟",
+      "options": [
+       "[[steak]]",
+       "[[worm]]",
+       "[[flavour]]",
+       "[[strange]]"
+      ],
+      "answer": 0,
+      "explain": "[[I eat my steak with chips]] = Jag äter min stek med pommes frites.",
+      "nudge": "Läs meningen och tänk på vad den betyder. Vilket ord passar in?"
+     }
+    },
+    {
+     "title": "[[Home-made]] = hemmagjord",
+     "text": "**Hemmagjord** betyder att någon har gjort det hemma, inte köpt det i affären. På engelska: **[[home-made]]**.\nTips: [[home]] + [[made]], med ett **bindestreck** (-) emellan, precis som på glosbladet.",
+     "visual": {
+      "type": "word",
+      "emoji": "🏠🍪",
+      "en": "home-made",
+      "sv": "hemmagjord"
+     },
+     "example": {
+      "en": "These cookies are **home-made**.",
+      "sv": "De här kakorna är hemmagjorda."
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Minns du kort 3? Fyll i: [[The fireworks were ___!]] (underbara) 🎆",
+      "answer": [
+       "wonderful"
+      ],
+      "explain": "underbar = [[wonderful]]",
+      "wrongFeedback": {
+       "wonderfull": "Nästan! Titta noga på slutet av ordet.",
+       "wunderful": "Nästan! Titta på den andra bokstaven.",
+       "wondeful": "Nästan! Det fattas en bokstav i mitten.",
+       "wonderfol": "Nästan! Titta på vokalen i slutet.",
+       "vonderful": "Nästan! Titta på första bokstaven.",
+       "underbar": "Det är svenska! Skriv det engelska ordet.",
+       "great": "Bra engelska! Men veckans glosa är ett annat ord.",
+       "amazing": "Bra engelska! Men veckans glosa är ett annat ord."
+      },
+      "nudge": "Tänk på kortet med 🌟. Ordet har två delar som sitter ihop."
+     }
+    },
+    {
+     "title": "[[Dangerously]] = farligt",
+     "text": "Här betyder farligt **på ett farligt sätt**: flygplanet flög farligt lågt. ✈️\nPå engelska: **[[dangerously]]** = [[dangerous]] + **ly**.\nObs! Det är farligt = [[It is dangerous]] – utan ly.",
+     "visual": {
+      "type": "word",
+      "emoji": "⚠️",
+      "en": "dangerously",
+      "sv": "farligt"
+     },
+     "example": {
+      "en": "The plane flew **dangerously** low.",
+      "sv": "Flygplanet flög farligt lågt."
+     },
+     "try": {
+      "type": "single",
+      "q": "Vad betyder **[[dangerously]]** här? [[The car drove dangerously fast.]] 🚗",
+      "options": [
+       "farligt",
+       "försiktigt",
+       "långsamt",
+       "vackert"
+      ],
+      "answer": 0,
+      "explain": "[[The car drove dangerously fast]] = Bilen körde farligt fort.",
+      "wrongFeedback": {
+       "1": "Försiktigt är nästan motsatsen!",
+       "2": "Långsamt passar inte ihop med [[fast]] (fort)."
+      },
+      "nudge": "Titta på kortet med ⚠️ igen."
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Vad betyder **[[home-made]]**?",
+     "options": [
+      "hemmagjord",
+      "hemlig",
+      "köpt i affären",
+      "hemma"
+     ],
+     "answer": 0,
+     "explain": "[[home-made]] = hemmagjord 🏠🍪",
+     "wrongFeedback": {
+      "1": "Hemlig heter [[secret]].",
+      "2": "Det är nästan tvärtom!"
+     },
+     "nudge": "Tänk på kortet med 🏠🍪. Läs alla alternativ noga.",
+     "twin": {
+      "type": "single",
+      "q": "Vad betyder **[[wonderful]]**?",
+      "options": [
+       "underbar",
+       "undrande",
+       "farlig",
+       "konstig"
+      ],
+      "answer": 0,
+      "explain": "[[wonderful]] = underbar 🌟",
+      "wrongFeedback": {
+       "1": "[[wonder]] betyder undra. Glosan är längre och betyder något annat.",
+       "3": "Konstig var [[strange]] i vecka 48."
+      },
+      "nudge": "Tänk på kortet med 🌟. Läs alla alternativ noga."
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Skriv på engelska: **känguru** 🦘",
+     "answer": [
+      "kangaroo"
+     ],
+     "explain": "känguru = [[kangaroo]]",
+     "wrongFeedback": {
+      "kanguru": "Det är svenska! Det engelska ordet stavas annorlunda.",
+      "kangeroo": "Nästan! Titta på vokalen i mitten.",
+      "kangaro": "Nästan! Det fattas en bokstav på slutet.",
+      "kangoroo": "Nästan! Titta på vokalen i mitten.",
+      "kangarooo": "Nästan! Det är en bokstav för mycket på slutet.",
+      "cangaroo": "Nästan! Titta på första bokstaven.",
+      "kangaru": "Nästan! Slutet låter som u, men stavas annorlunda."
+     },
+     "nudge": "Tänk på kortet med 🦘. Säg ordet högt och skriv ljud för ljud.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **stek** 🥩",
+      "answer": [
+       "steak"
+      ],
+      "explain": "stek = [[steak]]",
+      "wrongFeedback": {
+       "stake": "[[~stake~]] är en påle! Titta på bokstäverna i mitten.",
+       "stek": "Det är svenska! Skriv det engelska ordet.",
+       "steek": "Nästan! Titta på vokalerna i mitten.",
+       "staek": "Nästan! Titta på ordningen av bokstäverna i mitten.",
+       "stejk": "Nästan! Det låter så, men det stavas annorlunda.",
+       "beef": "[[beef]] är nötkött. Veckans glosa är ett annat ord.",
+       "meat": "[[meat]] är kött – förra veckans glosa! Veckans glosa är ett annat ord."
+      },
+      "nudge": "Tänk på kortet med 🥩. Ordet stavas inte riktigt som det låter."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket passar? [[The ___ is hot and juicy.]] 🥩🔥",
+     "options": [
+      "[[steak]]",
+      "[[garden]]",
+      "[[country]]",
+      "[[worm]]"
+     ],
+     "answer": 0,
+     "explain": "[[The steak is hot and juicy]] = Steken är varm och saftig.",
+     "nudge": "Läs meningen och tänk på vad den betyder. Vilket ord passar in?",
+     "twin": {
+      "type": "single",
+      "q": "Vilket passar? [[The view from the plane was ___!]] ✈️",
+      "options": [
+       "[[wonderful]]",
+       "[[chewy]]",
+       "[[salty]]",
+       "[[spicy]]"
+      ],
+      "answer": 0,
+      "explain": "[[The view from the plane was wonderful!]] = Utsikten från flygplanet var underbar!",
+      "nudge": "Läs meningen och tänk på vad den betyder. Vilket ord passar in?"
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Fyll i: [[We had a ___ time at the beach.]] (underbar) 🏖️",
+     "answer": [
+      "wonderful"
+     ],
+     "explain": "underbar = [[wonderful]]",
+     "wrongFeedback": {
+      "wonderfull": "Nästan! Titta noga på slutet av ordet.",
+      "wunderful": "Nästan! Titta på den andra bokstaven.",
+      "wondeful": "Nästan! Det fattas en bokstav i mitten.",
+      "wonderfol": "Nästan! Titta på vokalen i slutet.",
+      "vonderful": "Nästan! Titta på första bokstaven.",
+      "underbar": "Det är svenska! Skriv det engelska ordet.",
+      "great": "Bra engelska! Men veckans glosa är ett annat ord.",
+      "amazing": "Bra engelska! Men veckans glosa är ett annat ord."
+     },
+     "nudge": "Tänk på kortet med 🌟. Ordet har två delar som sitter ihop.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **farligt** (som i: farligt fort) ⚠️",
+      "answer": [
+       "dangerously"
+      ],
+      "explain": "farligt = [[dangerously]]",
+      "wrongFeedback": {
+       "dangerous": "Nästan! Glosan berättar **hur** något görs. Titta på slutet av ordet på kortet ⚠️.",
+       "dangerusly": "Nästan! Det fattas en bokstav i mitten.",
+       "dangerosly": "Nästan! Det fattas en bokstav i mitten.",
+       "dangerousley": "Nästan! Titta noga på slutet av ordet.",
+       "dangerouslly": "Nästan! Det är en bokstav för mycket i slutet.",
+       "danger": "[[danger]] betyder fara. Glosan är längre.",
+       "farligt": "Det är svenska! Skriv det engelska ordet."
+      },
+      "nudge": "Tänk på kortet med ⚠️ – farligt som i farligt lågt, alltså **hur** något görs."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vad heter **stek** på engelska? 🥩",
+     "options": [
+      "[[steak]]",
+      "[[snack]]",
+      "[[strange]]",
+      "[[salty]]"
+     ],
+     "answer": 0,
+     "explain": "stek = [[steak]]",
+     "wrongFeedback": {
+      "1": "[[snack]] är mellanmål.",
+      "2": "[[strange]] betyder konstig.",
+      "3": "[[salty]] betyder salt."
+     },
+     "nudge": "Tänk på kortet med 🥩. Läs alla alternativ noga.",
+     "twin": {
+      "type": "single",
+      "q": "Vad heter **känguru** på engelska? 🦘",
+      "options": [
+       "[[kangaroo]]",
+       "[[duck]]",
+       "[[worm]]",
+       "[[strawberry]]"
+      ],
+      "answer": 0,
+      "explain": "känguru = [[kangaroo]]",
+      "wrongFeedback": {
+       "1": "[[duck]] är anka.",
+       "2": "[[worm]] är mask."
+      },
+      "nudge": "Tänk på kortet med 🦘. Läs alla alternativ noga."
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Fyll i: [[The ship sailed ___ close to the rocks.]] (farligt) 🚢",
+     "answer": [
+      "dangerously"
+     ],
+     "explain": "farligt = [[dangerously]]",
+     "wrongFeedback": {
+      "dangerous": "Nästan! Glosan berättar **hur** något görs. Titta på slutet av ordet på kortet ⚠️.",
+      "dangerusly": "Nästan! Det fattas en bokstav i mitten.",
+      "dangerosly": "Nästan! Det fattas en bokstav i mitten.",
+      "dangerousley": "Nästan! Titta noga på slutet av ordet.",
+      "dangerouslly": "Nästan! Det är en bokstav för mycket i slutet.",
+      "danger": "[[danger]] betyder fara. Glosan är längre.",
+      "farligt": "Det är svenska! Skriv det engelska ordet."
+     },
+     "nudge": "Tänk på kortet med ⚠️ – farligt som i farligt lågt, alltså **hur** något görs.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **hemmagjord** 🏠",
+      "answer": [
+       "home-made",
+       "home–made"
+      ],
+      "explain": "hemmagjord = [[home-made]]",
+      "wrongFeedback": {
+       "homemade": "Så kan man också skriva – bra! Men läraren skriver glosan med ett tecken mellan de två delarna.",
+       "home made": "Nästan! Läraren skriver ett tecken mellan delarna, inte ett mellanslag.",
+       "home-mad": "[[~mad~]] betyder arg! 😠 Titta på slutet.",
+       "home-maid": "Nästan! Titta på slutet av andra delen.",
+       "hom-made": "Nästan! Titta på första delen. Den slutar med en bokstav som inte hörs.",
+       "hemmagjord": "Det är svenska! Skriv det engelska ordet."
+      },
+      "nudge": "Tänk på kortet med 🏠🍪. Glosan har två delar."
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två är rätt översatta? Välj 2.",
+     "options": [
+      "[[steak]] = stek",
+      "[[home-made]] = hemmagjord",
+      "[[steak]] = sked",
+      "[[home-made]] = hemlig"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "[[steak]] = stek och [[home-made]] = hemmagjord.",
+     "nudge": "Tänk på korten med 🥩 och 🏠🍪. Varje ord kan bara betyda en sak här.",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två är rätt översatta? Välj 2.",
+      "options": [
+       "[[kangaroo]] = känguru",
+       "[[wonderful]] = underbar",
+       "[[kangaroo]] = koala",
+       "[[wonderful]] = undrande"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explain": "[[kangaroo]] = känguru och [[wonderful]] = underbar.",
+      "nudge": "Tänk på korten med 🦘 och 🌟. Varje ord kan bara betyda en sak här."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Från ord 1–5: Vad betyder **[[served with]]**?",
+     "options": [
+      "serveras med",
+      "smakar som",
+      "säljs utan",
+      "lagas av"
+     ],
+     "answer": 0,
+     "explain": "[[served with]] = serveras med 🍽️",
+     "nudge": "Tänk på kortet med 🍽️ från ord 1–5.",
+     "twin": {
+      "type": "single",
+      "q": "Från ord 1–5: Vad heter **delikat** på engelska?",
+      "options": [
+       "[[delicious]]",
+       "[[different]]",
+       "[[chewy]]",
+       "[[salty]]"
+      ],
+      "answer": 0,
+      "explain": "delikat = [[delicious]] 😋",
+      "wrongFeedback": {
+       "1": "[[different]] betyder olika.",
+       "2": "[[chewy]] betyder seg."
+      },
+      "nudge": "Tänk på kortet med 😋. Läs alla alternativ noga."
+     }
+    }
+   ]
+  }
+ ],
+ "mixed": [
+  {
+   "type": "single",
+   "q": "Vad betyder **[[delicious]]**?",
+   "options": [
+    "delikat",
+    "farligt",
+    "kryddig",
+    "seg"
+   ],
+   "answer": 0,
+   "explain": "[[delicious]] = delikat 😋",
+   "wrongFeedback": {
+    "1": "Farligt är en annan av veckans glosor.",
+    "2": "Kryddig var [[spicy]] i vecka 47."
+   },
+   "nudge": "Tänk på kortet med 😋. Läs alla alternativ noga.",
+   "twin": {
+    "type": "single",
+    "q": "Vad betyder **[[served with]]**?",
+    "options": [
+     "serveras med",
+     "smakar som",
+     "lagas av",
+     "äts utan"
+    ],
+    "answer": 0,
+    "explain": "[[served with]] = serveras med 🍽️",
+    "nudge": "Tänk på kortet med 🍽️. Läs alla alternativ noga."
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Fyll i: [[The soup is ___ ___ bread.]] (serveras med) 🍞",
+   "answer": [
+    "served with"
+   ],
+   "explain": "serveras med = [[served with]]",
+   "wrongFeedback": {
+    "serve with": "Nästan! Det fattas en bokstav i första ordet.",
+    "servd with": "Nästan! Det fattas en bokstav i första ordet.",
+    "serwed with": "Nästan! Titta på bokstav nummer fyra i första ordet.",
+    "served whit": "Nästan! Titta på ordningen av bokstäverna i andra ordet.",
+    "served wiht": "Nästan! Titta på ordningen av bokstäverna i andra ordet.",
+    "served wit": "Nästan! Det fattas en bokstav i andra ordet.",
+    "servedwith": "Nästan! Det ska vara mellanslag mellan orden.",
+    "served": "Nästan! Glosan har två ord.",
+    "with": "Nästan! Glosan har två ord."
+   },
+   "nudge": "Glosan har två ord. Tänk på kortet med 🍽️.",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Fyll i: [[Mmm, this soup is ___!]] (delikat) 🍲",
+    "answer": [
+     "delicious"
+    ],
+    "explain": "delikat = [[delicious]]",
+    "wrongFeedback": {
+     "delicous": "Nästan! Det fattas en bokstav nära slutet av ordet. Titta på kortet med 😋.",
+     "delisious": "Nästan! Ljudet i mitten stavas inte med s. Titta på kortet med 😋.",
+     "delicius": "Nästan! Det fattas en bokstav i slutet av ordet.",
+     "dilicious": "Nästan! Titta på den andra bokstaven.",
+     "delishus": "Nästan! Det låter så, men på engelska stavas ordet annorlunda. Titta på kortet med 😋.",
+     "delicios": "Nästan! Titta noga på slutet av ordet.",
+     "delikat": "Det är svenska! Skriv det engelska ordet.",
+     "tasty": "[[tasty]] betyder också gott – bra! Men veckans glosa är ett annat ord.",
+     "yummy": "[[yummy]] betyder mums – bra! Men veckans glosa är ett annat ord."
+    },
+    "nudge": "Tänk på kortet med 😋. Säg ordet tyst för dig själv och skriv ljud för ljud."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vilket passar? [[First we eat the ___, then the main course.]]",
+   "options": [
+    "[[starter]]",
+    "[[oven]]",
+    "[[country]]",
+    "[[worm]]"
+   ],
+   "answer": 0,
+   "explain": "[[First we eat the starter, then the main course]] = Först äter vi förrätten, sedan huvudrätten.",
+   "nudge": "Läs meningen och tänk på vad den betyder. Vilket ord passar in?",
+   "twin": {
+    "type": "single",
+    "q": "Vilket passar? [[My bread is ___. I made it in our kitchen.]] 🍞",
+    "options": [
+     "[[home-made]]",
+     "[[country]]",
+     "[[duck]]",
+     "[[oven]]"
+    ],
+    "answer": 0,
+    "explain": "[[My bread is home-made]] = Mitt bröd är hemmagjort.",
+    "nudge": "Läs meningen och tänk på vad den betyder. Vilket ord passar in?"
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Fyll i: [[Fish and ___]] 🐟 (pommes frites)",
+   "answer": [
+    "chips",
+    "fish and chips"
+   ],
+   "explain": "pommes frites = [[chips]]",
+   "wrongFeedback": {
+    "fries": "[[fries]] säger man i USA. I Storbritannien heter pommes frites något annat.",
+    "french fries": "[[French fries]] säger man i USA. I Storbritannien heter pommes frites något annat.",
+    "pommes frites": "Det är svenska! Skriv det brittiska ordet.",
+    "pommes": "Det är svenska! Skriv det brittiska ordet.",
+    "chip": "Nästan! Det är många pommes frites – ordet står i plural.",
+    "tjips": "Nästan! Ljudet tj stavas annorlunda på engelska.",
+    "ships": "[[~ships~]] betyder skepp! ⛴️ Titta på början av ordet.",
+    "crisps": "[[crisps]] är tunna potatisflarn i påse. Pommes frites heter något annat."
+   },
+   "nudge": "Tänk på kortet med 🍟. På brittisk engelska har pommes frites ett eget ord.",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Fyll i: [[Soup is a good ___.]] (förrätt) 🥣",
+    "answer": [
+     "starter"
+    ],
+    "explain": "förrätt = [[starter]]",
+    "wrongFeedback": {
+     "startar": "Nästan! Titta på bokstaven före sista r.",
+     "starte": "Nästan! Det fattas en bokstav på slutet.",
+     "start": "Nästan! Ordet är lite längre.",
+     "stater": "Nästan! Det fattas en bokstav i mitten.",
+     "startter": "Nästan! Det är en bokstav för mycket i mitten.",
+     "appetizer": "Så säger man ofta i USA. Veckans glosa är ett annat ord.",
+     "appetiser": "Så säger man också – bra! Men veckans glosa är ett annat ord.",
+     "förrätt": "Det är svenska! Skriv det engelska ordet."
+    },
+    "nudge": "Tänk på kortet med 🥗 – det man äter först på restaurangen. Skriv ljud för ljud."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vilket djur hoppar? 🦘 Välj rätt engelskt ord.",
+   "options": [
+    "[[kangaroo]]",
+    "[[duck]]",
+    "[[worm]]",
+    "[[snack]]"
+   ],
+   "answer": 0,
+   "explain": "🦘 = [[kangaroo]]",
+   "wrongFeedback": {
+    "1": "[[duck]] är anka – den simmar och flyger.",
+    "2": "[[worm]] är mask – den kryper.",
+    "3": "[[snack]] är mellanmål, inget djur!"
+   },
+   "nudge": "Läs alla alternativ. Tänk på korten du har lärt dig.",
+   "twin": {
+    "type": "single",
+    "q": "Vad heter **underbar** på engelska? 🌟",
+    "options": [
+     "[[wonderful]]",
+     "[[strange]]",
+     "[[different]]",
+     "[[salty]]"
+    ],
+    "answer": 0,
+    "explain": "underbar = [[wonderful]]",
+    "wrongFeedback": {
+     "1": "[[strange]] betyder konstig.",
+     "2": "[[different]] betyder olika."
+    },
+    "nudge": "Tänk på kortet med 🌟. Läs alla alternativ noga."
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Fyll i: [[I would like a ___, please.]] (stek) 🥩",
+   "answer": [
+    "steak"
+   ],
+   "explain": "stek = [[steak]]",
+   "wrongFeedback": {
+    "stake": "[[~stake~]] är en påle! Titta på bokstäverna i mitten.",
+    "stek": "Det är svenska! Skriv det engelska ordet.",
+    "steek": "Nästan! Titta på vokalerna i mitten.",
+    "staek": "Nästan! Titta på ordningen av bokstäverna i mitten.",
+    "stejk": "Nästan! Det låter så, men det stavas annorlunda.",
+    "beef": "[[beef]] är nötkött. Veckans glosa är ett annat ord.",
+    "meat": "[[meat]] är kött – förra veckans glosa! Veckans glosa är ett annat ord."
+   },
+   "nudge": "Tänk på kortet med 🥩. Ordet stavas inte riktigt som det låter.",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Skriv på engelska: **huvudrätt** 🍝",
+    "answer": [
+     "main course"
+    ],
+    "explain": "huvudrätt = [[main course]]",
+    "wrongFeedback": {
+     "main cource": "Nästan! Titta på bokstaven före sista e.",
+     "main corse": "Nästan! Det fattas en bokstav i andra ordet.",
+     "main coarse": "Nästan! Titta på vokalerna i andra ordet.",
+     "main curse": "Nästan! Det fattas en bokstav i andra ordet.",
+     "mane course": "Nästan! Titta på första ordet. Det stavas inte som det låter.",
+     "maincourse": "Nästan! Det ska vara mellanslag mellan orden.",
+     "main": "Nästan! Glosan har två ord.",
+     "main dish": "Bra engelska! Men veckans glosa är ett annat ord."
+    },
+    "nudge": "Glosan har två ord. Tänk på kortet med 🍝."
+   }
+  },
+  {
+   "type": "multi",
+   "q": "Vilka två meningar stämmer? Välj 2.",
+   "options": [
+    "[[A kangaroo can jump.]]",
+    "[[Delicious food tastes very good.]]",
+    "[[A kangaroo can fly.]]",
+    "[[Driving dangerously is a good idea.]]"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "En känguru kan hoppa och delikat mat smakar jättegott. Kängurur kan inte flyga, och att köra farligt är ingen bra idé!",
+   "nudge": "Läs varje mening och tänk: stämmer det i verkligheten?",
+   "twin": {
+    "type": "multi",
+    "q": "Vilka två meningar stämmer? Välj 2.",
+    "options": [
+     "[[Home-made bread is made at home.]]",
+     "[[Chips are made of potatoes.]]",
+     "[[A steak is a vegetable.]]",
+     "[[Home-made food comes from a factory.]]"
+    ],
+    "answer": [
+     0,
+     1
+    ],
+    "explain": "Hemmagjort bröd görs hemma och pommes frites görs av potatis. En stek är kött, inte en grönsak!",
+    "nudge": "Läs varje mening och tänk: stämmer det i verkligheten?"
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Fyll i: [[This pizza is ___. We made it in our kitchen.]] (hemmagjord) 🍕",
+   "answer": [
+    "home-made",
+    "home–made"
+   ],
+   "explain": "hemmagjord = [[home-made]]",
+   "wrongFeedback": {
+    "homemade": "Så kan man också skriva – bra! Men läraren skriver glosan med ett tecken mellan de två delarna.",
+    "home made": "Nästan! Läraren skriver ett tecken mellan delarna, inte ett mellanslag.",
+    "home-mad": "[[~mad~]] betyder arg! 😠 Titta på slutet.",
+    "home-maid": "Nästan! Titta på slutet av andra delen.",
+    "hom-made": "Nästan! Titta på första delen. Den slutar med en bokstav som inte hörs.",
+    "hemmagjord": "Det är svenska! Skriv det engelska ordet."
+   },
+   "nudge": "Tänk på kortet med 🏠🍪. Glosan har två delar.",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Fyll i: [[A ___ is an animal from Australia.]] (känguru) 🦘",
+    "answer": [
+     "kangaroo"
+    ],
+    "explain": "känguru = [[kangaroo]]",
+    "wrongFeedback": {
+     "kanguru": "Det är svenska! Det engelska ordet stavas annorlunda.",
+     "kangeroo": "Nästan! Titta på vokalen i mitten.",
+     "kangaro": "Nästan! Det fattas en bokstav på slutet.",
+     "kangoroo": "Nästan! Titta på vokalen i mitten.",
+     "kangarooo": "Nästan! Det är en bokstav för mycket på slutet.",
+     "cangaroo": "Nästan! Titta på första bokstaven.",
+     "kangaru": "Nästan! Slutet låter som u, men stavas annorlunda."
+    },
+    "nudge": "Tänk på kortet med 🦘. Säg ordet högt och skriv ljud för ljud."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vad betyder **[[dangerously]]**?",
+   "options": [
+    "farligt",
+    "fantastiskt",
+    "försiktigt",
+    "fort"
+   ],
+   "answer": 0,
+   "explain": "[[dangerously]] = farligt, på ett farligt sätt. ⚠️",
+   "wrongFeedback": {
+    "2": "Försiktigt är nästan motsatsen!"
+   },
+   "nudge": "Tänk på kortet med ⚠️. Läs alla alternativ noga.",
+   "twin": {
+    "type": "single",
+    "q": "Vad betyder **[[chips]]** i Storbritannien?",
+    "options": [
+     "pommes frites",
+     "chips i påse",
+     "godis",
+     "kakor"
+    ],
+    "answer": 0,
+    "explain": "[[chips]] = pommes frites 🍟",
+    "wrongFeedback": {
+     "1": "Chips i påse heter [[crisps]] i Storbritannien."
+    },
+    "nudge": "Tänk på kortet med 🍟. Läs alla alternativ noga."
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Skriv på engelska: **underbar** 🌟",
+   "answer": [
+    "wonderful"
+   ],
+   "explain": "underbar = [[wonderful]]",
+   "wrongFeedback": {
+    "wonderfull": "Nästan! Titta noga på slutet av ordet.",
+    "wunderful": "Nästan! Titta på den andra bokstaven.",
+    "wondeful": "Nästan! Det fattas en bokstav i mitten.",
+    "wonderfol": "Nästan! Titta på vokalen i slutet.",
+    "vonderful": "Nästan! Titta på första bokstaven.",
+    "underbar": "Det är svenska! Skriv det engelska ordet.",
+    "great": "Bra engelska! Men veckans glosa är ett annat ord.",
+    "amazing": "Bra engelska! Men veckans glosa är ett annat ord."
+   },
+   "nudge": "Tänk på kortet med 🌟. Ordet har två delar som sitter ihop.",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Fyll i: [[Don't ride your bike ___ fast!]] (farligt) 🚲",
+    "answer": [
+     "dangerously"
+    ],
+    "explain": "farligt = [[dangerously]]",
+    "wrongFeedback": {
+     "dangerous": "Nästan! Glosan berättar **hur** något görs. Titta på slutet av ordet på kortet ⚠️.",
+     "dangerusly": "Nästan! Det fattas en bokstav i mitten.",
+     "dangerosly": "Nästan! Det fattas en bokstav i mitten.",
+     "dangerousley": "Nästan! Titta noga på slutet av ordet.",
+     "dangerouslly": "Nästan! Det är en bokstav för mycket i slutet.",
+     "danger": "[[danger]] betyder fara. Glosan är längre.",
+     "farligt": "Det är svenska! Skriv det engelska ordet."
+    },
+    "nudge": "Tänk på kortet med ⚠️ – farligt som i farligt lågt, alltså **hur** något görs."
+   }
+  }
+ ]
+}

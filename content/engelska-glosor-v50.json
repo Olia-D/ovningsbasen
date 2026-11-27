@@ -1,0 +1,1251 @@
+{
+ "id": "engelska-glosor-v50",
+ "subject": "engelska",
+ "subjectName": "Engelska",
+ "title": "Glosor: beställa mat",
+ "icon": "🍽️",
+ "intro": "Hej, kadett! Veckans glosor handlar om **att beställa mat på restaurang**.\nLär dig 5 ord i taget och tryck på 🔊 för att höra hur orden låter.\nGlosorna ska du kunna på måndag 7 december!",
+ "answerLang": "en",
+ "topics": [
+  {
+   "id": "ord-1-5",
+   "title": "Ord 1–5",
+   "learn": [
+    {
+     "title": "[[Meal]] = måltid",
+     "text": "En **måltid** är när man äter: frukost, lunch eller middag. På engelska: **[[meal]]**.\nObs! [[meal]] slutar med **l**. [[meat]] med t betyder kött.",
+     "visual": {
+      "type": "word",
+      "emoji": "🍽️",
+      "en": "meal",
+      "sv": "måltid"
+     },
+     "example": {
+      "en": "Breakfast is my favourite **meal**.",
+      "sv": "Frukost är min favoritmåltid."
+     },
+     "try": {
+      "type": "single",
+      "q": "Vad betyder **[[meal]]**?",
+      "options": [
+       "måltid",
+       "kött",
+       "mjöl",
+       "mellanmål"
+      ],
+      "answer": 0,
+      "explain": "[[meal]] = måltid 🍽️",
+      "wrongFeedback": {
+       "1": "Kött var [[~meat~]] i vecka 48 – med t i slutet.",
+       "2": "Mjöl låter likt, men heter [[flour]] på engelska.",
+       "3": "Mellanmål var [[snack]] i vecka 48."
+      },
+      "nudge": "Titta på bilden och exempelmeningen på kortet igen."
+     }
+    },
+    {
+     "title": "[[Cheap]] = billig",
+     "text": "Något som är **billigt** kostar lite pengar. På engelska: **[[cheap]]**.\nMotsatsen är dyr: [[expensive]].\nTips: [[cheap]] stavas med **ea** i mitten.",
+     "visual": {
+      "type": "word",
+      "emoji": "💰",
+      "en": "cheap",
+      "sv": "billig"
+     },
+     "example": {
+      "en": "This toy is very **cheap**.",
+      "sv": "Den här leksaken är väldigt billig."
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Minns du kort 1? Fyll i: [[Lunch is my favourite ___.]] (måltid) 🍽️",
+      "answer": [
+       "meal"
+      ],
+      "explain": "måltid = [[meal]]",
+      "wrongFeedback": {
+       "mel": "Nästan! Det fattas en bokstav i mitten.",
+       "meel": "Nästan! Titta på vokalerna i mitten.",
+       "miel": "Nästan! Titta på vokalerna i mitten.",
+       "meat": "[[~meat~]] betyder kött – en glosa från vecka 48! Måltid slutar med en annan bokstav.",
+       "food": "[[food]] betyder mat. Veckans glosa är ett annat ord.",
+       "dinner": "[[dinner]] är middag – en sorts måltid. Veckans glosa är ett annat ord.",
+       "måltid": "Det är svenska! Skriv det engelska ordet."
+      },
+      "nudge": "Tänk på kortet med 🍽️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+     }
+    },
+    {
+     "title": "[[May I]] = får jag",
+     "text": "När du frågar artigt om lov kan du börja med **[[May I]]**… = Får jag…\nObs! [[I]] (jag) skrivs alltid med **stor** bokstav på engelska.",
+     "visual": {
+      "type": "word",
+      "emoji": "🙋",
+      "en": "may I",
+      "sv": "får jag"
+     },
+     "example": {
+      "en": "**May I** have some water, please?",
+      "sv": "Får jag lite vatten, tack?"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket passar? [[This pen costs only 1 krona. It is ___.]] ✏️",
+      "options": [
+       "[[cheap]]",
+       "[[chewy]]",
+       "[[salty]]",
+       "[[delicious]]"
+      ],
+      "answer": 0,
+      "explain": "[[It is cheap]] = Den är billig. 💰",
+      "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+     }
+    },
+    {
+     "title": "[[I'm not sure]] = jag är inte säker",
+     "text": "När du inte vet säger du **[[I'm not sure]]** = Jag är inte säker.\n[[I'm]] är en kort form av [[I am]]. Det lilla tecknet **'** heter apostrof.\nTips: [[sure]] börjar med **s**, fast det låter som sj.",
+     "visual": {
+      "type": "word",
+      "emoji": "🤔",
+      "en": "I'm not sure",
+      "sv": "jag är inte säker"
+     },
+     "example": {
+      "en": "**I'm not sure** what to eat.",
+      "sv": "Jag är inte säker på vad jag ska äta."
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Minns du kort 3? Fyll i: [[___ ___ go to the toilet, please?]] (Får jag) 🚻",
+      "answer": [
+       "may i"
+      ],
+      "explain": "får jag = [[May I]]",
+      "wrongFeedback": {
+       "can i": "[[Can I]] betyder kan jag. Veckans glosa är ett artigare sätt att fråga om lov.",
+       "may": "Nästan! Glosan har två ord.",
+       "mayi": "Nästan! Det ska vara mellanslag mellan orden.",
+       "mey i": "Nästan! Titta på vokalen i första ordet.",
+       "mai i": "Nästan! Titta på slutet av första ordet.",
+       "may me": "Nästan! Andra ordet ska betyda jag.",
+       "får jag": "Det är svenska! Skriv det engelska."
+      },
+      "nudge": "Glosan har två ord. Tänk på kortet med 🙋 – så frågar man artigt om lov."
+     }
+    },
+    {
+     "title": "[[Perhaps]] = kanske",
+     "text": "**[[perhaps]]** betyder kanske.\n[[maybe]] betyder också kanske, men veckans glosa är **[[perhaps]]**.\nTips: [[per]] + [[haps]].",
+     "visual": {
+      "type": "word",
+      "emoji": "🤷",
+      "en": "perhaps",
+      "sv": "kanske"
+     },
+     "example": {
+      "en": "**Perhaps** it will rain tomorrow.",
+      "sv": "Kanske regnar det i morgon."
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Minns du kort 4? Fyll i: [[Where is my pen? – ___ ___ ___.]] (Jag är inte säker) 🖊️",
+      "answer": [
+       "i'm not sure"
+      ],
+      "explain": "jag är inte säker = [[I'm not sure]]",
+      "wrongFeedback": {
+       "im not sure": "Nästan! Det fattas ett litet tecken i första ordet. Titta på kortet med 🤔.",
+       "i am not sure": "Det betyder samma sak – bra! Men glosan är skriven kortare. Titta på kortet med 🤔.",
+       "i'm not shure": "Nästan! Titta på hur sista ordet stavas.",
+       "im not shure": "Nästan! Titta på första och sista ordet igen.",
+       "i'm not shore": "[[~shore~]] betyder strand! 🏖️ Titta på sista ordet igen.",
+       "i'm not sur": "Nästan! Det fattas en bokstav i sista ordet.",
+       "i not sure": "Nästan! Första ordet ska vara lite längre.",
+       "not sure": "Nästan! Det fattas ett ord i början.",
+       "jag är inte säker": "Det är svenska! Skriv det engelska."
+      },
+      "nudge": "Glosan har tre ord. Tänk på kortet med 🤔."
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Vad betyder **[[cheap]]**?",
+     "options": [
+      "billig",
+      "dyr",
+      "gratis",
+      "trasig"
+     ],
+     "answer": 0,
+     "explain": "[[cheap]] = billig 💰",
+     "wrongFeedback": {
+      "1": "Dyr heter [[expensive]] – det är motsatsen!",
+      "2": "Gratis kostar inget alls. Glosan betyder något annat."
+     },
+     "nudge": "Tänk på kortet med 💰. Läs alla alternativ noga.",
+     "twin": {
+      "type": "single",
+      "q": "Vad betyder **[[perhaps]]**?",
+      "options": [
+       "kanske",
+       "aldrig",
+       "alltid",
+       "snart"
+      ],
+      "answer": 0,
+      "explain": "[[perhaps]] = kanske 🤷",
+      "nudge": "Tänk på kortet med 🤷. Läs alla alternativ noga."
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Skriv på engelska: **måltid** 🍽️",
+     "answer": [
+      "meal"
+     ],
+     "explain": "måltid = [[meal]]",
+     "wrongFeedback": {
+      "mel": "Nästan! Det fattas en bokstav i mitten.",
+      "meel": "Nästan! Titta på vokalerna i mitten.",
+      "miel": "Nästan! Titta på vokalerna i mitten.",
+      "meat": "[[~meat~]] betyder kött – en glosa från vecka 48! Måltid slutar med en annan bokstav.",
+      "food": "[[food]] betyder mat. Veckans glosa är ett annat ord.",
+      "dinner": "[[dinner]] är middag – en sorts måltid. Veckans glosa är ett annat ord.",
+      "måltid": "Det är svenska! Skriv det engelska ordet."
+     },
+     "nudge": "Tänk på kortet med 🍽️. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **billig** 💰",
+      "answer": [
+       "cheap"
+      ],
+      "explain": "billig = [[cheap]]",
+      "wrongFeedback": {
+       "chip": "[[~chip~]] är en enda pommes frites. Glosan har andra vokaler i mitten.",
+       "cheep": "Nästan! Titta på vokalerna i mitten.",
+       "chep": "Nästan! Det fattas en bokstav i mitten.",
+       "sheap": "Nästan! Titta på början av ordet.",
+       "tjip": "Nästan! Ljudet tj stavas annorlunda på engelska.",
+       "chiip": "Nästan! Titta på vokalerna i mitten.",
+       "billig": "Det är svenska! Skriv det engelska ordet."
+      },
+      "nudge": "Tänk på kortet med 💰 – något som kostar lite pengar. Skriv ljud för ljud."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Någon frågar: [[What time is it?]] Du vet inte. Vad säger du? 🤔",
+     "options": [
+      "[[I'm not sure.]]",
+      "[[Delicious!]]",
+      "[[Wonderful!]]",
+      "[[Home-made.]]"
+     ],
+     "answer": 0,
+     "explain": "[[I'm not sure]] = Jag är inte säker.",
+     "nudge": "Du vet inte svaret. Vilket alternativ betyder det?",
+     "twin": {
+      "type": "single",
+      "q": "Vilket passar? [[___ ___ open the window, please?]] 🪟",
+      "options": [
+       "[[May I]]",
+       "[[A piece of]]",
+       "[[Smell good]]",
+       "[[A little bit]]"
+      ],
+      "answer": 0,
+      "explain": "[[May I open the window, please?]] = Får jag öppna fönstret, tack?",
+      "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Fyll i: [[___ ___ have an ice cream, please?]] (Får jag) 🍦",
+     "answer": [
+      "may i"
+     ],
+     "explain": "får jag = [[may I]]",
+     "wrongFeedback": {
+      "can i": "[[Can I]] betyder kan jag. Veckans glosa är ett artigare sätt att fråga om lov.",
+      "may": "Nästan! Glosan har två ord.",
+      "mayi": "Nästan! Det ska vara mellanslag mellan orden.",
+      "mey i": "Nästan! Titta på vokalen i första ordet.",
+      "mai i": "Nästan! Titta på slutet av första ordet.",
+      "may me": "Nästan! Andra ordet ska betyda jag.",
+      "får jag": "Det är svenska! Skriv det engelska."
+     },
+     "nudge": "Glosan har två ord. Tänk på kortet med 🙋 – så frågar man artigt om lov.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **Jag är inte säker** 🤔",
+      "answer": [
+       "i'm not sure"
+      ],
+      "explain": "jag är inte säker = [[I'm not sure]]",
+      "wrongFeedback": {
+       "im not sure": "Nästan! Det fattas ett litet tecken i första ordet. Titta på kortet med 🤔.",
+       "i am not sure": "Det betyder samma sak – bra! Men glosan är skriven kortare. Titta på kortet med 🤔.",
+       "i'm not shure": "Nästan! Titta på hur sista ordet stavas.",
+       "im not shure": "Nästan! Titta på första och sista ordet igen.",
+       "i'm not shore": "[[~shore~]] betyder strand! 🏖️ Titta på sista ordet igen.",
+       "i'm not sur": "Nästan! Det fattas en bokstav i sista ordet.",
+       "i not sure": "Nästan! Första ordet ska vara lite längre.",
+       "not sure": "Nästan! Det fattas ett ord i början.",
+       "jag är inte säker": "Det är svenska! Skriv det engelska."
+      },
+      "nudge": "Glosan har tre ord. Tänk på kortet med 🤔."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vad heter **billig** på engelska?",
+     "options": [
+      "[[cheap]]",
+      "[[chewy]]",
+      "[[chips]]",
+      "[[strange]]"
+     ],
+     "answer": 0,
+     "explain": "billig = [[cheap]]",
+     "wrongFeedback": {
+      "1": "[[chewy]] betyder seg.",
+      "2": "[[chips]] är pommes frites – vecka 49.",
+      "3": "[[strange]] betyder konstig."
+     },
+     "nudge": "Tänk på kortet med 💰. Läs alla alternativ noga.",
+     "twin": {
+      "type": "single",
+      "q": "Vad heter **kanske** på engelska?",
+      "options": [
+       "[[perhaps]]",
+       "[[different]]",
+       "[[prepared]]",
+       "[[strange]]"
+      ],
+      "answer": 0,
+      "explain": "kanske = [[perhaps]]",
+      "wrongFeedback": {
+       "1": "[[different]] betyder olika.",
+       "2": "[[prepared]] betyder tillagad."
+      },
+      "nudge": "Tänk på kortet med 🤷. Läs alla alternativ noga."
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Fyll i: [[___ we will see a rainbow!]] (Kanske) 🌈",
+     "answer": [
+      "perhaps"
+     ],
+     "explain": "kanske = [[perhaps]]",
+     "wrongFeedback": {
+      "maybe": "[[maybe]] betyder också kanske – bra! Men veckans glosa är ett annat ord.",
+      "perhap": "Nästan! Det fattas en bokstav på slutet.",
+      "perheps": "Nästan! Titta på vokalen i mitten.",
+      "pehaps": "Nästan! Det fattas en bokstav i början.",
+      "prehaps": "Nästan! Titta på de tre första bokstäverna.",
+      "perhabs": "Nästan! Titta på bokstaven före sista s.",
+      "perraps": "Nästan! Titta på mitten av ordet.",
+      "kanske": "Det är svenska! Skriv det engelska ordet."
+     },
+     "nudge": "Tänk på kortet med 🤷. Veckans ord är inte det vanligaste ordet för kanske.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Dinner is the last ___ of the day.]] (måltid) 🌙",
+      "answer": [
+       "meal"
+      ],
+      "explain": "måltid = [[meal]]",
+      "wrongFeedback": {
+       "mel": "Nästan! Det fattas en bokstav i mitten.",
+       "meel": "Nästan! Titta på vokalerna i mitten.",
+       "miel": "Nästan! Titta på vokalerna i mitten.",
+       "meat": "[[~meat~]] betyder kött – en glosa från vecka 48! Måltid slutar med en annan bokstav.",
+       "food": "[[food]] betyder mat. Veckans glosa är ett annat ord.",
+       "dinner": "[[dinner]] är middag – en sorts måltid. Veckans glosa är ett annat ord.",
+       "måltid": "Det är svenska! Skriv det engelska ordet."
+      },
+      "nudge": "Tänk på kortet med 🍽️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två är rätt översatta? Välj 2.",
+     "options": [
+      "[[cheap]] = billig",
+      "[[I'm not sure]] = jag är inte säker",
+      "[[cheap]] = dyr",
+      "[[I'm not sure]] = jag är säker"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "[[cheap]] = billig och [[I'm not sure]] = jag är inte säker.",
+     "nudge": "Tänk på korten med 💰 och 🤔. Läs varje alternativ noga.",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två är rätt översatta? Välj 2.",
+      "options": [
+       "[[May I]] = får jag",
+       "[[perhaps]] = kanske",
+       "[[May I]] = kan du",
+       "[[perhaps]] = aldrig"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explain": "[[May I]] = får jag och [[perhaps]] = kanske.",
+      "nudge": "Tänk på korten med 🙋 och 🤷. Läs varje alternativ noga."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Repetition från vecka 48: Vad betyder **[[garden]]**?",
+     "options": [
+      "trädgård",
+      "gardin",
+      "garage",
+      "skog"
+     ],
+     "answer": 0,
+     "explain": "[[garden]] = trädgård 🌻",
+     "wrongFeedback": {
+      "1": "Gardin är ett svenskt ord för tyget vid fönstret."
+     },
+     "nudge": "Tänk på kortet med 🌻 från vecka 48.",
+     "twin": {
+      "type": "single",
+      "q": "Repetition från vecka 48: Vad betyder **[[duck]]**?",
+      "options": [
+       "anka",
+       "gås",
+       "båt",
+       "svan"
+      ],
+      "answer": 0,
+      "explain": "[[duck]] = anka 🦆",
+      "wrongFeedback": {
+       "1": "Gås heter [[goose]].",
+       "2": "Båt heter [[boat]]."
+      },
+      "nudge": "Tänk på kortet med 🦆 från vecka 48."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ord-6-10",
+   "title": "Ord 6–10",
+   "learn": [
+    {
+     "title": "[[Sure we do]] = såklart vi gör",
+     "text": "Om någon frågar **[[Do you have…?]]** (Har ni…?) kan man svara **[[Sure we do!]]** = Såklart vi gör! (alltså: ja, det har vi!)\nOrd för ord: [[sure]] = såklart, [[we]] = vi, [[do]] = gör.",
+     "visual": {
+      "type": "word",
+      "emoji": "👍",
+      "en": "sure we do",
+      "sv": "såklart vi gör"
+     },
+     "example": {
+      "en": "Do you have pizza? – **Sure we do!**",
+      "sv": "Har ni pizza? – Såklart vi gör! (= ja, det har vi)"
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Minns du ord 1–5? Fyll i: [[___ we can have pizza tonight!]] (Kanske) 🍕",
+      "answer": [
+       "perhaps"
+      ],
+      "explain": "kanske = [[perhaps]]",
+      "wrongFeedback": {
+       "maybe": "[[maybe]] betyder också kanske – bra! Men veckans glosa är ett annat ord.",
+       "perhap": "Nästan! Det fattas en bokstav på slutet.",
+       "perheps": "Nästan! Titta på vokalen i mitten.",
+       "pehaps": "Nästan! Det fattas en bokstav i början.",
+       "prehaps": "Nästan! Titta på de tre första bokstäverna.",
+       "perhabs": "Nästan! Titta på bokstaven före sista s.",
+       "perraps": "Nästan! Titta på mitten av ordet.",
+       "kanske": "Det är svenska! Skriv det engelska ordet."
+      },
+      "nudge": "Tänk på kortet med 🤷 i ord 1–5."
+     }
+    },
+    {
+     "title": "[[Ready to order]] = redo att beställa",
+     "text": "På restaurangen frågar servitören: **[[Are you ready to order?]]** = Är ni redo att beställa?\n[[ready]] = redo, [[to order]] = att beställa.\nTips: [[ready]] stavas med **ea**.",
+     "visual": {
+      "type": "word",
+      "emoji": "📝",
+      "en": "ready to order",
+      "sv": "redo att beställa"
+     },
+     "example": {
+      "en": "Are you **ready to order**?",
+      "sv": "Är ni redo att beställa?"
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Minns du kort 1? Skriv på engelska: **Såklart vi gör!** (svaret på [[Do you have…?]]) 👍",
+      "answer": [
+       "sure we do",
+       "sure, we do",
+       "sure,we do"
+      ],
+      "explain": "såklart vi gör = [[sure we do]]",
+      "wrongFeedback": {
+       "shure we do": "Nästan! Titta på hur första ordet stavas.",
+       "sure vi do": "Nästan! Mittenordet ska också vara på engelska.",
+       "sure we": "Nästan! Det fattas ett ord på slutet.",
+       "sure": "Nästan! Glosan har tre ord.",
+       "sure we have": "Bra tänkt! Men glosan slutar med ett annat ord.",
+       "of course we do": "Bra engelska! Men veckans glosa är kortare.",
+       "surewedo": "Nästan! Det ska vara mellanslag mellan orden.",
+       "såklart vi gör": "Det är svenska! Skriv det engelska."
+      },
+      "nudge": "Glosan har tre ord. Tänk på kortet med 👍."
+     }
+    },
+    {
+     "title": "[[Spicy food]] = kryddstark mat",
+     "text": "Minns du [[spicy]] = kryddig från vecka 47?\n**[[spicy food]]** = kryddstark mat, till exempel mat med mycket chili. 🌶️🔥",
+     "visual": {
+      "type": "word",
+      "emoji": "🌶️",
+      "en": "spicy food",
+      "sv": "kryddstark mat"
+     },
+     "example": {
+      "en": "I love **spicy food**!",
+      "sv": "Jag älskar kryddstark mat!"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vad betyder **[[ready to order]]**?",
+      "options": [
+       "redo att beställa",
+       "redo att äta",
+       "redo att betala",
+       "redo att gå"
+      ],
+      "answer": 0,
+      "explain": "[[ready to order]] = redo att beställa 📝",
+      "nudge": "Titta på kortet med 📝 igen. Vad gör man innan maten kommer?"
+     }
+    },
+    {
+     "title": "[[Last week]] = förra veckan",
+     "text": "**[[last week]]** = förra veckan.\n[[last]] = förra, [[week]] = vecka.\nObs! [[week]] (vecka) stavas med **ee**. [[weak]] med ea betyder svag.",
+     "visual": {
+      "type": "word",
+      "emoji": "📅",
+      "en": "last week",
+      "sv": "förra veckan"
+     },
+     "example": {
+      "en": "**Last week** I went to the zoo.",
+      "sv": "Förra veckan gick jag till djurparken."
+     },
+     "try": {
+      "type": "text",
+      "strict": true,
+      "q": "Minns du kort 3? Fyll i: [[Tacos with lots of chili are ___ ___.]] (kryddstark mat) 🌮",
+      "answer": [
+       "spicy food"
+      ],
+      "explain": "kryddstark mat = [[spicy food]]",
+      "wrongFeedback": {
+       "spicy": "Nästan! Glosan har två ord.",
+       "spicey food": "Nästan! Det är en bokstav för mycket i första ordet.",
+       "spisy food": "Nästan! Titta på bokstav nummer fyra i första ordet.",
+       "spicy fod": "Nästan! Det fattas en bokstav i andra ordet.",
+       "spicy mat": "Nästan! Andra ordet ska också vara på engelska.",
+       "hot food": "[[hot food]] kan betyda varm mat. Första ordet ska vara ett annat.",
+       "spicyfood": "Nästan! Det ska vara mellanslag mellan orden."
+      },
+      "nudge": "Glosan har två ord. Tänk på kortet med 🌶️."
+     }
+    },
+    {
+     "title": "[[Hit]] = träffa, köra på",
+     "text": "**[[hit]]** = träffa (med något) eller köra på.\n🎯 Bollen träffar målet. 🚗 Bilen kör på en trafikkon.\nObs! Träffa en kompis = [[meet]] – ett annat ord.\nSamma ord i dåtid: [[Yesterday the ball hit the goal.]] = I går träffade bollen målet.",
+     "visual": {
+      "type": "word",
+      "emoji": "🎯",
+      "en": "hit",
+      "sv": "träffa, köra på"
+     },
+     "example": {
+      "en": "The ball **hit** the target!",
+      "sv": "Bollen träffade målet!"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vad betyder **[[hit]]** här? [[The snowball hit the tree.]] ❄️🌳",
+      "options": [
+       "träffade",
+       "kastade",
+       "missade",
+       "lagade"
+      ],
+      "answer": 0,
+      "explain": "[[The snowball hit the tree]] = Snöbollen träffade trädet.",
+      "wrongFeedback": {
+       "2": "Missade är nästan motsatsen!"
+      },
+      "nudge": "Titta på kortet med 🎯 igen."
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Vad betyder **[[last week]]**?",
+     "options": [
+      "förra veckan",
+      "nästa vecka",
+      "varje vecka",
+      "sista dagen"
+     ],
+     "answer": 0,
+     "explain": "[[last week]] = förra veckan 📅",
+     "wrongFeedback": {
+      "1": "Nästa vecka är framåt i tiden. Glosan är bakåt i tiden."
+     },
+     "nudge": "Tänk på kortet med 📅. Läs alla alternativ noga.",
+     "twin": {
+      "type": "single",
+      "q": "Vad betyder **[[hit]]**?",
+      "options": [
+       "träffa, köra på",
+       "springa",
+       "missa",
+       "hoppa"
+      ],
+      "answer": 0,
+      "explain": "[[hit]] = träffa, köra på 🎯",
+      "wrongFeedback": {
+       "2": "Missa är nästan motsatsen!"
+      },
+      "nudge": "Tänk på kortet med 🎯. Läs alla alternativ noga."
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Fyll i svaret: [[Do you have chips? – ___ ___ ___!]] (Såklart vi gör!)",
+     "answer": [
+      "sure we do",
+      "sure, we do",
+      "sure,we do"
+     ],
+     "explain": "såklart vi gör = [[sure we do]]",
+     "wrongFeedback": {
+      "shure we do": "Nästan! Titta på hur första ordet stavas.",
+      "sure vi do": "Nästan! Mittenordet ska också vara på engelska.",
+      "sure we": "Nästan! Det fattas ett ord på slutet.",
+      "sure": "Nästan! Glosan har tre ord.",
+      "sure we have": "Bra tänkt! Men glosan slutar med ett annat ord.",
+      "of course we do": "Bra engelska! Men veckans glosa är kortare.",
+      "surewedo": "Nästan! Det ska vara mellanslag mellan orden.",
+      "såklart vi gör": "Det är svenska! Skriv det engelska."
+     },
+     "nudge": "Glosan har tre ord. Tänk på kortet med 👍.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **redo att beställa** 📝",
+      "answer": [
+       "ready to order"
+      ],
+      "explain": "redo att beställa = [[ready to order]]",
+      "wrongFeedback": {
+       "redy to order": "Nästan! Det fattas en bokstav i första ordet.",
+       "ready too order": "[[~too~]] betyder också. Här behövs det korta ordet.",
+       "ready two order": "[[~two~]] betyder två. Här behövs ett annat ord som låter likadant.",
+       "ready to oder": "Nästan! Det fattas en bokstav i sista ordet.",
+       "ready to ordre": "Nästan! Titta på slutet av sista ordet.",
+       "ready for order": "Nästan! Mittenordet ska vara ett annat.",
+       "ready": "Nästan! Glosan har tre ord.",
+       "redo att beställa": "Det är svenska! Skriv det engelska."
+      },
+      "nudge": "Glosan har tre ord. Tänk på kortet med 📝 – det servitören frågar."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket passar? [[We have chosen our food. We are ___ ___ ___.]] 📝",
+     "options": [
+      "[[ready to order]]",
+      "[[a little bit]]",
+      "[[smell good]]",
+      "[[a piece of]]"
+     ],
+     "answer": 0,
+     "explain": "[[We are ready to order]] = Vi är redo att beställa.",
+     "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+     "twin": {
+      "type": "single",
+      "q": "Någon frågar: [[Do you sell hot dogs?]] Ni säljer korv. Vad svarar du? 🌭",
+      "options": [
+       "[[Sure we do!]]",
+       "[[Wonderful!]]",
+       "[[Strange!]]",
+       "[[Chewy!]]"
+      ],
+      "answer": 0,
+      "explain": "[[Sure we do!]] = Såklart vi gör!",
+      "nudge": "Läs alternativen. Vilket svar passar till frågan? Titta på kortet med 👍."
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Skriv på engelska: **kryddstark mat** 🌶️",
+     "answer": [
+      "spicy food"
+     ],
+     "explain": "kryddstark mat = [[spicy food]]",
+     "wrongFeedback": {
+      "spicy": "Nästan! Glosan har två ord.",
+      "spicey food": "Nästan! Det är en bokstav för mycket i första ordet.",
+      "spisy food": "Nästan! Titta på bokstav nummer fyra i första ordet.",
+      "spicy fod": "Nästan! Det fattas en bokstav i andra ordet.",
+      "spicy mat": "Nästan! Andra ordet ska också vara på engelska.",
+      "hot food": "[[hot food]] kan betyda varm mat. Första ordet ska vara ett annat.",
+      "spicyfood": "Nästan! Det ska vara mellanslag mellan orden."
+     },
+     "nudge": "Glosan har två ord. Tänk på kortet med 🌶️.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[___ ___ I built a big castle.]] (Förra veckan) 🏰",
+      "answer": [
+       "last week"
+      ],
+      "explain": "förra veckan = [[last week]]",
+      "wrongFeedback": {
+       "last weak": "[[~weak~]] betyder svag! Titta på hur andra ordet stavas.",
+       "last wek": "Nästan! Det fattas en bokstav i andra ordet.",
+       "laste week": "Nästan! Det är en bokstav för mycket i första ordet.",
+       "lats week": "Nästan! Titta på ordningen av bokstäverna i första ordet.",
+       "past week": "Bra engelska! Men veckans glosa börjar med ett annat ord.",
+       "last weeks": "Nästan! Det är bara en vecka – ingen plural.",
+       "lastweek": "Nästan! Det ska vara mellanslag mellan orden.",
+       "förra veckan": "Det är svenska! Skriv det engelska."
+      },
+      "nudge": "Glosan har två ord. Tänk på kortet med 📅."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vad heter **förra veckan** på engelska?",
+     "options": [
+      "[[last week]]",
+      "[[the final one]]",
+      "[[a little bit]]",
+      "[[different]]"
+     ],
+     "answer": 0,
+     "explain": "förra veckan = [[last week]]",
+     "wrongFeedback": {
+      "1": "[[the final one]] betyder den sista – vecka 47."
+     },
+     "nudge": "Tänk på kortet med 📅. Läs alla alternativ noga.",
+     "twin": {
+      "type": "single",
+      "q": "Vad heter **träffa, köra på** på engelska?",
+      "options": [
+       "[[hit]]",
+       "[[meet]]",
+       "[[eat]]",
+       "[[sit]]"
+      ],
+      "answer": 0,
+      "explain": "träffa, köra på = [[hit]]",
+      "wrongFeedback": {
+       "1": "Bra tänkt – [[meet]] betyder träffa en person. Glosan betyder att något slår emot något.",
+       "2": "[[eat]] betyder äta.",
+       "3": "[[sit]] betyder sitta."
+      },
+      "nudge": "Tänk på kortet med 🎯. Läs alla alternativ noga."
+     }
+    },
+    {
+     "type": "text",
+     "strict": true,
+     "q": "Fyll i: [[The ball ___ the goalpost.]] (träffade) ⚽",
+     "answer": [
+      "hit"
+     ],
+     "explain": "träffa, köra på = [[hit]]",
+     "wrongFeedback": {
+      "hitt": "Nästan! Det är en bokstav för mycket.",
+      "het": "Nästan! Titta på vokalen.",
+      "heat": "[[~heat~]] betyder värme. Glosan är ett kortare ord.",
+      "meet": "Bra tänkt – [[meet]] betyder träffa en person. Glosan betyder att något slår emot något, eller köra på.",
+      "hitted": "Nästan! Det här ordet ser likadant ut i dåtid. Titta på kortet med 🎯.",
+      "träffade": "Det är svenska! Skriv det engelska ordet.",
+      "crash": "[[crash]] betyder krocka. Glosan är ett kortare ord.",
+      "träffa": "Det är svenska! Skriv det engelska ordet."
+     },
+     "nudge": "Tänk på kortet med 🎯. Det är ett kort ord.",
+     "twin": {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Do you like ___ ___? – Yes, chili is my favourite!]] (kryddstark mat) 🌶️",
+      "answer": [
+       "spicy food"
+      ],
+      "explain": "kryddstark mat = [[spicy food]]",
+      "wrongFeedback": {
+       "spicy": "Nästan! Glosan har två ord.",
+       "spicey food": "Nästan! Det är en bokstav för mycket i första ordet.",
+       "spisy food": "Nästan! Titta på bokstav nummer fyra i första ordet.",
+       "spicy fod": "Nästan! Det fattas en bokstav i andra ordet.",
+       "spicy mat": "Nästan! Andra ordet ska också vara på engelska.",
+       "hot food": "[[hot food]] kan betyda varm mat. Första ordet ska vara ett annat.",
+       "spicyfood": "Nästan! Det ska vara mellanslag mellan orden."
+      },
+      "nudge": "Glosan har två ord. Tänk på kortet med 🌶️."
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två är rätt översatta? Välj 2.",
+     "options": [
+      "[[ready to order]] = redo att beställa",
+      "[[last week]] = förra veckan",
+      "[[ready to order]] = redo att laga mat",
+      "[[last week]] = nästa vecka"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "[[ready to order]] = redo att beställa och [[last week]] = förra veckan.",
+     "nudge": "Tänk på korten med 📝 och 📅. Läs varje alternativ noga.",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två är rätt översatta? Välj 2.",
+      "options": [
+       "[[hit]] = träffa, köra på",
+       "[[Sure we do!]] = Såklart vi gör!",
+       "[[hit]] = gömma",
+       "[[Sure we do!]] = Nej, det har vi inte!"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explain": "[[hit]] = träffa, köra på och [[Sure we do!]] = Såklart vi gör!",
+      "nudge": "Tänk på korten med 🎯 och 👍. Läs varje alternativ noga."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Repetition från vecka 47: Vad betyder **[[chewy]]**?",
+     "options": [
+      "seg",
+      "salt",
+      "söt",
+      "mjuk"
+     ],
+     "answer": 0,
+     "explain": "[[chewy]] = seg 🍬",
+     "wrongFeedback": {
+      "1": "Salt var [[salty]] i vecka 47."
+     },
+     "nudge": "Tänk på korten från vecka 47.",
+     "twin": {
+      "type": "single",
+      "q": "Repetition från vecka 49: Vad betyder **[[delicious]]**?",
+      "options": [
+       "delikat",
+       "farlig",
+       "billig",
+       "konstig"
+      ],
+      "answer": 0,
+      "explain": "[[delicious]] = delikat 😋",
+      "wrongFeedback": {
+       "2": "Billig är en av veckans glosor – men inte den här."
+      },
+      "nudge": "Tänk på korten från vecka 49."
+     }
+    }
+   ]
+  }
+ ],
+ "mixed": [
+  {
+   "type": "single",
+   "q": "Vad betyder **[[spicy food]]**?",
+   "options": [
+    "kryddstark mat",
+    "söt mat",
+    "kall mat",
+    "billig mat"
+   ],
+   "answer": 0,
+   "explain": "[[spicy food]] = kryddstark mat 🌶️",
+   "nudge": "Tänk på kortet med 🌶️. Läs alla alternativ noga.",
+   "twin": {
+    "type": "single",
+    "q": "Vilken mening betyder **Bollen träffade fönstret**? ⚽",
+    "options": [
+     "[[The ball hit the window.]]",
+     "[[The ball met the window.]]",
+     "[[The ball ate the window.]]",
+     "[[The ball made the window.]]"
+    ],
+    "answer": 0,
+    "explain": "[[The ball hit the window]] = Bollen träffade fönstret.",
+    "wrongFeedback": {
+     "1": "[[met]] betyder träffade en person."
+    },
+    "nudge": "Läs alla alternativ. Tänk på korten du har lärt dig."
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Fyll i: [[The sweets are only 2 kronor. They are ___.]] (billiga) 🍬",
+   "answer": [
+    "cheap"
+   ],
+   "explain": "billig = [[cheap]]",
+   "wrongFeedback": {
+    "chip": "[[~chip~]] är en enda pommes frites. Glosan har andra vokaler i mitten.",
+    "cheep": "Nästan! Titta på vokalerna i mitten.",
+    "chep": "Nästan! Det fattas en bokstav i mitten.",
+    "sheap": "Nästan! Titta på början av ordet.",
+    "tjip": "Nästan! Ljudet tj stavas annorlunda på engelska.",
+    "chiip": "Nästan! Titta på vokalerna i mitten.",
+    "billig": "Det är svenska! Skriv det engelska ordet."
+   },
+   "nudge": "Tänk på kortet med 💰 – något som kostar lite pengar. Skriv ljud för ljud.",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Fyll i: [[Breakfast is an important ___.]] (måltid) 🥣",
+    "answer": [
+     "meal"
+    ],
+    "explain": "måltid = [[meal]]",
+    "wrongFeedback": {
+     "mel": "Nästan! Det fattas en bokstav i mitten.",
+     "meel": "Nästan! Titta på vokalerna i mitten.",
+     "miel": "Nästan! Titta på vokalerna i mitten.",
+     "meat": "[[~meat~]] betyder kött – en glosa från vecka 48! Måltid slutar med en annan bokstav.",
+     "food": "[[food]] betyder mat. Veckans glosa är ett annat ord.",
+     "dinner": "[[dinner]] är middag – en sorts måltid. Veckans glosa är ett annat ord.",
+     "måltid": "Det är svenska! Skriv det engelska ordet."
+    },
+    "nudge": "Tänk på kortet med 🍽️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Servitören svarar: [[Sure we do!]] Vad frågade kunden? 🍽️",
+   "options": [
+    "[[Do you have pizza?]]",
+    "[[Where is the toilet?]]",
+    "[[What is your name?]]",
+    "[[How old are you?]]"
+   ],
+   "answer": 0,
+   "explain": "[[Do you have pizza? – Sure we do!]] = Har ni pizza? – Såklart vi gör!",
+   "wrongFeedback": {
+    "1": "Den frågan frågar **var**. Passar svaret till den?",
+    "2": "Passar svaret till den frågan?",
+    "3": "Passar svaret till den frågan?"
+   },
+   "nudge": "Tänk på kortet med 👍. Vilken fråga passar svaret till?",
+   "twin": {
+    "type": "single",
+    "q": "Vilket passar? [[___ we can go swimming tomorrow.]] (kanske) 🏊",
+    "options": [
+     "[[Perhaps]]",
+     "[[Strange]]",
+     "[[Chewy]]",
+     "[[Salty]]"
+    ],
+    "answer": 0,
+    "explain": "[[Perhaps we can go swimming tomorrow]] = Kanske kan vi bada i morgon.",
+    "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Skriv på engelska: **kanske** 🤷",
+   "answer": [
+    "perhaps"
+   ],
+   "explain": "kanske = [[perhaps]]",
+   "wrongFeedback": {
+    "maybe": "[[maybe]] betyder också kanske – bra! Men veckans glosa är ett annat ord.",
+    "perhap": "Nästan! Det fattas en bokstav på slutet.",
+    "perheps": "Nästan! Titta på vokalen i mitten.",
+    "pehaps": "Nästan! Det fattas en bokstav i början.",
+    "prehaps": "Nästan! Titta på de tre första bokstäverna.",
+    "perhabs": "Nästan! Titta på bokstaven före sista s.",
+    "perraps": "Nästan! Titta på mitten av ordet.",
+    "kanske": "Det är svenska! Skriv det engelska ordet."
+   },
+   "nudge": "Tänk på kortet med 🤷. Veckans ord är inte det vanligaste ordet för kanske.",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Fyll i: [[___ ___ borrow your pencil?]] (Får jag) ✏️",
+    "answer": [
+     "may i"
+    ],
+    "explain": "får jag = [[may I]]",
+    "wrongFeedback": {
+     "can i": "[[Can I]] betyder kan jag. Veckans glosa är ett artigare sätt att fråga om lov.",
+     "may": "Nästan! Glosan har två ord.",
+     "mayi": "Nästan! Det ska vara mellanslag mellan orden.",
+     "mey i": "Nästan! Titta på vokalen i första ordet.",
+     "mai i": "Nästan! Titta på slutet av första ordet.",
+     "may me": "Nästan! Andra ordet ska betyda jag.",
+     "får jag": "Det är svenska! Skriv det engelska."
+    },
+    "nudge": "Glosan har två ord. Tänk på kortet med 🙋 – så frågar man artigt om lov."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vad heter **får jag** på engelska? 🙋",
+   "options": [
+    "[[May I]]",
+    "[[the final one]]",
+    "[[served with]]",
+    "[[main course]]"
+   ],
+   "answer": 0,
+   "explain": "får jag = [[May I]]",
+   "wrongFeedback": {
+    "2": "[[served with]] betyder serveras med – vecka 49."
+   },
+   "nudge": "Tänk på kortet med 🙋. Läs alla alternativ noga.",
+   "twin": {
+    "type": "single",
+    "q": "Vad heter **redo att beställa** på engelska? 📝",
+    "options": [
+     "[[ready to order]]",
+     "[[served with]]",
+     "[[main course]]",
+     "[[smell good]]"
+    ],
+    "answer": 0,
+    "explain": "redo att beställa = [[ready to order]]",
+    "wrongFeedback": {
+     "1": "[[served with]] betyder serveras med – vecka 49.",
+     "2": "[[main course]] betyder huvudrätt – vecka 49."
+    },
+    "nudge": "Tänk på kortet med 📝. Läs alla alternativ noga."
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Fyll i: [[We are ___ ___ ___. Two pizzas, please!]] (redo att beställa) 🍕",
+   "answer": [
+    "ready to order"
+   ],
+   "explain": "redo att beställa = [[ready to order]]",
+   "wrongFeedback": {
+    "redy to order": "Nästan! Det fattas en bokstav i första ordet.",
+    "ready too order": "[[~too~]] betyder också. Här behövs det korta ordet.",
+    "ready two order": "[[~two~]] betyder två. Här behövs ett annat ord som låter likadant.",
+    "ready to oder": "Nästan! Det fattas en bokstav i sista ordet.",
+    "ready to ordre": "Nästan! Titta på slutet av sista ordet.",
+    "ready for order": "Nästan! Mittenordet ska vara ett annat.",
+    "ready": "Nästan! Glosan har tre ord.",
+    "redo att beställa": "Det är svenska! Skriv det engelska."
+   },
+   "nudge": "Glosan har tre ord. Tänk på kortet med 📝 – det servitören frågar.",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Fyll i: [[Is it Tuesday? – ___ ___ ___.]] (Jag är inte säker) 🤔",
+    "answer": [
+     "i'm not sure"
+    ],
+    "explain": "jag är inte säker = [[I'm not sure]]",
+    "wrongFeedback": {
+     "im not sure": "Nästan! Det fattas ett litet tecken i första ordet. Titta på kortet med 🤔.",
+     "i am not sure": "Det betyder samma sak – bra! Men glosan är skriven kortare. Titta på kortet med 🤔.",
+     "i'm not shure": "Nästan! Titta på hur sista ordet stavas.",
+     "im not shure": "Nästan! Titta på första och sista ordet igen.",
+     "i'm not shore": "[[~shore~]] betyder strand! 🏖️ Titta på sista ordet igen.",
+     "i'm not sur": "Nästan! Det fattas en bokstav i sista ordet.",
+     "i not sure": "Nästan! Första ordet ska vara lite längre.",
+     "not sure": "Nästan! Det fattas ett ord i början.",
+     "jag är inte säker": "Det är svenska! Skriv det engelska."
+    },
+    "nudge": "Glosan har tre ord. Tänk på kortet med 🤔."
+   }
+  },
+  {
+   "type": "multi",
+   "q": "Vilka två meningar stämmer? Välj 2.",
+   "options": [
+    "[[Breakfast is a meal.]]",
+    "[[Spicy food often has chili in it.]]",
+    "[[A meal is a kind of car.]]",
+    "[[Ice cream is spicy food.]]"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "Frukost är en måltid och chili finns i kryddstark mat. En måltid är ingen bil, och glass är inte kryddstark!",
+   "nudge": "Läs varje mening och tänk: stämmer det i verkligheten?",
+   "twin": {
+    "type": "multi",
+    "q": "Vilka två meningar stämmer? Välj 2.",
+    "options": [
+     "[[Cheap things don't cost much money.]]",
+     "[[Last week was before this week.]]",
+     "[[Cheap things cost a lot of money.]]",
+     "[[Last week comes after this week.]]"
+    ],
+    "answer": [
+     0,
+     1
+    ],
+    "explain": "Billiga saker kostar lite pengar, och förra veckan var före den här veckan.",
+    "nudge": "Läs varje mening och tänk: stämmer det i verkligheten?"
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Skriv på engelska: **förra veckan** 📅",
+   "answer": [
+    "last week"
+   ],
+   "explain": "förra veckan = [[last week]]",
+   "wrongFeedback": {
+    "last weak": "[[~weak~]] betyder svag! Titta på hur andra ordet stavas.",
+    "last wek": "Nästan! Det fattas en bokstav i andra ordet.",
+    "laste week": "Nästan! Det är en bokstav för mycket i första ordet.",
+    "lats week": "Nästan! Titta på ordningen av bokstäverna i första ordet.",
+    "past week": "Bra engelska! Men veckans glosa börjar med ett annat ord.",
+    "last weeks": "Nästan! Det är bara en vecka – ingen plural.",
+    "lastweek": "Nästan! Det ska vara mellanslag mellan orden.",
+    "förra veckan": "Det är svenska! Skriv det engelska."
+   },
+   "nudge": "Glosan har två ord. Tänk på kortet med 📅.",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Fyll i: [[Do you have apple juice? – ___ ___ ___!]] (Såklart vi gör!) 🧃",
+    "answer": [
+     "sure we do",
+     "sure, we do",
+     "sure,we do"
+    ],
+    "explain": "såklart vi gör = [[sure we do]]",
+    "wrongFeedback": {
+     "shure we do": "Nästan! Titta på hur första ordet stavas.",
+     "sure vi do": "Nästan! Mittenordet ska också vara på engelska.",
+     "sure we": "Nästan! Det fattas ett ord på slutet.",
+     "sure": "Nästan! Glosan har tre ord.",
+     "sure we have": "Bra tänkt! Men glosan slutar med ett annat ord.",
+     "of course we do": "Bra engelska! Men veckans glosa är kortare.",
+     "surewedo": "Nästan! Det ska vara mellanslag mellan orden.",
+     "såklart vi gör": "Det är svenska! Skriv det engelska."
+    },
+    "nudge": "Glosan har tre ord. Tänk på kortet med 👍."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vad betyder **[[I'm not sure]]**?",
+   "options": [
+    "jag är inte säker",
+    "jag är inte hungrig",
+    "jag är säker",
+    "jag är inte här"
+   ],
+   "answer": 0,
+   "explain": "[[I'm not sure]] = jag är inte säker 🤔",
+   "wrongFeedback": {
+    "2": "Läs glosan ord för ord och jämför med alternativet. Titta på kortet med 🤔."
+   },
+   "nudge": "Tänk på kortet med 🤔. Läs alla alternativ noga.",
+   "twin": {
+    "type": "single",
+    "q": "Vilken bild passar till **[[hit]]**?",
+    "options": [
+     "🎯 träffa",
+     "😴 sova",
+     "🍳 laga mat",
+     "🏃 springa"
+    ],
+    "answer": 0,
+    "explain": "[[hit]] = träffa 🎯",
+    "nudge": "Tänk på vad glosan betyder: när något slår emot något. Vilken bild visar det?"
+   }
+  },
+  {
+   "type": "text",
+   "strict": true,
+   "q": "Skriv på engelska: **träffa, köra på** 🎯",
+   "answer": [
+    "hit"
+   ],
+   "explain": "träffa, köra på = [[hit]]",
+   "wrongFeedback": {
+    "hitt": "Nästan! Det är en bokstav för mycket.",
+    "het": "Nästan! Titta på vokalen.",
+    "heat": "[[~heat~]] betyder värme. Glosan är ett kortare ord.",
+    "meet": "Bra tänkt – [[meet]] betyder träffa en person. Glosan betyder att något slår emot något, eller köra på.",
+    "hitted": "Nästan! Det här ordet ser likadant ut i dåtid. Titta på kortet med 🎯.",
+    "träffade": "Det är svenska! Skriv det engelska ordet.",
+    "crash": "[[crash]] betyder krocka. Glosan är ett kortare ord.",
+    "träffa": "Det är svenska! Skriv det engelska ordet."
+   },
+   "nudge": "Tänk på kortet med 🎯. Det är ett kort ord.",
+   "twin": {
+    "type": "text",
+    "strict": true,
+    "q": "Fyll i: [[Some people love ___ ___ with lots of chili.]] (kryddstark mat) 🌶️",
+    "answer": [
+     "spicy food"
+    ],
+    "explain": "kryddstark mat = [[spicy food]]",
+    "wrongFeedback": {
+     "spicy": "Nästan! Glosan har två ord.",
+     "spicey food": "Nästan! Det är en bokstav för mycket i första ordet.",
+     "spisy food": "Nästan! Titta på bokstav nummer fyra i första ordet.",
+     "spicy fod": "Nästan! Det fattas en bokstav i andra ordet.",
+     "spicy mat": "Nästan! Andra ordet ska också vara på engelska.",
+     "hot food": "[[hot food]] kan betyda varm mat. Första ordet ska vara ett annat.",
+     "spicyfood": "Nästan! Det ska vara mellanslag mellan orden."
+    },
+    "nudge": "Glosan har två ord. Tänk på kortet med 🌶️."
+   }
+  }
+ ]
+}

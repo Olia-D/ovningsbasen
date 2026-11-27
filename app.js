@@ -38,6 +38,7 @@
   function fmt(s) {
     var h = esc(s);
     h = h.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    h = h.replace(/(^|[^\w*])\*(?=\S)([^*\n]+?)\*(?![\w*])/g, '$1<i>$2</i>');
     h = h.replace(/\[\[~(.+?)~\]\]/g, '<s lang="en">$1</s>');
     h = h.replace(/\[\[(.+?)\]\]/g, '<span lang="en" class="enw">$1</span>');
     h = h.replace(/(^|[^\d\/])(\d{1,2})\/(\d{1,2})(?![\d\/])([?!.,:]?)/g, function (m, pre, n, d, p) { return pre + '<span class="nw">' + fracHTML(n, d) + p + '</span>'; });
@@ -202,7 +203,7 @@
   }
 
   // ---------- answer checking ----------
-  function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim().replace(/^["'“”]+|[.!?,;:"'“”]+$/g, '').trim(); }
+  function norm(s) { return String(s || '').replace(/[‐‑‒–—]/g, '-').replace(/[‘’´`]/g, "'").replace(/…/g, '').toLowerCase().replace(/\s+/g, ' ').trim().replace(/^["'“”]+|[.!?,;:"'“”]+$/g, '').trim(); }
   function strip(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function lev(a, b) {
     var m = a.length, n = b.length, d = [], i, j;
@@ -290,8 +291,8 @@
     var extra = safe(q, q.nudge, tk) || safe(q, q.hint, tk);
     if (q.type === 'text' && !q.input) {
       var a = String(q.answer[0]), words = a.split(/\s+/).length, letters = a.replace(/[^\p{L}]/gu, '').length;
-      if (q.strict && res.key && res.key.length >= 3 && lev(res.key, norm(a)) <= 2) return wf || 'Nästan! Bara lite fel i stavningen. Titta noga på varje bokstav.';
-      if (q.strict) return wf || 'Tänk på hur ordet låter' + (words > 1 ? ' (det är ' + words + ' ord)' : '') + '. Du kan lyssna på ordet på korten i Lär dig.';
+      if (q.strict && res.key && res.key.length >= 3 && lev(res.key, norm(a)) <= 2) return wf || (answerLang === 'en' ? 'Nästan! Bara lite fel i stavningen. Titta noga på varje bokstav.' : extra || 'Nästan! Titta noga på slutet av ordet.');
+      if (q.strict) return wf || extra || 'Tänk på hur ordet låter' + (words > 1 ? ' (det är ' + words + ' ord)' : '') + '. Du kan lyssna på ordet på korten i Lär dig.';
       return wf || extra || 'Läs frågan en gång till och tänk på vad du lärde dig på korten.';
     }
     if (q.input === 'number') return wf || extra || safe(q, /%|procent/i.test(q.q) ? 'Tänk: 50 % är hälften, 25 % är en fjärdedel och 100 % är allt.' : '', tk) || 'Läs frågan en gång till. Rita gärna en bild. Vilket räknesätt behövs?';
@@ -345,6 +346,7 @@
       tried.forEach(markTried);
       showMiss(nudgeFor(q, { key: null }));
     }
+    if (opts.burned) miss = Math.max(miss, 1); // missed before Avbryt: a restart can't turn it into a first-try point
     function current() {
       if (order) return Array.prototype.map.call(box.querySelectorAll('input:checked'), function (i) { return +i.value; });
       if (q.input === 'fraction') { var n = box.querySelector('.fn').value.trim(), d = box.querySelector('.fd').value.trim(); return (n && d) ? n + '/' + d : ''; }
@@ -1419,7 +1421,9 @@
     app.querySelector('.qbox').setAttribute('data-idx', s.idxs[s.pos]);
     if (useTwin) app.querySelector('.qbox').setAttribute('data-twin', '1');
     var resume = s.att && s.att.pos === s.pos ? s.att : null;
+    var bkey = s.a.id + '/' + s.tid, curIdx = s.idxs[s.pos], burnedQ = (peek(bkey).burned || []).indexOf(curIdx) >= 0;
     renderQuestion(q, app.querySelector('.qbox'), function (ok, fbw, ms, second) {
+      if (burnedQ) { var br = rec(bkey); br.burned = (br.burned || []).filter(function (i) { return i !== curIdx; }); saveProgress(); }
       if (ok) s.right++; else s.missed.push(s.idxs[s.pos]);
       if (second) s.second = (s.second || 0) + 1;
       s.att = null;
@@ -1432,7 +1436,7 @@
       nb.addEventListener('click', function () { if (used) return; used = true; renderQuizStep(); });
       try { nb.focus({ preventScroll: true }); } catch (e) { }
       try { b.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { }
-    }, { resume: resume, cardLink: s.tid === 'mixed' ? '#/a/' + s.a.id : '#/a/' + s.a.id + '/t/' + s.tid + '/learn/0', onMiss: function (st) { st.pos = s.pos; s.att = st; saveSession(); } });
+    }, { resume: resume, burned: burnedQ, cardLink: s.tid === 'mixed' ? '#/a/' + s.a.id : '#/a/' + s.a.id + '/t/' + s.tid + '/learn/0', onMiss: function (st) { st.pos = s.pos; s.att = st; saveSession(); } });
   }
 
   function renderQuizEnd() {
@@ -1516,6 +1520,11 @@
     if (!l) return;
     if (l.classList.contains('cancel')) {
       if (session && session.pos >= session.idxs.length) { e.preventDefault(); renderQuizEnd(); return; } // finished: show the result instead of throwing it away
+      if (session && session.a && session.a.kind !== 'missions') {
+        var lost = session.missed.slice();
+        if (session.att && session.att.pos === session.pos && session.att.miss) lost.push(session.idxs[session.pos]);
+        if (lost.length) { var cr = rec(session.a.id + '/' + session.tid); cr.burned = (cr.burned || []).concat(lost).filter(function (v, i, a) { return a.indexOf(v) === i; }); saveProgress(); }
+      }
       clearSession();
     }
     if (l.getAttribute('href') === location.hash) { e.preventDefault(); schedule(); }

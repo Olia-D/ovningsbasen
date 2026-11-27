@@ -29,6 +29,43 @@
  ],
  "assignments": [
   {
+   "id": "engelska-glosor-v49",
+   "subject": "engelska",
+   "title": "Glosor: på restaurangen",
+   "icon": "🦘",
+   "week": "Vecka 49",
+   "due": "måndag 30/11",
+   "summary": "10 glosor om mat på restaurang – lyssna, lär dig och testa stavningen.",
+   "parts": 3,
+   "file": "content/engelska-glosor-v49.json",
+   "dueDate": "2026-11-30"
+  },
+  {
+   "id": "svenska-substantiv-v49",
+   "subject": "svenska",
+   "title": "Läxförhör: substantiv",
+   "icon": "🏷️",
+   "week": "Vecka 49",
+   "due": "torsdag 3/12",
+   "dueLabel": "Läxförhör",
+   "summary": "Inför läxförhöret: vad ett substantiv är, singular och plural, obestämd och bestämd form.",
+   "parts": 4,
+   "file": "content/svenska-substantiv-v49.json",
+   "dueDate": "2026-12-03"
+  },
+  {
+   "id": "engelska-glosor-v50",
+   "subject": "engelska",
+   "title": "Glosor: beställa mat",
+   "icon": "🍽️",
+   "week": "Vecka 50",
+   "due": "måndag 7/12",
+   "summary": "10 glosor om att beställa mat – lyssna, lär dig och testa stavningen.",
+   "parts": 3,
+   "file": "content/engelska-glosor-v50.json",
+   "dueDate": "2026-12-07"
+  },
+  {
    "id": "matte-brak-procent-v49",
    "subject": "matte",
    "title": "Prov: bråk och procent",
