@@ -796,7 +796,7 @@
   function getJSON(url) { return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); }); }
   function loadManifest() { return manifest ? Promise.resolve(manifest) : getJSON('content/manifest.json').then(function (m) { manifest = m; return m; }); }
   function loadAssignment(id) {
-    return loadAssignmentRaw(id).then(function (d) { answerLang = d.answerLang || null; return d; });
+    return loadAssignmentRaw(id).then(function (d) { answerLang = d.answerLang || null; applyTheme(d.subject); return d; });
   }
   function loadAssignmentRaw(id) {
     if (cache[id]) return Promise.resolve(cache[id]);
@@ -1134,7 +1134,110 @@
       '<circle cx="137" cy="70" r="1.2" fill="#14213D"/><circle cx="143" cy="70" r="1.2" fill="#14213D"/><path d="M137.5 73 Q140 75 142.5 73" stroke="#14213D" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
       '<path d="M128 57 Q131 51 138 50" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="178" cy="66" r="3" fill="#FFF3C4"/></svg>';
   }
-  function marker() { return subSVG(96); }
+
+  // ---------- subject themes: each subject gets its own vehicle, scenery and colours ----------
+  var THEME_OF = { matte: 'sea', engelska: 'sky', svenska: 'rail', no: 'space', so: 'ship' };
+  var THEME_BAR = { sea: '#0B2E55', sky: '#8A2F0F', rail: '#3B1F6B', space: '#0F2D2A', ship: '#5A3A0A' };
+  var THEME_TXT = {
+    sea: { unit: 'm', vehicle: 'Ubåten', won: 'Skattkistan är öppen – du fick en medalj!', wait: 'Skattkistan öppnas när alla stationer är klara' },
+    sky: { unit: 'km', vehicle: 'Flygplanet', won: 'Du har landat – du fick en medalj!', wait: 'Planet landar när alla stationer är klara' },
+    rail: { unit: 'km', vehicle: 'Tåget', won: 'Tåget är framme – du fick en medalj!', wait: 'Tåget är framme när alla stationer är klara' },
+    space: { unit: 'km', vehicle: 'Raketen', won: 'Du har landat på planeten – du fick en medalj!', wait: 'Raketen landar när alla stationer är klara' },
+    ship: { unit: 'km', vehicle: 'Skeppet', won: 'Du hittade ön – du fick en medalj!', wait: 'Ön dyker upp när alla stationer är klara' }
+  };
+  function themeOf(sid) { return THEME_OF[sid] || 'sea'; }
+  function applyTheme(sid) {
+    var t = sid ? themeOf(sid) : 'sea';
+    document.body.setAttribute('data-theme', t);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEME_BAR[t]);
+  }
+  // the captain looking out of a round window, centred on (cx, cy) with radius r
+  function captainWin(cx, cy, r) {
+    var k = r / 20;
+    return '<g transform="translate(' + (cx - 140 * k).toFixed(2) + ' ' + (cy - 64 * k).toFixed(2) + ') scale(' + k.toFixed(3) + ')">' +
+      '<circle cx="140" cy="64" r="20" fill="#E9EEF5"/><circle cx="140" cy="64" r="15" fill="#8FD3EA"/><circle cx="140" cy="69" r="8" fill="#F6CBA6"/>' +
+      '<path d="M131 64 Q132 54 140 54 Q148 54 149 64 Z" fill="#fff"/><rect x="131" y="62" width="18" height="3.5" rx="1.5" fill="#1B3A6B"/>' +
+      '<circle cx="137" cy="70" r="1.2" fill="#14213D"/><circle cx="143" cy="70" r="1.2" fill="#14213D"/><path d="M137.5 73 Q140 75 142.5 73" stroke="#14213D" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M128 57 Q131 51 138 50" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>';
+  }
+  function vehicleWrap(w, inner, label) {
+    return '<svg class="sub" width="' + w + '" height="' + Math.round(w * 0.55) + '" viewBox="0 0 200 110" ' + (label ? 'role="img" aria-label="' + esc(label) + '"' : 'aria-hidden="true"') + '>' + inner + '</svg>';
+  }
+  function planeSVG(w, label) {
+    return vehicleWrap(w,
+      '<path d="M10 36 L42 54 V72 L10 74 Z" fill="#D94E26"/><path d="M14 72 L50 68 L50 80 L22 84 Z" fill="#E8643A"/>' +
+      '<path d="M96 66 L66 100 H100 L128 66 Z" fill="#D94E26"/>' +
+      '<path d="M22 62 Q22 42 52 42 H152 Q186 42 190 62 Q186 82 152 82 H52 Q22 82 22 62 Z" fill="#F2663C"/>' +
+      '<path d="M28 70 H186 Q180 82 152 82 H52 Q32 82 28 70 Z" fill="#FFE6D5"/><path d="M40 62 H100" stroke="#FFB08A" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="62" cy="60" r="6" fill="#E9EEF5"/><circle cx="62" cy="60" r="4" fill="#8FD3EA"/><circle cx="84" cy="60" r="6" fill="#E9EEF5"/><circle cx="84" cy="60" r="4" fill="#8FD3EA"/>' +
+      captainWin(128, 60, 15) +
+      '<circle cx="190" cy="62" r="6" fill="#FFC94A"/><ellipse cx="192" cy="62" rx="4" ry="24" fill="#14395F" fill-opacity=".55"/>' +
+      '<path d="M60 36 L72 28 H104 L116 36 Z" fill="#D94E26"/>', label);
+  }
+  function trainSVG(w, label) {
+    var wheel = function (x) { return '<circle cx="' + x + '" cy="84" r="11" fill="#2B2140"/><circle cx="' + x + '" cy="84" r="6.5" fill="#C9BFD9"/><circle cx="' + x + '" cy="84" r="2.5" fill="#7E3BB5"/>'; };
+    return vehicleWrap(w,
+      '<rect x="0" y="94" width="200" height="5" rx="2" fill="#4A3F5C"/>' +
+      '<path d="M146 18 H170 L166 28 H150 Z" fill="#2B2140"/><rect x="150" y="26" width="16" height="22" fill="#2B2140"/>' +
+      '<circle cx="158" cy="12" r="6" fill="#fff" fill-opacity=".8"/><circle cx="146" cy="5" r="4.5" fill="#fff" fill-opacity=".55"/>' +
+      '<rect x="66" y="44" width="116" height="38" rx="10" fill="#D64550"/><rect x="66" y="64" width="116" height="7" fill="#FFC94A"/>' +
+      '<circle cx="176" cy="58" r="5" fill="#FFE19A"/><path d="M178 82 L198 94 H178 Z" fill="#3B1D5E"/>' +
+      '<rect x="18" y="26" width="64" height="56" rx="6" fill="#E85D68"/><rect x="12" y="18" width="76" height="11" rx="4" fill="#3B1D5E"/>' +
+      '<rect x="18" y="64" width="64" height="7" fill="#FFC94A"/>' +
+      captainWin(50, 50, 14) + wheel(44) + wheel(88) + wheel(150), label);
+  }
+  function rocketSVG(w, label) {
+    return vehicleWrap(w,
+      '<path d="M40 48 Q2 62 40 76 Q30 62 40 48 Z" fill="#FF7A59"/><path d="M40 54 Q14 62 40 70 Q34 62 40 54 Z" fill="#FFC94A"/>' +
+      '<path d="M52 44 L36 20 L84 44 Z" fill="#3BB37A"/><path d="M52 80 L36 104 L84 80 Z" fill="#3BB37A"/>' +
+      '<path d="M40 62 Q40 40 84 40 H136 Q186 44 198 62 Q186 80 136 84 H84 Q40 84 40 62 Z" fill="#E9EEF5"/>' +
+      '<path d="M138 40 Q184 44 198 62 Q184 80 138 84 Z" fill="#FF7A59"/><rect x="60" y="40" width="8" height="44" fill="#3BB37A"/>' +
+      '<path d="M46 52 H130" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-opacity=".7"/>' +
+      captainWin(104, 62, 17), label);
+  }
+  function shipSVG(w, label) {
+    return vehicleWrap(w,
+      '<rect x="95" y="10" width="5" height="68" fill="#5A3A1A"/><rect x="145" y="22" width="5" height="56" fill="#5A3A1A"/>' +
+      '<path d="M100 14 Q142 34 100 66 Z" fill="#FFF3D6" stroke="#E3CFA3" stroke-width="2"/><path d="M92 20 Q56 40 92 62 Z" fill="#FFF3D6" stroke="#E3CFA3" stroke-width="2"/>' +
+      '<path d="M150 28 Q182 42 150 62 Z" fill="#FFF3D6" stroke="#E3CFA3" stroke-width="2"/>' +
+      '<path d="M96 6 L118 11 L96 16 Z" fill="#FF7A59"/>' +
+      '<path d="M178 72 L198 62" stroke="#5A3A1A" stroke-width="4" stroke-linecap="round"/><path d="M180 70 L196 64 L184 56 Z" fill="#FFF3D6" stroke="#E3CFA3" stroke-width="1.5"/>' +
+      '<path d="M14 72 H186 L164 100 H40 Z" fill="#8B5A2B"/><path d="M10 68 H190 L186 76 H14 Z" fill="#A86B34"/>' +
+      '<path d="M30 88 H170" stroke="#6B3F1A" stroke-width="2" stroke-opacity=".5"/>' +
+      captainWin(100, 87, 11) +
+      '<path d="M0 100 Q12 94 24 100 T48 100 T72 100 T96 100 T120 100 T144 100 T168 100 T192 100 V110 H0 Z" fill="#1B8FA8" fill-opacity=".92"/>', label);
+  }
+  var VEHICLE = { sea: subSVG, sky: planeSVG, rail: trainSVG, space: rocketSVG, ship: shipSVG };
+  function vehicleFor(sid, w, label) { return (VEHICLE[themeOf(sid)] || subSVG)(w, label); }
+  // the goal at the end of the map (84 x 67)
+  function goalSVG(sid, won) {
+    var t = themeOf(sid);
+    if (t === 'sea') return chestSVG(won);
+    var spark = won ? '<path d="M70 4v9M65.5 8.5h9" stroke="#FFE08A" stroke-width="2.2" stroke-linecap="round"/><path d="M9 12v6M6 15h6" stroke="#FFE08A" stroke-width="1.8" stroke-linecap="round"/>' : '';
+    var open = '<svg class="chest" width="84" height="67" viewBox="0 0 80 64" aria-hidden="true"><ellipse cx="40" cy="60" rx="38" ry="4" fill="#000" fill-opacity=".25"/>', body = '';
+    if (t === 'sky') {
+      body = '<rect x="4" y="52" width="72" height="8" rx="3" fill="#3A4256"/><path d="M10 56 H70" stroke="#fff" stroke-width="2" stroke-dasharray="7 5"/>' +
+        '<rect x="34" y="22" width="12" height="30" fill="#E9EEF5"/><rect x="28" y="12" width="24" height="12" rx="3" fill="' + (won ? '#FFF3C4' : '#9FB3C8') + '" stroke="#E9EEF5" stroke-width="3"/><rect x="26" y="8" width="28" height="5" rx="2" fill="#F2663C"/>' +
+        '<path d="M40 8 V-1" stroke="#E9EEF5" stroke-width="2"/>' + (won ? '<path d="M40 0 L53 3.5 L40 7 Z" fill="#FFC94A"/>' : '');
+    } else if (t === 'rail') {
+      body = '<rect x="2" y="55" width="76" height="6" rx="2" fill="#6A5A8A"/><rect x="10" y="26" width="60" height="30" fill="#F4E4C8"/><path d="M5 28 L40 10 L75 28 Z" fill="#B04A5A"/>' +
+        '<rect x="34" y="38" width="12" height="18" rx="1" fill="#6B3F1A"/><rect x="14" y="34" width="14" height="11" rx="1" fill="' + (won ? '#FFE19A' : '#8FB0CC') + '"/><rect x="52" y="34" width="14" height="11" rx="1" fill="' + (won ? '#FFE19A' : '#8FB0CC') + '"/>' +
+        '<circle cx="40" cy="22" r="5.5" fill="#fff" stroke="#3B1D5E" stroke-width="1.5"/><path d="M40 18.5V22l2.5 1.5" stroke="#3B1D5E" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
+        '<path d="M40 10 V1" stroke="#E9EEF5" stroke-width="2"/>' + (won ? '<path d="M40 1 L53 4.5 L40 8 Z" fill="#FFC94A"/>' : '');
+    } else if (t === 'space') {
+      body = '<ellipse cx="40" cy="38" rx="37" ry="9" fill="none" stroke="#FFC94A" stroke-width="3" transform="rotate(-14 40 38)" stroke-opacity=".9"/>' +
+        '<circle cx="40" cy="38" r="22" fill="' + (won ? '#3BB37A' : '#2F8A63') + '"/><circle cx="31" cy="31" r="6" fill="#2E9A66" fill-opacity=".9"/><circle cx="47" cy="45" r="5" fill="#2E9A66" fill-opacity=".9"/><circle cx="50" cy="31" r="3" fill="#7FE0AD" fill-opacity=".7"/>' +
+        '<path d="M18 38 Q40 52 62 38" fill="none" stroke="#FFC94A" stroke-width="3" stroke-linecap="round" transform="rotate(-14 40 38)" stroke-opacity=".9"/>' +
+        (won ? '<path d="M52 20 V4" stroke="#E9EEF5" stroke-width="2"/><path d="M52 4 L66 8 L52 12 Z" fill="#FFC94A"/>' : '');
+    } else { // ship: an island
+      body = '<path d="M4 58 Q14 38 40 38 Q66 38 76 58 Z" fill="#F2D49B"/><path d="M0 56 Q10 52 20 56 T40 56 T60 56 T80 56 V64 H0 Z" fill="#1B8FA8" fill-opacity=".95"/>' +
+        '<path d="M46 40 Q52 28 48 14" stroke="#8B5A2B" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+        '<path d="M48 14 Q36 4 28 12 Q40 10 48 14Z" fill="#3BB37A"/><path d="M48 14 Q60 4 68 12 Q56 10 48 14Z" fill="#3BB37A"/><path d="M48 14 Q44 2 52 0 Q52 8 48 14Z" fill="#2E9A66"/>' +
+        (won ? '<circle cx="26" cy="48" r="3.5" fill="#FFC94A"/><circle cx="33" cy="51" r="3" fill="#FFD45C"/><circle cx="20" cy="51" r="3" fill="#FFD45C"/>' : '<path d="M22 44 l9 9 M31 44 l-9 9" stroke="#E8503A" stroke-width="3.2" stroke-linecap="round"/>');
+    }
+    return open + body + spark + '</svg>';
+  }
+  function marker(sid) { return vehicleFor(sid, 96); }
   function chestSVG(open) {
     return '<svg class="chest" width="84" height="67" viewBox="0 0 80 64" aria-hidden="true"><ellipse cx="40" cy="60" rx="38" ry="4" fill="#000" fill-opacity=".25"/>' +
       (open ? '<path d="M6 30 Q6 4 40 2 Q74 4 74 30 Z" fill="#A86B34" transform="translate(0 -14)"/><circle cx="28" cy="24" r="6" fill="#FFD45C"/><circle cx="40" cy="21" r="7" fill="#FFC94A"/><circle cx="52" cy="24" r="6" fill="#FFD45C"/>' : '') +
@@ -1174,7 +1277,7 @@
       var open = all.list.filter(function (x) { return x.a.subject === s.id && !isPast(x.a) && !isDone(x); }).length;
       var any = all.list.some(function (x) { return x.a.subject === s.id; });
       if (!any && active !== s.id) return; // subjects without any homework stay hidden
-      h += '<a class="navi' + (active === s.id ? ' on' : '') + (any ? '' : ' dim') + '" href="#/s/' + s.id + '"' + (active === s.id ? ' aria-current="page"' : '') + '><span class="ni">' + subjIco(s.id) + '</span><span class="nl">' + esc(s.name) + '</span>' + (open ? '<span class="nb" aria-label="' + open + ' att göra">' + open + '</span>' : '') + '</a>';
+      h += '<a class="navi' + (active === s.id ? ' on' : '') + (any ? '' : ' dim') + '" data-s="' + s.id + '" href="#/s/' + s.id + '"' + (active === s.id ? ' aria-current="page"' : '') + '><span class="ni">' + subjIco(s.id) + '</span><span class="nl">' + esc(s.name) + '</span>' + (open ? '<span class="nb" aria-label="' + open + ' att göra">' + open + '</span>' : '') + '</a>';
     });
     var sb = document.querySelector('.synk'); if (sb) { sb.hidden = !SYNC; sb.classList.toggle('on', !!(SYNC && syncCode())); }
     side.innerHTML = h;
@@ -1255,8 +1358,8 @@
       if (pick) return renderSubjectMap(all, pick.a.id);
       var subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0];
       if (!subj) { location.replace('#/'); return; }
-      renderSide(all, subj.id);
-      setView(banner(subj, [], null) + '<div class="card empty"><div class="big">' + subSVG(120) + '</div><p><b>Inga uppdrag här än.</b></p><p class="muted">Nya uppdrag dyker upp när skolan ger läxor eller prov i ' + esc(subj.name) + '.</p></div>');
+      applyTheme(subj.id); renderSide(all, subj.id);
+      setView(banner(subj, [], null) + '<div class="card empty"><div class="big">' + vehicleFor(sid, 120) + '</div><p><b>Inga uppdrag här än.</b></p><p class="muted">Nya uppdrag dyker upp när skolan ger läxor eller prov i ' + esc(subj.name) + '.</p></div>');
     }).catch(showError);
   }
   function viewAssignment(aid) {
@@ -1280,14 +1383,15 @@
     var x = all.list.filter(function (y) { return y.a.id === aid; })[0];
     if (!x) throw new Error('Hittar inte uppdraget');
     var d = x.d, a = x.a, subj = all.m.subjects.filter(function (s) { return s.id === a.subject; })[0] || { icon: '', name: '' };
-    renderSide(all, subj.id);
+    applyTheme(a.subject); renderSide(all, subj.id);
     var mine = all.list.filter(function (y) { return y.a.subject === a.subject; });
     var st = stationsFor(d), ci = currentIdx(aid, st, true), done = st.filter(function (s) { return s.status === 'won'; }).length;
     if (allWon(st)) awardMedal(aid);
     var html = banner(subj, mine, aid);
     html += '<section class="ahead"><h2>' + tile(a, d, 22) + ' ' + esc(a.title) + '</h2><p class="row" style="gap:8px">' + dueChip(a) + '<span class="note">' + done + ' av ' + st.length + ' klara</span></p>' +
       (d.intro ? '<details class="intro"><summary>' + ico('speech', 18) + ' Vad handlar uppdraget om?</summary><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><p class="lead" style="margin:0;flex:1">' + fmt(d.intro) + '</p>' + speakBtn(d.intro) + '</div></details>' : '') + '</section>';
-    html += '<section class="route" aria-label="Karta"><svg class="path" aria-hidden="true"></svg><div class="ship" aria-hidden="true">' + marker() + '</div><ol class="stns">';
+    var TT = THEME_TXT[themeOf(a.subject)];
+    html += '<section class="route" aria-label="Karta"><svg class="path" aria-hidden="true"></svg><div class="ship" aria-hidden="true">' + marker(a.subject) + '</div><ol class="stns">';
     st.forEach(function (s, i) {
       var cur = i === ci, side = '', sway = SWAY[i % SWAY.length];
       var node = cur && s.status !== 'won' ? ico('play', 30) : s.status === 'won' ? ico('check', 26) : s.status === 'lost' ? ico('repeat', 24) : s.status === 'learning' ? ico('book', 22) : s.kind === 'mixed' ? ico('trophy', 24) : s.n;
@@ -1295,14 +1399,14 @@
       var ac = actions(d, s);
       // the circle is the button: tapping it starts this station; the bubble only shows how it went
       html += '<li class="stn' + side + ' ' + s.status + (cur ? ' cur' : '') + '" style="--f:' + sway + '" data-i="' + i + '">' +
-        '<a class="node" href="' + ac.main[1] + '" data-go="' + s.id + '" data-depth="' + (i + 1) * 10 + ' m" aria-label="' + esc(label + ': ' + s.title + ' – ' + ac.main[0]) + '"' + (cur ? ' aria-current="step"' : '') + '>' + node + '</a>' +
+        '<a class="node" href="' + ac.main[1] + '" data-go="' + s.id + '" data-depth="' + (i + 1) * 10 + ' ' + TT.unit + '" aria-label="' + esc(label + ': ' + s.title + ' – ' + ac.main[0]) + '"' + (cur ? ' aria-current="step"' : '') + '>' + node + '</a>' +
         '<div class="scard' + (cur ? ' open' : '') + '"><span class="sk">' + label + '</span><b class="stt">' + esc(s.title) + '</b><span class="sl">' + statusLine(d, s) + '</span>' +
         (cur ? '<span class="tap">' + ico('play', 14) + ' ' + esc(ac.main[0]) + '</span>' : '') +
         (cur && ac.more.length ? '<p class="morelinks">' + ac.more.map(function (m) { return '<a href="' + m[1] + '">' + esc(m[0]) + '</a>'; }).join('') + '</p>' : '') + '</div>';
       html += '</li>';
     });
     var won = allWon(st);
-    html += '<li class="stn goal' + (won ? ' won' : '') + (ci === st.length ? ' cur' : '') + '" data-i="' + st.length + '"><span class="node chestnode" aria-hidden="true">' + chestSVG(won) + '</span><div class="scard' + (won ? ' open' : '') + '"><span class="sk">Mål · ' + (st.length + 1) * 10 + ' m</span><b class="stt">' + (won ? 'Skattkistan är öppen – du fick en medalj!' : 'Skattkistan öppnas när alla stationer är klara') + '</b></div></li>';
+    html += '<li class="stn goal' + (won ? ' won' : '') + (ci === st.length ? ' cur' : '') + '" data-i="' + st.length + '"><span class="node chestnode" aria-hidden="true">' + goalSVG(a.subject, won) + '</span><div class="scard' + (won ? ' open' : '') + '"><span class="sk">Mål · ' + (st.length + 1) * 10 + ' ' + TT.unit + '</span><b class="stt">' + (won ? TT.won : TT.wait) + '</b></div></li>';
     html += '</ol><span class="seabed" aria-hidden="true"></span></section>';
     setView(html);
     app.querySelectorAll('[data-go]').forEach(function (b) {
@@ -1500,8 +1604,8 @@
   // ---------- router ----------
   function route() {
     var h = location.hash.replace(/^#\/?/, '').split('/');
-    if (h[0] === 'sync') return viewSync(h[1]);
-    if (h[0] === 's' && h[1]) return viewSubject(h[1]);
+    if (h[0] === 'sync') { applyTheme(null); return viewSync(h[1]); }
+    if (h[0] === 's' && h[1]) { applyTheme(h[1]); return viewSubject(h[1]); }
     if (h[0] === 'a' && h[1]) {
       if (h[2] === 'mixed') return startQuiz(h[1], 'mixed', h[3] === 'retry' ? 'missed' : undefined);
       if (h[2] === 't' && h[3]) {
