@@ -467,3 +467,10 @@ body[data-theme="ship"] .route{background-color:#34B3C4;background-image:url("da
 body[data-theme="ship"] .seabed{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 390 80%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 30 Q60 12 130 24 T260 18 T390 22 V80 H0Z%22 fill=%22%23F2D49B%22/%3E%3Cpath d=%22M0 50 Q80 38 170 48 T390 42 V80 H0Z%22 fill=%22%23E0BC7A%22/%3E%3Cpath d=%22M0 22 Q40 10 90 20 T190 16 T300 20 T390 14%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.8%22 stroke-width=%224%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
 body[data-theme="ship"] .node{background:rgba(8,55,75,.45)}
 body[data-theme="sky"] .route .path .did,body[data-theme="ship"] .route .path .did{filter:drop-shadow(0 1px 1.5px rgba(10,30,60,.45))}
+/* theme a11y fixes: enough contrast in every theme, and "selected" never looks like right (green), wrong (orange) or almost (yellow) */
+body[data-theme="sky"]{--deep2:#9A3412}
+body[data-theme="space"]{--sky:#EDF8F2}
+body[data-theme="space"] .node{background:rgba(7,11,36,.55)}
+.opt.sel:not(.right):not(.wrong),.dirbtn.sel:not(.right):not(.wrong),.chip.sel:not(.right):not(.wrong){border-color:var(--navy);background:#EEF1F6;box-shadow:inset 0 0 0 1px var(--navy)}
+.tchip .tm{opacity:1}.tchip.old{opacity:.88}
+.opt input{accent-color:var(--navy)}
