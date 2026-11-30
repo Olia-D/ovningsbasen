@@ -1,0 +1,1222 @@
+{
+  "id": "engelska-glosor-v41",
+  "subject": "engelska",
+  "subjectName": "Engelska",
+  "title": "Glosor: äventyr i skogen",
+  "icon": "🌲",
+  "intro": "Hej, kadett! Veckans glosor handlar om **äventyr i skogen**.\nLär dig 5 ord i taget och tryck på 🔊 för att höra hur orden låter.\nGlosförhöret var på måndag 5 oktober. Nu repeterar du orden inför årsprovet!",
+  "topics": [
+    {
+      "id": "ord-1-5",
+      "title": "Ord 1–5",
+      "learn": [
+        {
+          "title": "[[Hilarious]] = rolig, lustig",
+          "text": "Något som är så roligt att du skrattar högt är **[[hilarious]]**.\nStavning: [[hi-la-ri-ous]].",
+          "visual": {
+            "type": "word",
+            "emoji": "🤣",
+            "en": "hilarious",
+            "sv": "rolig, lustig"
+          },
+          "example": {
+            "en": "The clown is **hilarious**!",
+            "sv": "Clownen är jätterolig!"
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[hilarious]]**?",
+            "options": [
+              "rolig, lustig",
+              "ledsen",
+              "sur",
+              "rädd"
+            ],
+            "answer": 0,
+            "explain": "[[hilarious]] = rolig, lustig 🤣",
+            "nudge": "Tänk på kortet med 🤣. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[Cottage]] = stuga",
+          "text": "Ett litet hus på landet är en stuga. På engelska: **[[cottage]]**.\nStavning: två t i mitten.",
+          "visual": {
+            "type": "word",
+            "emoji": "🏡",
+            "en": "cottage",
+            "sv": "stuga"
+          },
+          "example": {
+            "en": "We have a **cottage** by the lake.",
+            "sv": "Vi har en stuga vid sjön."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[My cat is ___ when it chases its tail.]] (lustig) 🤣",
+            "answer": [
+              "hilarious"
+            ],
+            "explain": "rolig, lustig = [[hilarious]]",
+            "wrongFeedback": {
+              "rolig": "Det är svenska! Skriv det engelska ordet.",
+              "lustig": "Det är svenska! Skriv det engelska ordet.",
+              "jätterolig": "Det är svenska! Skriv det engelska ordet.",
+              "rolig, lustig": "Det är svenska! Skriv det engelska ordet.",
+              "rolig lustig": "Det är svenska! Skriv det engelska ordet.",
+              "hilarius": "Nästan! Titta på vokalerna nära slutet.",
+              "hillarious": "Nästan! Det ska bara vara ett l.",
+              "hilarous": "Nästan! Det fattas en bokstav nära slutet.",
+              "helarious": "Nästan! Titta på första vokalen.",
+              "funny": "[[funny]] betyder också rolig – bra! Men veckans glosa är ett längre ord."
+            },
+            "nudge": "Tänk på kortet med 🤣. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Forest]] = skog",
+          "text": "Där det växer massor av träd är det skog. På engelska: **[[forest]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🌲",
+            "en": "forest",
+            "sv": "skog"
+          },
+          "example": {
+            "en": "We pick mushrooms in the **forest**.",
+            "sv": "Vi plockar svamp i skogen."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[We sleep in a little wooden ___ in the summer.]] 🏡",
+            "options": [
+              "[[cottage]]",
+              "[[castle]]",
+              "[[college]]",
+              "[[carrot]]"
+            ],
+            "answer": 0,
+            "explain": "[[cottage]] = stuga",
+            "wrongFeedback": {
+              "1": "[[castle]] betyder slott.",
+              "2": "[[college]] betyder högskola.",
+              "3": "[[carrot]] betyder morot."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "title": "[[Grow]] = växa",
+          "text": "Växter och barn växer och blir större. På engelska: **[[grow]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🌱",
+            "en": "grow",
+            "sv": "växa"
+          },
+          "example": {
+            "en": "Plants **grow** in the sun.",
+            "sv": "Växter växer i solen."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[We go for a walk in the ___.]] (skogen) 🌲",
+            "answer": [
+              "forest"
+            ],
+            "explain": "skog = [[forest]]",
+            "wrongFeedback": {
+              "skog": "Det är svenska! Skriv det engelska ordet.",
+              "skogen": "Det är svenska! Skriv det engelska ordet.",
+              "forrest": "Nästan! Det ska bara vara ett r.",
+              "forist": "Nästan! Titta på vokalen nära slutet.",
+              "forst": "Nästan! Det fattas en bokstav i mitten.",
+              "foresst": "Nästan! Det är en bokstav för mycket.",
+              "wood": "[[wood]] kan också betyda skog – bra! Men veckans glosa är ett annat ord."
+            },
+            "nudge": "Tänk på kortet med 🌲. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Enjoy]] = tycka om",
+          "text": "När du har roligt och gillar något tycker du om det. På engelska: **[[enjoy]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🥰",
+            "en": "enjoy",
+            "sv": "tycka om"
+          },
+          "example": {
+            "en": "I **enjoy** reading comics.",
+            "sv": "Jag tycker om att läsa serier."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 4? Fyll i: [[Kittens ___ fast.]] (växer) 🌱",
+            "answer": [
+              "grow"
+            ],
+            "explain": "växa = [[grow]]",
+            "wrongFeedback": {
+              "växa": "Det är svenska! Skriv det engelska ordet.",
+              "växer": "Det är svenska! Skriv det engelska ordet.",
+              "grov": "Nästan! Titta på sista bokstaven.",
+              "grou": "Nästan! Titta på sista bokstaven.",
+              "groow": "Nästan! Det är en bokstav för mycket.",
+              "gro": "Nästan! Det fattas en bokstav på slutet."
+            },
+            "nudge": "Tänk på kortet med 🌱. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[cottage]]**?",
+          "options": [
+            "stuga",
+            "slott",
+            "skola",
+            "affär"
+          ],
+          "answer": 0,
+          "explain": "[[cottage]] = stuga 🏡",
+          "nudge": "Tänk på kortet med 🏡. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[enjoy]]**?",
+            "options": [
+              "tycka om",
+              "hata",
+              "glömma",
+              "vänta på"
+            ],
+            "answer": 0,
+            "explain": "[[enjoy]] = tycka om 🥰",
+            "nudge": "Tänk på kortet med 🥰. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **rolig, lustig** 🤣",
+          "answer": [
+            "hilarious"
+          ],
+          "explain": "rolig, lustig = [[hilarious]]",
+          "wrongFeedback": {
+            "rolig": "Det är svenska! Skriv det engelska ordet.",
+            "lustig": "Det är svenska! Skriv det engelska ordet.",
+            "jätterolig": "Det är svenska! Skriv det engelska ordet.",
+            "rolig, lustig": "Det är svenska! Skriv det engelska ordet.",
+            "rolig lustig": "Det är svenska! Skriv det engelska ordet.",
+            "hilarius": "Nästan! Titta på vokalerna nära slutet.",
+            "hillarious": "Nästan! Det ska bara vara ett l.",
+            "hilarous": "Nästan! Det fattas en bokstav nära slutet.",
+            "helarious": "Nästan! Titta på första vokalen.",
+            "funny": "[[funny]] betyder också rolig – bra! Men veckans glosa är ett längre ord."
+          },
+          "nudge": "Tänk på kortet med 🤣. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **stuga** 🏡",
+            "answer": [
+              "cottage"
+            ],
+            "explain": "stuga = [[cottage]]",
+            "wrongFeedback": {
+              "stuga": "Det är svenska! Skriv det engelska ordet.",
+              "cotage": "Nästan! Det ska vara två t i mitten.",
+              "cottege": "Nästan! Titta på vokalen nära slutet.",
+              "kottage": "Nästan! Första bokstaven är en annan.",
+              "cottaje": "Nästan! Titta på bokstaven nära slutet."
+            },
+            "nudge": "Tänk på kortet med 🏡. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[Give the flower water and it will ___.]] 🌱",
+          "options": [
+            "[[grow]]",
+            "[[green]]",
+            "[[glow]]",
+            "[[throw]]"
+          ],
+          "answer": 0,
+          "explain": "[[grow]] = växa",
+          "wrongFeedback": {
+            "1": "[[green]] betyder grön.",
+            "2": "[[glow]] betyder lysa.",
+            "3": "[[throw]] betyder kasta."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[There are lots of trees in the ___.]] 🌲",
+            "options": [
+              "[[forest]]",
+              "[[kitchen]]",
+              "[[first]]",
+              "[[tree]]"
+            ],
+            "answer": 0,
+            "explain": "[[forest]] = skog",
+            "wrongFeedback": {
+              "1": "[[kitchen]] betyder kök.",
+              "2": "[[first]] betyder först.",
+              "3": "[[tree]] betyder träd."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[A wolf lives in the ___.]] (skogen) 🌲",
+          "answer": [
+            "forest"
+          ],
+          "explain": "skog = [[forest]]",
+          "wrongFeedback": {
+            "skog": "Det är svenska! Skriv det engelska ordet.",
+            "skogen": "Det är svenska! Skriv det engelska ordet.",
+            "forrest": "Nästan! Det ska bara vara ett r.",
+            "forist": "Nästan! Titta på vokalen nära slutet.",
+            "forst": "Nästan! Det fattas en bokstav i mitten.",
+            "foresst": "Nästan! Det är en bokstav för mycket.",
+            "wood": "[[wood]] kan också betyda skog – bra! Men veckans glosa är ett annat ord."
+          },
+          "nudge": "Tänk på kortet med 🌲. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[Apples ___ on trees.]] (växer) 🌱",
+            "answer": [
+              "grow"
+            ],
+            "explain": "växa = [[grow]]",
+            "wrongFeedback": {
+              "växa": "Det är svenska! Skriv det engelska ordet.",
+              "växer": "Det är svenska! Skriv det engelska ordet.",
+              "grov": "Nästan! Titta på sista bokstaven.",
+              "grou": "Nästan! Titta på sista bokstaven.",
+              "groow": "Nästan! Det är en bokstav för mycket.",
+              "gro": "Nästan! Det fattas en bokstav på slutet."
+            },
+            "nudge": "Tänk på kortet med 🌱. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **stuga** på engelska? 🏡",
+          "options": [
+            "[[cottage]]",
+            "[[castle]]",
+            "[[college]]",
+            "[[carrot]]"
+          ],
+          "answer": 0,
+          "explain": "stuga = [[cottage]]",
+          "wrongFeedback": {
+            "1": "[[castle]] betyder slott.",
+            "2": "[[college]] betyder högskola.",
+            "3": "[[carrot]] betyder morot."
+          },
+          "nudge": "Tänk på kortet med 🏡. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **tycka om** på engelska? 🥰",
+            "options": [
+              "[[enjoy]]",
+              "[[enter]]",
+              "[[annoy]]",
+              "[[join]]"
+            ],
+            "answer": 0,
+            "explain": "tycka om = [[enjoy]]",
+            "wrongFeedback": {
+              "1": "[[enter]] betyder gå in.",
+              "2": "[[annoy]] betyder irritera.",
+              "3": "[[join]] betyder gå med."
+            },
+            "nudge": "Tänk på kortet med 🥰. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **tycka om** 🥰",
+          "answer": [
+            "enjoy"
+          ],
+          "explain": "tycka om = [[enjoy]]",
+          "wrongFeedback": {
+            "tycka om": "Det är svenska! Skriv det engelska ordet.",
+            "tycker om": "Det är svenska! Skriv det engelska ordet.",
+            "injoy": "Nästan! Titta på första bokstaven.",
+            "enjoi": "Nästan! Titta på sista bokstaven.",
+            "endjoy": "Nästan! Det är en bokstav för mycket.",
+            "enjoj": "Nästan! Sista bokstaven är en annan.",
+            "like": "[[like]] betyder gilla – bra! Men veckans glosa är ett annat ord."
+          },
+          "nudge": "Tänk på kortet med 🥰. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[That joke was ___! I laughed so much.]] (jätterolig) 🤣",
+            "answer": [
+              "hilarious"
+            ],
+            "explain": "rolig, lustig = [[hilarious]]",
+            "wrongFeedback": {
+              "rolig": "Det är svenska! Skriv det engelska ordet.",
+              "lustig": "Det är svenska! Skriv det engelska ordet.",
+              "jätterolig": "Det är svenska! Skriv det engelska ordet.",
+              "rolig, lustig": "Det är svenska! Skriv det engelska ordet.",
+              "rolig lustig": "Det är svenska! Skriv det engelska ordet.",
+              "hilarius": "Nästan! Titta på vokalerna nära slutet.",
+              "hillarious": "Nästan! Det ska bara vara ett l.",
+              "hilarous": "Nästan! Det fattas en bokstav nära slutet.",
+              "helarious": "Nästan! Titta på första vokalen.",
+              "funny": "[[funny]] betyder också rolig – bra! Men veckans glosa är ett längre ord."
+            },
+            "nudge": "Tänk på kortet med 🤣. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[cottage]] = stuga",
+            "[[grow]] = växa",
+            "[[cottage]] = slott",
+            "[[grow]] = krympa"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[cottage]] = stuga och [[grow]] = växa.",
+          "nudge": "Tänk på korten med 🏡 och 🌱. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[forest]] = skog",
+              "[[enjoy]] = tycka om",
+              "[[forest]] = sjö",
+              "[[enjoy]] = hata"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[forest]] = skog och [[enjoy]] = tycka om.",
+            "nudge": "Tänk på korten med 🌲 och 🥰. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Repetition från vecka 40: Vad betyder **[[judge]]**?",
+          "options": [
+            "döma",
+            "hjälpa",
+            "läsa",
+            "gissa"
+          ],
+          "answer": 0,
+          "explain": "[[judge]] = döma ⚖️",
+          "nudge": "Tänk på kortet med ⚖️ från vecka 40.",
+          "twin": {
+            "type": "single",
+            "q": "Repetition från vecka 40: Vad betyder **[[boring]]**?",
+            "options": [
+              "tråkig",
+              "rolig",
+              "spännande",
+              "läskig"
+            ],
+            "answer": 0,
+            "explain": "[[boring]] = tråkig 😴",
+            "nudge": "Tänk på kortet med 😴 från vecka 40."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ord-6-10",
+      "title": "Ord 6–10",
+      "learn": [
+        {
+          "title": "[[Adventure]] = äventyr",
+          "text": "En spännande resa där mycket händer är ett äventyr. På engelska: **[[adventure]]**.\nStavning: [[ad-ven-ture]].",
+          "visual": {
+            "type": "word",
+            "emoji": "🗺️",
+            "en": "adventure",
+            "sv": "äventyr"
+          },
+          "example": {
+            "en": "The pirates go on an **adventure**.",
+            "sv": "Piraterna ger sig ut på ett äventyr."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du ord 1–5? Fyll i: [[Did you ___ the party?]] (tycka om) 🥰",
+            "answer": [
+              "enjoy"
+            ],
+            "explain": "tycka om = [[enjoy]]",
+            "wrongFeedback": {
+              "tycka om": "Det är svenska! Skriv det engelska ordet.",
+              "tycker om": "Det är svenska! Skriv det engelska ordet.",
+              "injoy": "Nästan! Titta på första bokstaven.",
+              "enjoi": "Nästan! Titta på sista bokstaven.",
+              "endjoy": "Nästan! Det är en bokstav för mycket.",
+              "enjoj": "Nästan! Sista bokstaven är en annan.",
+              "like": "[[like]] betyder gilla – bra! Men veckans glosa är ett annat ord."
+            },
+            "nudge": "Tänk på kortet med 🥰. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Exciting]] = spännande",
+          "text": "Något som gör dig pirrig och glad är spännande. På engelska: **[[exciting]]**.\nStavning: **exc** i början – med c efter x.",
+          "visual": {
+            "type": "word",
+            "emoji": "🎢",
+            "en": "exciting",
+            "sv": "spännande"
+          },
+          "example": {
+            "en": "The roller coaster is **exciting**!",
+            "sv": "Berg-och-dalbanan är spännande!"
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[This book is about a big ___.]] (äventyr) 🗺️",
+            "answer": [
+              "adventure"
+            ],
+            "explain": "äventyr = [[adventure]]",
+            "wrongFeedback": {
+              "äventyr": "Det är svenska! Skriv det engelska ordet.",
+              "aventure": "Nästan! Det fattas en bokstav i början.",
+              "adventur": "Nästan! Det fattas en bokstav på slutet.",
+              "adventjur": "Nästan! Titta på slutet av ordet.",
+              "adwenture": "Nästan! Titta på bokstaven i mitten."
+            },
+            "nudge": "Tänk på kortet med 🗺️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Exhausted]] = utmattad",
+          "text": "När du är jättetrött efter något jobbigt är du utmattad. På engelska: **[[exhausted]]**.\nKlurigt: **h** efter x hörs inte!",
+          "visual": {
+            "type": "word",
+            "emoji": "🥵",
+            "en": "exhausted",
+            "sv": "utmattad"
+          },
+          "example": {
+            "en": "After the race I was **exhausted**.",
+            "sv": "Efter loppet var jag utmattad."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[exhausted]]**?",
+            "options": [
+              "utmattad",
+              "pigg",
+              "hungrig",
+              "glad"
+            ],
+            "answer": 0,
+            "explain": "[[exhausted]] = utmattad 🥵",
+            "nudge": "Tänk på kortet med 🥵. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[Terrifying]] = skrämmande",
+          "text": "Något som är jätteläskigt är skrämmande. På engelska: **[[terrifying]]**.\nStavning: [[ter-ri-fy-ing]] – två r.",
+          "visual": {
+            "type": "word",
+            "emoji": "😱",
+            "en": "terrifying",
+            "sv": "skrämmande"
+          },
+          "example": {
+            "en": "The dragon is **terrifying**!",
+            "sv": "Draken är skrämmande!"
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[After the long walk we were ___.]] (utmattade) 🥵",
+            "answer": [
+              "exhausted"
+            ],
+            "explain": "utmattad = [[exhausted]]",
+            "wrongFeedback": {
+              "utmattad": "Det är svenska! Skriv det engelska ordet.",
+              "utmattade": "Det är svenska! Skriv det engelska ordet.",
+              "exausted": "Nästan! Det fattas en tyst bokstav efter x.",
+              "exhosted": "Nästan! Titta på vokalerna i mitten.",
+              "exhaustet": "Nästan! Titta på sista bokstaven.",
+              "exhaused": "Nästan! Det fattas en bokstav nära slutet.",
+              "tired": "[[tired]] betyder trött – bra! Men veckans glosa betyder ännu tröttare."
+            },
+            "nudge": "Tänk på kortet med 🥵. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Silly]] = dum",
+          "text": "Något som är fånigt eller tokigt är **[[silly]]**.\nObs! [[silly]] är ett snällt ord för dum – mer fånig än elak.",
+          "visual": {
+            "type": "word",
+            "emoji": "🤪",
+            "en": "silly",
+            "sv": "dum"
+          },
+          "example": {
+            "en": "My dog does **silly** tricks.",
+            "sv": "Min hund gör fåniga trick."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[I screamed! The film was ___.]] 😱",
+            "options": [
+              "[[terrifying]]",
+              "[[tiny]]",
+              "[[tiring]]",
+              "[[tidy]]"
+            ],
+            "answer": 0,
+            "explain": "[[terrifying]] = skrämmande",
+            "wrongFeedback": {
+              "1": "[[tiny]] betyder pytteliten.",
+              "2": "[[tiring]] betyder tröttsam.",
+              "3": "[[tidy]] betyder städad."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[exciting]]**?",
+          "options": [
+            "spännande",
+            "tråkig",
+            "lugn",
+            "farlig"
+          ],
+          "answer": 0,
+          "explain": "[[exciting]] = spännande 🎢",
+          "nudge": "Tänk på kortet med 🎢. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[silly]]**?",
+            "options": [
+              "dum",
+              "smart",
+              "snäll",
+              "modig"
+            ],
+            "answer": 0,
+            "explain": "[[silly]] = dum 🤪",
+            "nudge": "Tänk på kortet med 🤪. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **äventyr** 🗺️",
+          "answer": [
+            "adventure"
+          ],
+          "explain": "äventyr = [[adventure]]",
+          "wrongFeedback": {
+            "äventyr": "Det är svenska! Skriv det engelska ordet.",
+            "aventure": "Nästan! Det fattas en bokstav i början.",
+            "adventur": "Nästan! Det fattas en bokstav på slutet.",
+            "adventjur": "Nästan! Titta på slutet av ordet.",
+            "adwenture": "Nästan! Titta på bokstaven i mitten."
+          },
+          "nudge": "Tänk på kortet med 🗺️. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **spännande** 🎢",
+            "answer": [
+              "exciting"
+            ],
+            "explain": "spännande = [[exciting]]",
+            "wrongFeedback": {
+              "spännande": "Det är svenska! Skriv det engelska ordet.",
+              "exiting": "Nästan! Det fattas en bokstav efter x.",
+              "exsiting": "Nästan! Titta på bokstaven efter x.",
+              "exciteing": "Nästan! Det är en bokstav för mycket i mitten.",
+              "excitin": "Nästan! Det fattas en bokstav på slutet."
+            },
+            "nudge": "Tänk på kortet med 🎢. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[I screamed! The film was ___.]] 😱",
+          "options": [
+            "[[terrifying]]",
+            "[[tiny]]",
+            "[[tiring]]",
+            "[[tidy]]"
+          ],
+          "answer": 0,
+          "explain": "[[terrifying]] = skrämmande",
+          "wrongFeedback": {
+            "1": "[[tiny]] betyder pytteliten.",
+            "2": "[[tiring]] betyder tröttsam.",
+            "3": "[[tidy]] betyder städad."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[We climbed the mountain all day. We were ___.]] 🥵",
+            "options": [
+              "[[exhausted]]",
+              "[[early]]",
+              "[[exercise]]",
+              "[[empty]]"
+            ],
+            "answer": 0,
+            "explain": "[[exhausted]] = utmattad",
+            "wrongFeedback": {
+              "1": "[[early]] betyder tidig.",
+              "2": "[[exercise]] betyder träna.",
+              "3": "[[empty]] betyder tom."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[I ran five kilometres. Now I am ___.]] (utmattad) 🥵",
+          "answer": [
+            "exhausted"
+          ],
+          "explain": "utmattad = [[exhausted]]",
+          "wrongFeedback": {
+            "utmattad": "Det är svenska! Skriv det engelska ordet.",
+            "utmattade": "Det är svenska! Skriv det engelska ordet.",
+            "exausted": "Nästan! Det fattas en tyst bokstav efter x.",
+            "exhosted": "Nästan! Titta på vokalerna i mitten.",
+            "exhaustet": "Nästan! Titta på sista bokstaven.",
+            "exhaused": "Nästan! Det fattas en bokstav nära slutet.",
+            "tired": "[[tired]] betyder trött – bra! Men veckans glosa betyder ännu tröttare."
+          },
+          "nudge": "Tänk på kortet med 🥵. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[The big roller coaster was ___.]] (skrämmande) 😱",
+            "answer": [
+              "terrifying"
+            ],
+            "explain": "skrämmande = [[terrifying]]",
+            "wrongFeedback": {
+              "skrämmande": "Det är svenska! Skriv det engelska ordet.",
+              "terifying": "Nästan! Det ska vara två r.",
+              "terrifing": "Nästan! Det fattas en bokstav nära slutet.",
+              "terryfying": "Nästan! Titta på vokalen i mitten.",
+              "terrifiing": "Nästan! Titta på bokstaven före ing.",
+              "scary": "[[scary]] betyder också läskig – bra! Men veckans glosa är ett längre ord."
+            },
+            "nudge": "Tänk på kortet med 😱. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **spännande** på engelska? 🎢",
+          "options": [
+            "[[exciting]]",
+            "[[excited]]",
+            "[[exit]]",
+            "[[boring]]"
+          ],
+          "answer": 0,
+          "explain": "spännande = [[exciting]]",
+          "wrongFeedback": {
+            "1": "[[excited]] betyder förväntansfull.",
+            "2": "[[exit]] betyder utgång.",
+            "3": "[[boring]] betyder tråkig."
+          },
+          "nudge": "Tänk på kortet med 🎢. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **dum** på engelska? 🤪",
+            "options": [
+              "[[silly]]",
+              "[[sell]]",
+              "[[silver]]",
+              "[[smelly]]"
+            ],
+            "answer": 0,
+            "explain": "dum = [[silly]]",
+            "wrongFeedback": {
+              "1": "[[sell]] betyder sälja.",
+              "2": "[[silver]] betyder silver.",
+              "3": "[[smelly]] betyder illaluktande."
+            },
+            "nudge": "Tänk på kortet med 🤪. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **dum** 🤪",
+          "answer": [
+            "silly"
+          ],
+          "explain": "dum = [[silly]]",
+          "wrongFeedback": {
+            "dum": "Det är svenska! Skriv det engelska ordet.",
+            "dumma": "Det är svenska! Skriv det engelska ordet.",
+            "fånig": "Det är svenska! Skriv det engelska ordet.",
+            "sily": "Nästan! Det ska vara två l.",
+            "silli": "Nästan! Titta på sista bokstaven.",
+            "sillie": "Nästan! Titta på slutet.",
+            "stupid": "[[stupid]] betyder också dum, men är ett elakare ord. Veckans glosa är ett annat."
+          },
+          "nudge": "Tänk på kortet med 🤪. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[Let's go on an ___ in the jungle!]] (äventyr) 🗺️",
+            "answer": [
+              "adventure"
+            ],
+            "explain": "äventyr = [[adventure]]",
+            "wrongFeedback": {
+              "äventyr": "Det är svenska! Skriv det engelska ordet.",
+              "aventure": "Nästan! Det fattas en bokstav i början.",
+              "adventur": "Nästan! Det fattas en bokstav på slutet.",
+              "adventjur": "Nästan! Titta på slutet av ordet.",
+              "adwenture": "Nästan! Titta på bokstaven i mitten."
+            },
+            "nudge": "Tänk på kortet med 🗺️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[exciting]] = spännande",
+            "[[terrifying]] = skrämmande",
+            "[[exciting]] = tråkig",
+            "[[terrifying]] = söt"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[exciting]] = spännande och [[terrifying]] = skrämmande.",
+          "nudge": "Tänk på korten med 🎢 och 😱. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[exhausted]] = utmattad",
+              "[[silly]] = dum",
+              "[[exhausted]] = pigg",
+              "[[silly]] = smart"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[exhausted]] = utmattad och [[silly]] = dum.",
+            "nudge": "Tänk på korten med 🥵 och 🤪. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Repetition från vecka 40: Vad betyder **[[surprise]]**?",
+          "options": [
+            "överraskning",
+            "fest",
+            "present",
+            "frukost"
+          ],
+          "answer": 0,
+          "explain": "[[surprise]] = överraskning 🎁",
+          "nudge": "Tänk på kortet med 🎁 från vecka 40.",
+          "twin": {
+            "type": "single",
+            "q": "Repetition från vecka 40: Vad betyder **[[secret]]**?",
+            "options": [
+              "hemlighet",
+              "lögn",
+              "nyhet",
+              "skatt"
+            ],
+            "answer": 0,
+            "explain": "[[secret]] = hemlighet 🤫",
+            "nudge": "Tänk på kortet med 🤫 från vecka 40."
+          }
+        }
+      ]
+    }
+  ],
+  "mixed": [
+    {
+      "type": "single",
+      "q": "Vad betyder **[[hilarious]]**?",
+      "options": [
+        "rolig, lustig",
+        "ledsen",
+        "sur",
+        "rädd"
+      ],
+      "answer": 0,
+      "explain": "[[hilarious]] = rolig, lustig 🤣",
+      "nudge": "Tänk på kortet med 🤣. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[cottage]]**?",
+        "options": [
+          "stuga",
+          "slott",
+          "skola",
+          "affär"
+        ],
+        "answer": 0,
+        "explain": "[[cottage]] = stuga 🏡",
+        "nudge": "Tänk på kortet med 🏡. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Grandma's ___ is by the sea.]] (stuga) 🏡",
+      "answer": [
+        "cottage"
+      ],
+      "explain": "stuga = [[cottage]]",
+      "wrongFeedback": {
+        "stuga": "Det är svenska! Skriv det engelska ordet.",
+        "cotage": "Nästan! Det ska vara två t i mitten.",
+        "cottege": "Nästan! Titta på vokalen nära slutet.",
+        "kottage": "Nästan! Första bokstaven är en annan.",
+        "cottaje": "Nästan! Titta på bokstaven nära slutet."
+      },
+      "nudge": "Tänk på kortet med 🏡. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[My cat is ___ when it chases its tail.]] (lustig) 🤣",
+        "answer": [
+          "hilarious"
+        ],
+        "explain": "rolig, lustig = [[hilarious]]",
+        "wrongFeedback": {
+          "rolig": "Det är svenska! Skriv det engelska ordet.",
+          "lustig": "Det är svenska! Skriv det engelska ordet.",
+          "jätterolig": "Det är svenska! Skriv det engelska ordet.",
+          "rolig, lustig": "Det är svenska! Skriv det engelska ordet.",
+          "rolig lustig": "Det är svenska! Skriv det engelska ordet.",
+          "hilarius": "Nästan! Titta på vokalerna nära slutet.",
+          "hillarious": "Nästan! Det ska bara vara ett l.",
+          "hilarous": "Nästan! Det fattas en bokstav nära slutet.",
+          "helarious": "Nästan! Titta på första vokalen.",
+          "funny": "[[funny]] betyder också rolig – bra! Men veckans glosa är ett längre ord."
+        },
+        "nudge": "Tänk på kortet med 🤣. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vilket passar? [[There are lots of trees in the ___.]] 🌲",
+      "options": [
+        "[[forest]]",
+        "[[kitchen]]",
+        "[[first]]",
+        "[[tree]]"
+      ],
+      "answer": 0,
+      "explain": "[[forest]] = skog",
+      "wrongFeedback": {
+        "1": "[[kitchen]] betyder kök.",
+        "2": "[[first]] betyder först.",
+        "3": "[[tree]] betyder träd."
+      },
+      "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+      "twin": {
+        "type": "single",
+        "q": "Vilket passar? [[Give the flower water and it will ___.]] 🌱",
+        "options": [
+          "[[grow]]",
+          "[[green]]",
+          "[[glow]]",
+          "[[throw]]"
+        ],
+        "answer": 0,
+        "explain": "[[grow]] = växa",
+        "wrongFeedback": {
+          "1": "[[green]] betyder grön.",
+          "2": "[[glow]] betyder lysa.",
+          "3": "[[throw]] betyder kasta."
+        },
+        "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **växa** 🌱",
+      "answer": [
+        "grow"
+      ],
+      "explain": "växa = [[grow]]",
+      "wrongFeedback": {
+        "växa": "Det är svenska! Skriv det engelska ordet.",
+        "växer": "Det är svenska! Skriv det engelska ordet.",
+        "grov": "Nästan! Titta på sista bokstaven.",
+        "grou": "Nästan! Titta på sista bokstaven.",
+        "groow": "Nästan! Det är en bokstav för mycket.",
+        "gro": "Nästan! Det fattas en bokstav på slutet."
+      },
+      "nudge": "Tänk på kortet med 🌱. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **skog** 🌲",
+        "answer": [
+          "forest"
+        ],
+        "explain": "skog = [[forest]]",
+        "wrongFeedback": {
+          "skog": "Det är svenska! Skriv det engelska ordet.",
+          "skogen": "Det är svenska! Skriv det engelska ordet.",
+          "forrest": "Nästan! Det ska bara vara ett r.",
+          "forist": "Nästan! Titta på vokalen nära slutet.",
+          "forst": "Nästan! Det fattas en bokstav i mitten.",
+          "foresst": "Nästan! Det är en bokstav för mycket.",
+          "wood": "[[wood]] kan också betyda skog – bra! Men veckans glosa är ett annat ord."
+        },
+        "nudge": "Tänk på kortet med 🌲. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad heter **tycka om** på engelska? 🥰",
+      "options": [
+        "[[enjoy]]",
+        "[[enter]]",
+        "[[annoy]]",
+        "[[join]]"
+      ],
+      "answer": 0,
+      "explain": "tycka om = [[enjoy]]",
+      "wrongFeedback": {
+        "1": "[[enter]] betyder gå in.",
+        "2": "[[annoy]] betyder irritera.",
+        "3": "[[join]] betyder gå med."
+      },
+      "nudge": "Tänk på kortet med 🥰. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad heter **äventyr** på engelska? 🗺️",
+        "options": [
+          "[[adventure]]",
+          "[[advent]]",
+          "[[picture]]",
+          "[[furniture]]"
+        ],
+        "answer": 0,
+        "explain": "äventyr = [[adventure]]",
+        "wrongFeedback": {
+          "1": "[[advent]] betyder advent.",
+          "2": "[[picture]] betyder bild.",
+          "3": "[[furniture]] betyder möbler."
+        },
+        "nudge": "Tänk på kortet med 🗺️. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[This book is about a big ___.]] (äventyr) 🗺️",
+      "answer": [
+        "adventure"
+      ],
+      "explain": "äventyr = [[adventure]]",
+      "wrongFeedback": {
+        "äventyr": "Det är svenska! Skriv det engelska ordet.",
+        "aventure": "Nästan! Det fattas en bokstav i början.",
+        "adventur": "Nästan! Det fattas en bokstav på slutet.",
+        "adventjur": "Nästan! Titta på slutet av ordet.",
+        "adwenture": "Nästan! Titta på bokstaven i mitten."
+      },
+      "nudge": "Tänk på kortet med 🗺️. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[Did you ___ the party?]] (tycka om) 🥰",
+        "answer": [
+          "enjoy"
+        ],
+        "explain": "tycka om = [[enjoy]]",
+        "wrongFeedback": {
+          "tycka om": "Det är svenska! Skriv det engelska ordet.",
+          "tycker om": "Det är svenska! Skriv det engelska ordet.",
+          "injoy": "Nästan! Titta på första bokstaven.",
+          "enjoi": "Nästan! Titta på sista bokstaven.",
+          "endjoy": "Nästan! Det är en bokstav för mycket.",
+          "enjoj": "Nästan! Sista bokstaven är en annan.",
+          "like": "[[like]] betyder gilla – bra! Men veckans glosa är ett annat ord."
+        },
+        "nudge": "Tänk på kortet med 🥰. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "multi",
+      "q": "Vilka två är rätt översatta? Välj 2.",
+      "options": [
+        "[[exciting]] = spännande",
+        "[[terrifying]] = skrämmande",
+        "[[exciting]] = tråkig",
+        "[[terrifying]] = söt"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "[[exciting]] = spännande och [[terrifying]] = skrämmande.",
+      "nudge": "Tänk på korten med 🎢 och 😱. Läs varje alternativ noga.",
+      "twin": {
+        "type": "multi",
+        "q": "Vilka två är rätt översatta? Välj 2.",
+        "options": [
+          "[[exhausted]] = utmattad",
+          "[[silly]] = dum",
+          "[[exhausted]] = pigg",
+          "[[silly]] = smart"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "explain": "[[exhausted]] = utmattad och [[silly]] = dum.",
+        "nudge": "Tänk på korten med 🥵 och 🤪. Läs varje alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **utmattad** 🥵",
+      "answer": [
+        "exhausted"
+      ],
+      "explain": "utmattad = [[exhausted]]",
+      "wrongFeedback": {
+        "utmattad": "Det är svenska! Skriv det engelska ordet.",
+        "utmattade": "Det är svenska! Skriv det engelska ordet.",
+        "exausted": "Nästan! Det fattas en tyst bokstav efter x.",
+        "exhosted": "Nästan! Titta på vokalerna i mitten.",
+        "exhaustet": "Nästan! Titta på sista bokstaven.",
+        "exhaused": "Nästan! Det fattas en bokstav nära slutet.",
+        "tired": "[[tired]] betyder trött – bra! Men veckans glosa betyder ännu tröttare."
+      },
+      "nudge": "Tänk på kortet med 🥵. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **spännande** 🎢",
+        "answer": [
+          "exciting"
+        ],
+        "explain": "spännande = [[exciting]]",
+        "wrongFeedback": {
+          "spännande": "Det är svenska! Skriv det engelska ordet.",
+          "exiting": "Nästan! Det fattas en bokstav efter x.",
+          "exsiting": "Nästan! Titta på bokstaven efter x.",
+          "exciteing": "Nästan! Det är en bokstav för mycket i mitten.",
+          "excitin": "Nästan! Det fattas en bokstav på slutet."
+        },
+        "nudge": "Tänk på kortet med 🎢. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad betyder **[[terrifying]]**?",
+      "options": [
+        "skrämmande",
+        "söt",
+        "rolig",
+        "lugn"
+      ],
+      "answer": 0,
+      "explain": "[[terrifying]] = skrämmande 😱",
+      "nudge": "Tänk på kortet med 😱. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[silly]]**?",
+        "options": [
+          "dum",
+          "smart",
+          "snäll",
+          "modig"
+        ],
+        "answer": 0,
+        "explain": "[[silly]] = dum 🤪",
+        "nudge": "Tänk på kortet med 🤪. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[That was a ___ idea.]] (dum) 🤪",
+      "answer": [
+        "silly"
+      ],
+      "explain": "dum = [[silly]]",
+      "wrongFeedback": {
+        "dum": "Det är svenska! Skriv det engelska ordet.",
+        "dumma": "Det är svenska! Skriv det engelska ordet.",
+        "fånig": "Det är svenska! Skriv det engelska ordet.",
+        "sily": "Nästan! Det ska vara två l.",
+        "silli": "Nästan! Titta på sista bokstaven.",
+        "sillie": "Nästan! Titta på slutet.",
+        "stupid": "[[stupid]] betyder också dum, men är ett elakare ord. Veckans glosa är ett annat."
+      },
+      "nudge": "Tänk på kortet med 🤪. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[The thunder last night was ___.]] (skrämmande) 😱",
+        "answer": [
+          "terrifying"
+        ],
+        "explain": "skrämmande = [[terrifying]]",
+        "wrongFeedback": {
+          "skrämmande": "Det är svenska! Skriv det engelska ordet.",
+          "terifying": "Nästan! Det ska vara två r.",
+          "terrifing": "Nästan! Det fattas en bokstav nära slutet.",
+          "terryfying": "Nästan! Titta på vokalen i mitten.",
+          "terrifiing": "Nästan! Titta på bokstaven före ing.",
+          "scary": "[[scary]] betyder också läskig – bra! Men veckans glosa är ett längre ord."
+        },
+        "nudge": "Tänk på kortet med 😱. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    }
+  ],
+  "answerLang": "en"
+}

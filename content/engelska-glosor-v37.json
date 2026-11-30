@@ -1,0 +1,1163 @@
+{
+  "id": "engelska-glosor-v37",
+  "subject": "engelska",
+  "subjectName": "Engelska",
+  "title": "Glosor: skola och fritid",
+  "icon": "📸",
+  "intro": "Hej, kadett! Veckans glosor handlar om **skolan, hemmet och fritiden**.\nLär dig 5 ord i taget och tryck på 🔊 för att höra hur orden låter.\nGlosförhöret var på måndag 7 september. Nu repeterar du orden inför årsprovet!",
+  "topics": [
+    {
+      "id": "ord-1-5",
+      "title": "Ord 1–5",
+      "learn": [
+        {
+          "title": "[[Pupil]] = elev",
+          "text": "Den som går i skolan och lär sig är en elev. På engelska: **[[pupil]]**.\nDu är en [[pupil]] i årskurs 4!",
+          "visual": {
+            "type": "word",
+            "emoji": "🧑‍🎓",
+            "en": "pupil",
+            "sv": "elev"
+          },
+          "example": {
+            "en": "There are 25 **pupils** in my class.",
+            "sv": "Det är 25 elever i min klass."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[pupil]]**?",
+            "options": [
+              "elev",
+              "lärare",
+              "rektor",
+              "klass"
+            ],
+            "answer": 0,
+            "explain": "[[pupil]] = elev 🧑‍🎓",
+            "nudge": "Tänk på kortet med 🧑‍🎓. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[At school]] = i skolan",
+          "text": "När du är i skolan säger man på engelska **[[at school]]**.\nObs! Man säger [[at]] – inte [[~in~]].",
+          "visual": {
+            "type": "word",
+            "emoji": "🏫",
+            "en": "at school",
+            "sv": "i skolan"
+          },
+          "example": {
+            "en": "I eat lunch **at school**.",
+            "sv": "Jag äter lunch i skolan."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[The new ___ sits next to me.]] (eleven) 🧑‍🎓",
+            "answer": [
+              "pupil"
+            ],
+            "explain": "elev = [[pupil]]",
+            "wrongFeedback": {
+              "elev": "Det är svenska! Skriv det engelska ordet.",
+              "eleven": "Det är svenska! Skriv det engelska ordet.",
+              "pupill": "Nästan! Det är en bokstav för mycket på slutet.",
+              "pupel": "Nästan! Titta på vokalen före l.",
+              "pjupil": "Nästan! Det låter så, men stavas utan j.",
+              "student": "[[student]] betyder också elev – oftast en äldre. Veckans glosa är ett annat ord."
+            },
+            "nudge": "Tänk på kortet med 🧑‍🎓. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[At home]] = hemma",
+          "text": "När du är hemma säger man **[[at home]]**.\nSamma lilla ord som när man är i skolan: [[at]].",
+          "visual": {
+            "type": "word",
+            "emoji": "🏠",
+            "en": "at home",
+            "sv": "hemma"
+          },
+          "example": {
+            "en": "I play games **at home**.",
+            "sv": "Jag spelar spel hemma."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[We have maths ___ ___.]] 🏫",
+            "options": [
+              "[[at school]]",
+              "[[in the park]]",
+              "[[on the bus]]",
+              "[[to school]]"
+            ],
+            "answer": 0,
+            "explain": "[[at school]] = i skolan",
+            "wrongFeedback": {
+              "1": "[[in the park]] betyder i parken.",
+              "2": "[[on the bus]] betyder på bussen.",
+              "3": "[[to school]] betyder till skolan."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "title": "[[Photography]] = fotografi",
+          "text": "Att ta bilder med en kamera kallas fotografi. På engelska: **[[photography]]**.\nObs! Ljudet f stavas **ph** – två gånger!",
+          "visual": {
+            "type": "word",
+            "emoji": "📸",
+            "en": "photography",
+            "sv": "fotografi"
+          },
+          "example": {
+            "en": "**Photography** is my new hobby.",
+            "sv": "Fotografi är min nya hobby."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[Is your dad ___ ___?]] (hemma) 🏠",
+            "answer": [
+              "at home"
+            ],
+            "explain": "hemma = [[at home]]",
+            "wrongFeedback": {
+              "hemma": "Det är svenska! Skriv det engelska.",
+              "athome": "Nästan! Det ska vara mellanslag mellan orden.",
+              "in home": "Nästan! Det lilla ordet i början ska vara ett annat.",
+              "at hom": "Nästan! Det fattas en bokstav på slutet.",
+              "at houme": "Nästan! Titta på vokalerna i andra ordet.",
+              "home": "Nästan! Det fattas ett litet ord i början."
+            },
+            "nudge": "Tänk på kortet med 🏠. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Afternoon]] = eftermiddag",
+          "text": "Tiden efter lunch kallas eftermiddag. På engelska: **[[afternoon]]** = [[after]] (efter) + [[noon]] (mitt på dagen).",
+          "visual": {
+            "type": "word",
+            "emoji": "🌤️",
+            "en": "afternoon",
+            "sv": "eftermiddag"
+          },
+          "example": {
+            "en": "We play outside in the **afternoon**.",
+            "sv": "Vi leker ute på eftermiddagen."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 4? Fyll i: [[My sister goes to a ___ club after school.]] (fotografi) 📸",
+            "answer": [
+              "photography"
+            ],
+            "explain": "fotografi = [[photography]]",
+            "wrongFeedback": {
+              "fotografi": "Det är svenska! Skriv det engelska ordet.",
+              "fotography": "Nästan! På engelska skrivs f-ljudet i början med två andra bokstäver.",
+              "photografy": "Nästan! Titta på f-ljudet nära slutet.",
+              "photograpy": "Nästan! Det fattas en bokstav nära slutet.",
+              "photo": "Nästan! [[photo]] betyder ett foto. Glosan är längre.",
+              "photographie": "Nästan! Titta på slutet av ordet."
+            },
+            "nudge": "Tänk på kortet med 📸. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[at school]]**?",
+          "options": [
+            "i skolan",
+            "hemma",
+            "till skolan",
+            "efter skolan"
+          ],
+          "answer": 0,
+          "explain": "[[at school]] = i skolan 🏫",
+          "nudge": "Tänk på kortet med 🏫. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[afternoon]]**?",
+            "options": [
+              "eftermiddag",
+              "förmiddag",
+              "kväll",
+              "natt"
+            ],
+            "answer": 0,
+            "explain": "[[afternoon]] = eftermiddag 🌤️",
+            "nudge": "Tänk på kortet med 🌤️. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **elev** 🧑‍🎓",
+          "answer": [
+            "pupil"
+          ],
+          "explain": "elev = [[pupil]]",
+          "wrongFeedback": {
+            "elev": "Det är svenska! Skriv det engelska ordet.",
+            "eleven": "Det är svenska! Skriv det engelska ordet.",
+            "pupill": "Nästan! Det är en bokstav för mycket på slutet.",
+            "pupel": "Nästan! Titta på vokalen före l.",
+            "pjupil": "Nästan! Det låter så, men stavas utan j.",
+            "student": "[[student]] betyder också elev – oftast en äldre. Veckans glosa är ett annat ord."
+          },
+          "nudge": "Tänk på kortet med 🧑‍🎓. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **i skolan** 🏫",
+            "answer": [
+              "at school"
+            ],
+            "explain": "i skolan = [[at school]]",
+            "wrongFeedback": {
+              "i skolan": "Det är svenska! Skriv det engelska.",
+              "atschool": "Nästan! Det ska vara mellanslag mellan orden.",
+              "in school": "Nästan! På engelska använder man ett annat litet ord i början.",
+              "at scool": "Nästan! Andra ordet har ett h efter c.",
+              "at skool": "Nästan! Andra ordet börjar med sc.",
+              "at shool": "Nästan! Det fattas en bokstav i andra ordet.",
+              "school": "Nästan! Det fattas ett litet ord i början."
+            },
+            "nudge": "Tänk på kortet med 🏫. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[She has a new camera because she loves ___.]] 📸",
+          "options": [
+            "[[photography]]",
+            "[[photo]]",
+            "[[geography]]",
+            "[[drawing]]"
+          ],
+          "answer": 0,
+          "explain": "[[photography]] = fotografi",
+          "wrongFeedback": {
+            "1": "[[photo]] betyder foto.",
+            "2": "[[geography]] betyder geografi.",
+            "3": "[[drawing]] betyder teckning."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[It is raining, so we stay ___ ___.]] 🏠",
+            "options": [
+              "[[at home]]",
+              "[[at the shop]]",
+              "[[away]]",
+              "[[in the car]]"
+            ],
+            "answer": 0,
+            "explain": "[[at home]] = hemma",
+            "wrongFeedback": {
+              "1": "[[at the shop]] betyder i affären.",
+              "2": "[[away]] betyder borta.",
+              "3": "[[in the car]] betyder i bilen."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[My cat sleeps ___ ___ all day.]] (hemma) 🏠",
+          "answer": [
+            "at home"
+          ],
+          "explain": "hemma = [[at home]]",
+          "wrongFeedback": {
+            "hemma": "Det är svenska! Skriv det engelska.",
+            "athome": "Nästan! Det ska vara mellanslag mellan orden.",
+            "in home": "Nästan! Det lilla ordet i början ska vara ett annat.",
+            "at hom": "Nästan! Det fattas en bokstav på slutet.",
+            "at houme": "Nästan! Titta på vokalerna i andra ordet.",
+            "home": "Nästan! Det fattas ett litet ord i början."
+          },
+          "nudge": "Tänk på kortet med 🏠. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[I take pictures with my camera. I love ___.]] (fotografi) 📸",
+            "answer": [
+              "photography"
+            ],
+            "explain": "fotografi = [[photography]]",
+            "wrongFeedback": {
+              "fotografi": "Det är svenska! Skriv det engelska ordet.",
+              "fotography": "Nästan! På engelska skrivs f-ljudet i början med två andra bokstäver.",
+              "photografy": "Nästan! Titta på f-ljudet nära slutet.",
+              "photograpy": "Nästan! Det fattas en bokstav nära slutet.",
+              "photo": "Nästan! [[photo]] betyder ett foto. Glosan är längre.",
+              "photographie": "Nästan! Titta på slutet av ordet."
+            },
+            "nudge": "Tänk på kortet med 📸. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **i skolan** på engelska? 🏫",
+          "options": [
+            "[[at school]]",
+            "[[in the park]]",
+            "[[on the bus]]",
+            "[[to school]]"
+          ],
+          "answer": 0,
+          "explain": "i skolan = [[at school]]",
+          "wrongFeedback": {
+            "1": "[[in the park]] betyder i parken.",
+            "2": "[[on the bus]] betyder på bussen.",
+            "3": "[[to school]] betyder till skolan."
+          },
+          "nudge": "Tänk på kortet med 🏫. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **eftermiddag** på engelska? 🌤️",
+            "options": [
+              "[[afternoon]]",
+              "[[morning]]",
+              "[[evening]]",
+              "[[after]]"
+            ],
+            "answer": 0,
+            "explain": "eftermiddag = [[afternoon]]",
+            "wrongFeedback": {
+              "1": "[[morning]] betyder morgon.",
+              "2": "[[evening]] betyder kväll.",
+              "3": "[[after]] betyder efter."
+            },
+            "nudge": "Tänk på kortet med 🌤️. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **eftermiddag** 🌤️",
+          "answer": [
+            "afternoon"
+          ],
+          "explain": "eftermiddag = [[afternoon]]",
+          "wrongFeedback": {
+            "eftermiddag": "Det är svenska! Skriv det engelska ordet.",
+            "eftermiddagen": "Det är svenska! Skriv det engelska ordet.",
+            "afternon": "Nästan! Det fattas en bokstav i slutet av ordet.",
+            "afternoone": "Nästan! Det är en bokstav för mycket på slutet.",
+            "aftenoon": "Nästan! Det fattas en bokstav i mitten.",
+            "after noon": "Nästan! Det skrivs som ett enda ord."
+          },
+          "nudge": "Tänk på kortet med 🌤️. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[I am a ___ in year 4.]] (elev) 🧑‍🎓",
+            "answer": [
+              "pupil"
+            ],
+            "explain": "elev = [[pupil]]",
+            "wrongFeedback": {
+              "elev": "Det är svenska! Skriv det engelska ordet.",
+              "eleven": "Det är svenska! Skriv det engelska ordet.",
+              "pupill": "Nästan! Det är en bokstav för mycket på slutet.",
+              "pupel": "Nästan! Titta på vokalen före l.",
+              "pjupil": "Nästan! Det låter så, men stavas utan j.",
+              "student": "[[student]] betyder också elev – oftast en äldre. Veckans glosa är ett annat ord."
+            },
+            "nudge": "Tänk på kortet med 🧑‍🎓. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[at school]] = i skolan",
+            "[[photography]] = fotografi",
+            "[[at school]] = hemma",
+            "[[photography]] = teckning"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[at school]] = i skolan och [[photography]] = fotografi.",
+          "nudge": "Tänk på korten med 🏫 och 📸. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[at home]] = hemma",
+              "[[afternoon]] = eftermiddag",
+              "[[at home]] = i skolan",
+              "[[afternoon]] = förmiddag"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[at home]] = hemma och [[afternoon]] = eftermiddag.",
+            "nudge": "Tänk på korten med 🏠 och 🌤️. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Repetition från vecka 36: Vad betyder **[[teacher]]**?",
+          "options": [
+            "lärare",
+            "elev",
+            "rektor",
+            "förälder"
+          ],
+          "answer": 0,
+          "explain": "[[teacher]] = lärare 👩‍🏫",
+          "nudge": "Tänk på kortet med 👩‍🏫 från vecka 36.",
+          "twin": {
+            "type": "single",
+            "q": "Repetition från vecka 36: Vad betyder **[[partner]]**?",
+            "options": [
+              "sambo",
+              "granne",
+              "kusin",
+              "kompis"
+            ],
+            "answer": 0,
+            "explain": "[[partner]] = sambo 💑",
+            "nudge": "Tänk på kortet med 💑 från vecka 36."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ord-6-9",
+      "title": "Ord 6–9",
+      "learn": [
+        {
+          "title": "[[Run]] = springa",
+          "text": "Att springa fort heter **[[run]]** på engelska.\nKort ord – bara tre bokstäver!",
+          "visual": {
+            "type": "word",
+            "emoji": "🏃",
+            "en": "run",
+            "sv": "springa"
+          },
+          "example": {
+            "en": "I **run** in the park.",
+            "sv": "Jag springer i parken."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du ord 1–5? Fyll i: [[Good ___! Do you want some juice?]] (eftermiddag) 🌤️",
+            "answer": [
+              "afternoon"
+            ],
+            "explain": "eftermiddag = [[afternoon]]",
+            "wrongFeedback": {
+              "eftermiddag": "Det är svenska! Skriv det engelska ordet.",
+              "eftermiddagen": "Det är svenska! Skriv det engelska ordet.",
+              "afternon": "Nästan! Det fattas en bokstav i slutet av ordet.",
+              "afternoone": "Nästan! Det är en bokstav för mycket på slutet.",
+              "aftenoon": "Nästan! Det fattas en bokstav i mitten.",
+              "after noon": "Nästan! Det skrivs som ett enda ord."
+            },
+            "nudge": "Tänk på kortet med 🌤️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Amazing]] = fantastisk",
+          "text": "När något är jättebra eller otroligt säger man **[[amazing]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🤩",
+            "en": "amazing",
+            "sv": "fantastisk"
+          },
+          "example": {
+            "en": "The film was **amazing**!",
+            "sv": "Filmen var fantastisk!"
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[Dogs love to ___ fast.]] (springa) 🏃",
+            "answer": [
+              "run"
+            ],
+            "explain": "springa = [[run]]",
+            "wrongFeedback": {
+              "springa": "Det är svenska! Skriv det engelska ordet.",
+              "springer": "Det är svenska! Skriv det engelska ordet.",
+              "ran": "Nästan! Det är dåtid. Skriv ordet som det står på kortet.",
+              "runn": "Nästan! Det är en bokstav för mycket.",
+              "ron": "Nästan! Titta på vokalen.",
+              "rann": "Nästan! Titta på vokalen – och ordet har bara ett n."
+            },
+            "nudge": "Tänk på kortet med 🏃. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Rat]] = råtta",
+          "text": "En råtta är som en stor mus med lång svans. På engelska: **[[rat]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🐀",
+            "en": "rat",
+            "sv": "råtta"
+          },
+          "example": {
+            "en": "The **rat** has a long tail.",
+            "sv": "Råttan har en lång svans."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[rat]]**?",
+            "options": [
+              "råtta",
+              "mus",
+              "katt",
+              "kanin"
+            ],
+            "answer": 0,
+            "explain": "[[rat]] = råtta 🐀",
+            "nudge": "Tänk på kortet med 🐀. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[Grandparents]] = mor- och farföräldrar",
+          "text": "Mormor, morfar, farmor och farfar är dina mor- och farföräldrar. På engelska: **[[grandparents]]**.\n[[grand]] + [[parents]] (föräldrar).",
+          "visual": {
+            "type": "word",
+            "emoji": "👵",
+            "en": "grandparents",
+            "sv": "mor- och farföräldrar"
+          },
+          "example": {
+            "en": "I visit my **grandparents** on Sundays.",
+            "sv": "Jag hälsar på mina mor- och farföräldrar på söndagar."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[The ___ is eating cheese.]] (råttan) 🐀",
+            "answer": [
+              "rat"
+            ],
+            "explain": "råtta = [[rat]]",
+            "wrongFeedback": {
+              "råtta": "Det är svenska! Skriv det engelska ordet.",
+              "råttan": "Det är svenska! Skriv det engelska ordet.",
+              "ratt": "Nästan! Det är en bokstav för mycket.",
+              "rot": "Nästan! Titta på vokalen.",
+              "rät": "Nästan! På engelska har vokalen inga prickar.",
+              "mouse": "[[mouse]] betyder mus. Glosan är ett annat djur."
+            },
+            "nudge": "Tänk på kortet med 🐀. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[amazing]]**?",
+          "options": [
+            "fantastisk",
+            "tråkig",
+            "läskig",
+            "trött"
+          ],
+          "answer": 0,
+          "explain": "[[amazing]] = fantastisk 🤩",
+          "nudge": "Tänk på kortet med 🤩. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[run]]**?",
+            "options": [
+              "springa",
+              "gå",
+              "hoppa",
+              "simma"
+            ],
+            "answer": 0,
+            "explain": "[[run]] = springa 🏃",
+            "nudge": "Tänk på kortet med 🏃. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **springa** 🏃",
+          "answer": [
+            "run"
+          ],
+          "explain": "springa = [[run]]",
+          "wrongFeedback": {
+            "springa": "Det är svenska! Skriv det engelska ordet.",
+            "springer": "Det är svenska! Skriv det engelska ordet.",
+            "ran": "Nästan! Det är dåtid. Skriv ordet som det står på kortet.",
+            "runn": "Nästan! Det är en bokstav för mycket.",
+            "ron": "Nästan! Titta på vokalen.",
+            "rann": "Nästan! Titta på vokalen – och ordet har bara ett n."
+          },
+          "nudge": "Tänk på kortet med 🏃. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **fantastisk** 🤩",
+            "answer": [
+              "amazing"
+            ],
+            "explain": "fantastisk = [[amazing]]",
+            "wrongFeedback": {
+              "fantastisk": "Det är svenska! Skriv det engelska ordet.",
+              "fantastiskt": "Det är svenska! Skriv det engelska ordet.",
+              "amaizing": "Nästan! Titta på vokalerna i mitten.",
+              "amazin": "Nästan! Det fattas en bokstav på slutet.",
+              "amasing": "Nästan! Titta på bokstaven i mitten – det är ingen s.",
+              "amazeing": "Nästan! Det är en bokstav för mycket i mitten.",
+              "fantastic": "[[fantastic]] betyder också fantastisk – bra! Men veckans glosa är ett annat ord."
+            },
+            "nudge": "Tänk på kortet med 🤩. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[Mum's mum and dad are my ___.]] 👵",
+          "options": [
+            "[[grandparents]]",
+            "[[parents]]",
+            "[[grandma]]",
+            "[[cousins]]"
+          ],
+          "answer": 0,
+          "explain": "[[grandparents]] = mor- och farföräldrar",
+          "wrongFeedback": {
+            "1": "[[parents]] betyder föräldrar.",
+            "2": "[[grandma]] betyder mormor eller farmor.",
+            "3": "[[cousins]] betyder kusiner."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[A ___ is like a big mouse with a long tail.]] 🐀",
+            "options": [
+              "[[rat]]",
+              "[[mouse]]",
+              "[[cat]]",
+              "[[rabbit]]"
+            ],
+            "answer": 0,
+            "explain": "[[rat]] = råtta",
+            "wrongFeedback": {
+              "1": "[[mouse]] betyder mus.",
+              "2": "[[cat]] betyder katt.",
+              "3": "[[rabbit]] betyder kanin."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **råtta** 🐀",
+          "answer": [
+            "rat"
+          ],
+          "explain": "råtta = [[rat]]",
+          "wrongFeedback": {
+            "råtta": "Det är svenska! Skriv det engelska ordet.",
+            "råttan": "Det är svenska! Skriv det engelska ordet.",
+            "ratt": "Nästan! Det är en bokstav för mycket.",
+            "rot": "Nästan! Titta på vokalen.",
+            "rät": "Nästan! På engelska har vokalen inga prickar.",
+            "mouse": "[[mouse]] betyder mus. Glosan är ett annat djur."
+          },
+          "nudge": "Tänk på kortet med 🐀. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **mor- och farföräldrar** 👵",
+            "answer": [
+              "grandparents"
+            ],
+            "explain": "mor- och farföräldrar = [[grandparents]]",
+            "wrongFeedback": {
+              "mor- och farföräldrar": "Det är svenska! Skriv det engelska ordet.",
+              "morföräldrar": "Det är svenska! Skriv det engelska ordet.",
+              "farföräldrar": "Det är svenska! Skriv det engelska ordet.",
+              "grandparent": "Nästan! Det ska vara flera – titta på slutet.",
+              "grandparants": "Nästan! Titta på vokalen nära slutet.",
+              "grand parents": "Nästan! Det skrivs som ett ord.",
+              "granparents": "Nästan! Det fattas en bokstav i mitten.",
+              "grandperents": "Nästan! Titta på vokalen i mitten.",
+              "parents": "[[parents]] betyder föräldrar. Glosan är längre."
+            },
+            "nudge": "Tänk på kortet med 👵. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **mor- och farföräldrar** på engelska? 👵",
+          "options": [
+            "[[grandparents]]",
+            "[[parents]]",
+            "[[grandma]]",
+            "[[cousins]]"
+          ],
+          "answer": 0,
+          "explain": "mor- och farföräldrar = [[grandparents]]",
+          "wrongFeedback": {
+            "1": "[[parents]] betyder föräldrar.",
+            "2": "[[grandma]] betyder mormor eller farmor.",
+            "3": "[[cousins]] betyder kusiner."
+          },
+          "nudge": "Tänk på kortet med 👵. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **springa** på engelska? 🏃",
+            "options": [
+              "[[run]]",
+              "[[jump]]",
+              "[[swim]]",
+              "[[sit]]"
+            ],
+            "answer": 0,
+            "explain": "springa = [[run]]",
+            "wrongFeedback": {
+              "1": "[[jump]] betyder hoppa.",
+              "2": "[[swim]] betyder simma.",
+              "3": "[[sit]] betyder sitta."
+            },
+            "nudge": "Tänk på kortet med 🏃. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad betyder **[[amazing]]** i meningen? [[The film was amazing!]] 🤩",
+          "options": [
+            "fantastisk",
+            "tråkig",
+            "läskig",
+            "trött"
+          ],
+          "answer": 0,
+          "explain": "[[amazing]] = fantastisk. Filmen var fantastisk!",
+          "nudge": "Tänk på kortet med 🤩. Läs meningen en gång till.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[rat]]** i meningen? [[The rat has a long tail.]] 🐀",
+            "options": [
+              "råtta",
+              "mus",
+              "katt",
+              "kanin"
+            ],
+            "answer": 0,
+            "explain": "[[rat]] = råtta. Råttan har en lång svans.",
+            "nudge": "Tänk på kortet med 🐀. Läs meningen en gång till."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[amazing]] = fantastisk",
+            "[[grandparents]] = mor- och farföräldrar",
+            "[[amazing]] = tråkig",
+            "[[grandparents]] = föräldrar"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[amazing]] = fantastisk och [[grandparents]] = mor- och farföräldrar.",
+          "nudge": "Tänk på korten med 🤩 och 👵. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[run]] = springa",
+              "[[rat]] = råtta",
+              "[[run]] = gå",
+              "[[rat]] = mus"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[run]] = springa och [[rat]] = råtta.",
+            "nudge": "Tänk på korten med 🏃 och 🐀. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Repetition från vecka 36: Vad betyder **[[tall]]**?",
+          "options": [
+            "lång",
+            "kort",
+            "stor",
+            "tung"
+          ],
+          "answer": 0,
+          "explain": "[[tall]] = lång 🦒",
+          "nudge": "Tänk på kortet med 🦒 från vecka 36.",
+          "twin": {
+            "type": "single",
+            "q": "Repetition från vecka 36: Vad betyder **[[flat]]**?",
+            "options": [
+              "lägenhet",
+              "villa",
+              "trädgård",
+              "hiss"
+            ],
+            "answer": 0,
+            "explain": "[[flat]] = lägenhet 🏢",
+            "nudge": "Tänk på kortet med 🏢 från vecka 36."
+          }
+        }
+      ]
+    }
+  ],
+  "mixed": [
+    {
+      "type": "single",
+      "q": "Vad betyder **[[pupil]]**?",
+      "options": [
+        "elev",
+        "lärare",
+        "rektor",
+        "klass"
+      ],
+      "answer": 0,
+      "explain": "[[pupil]] = elev 🧑‍🎓",
+      "nudge": "Tänk på kortet med 🧑‍🎓. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[at school]]**?",
+        "options": [
+          "i skolan",
+          "hemma",
+          "till skolan",
+          "efter skolan"
+        ],
+        "answer": 0,
+        "explain": "[[at school]] = i skolan 🏫",
+        "nudge": "Tänk på kortet med 🏫. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[We play football ___ ___ every day.]] (i skolan) 🏫",
+      "answer": [
+        "at school"
+      ],
+      "explain": "i skolan = [[at school]]",
+      "wrongFeedback": {
+        "i skolan": "Det är svenska! Skriv det engelska.",
+        "atschool": "Nästan! Det ska vara mellanslag mellan orden.",
+        "in school": "Nästan! På engelska använder man ett annat litet ord i början.",
+        "at scool": "Nästan! Andra ordet har ett h efter c.",
+        "at skool": "Nästan! Andra ordet börjar med sc.",
+        "at shool": "Nästan! Det fattas en bokstav i andra ordet.",
+        "school": "Nästan! Det fattas ett litet ord i början."
+      },
+      "nudge": "Tänk på kortet med 🏫. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[The new ___ sits next to me.]] (eleven) 🧑‍🎓",
+        "answer": [
+          "pupil"
+        ],
+        "explain": "elev = [[pupil]]",
+        "wrongFeedback": {
+          "elev": "Det är svenska! Skriv det engelska ordet.",
+          "eleven": "Det är svenska! Skriv det engelska ordet.",
+          "pupill": "Nästan! Det är en bokstav för mycket på slutet.",
+          "pupel": "Nästan! Titta på vokalen före l.",
+          "pjupil": "Nästan! Det låter så, men stavas utan j.",
+          "student": "[[student]] betyder också elev – oftast en äldre. Veckans glosa är ett annat ord."
+        },
+        "nudge": "Tänk på kortet med 🧑‍🎓. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vilket passar? [[It is raining, so we stay ___ ___.]] 🏠",
+      "options": [
+        "[[at home]]",
+        "[[at the shop]]",
+        "[[away]]",
+        "[[in the car]]"
+      ],
+      "answer": 0,
+      "explain": "[[at home]] = hemma",
+      "wrongFeedback": {
+        "1": "[[at the shop]] betyder i affären.",
+        "2": "[[away]] betyder borta.",
+        "3": "[[in the car]] betyder i bilen."
+      },
+      "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+      "twin": {
+        "type": "single",
+        "q": "Vilket passar? [[She has a new camera because she loves ___.]] 📸",
+        "options": [
+          "[[photography]]",
+          "[[photo]]",
+          "[[geography]]",
+          "[[drawing]]"
+        ],
+        "answer": 0,
+        "explain": "[[photography]] = fotografi",
+        "wrongFeedback": {
+          "1": "[[photo]] betyder foto.",
+          "2": "[[geography]] betyder geografi.",
+          "3": "[[drawing]] betyder teckning."
+        },
+        "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **fotografi** 📸",
+      "answer": [
+        "photography"
+      ],
+      "explain": "fotografi = [[photography]]",
+      "wrongFeedback": {
+        "fotografi": "Det är svenska! Skriv det engelska ordet.",
+        "fotography": "Nästan! På engelska skrivs f-ljudet i början med två andra bokstäver.",
+        "photografy": "Nästan! Titta på f-ljudet nära slutet.",
+        "photograpy": "Nästan! Det fattas en bokstav nära slutet.",
+        "photo": "Nästan! [[photo]] betyder ett foto. Glosan är längre.",
+        "photographie": "Nästan! Titta på slutet av ordet."
+      },
+      "nudge": "Tänk på kortet med 📸. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **hemma** 🏠",
+        "answer": [
+          "at home"
+        ],
+        "explain": "hemma = [[at home]]",
+        "wrongFeedback": {
+          "hemma": "Det är svenska! Skriv det engelska.",
+          "athome": "Nästan! Det ska vara mellanslag mellan orden.",
+          "in home": "Nästan! Det lilla ordet i början ska vara ett annat.",
+          "at hom": "Nästan! Det fattas en bokstav på slutet.",
+          "at houme": "Nästan! Titta på vokalerna i andra ordet.",
+          "home": "Nästan! Det fattas ett litet ord i början."
+        },
+        "nudge": "Tänk på kortet med 🏠. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad heter **eftermiddag** på engelska? 🌤️",
+      "options": [
+        "[[afternoon]]",
+        "[[morning]]",
+        "[[evening]]",
+        "[[after]]"
+      ],
+      "answer": 0,
+      "explain": "eftermiddag = [[afternoon]]",
+      "wrongFeedback": {
+        "1": "[[morning]] betyder morgon.",
+        "2": "[[evening]] betyder kväll.",
+        "3": "[[after]] betyder efter."
+      },
+      "nudge": "Tänk på kortet med 🌤️. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad heter **springa** på engelska? 🏃",
+        "options": [
+          "[[run]]",
+          "[[jump]]",
+          "[[swim]]",
+          "[[sit]]"
+        ],
+        "answer": 0,
+        "explain": "springa = [[run]]",
+        "wrongFeedback": {
+          "1": "[[jump]] betyder hoppa.",
+          "2": "[[swim]] betyder simma.",
+          "3": "[[sit]] betyder sitta."
+        },
+        "nudge": "Tänk på kortet med 🏃. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Dogs love to ___ fast.]] (springa) 🏃",
+      "answer": [
+        "run"
+      ],
+      "explain": "springa = [[run]]",
+      "wrongFeedback": {
+        "springa": "Det är svenska! Skriv det engelska ordet.",
+        "springer": "Det är svenska! Skriv det engelska ordet.",
+        "ran": "Nästan! Det är dåtid. Skriv ordet som det står på kortet.",
+        "runn": "Nästan! Det är en bokstav för mycket.",
+        "ron": "Nästan! Titta på vokalen.",
+        "rann": "Nästan! Titta på vokalen – och ordet har bara ett n."
+      },
+      "nudge": "Tänk på kortet med 🏃. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[Good ___! Do you want some juice?]] (eftermiddag) 🌤️",
+        "answer": [
+          "afternoon"
+        ],
+        "explain": "eftermiddag = [[afternoon]]",
+        "wrongFeedback": {
+          "eftermiddag": "Det är svenska! Skriv det engelska ordet.",
+          "eftermiddagen": "Det är svenska! Skriv det engelska ordet.",
+          "afternon": "Nästan! Det fattas en bokstav i slutet av ordet.",
+          "afternoone": "Nästan! Det är en bokstav för mycket på slutet.",
+          "aftenoon": "Nästan! Det fattas en bokstav i mitten.",
+          "after noon": "Nästan! Det skrivs som ett enda ord."
+        },
+        "nudge": "Tänk på kortet med 🌤️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "multi",
+      "q": "Vilka två är rätt översatta? Välj 2.",
+      "options": [
+        "[[amazing]] = fantastisk",
+        "[[grandparents]] = mor- och farföräldrar",
+        "[[amazing]] = tråkig",
+        "[[grandparents]] = föräldrar"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "[[amazing]] = fantastisk och [[grandparents]] = mor- och farföräldrar.",
+      "nudge": "Tänk på korten med 🤩 och 👵. Läs varje alternativ noga.",
+      "twin": {
+        "type": "multi",
+        "q": "Vilka två är rätt översatta? Välj 2.",
+        "options": [
+          "[[rat]] = råtta",
+          "[[at school]] = i skolan",
+          "[[rat]] = mus",
+          "[[at school]] = hemma"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "explain": "[[rat]] = råtta och [[at school]] = i skolan.",
+        "nudge": "Tänk på korten med 🐀 och 🏫. Läs varje alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **råtta** 🐀",
+      "answer": [
+        "rat"
+      ],
+      "explain": "råtta = [[rat]]",
+      "wrongFeedback": {
+        "råtta": "Det är svenska! Skriv det engelska ordet.",
+        "råttan": "Det är svenska! Skriv det engelska ordet.",
+        "ratt": "Nästan! Det är en bokstav för mycket.",
+        "rot": "Nästan! Titta på vokalen.",
+        "rät": "Nästan! På engelska har vokalen inga prickar.",
+        "mouse": "[[mouse]] betyder mus. Glosan är ett annat djur."
+      },
+      "nudge": "Tänk på kortet med 🐀. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **fantastisk** 🤩",
+        "answer": [
+          "amazing"
+        ],
+        "explain": "fantastisk = [[amazing]]",
+        "wrongFeedback": {
+          "fantastisk": "Det är svenska! Skriv det engelska ordet.",
+          "fantastiskt": "Det är svenska! Skriv det engelska ordet.",
+          "amaizing": "Nästan! Titta på vokalerna i mitten.",
+          "amazin": "Nästan! Det fattas en bokstav på slutet.",
+          "amasing": "Nästan! Titta på bokstaven i mitten – det är ingen s.",
+          "amazeing": "Nästan! Det är en bokstav för mycket i mitten.",
+          "fantastic": "[[fantastic]] betyder också fantastisk – bra! Men veckans glosa är ett annat ord."
+        },
+        "nudge": "Tänk på kortet med 🤩. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad betyder **[[grandparents]]**?",
+      "options": [
+        "mor- och farföräldrar",
+        "föräldrar",
+        "syskon",
+        "kusiner"
+      ],
+      "answer": 0,
+      "explain": "[[grandparents]] = mor- och farföräldrar 👵",
+      "nudge": "Tänk på kortet med 👵. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vilket passar? [[We have maths ___ ___.]] 🏫",
+        "options": [
+          "[[at school]]",
+          "[[in the park]]",
+          "[[on the bus]]",
+          "[[to school]]"
+        ],
+        "answer": 0,
+        "explain": "[[at school]] = i skolan",
+        "wrongFeedback": {
+          "1": "[[in the park]] betyder i parken.",
+          "2": "[[on the bus]] betyder på bussen.",
+          "3": "[[to school]] betyder till skolan."
+        },
+        "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad betyder **[[afternoon]]** i meningen? [[We play outside in the afternoon.]] 🌤️",
+      "options": [
+        "eftermiddag",
+        "förmiddag",
+        "kväll",
+        "natt"
+      ],
+      "answer": 0,
+      "explain": "[[afternoon]] = eftermiddag. Vi leker ute på eftermiddagen.",
+      "nudge": "Tänk på kortet med 🌤️. Läs meningen en gång till.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[rat]]** i meningen? [[The rat has a long tail.]] 🐀",
+        "options": [
+          "råtta",
+          "mus",
+          "katt",
+          "kanin"
+        ],
+        "answer": 0,
+        "explain": "[[rat]] = råtta. Råttan har en lång svans.",
+        "nudge": "Tänk på kortet med 🐀. Läs meningen en gång till."
+      }
+    }
+  ],
+  "answerLang": "en"
+}

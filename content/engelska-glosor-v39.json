@@ -1,0 +1,1238 @@
+{
+  "id": "engelska-glosor-v39",
+  "subject": "engelska",
+  "subjectName": "Engelska",
+  "title": "Glosor: i skolan",
+  "icon": "🏫",
+  "intro": "Hej, kadett! Veckans glosor handlar om **skolan och att vara en bra kompis**.\nLär dig 5 ord i taget och tryck på 🔊 för att höra hur orden låter.\nGlosförhöret var på måndag 21 september. Nu repeterar du orden inför årsprovet!",
+  "topics": [
+    {
+      "id": "ord-1-5",
+      "title": "Ord 1–5",
+      "learn": [
+        {
+          "title": "[[Everything]] = allt",
+          "text": "När inget saknas är det allt. På engelska: **[[everything]]** = [[every]] + [[thing]].",
+          "visual": {
+            "type": "word",
+            "emoji": "🌍",
+            "en": "everything",
+            "sv": "allt"
+          },
+          "example": {
+            "en": "I ate **everything** on my plate.",
+            "sv": "Jag åt upp allt på tallriken."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[everything]]**?",
+            "options": [
+              "allt",
+              "ingenting",
+              "något",
+              "alla"
+            ],
+            "answer": 0,
+            "explain": "[[everything]] = allt 🌍",
+            "nudge": "Tänk på kortet med 🌍. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[Know]] = veta",
+          "text": "När du har svaret i huvudet vet du. På engelska: **[[know]]**.\nObs! k i början hörs inte. Man säger \"nåo\".",
+          "visual": {
+            "type": "word",
+            "emoji": "💡",
+            "en": "know",
+            "sv": "veta"
+          },
+          "example": {
+            "en": "I **know** the answer!",
+            "sv": "Jag vet svaret!"
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[Is ___ OK?]] (allt) 🌍",
+            "answer": [
+              "everything"
+            ],
+            "explain": "allt = [[everything]]",
+            "wrongFeedback": {
+              "allt": "Det är svenska! Skriv det engelska ordet.",
+              "evrything": "Nästan! Det fattas en bokstav i början.",
+              "everyting": "Nästan! Det fattas en bokstav i andra delen.",
+              "every thing": "Nästan! Det skrivs som ett ord.",
+              "everithing": "Nästan! Titta på vokalen i mitten.",
+              "everyone": "[[everyone]] betyder alla (personer). Glosan betyder allt."
+            },
+            "nudge": "Tänk på kortet med 🌍. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[You're welcome]] = ingen orsak",
+          "text": "När någon säger [[Thank you]] kan du svara **[[You're welcome]]** = Ingen orsak.\n[[You're]] är kort för [[you are]]. Glöm inte apostrofen '!",
+          "visual": {
+            "type": "word",
+            "emoji": "😊",
+            "en": "You're welcome",
+            "sv": "ingen orsak"
+          },
+          "example": {
+            "en": "– Thank you! – **You're welcome!**",
+            "sv": "– Tack! – Ingen orsak!"
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[– What is 2 + 2? – I ___! It's four.]] 💡",
+            "options": [
+              "[[know]]",
+              "[[now]]",
+              "[[new]]",
+              "[[knee]]"
+            ],
+            "answer": 0,
+            "explain": "[[know]] = veta",
+            "wrongFeedback": {
+              "1": "[[now]] betyder nu.",
+              "2": "[[new]] betyder ny.",
+              "3": "[[knee]] betyder knä."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "title": "[[Walk]] = gå",
+          "text": "När du går till fots heter det **[[walk]]** på engelska.\nObs! l hörs inte. Man säger \"wåk\".",
+          "visual": {
+            "type": "word",
+            "emoji": "🚶",
+            "en": "walk",
+            "sv": "gå"
+          },
+          "example": {
+            "en": "I **walk** to school.",
+            "sv": "Jag går till skolan."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[– Thanks for the cake! – ___ ___!]] (Ingen orsak) 😊",
+            "answer": [
+              "you're welcome"
+            ],
+            "explain": "ingen orsak = [[You're welcome]]",
+            "wrongFeedback": {
+              "ingen orsak": "Det är svenska! Skriv det engelska.",
+              "you'rewelcome": "Nästan! Det ska vara mellanslag mellan orden.",
+              "youre welcome": "Nästan! Det fattas ett litet tecken i första ordet.",
+              "your welcome": "Nästan! Första ordet ska vara en kort form av två ord – med apostrof.",
+              "you are welcome": "Det betyder samma sak – bra! Men glosan är skriven kortare.",
+              "you're welcom": "Nästan! Det fattas en bokstav på slutet.",
+              "you're wellcome": "Nästan! Andra ordet har bara ett l.",
+              "welcome": "Nästan! Det fattas ett ord i början."
+            },
+            "nudge": "Tänk på kortet med 😊. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[A lot of]] = många",
+          "text": "När det finns massor av något säger man **[[a lot of]]** = många, mycket.",
+          "visual": {
+            "type": "word",
+            "emoji": "📚",
+            "en": "a lot of",
+            "sv": "många"
+          },
+          "example": {
+            "en": "There are **a lot of** books in the library.",
+            "sv": "Det finns många böcker på biblioteket."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 4? Fyll i: [[We ___ to the park.]] (går) 🚶",
+            "answer": [
+              "walk"
+            ],
+            "explain": "gå = [[walk]]",
+            "wrongFeedback": {
+              "gå": "Det är svenska! Skriv det engelska ordet.",
+              "går ut med": "Det är svenska! Skriv det engelska ordet.",
+              "går": "Det är svenska! Skriv det engelska ordet.",
+              "wok": "[[~wok~]] är en sorts stekpanna! Det fattas en bokstav.",
+              "wolk": "Nästan! Titta på vokalen.",
+              "wak": "Nästan! Det fattas en tyst bokstav.",
+              "work": "[[work]] betyder arbeta. Titta på vokalen."
+            },
+            "nudge": "Tänk på kortet med 🚶. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[know]]**?",
+          "options": [
+            "veta",
+            "tro",
+            "undra",
+            "glömma"
+          ],
+          "answer": 0,
+          "explain": "[[know]] = veta 💡",
+          "nudge": "Tänk på kortet med 💡. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[a lot of]]**?",
+            "options": [
+              "många",
+              "få",
+              "inga",
+              "två"
+            ],
+            "answer": 0,
+            "explain": "[[a lot of]] = många 📚",
+            "nudge": "Tänk på kortet med 📚. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **allt** 🌍",
+          "answer": [
+            "everything"
+          ],
+          "explain": "allt = [[everything]]",
+          "wrongFeedback": {
+            "allt": "Det är svenska! Skriv det engelska ordet.",
+            "evrything": "Nästan! Det fattas en bokstav i början.",
+            "everyting": "Nästan! Det fattas en bokstav i andra delen.",
+            "every thing": "Nästan! Det skrivs som ett ord.",
+            "everithing": "Nästan! Titta på vokalen i mitten.",
+            "everyone": "[[everyone]] betyder alla (personer). Glosan betyder allt."
+          },
+          "nudge": "Tänk på kortet med 🌍. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **veta** 💡",
+            "answer": [
+              "know"
+            ],
+            "explain": "veta = [[know]]",
+            "wrongFeedback": {
+              "veta": "Det är svenska! Skriv det engelska ordet.",
+              "vet": "Det är svenska! Skriv det engelska ordet.",
+              "now": "[[now]] betyder nu. Det fattas en tyst bokstav i början.",
+              "no": "[[no]] betyder nej. Det fattas två bokstäver.",
+              "knou": "Nästan! Titta på sista bokstaven.",
+              "kow": "Nästan! Det fattas en bokstav i mitten."
+            },
+            "nudge": "Tänk på kortet med 💡. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[My school is close, so I ___ there.]] 🚶",
+          "options": [
+            "[[walk]]",
+            "[[work]]",
+            "[[talk]]",
+            "[[wake]]"
+          ],
+          "answer": 0,
+          "explain": "[[walk]] = gå",
+          "wrongFeedback": {
+            "1": "[[work]] betyder arbeta.",
+            "2": "[[talk]] betyder prata.",
+            "3": "[[wake]] betyder väcka."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[– Thanks for the pencil! – ___]] 😊",
+            "options": [
+              "[[You're welcome]]",
+              "[[Welcome]]",
+              "[[You're right]]",
+              "[[Thank you]]"
+            ],
+            "answer": 0,
+            "explain": "[[You're welcome]] = ingen orsak",
+            "wrongFeedback": {
+              "1": "[[Welcome]] betyder välkommen.",
+              "2": "[[You're right]] betyder du har rätt.",
+              "3": "[[Thank you]] betyder tack."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[– Thank you for the help! – ___ ___!]] (Ingen orsak) 😊",
+          "answer": [
+            "you're welcome"
+          ],
+          "explain": "ingen orsak = [[You're welcome]]",
+          "wrongFeedback": {
+            "ingen orsak": "Det är svenska! Skriv det engelska.",
+            "you'rewelcome": "Nästan! Det ska vara mellanslag mellan orden.",
+            "youre welcome": "Nästan! Det fattas ett litet tecken i första ordet.",
+            "your welcome": "Nästan! Första ordet ska vara en kort form av två ord – med apostrof.",
+            "you are welcome": "Det betyder samma sak – bra! Men glosan är skriven kortare.",
+            "you're welcom": "Nästan! Det fattas en bokstav på slutet.",
+            "you're wellcome": "Nästan! Andra ordet har bara ett l.",
+            "welcome": "Nästan! Det fattas ett ord i början."
+          },
+          "nudge": "Tänk på kortet med 😊. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[I ___ my dog every day.]] (går ut med) 🚶",
+            "answer": [
+              "walk"
+            ],
+            "explain": "gå = [[walk]]",
+            "wrongFeedback": {
+              "gå": "Det är svenska! Skriv det engelska ordet.",
+              "går ut med": "Det är svenska! Skriv det engelska ordet.",
+              "går": "Det är svenska! Skriv det engelska ordet.",
+              "wok": "[[~wok~]] är en sorts stekpanna! Det fattas en bokstav.",
+              "wolk": "Nästan! Titta på vokalen.",
+              "wak": "Nästan! Det fattas en tyst bokstav.",
+              "work": "[[work]] betyder arbeta. Titta på vokalen."
+            },
+            "nudge": "Tänk på kortet med 🚶. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **veta** på engelska? 💡",
+          "options": [
+            "[[know]]",
+            "[[now]]",
+            "[[new]]",
+            "[[knee]]"
+          ],
+          "answer": 0,
+          "explain": "veta = [[know]]",
+          "wrongFeedback": {
+            "1": "[[now]] betyder nu.",
+            "2": "[[new]] betyder ny.",
+            "3": "[[knee]] betyder knä."
+          },
+          "nudge": "Tänk på kortet med 💡. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **många** på engelska? 📚",
+            "options": [
+              "[[a lot of]]",
+              "[[a piece of]]",
+              "[[a pair of]]",
+              "[[a little bit]]"
+            ],
+            "answer": 0,
+            "explain": "många = [[a lot of]]",
+            "wrongFeedback": {
+              "1": "[[a piece of]] betyder en bit.",
+              "2": "[[a pair of]] betyder ett par.",
+              "3": "[[a little bit]] betyder lite grann."
+            },
+            "nudge": "Tänk på kortet med 📚. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **många** 📚",
+          "answer": [
+            "a lot of"
+          ],
+          "explain": "många = [[a lot of]]",
+          "wrongFeedback": {
+            "många": "Det är svenska! Skriv det engelska.",
+            "alotof": "Nästan! Det ska vara mellanslag mellan orden.",
+            "a lott of": "Nästan! Mittenordet har bara ett t.",
+            "alot of": "Nästan! Det ska vara mellanslag efter a.",
+            "a lot off": "Nästan! Sista ordet har bara ett f.",
+            "lot of": "Nästan! Det fattas ett litet ord i början.",
+            "a lot": "Nästan! Det fattas ett ord på slutet.",
+            "many": "[[many]] betyder också många – bra! Men veckans glosa har tre ord."
+          },
+          "nudge": "Tänk på kortet med 📚. Glosan har 3 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[I love ___ about summer.]] (allt) 🌍",
+            "answer": [
+              "everything"
+            ],
+            "explain": "allt = [[everything]]",
+            "wrongFeedback": {
+              "allt": "Det är svenska! Skriv det engelska ordet.",
+              "evrything": "Nästan! Det fattas en bokstav i början.",
+              "everyting": "Nästan! Det fattas en bokstav i andra delen.",
+              "every thing": "Nästan! Det skrivs som ett ord.",
+              "everithing": "Nästan! Titta på vokalen i mitten.",
+              "everyone": "[[everyone]] betyder alla (personer). Glosan betyder allt."
+            },
+            "nudge": "Tänk på kortet med 🌍. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[know]] = veta",
+            "[[walk]] = gå",
+            "[[know]] = tro",
+            "[[walk]] = springa"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[know]] = veta och [[walk]] = gå.",
+          "nudge": "Tänk på korten med 💡 och 🚶. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[You're welcome]] = ingen orsak",
+              "[[a lot of]] = många",
+              "[[You're welcome]] = förlåt",
+              "[[a lot of]] = få"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[You're welcome]] = ingen orsak och [[a lot of]] = många.",
+            "nudge": "Tänk på korten med 😊 och 📚. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Repetition från vecka 38: Vad betyder **[[wake up]]**?",
+          "options": [
+            "vakna",
+            "somna",
+            "äta frukost",
+            "borsta tänderna"
+          ],
+          "answer": 0,
+          "explain": "[[wake up]] = vakna ⏰",
+          "nudge": "Tänk på kortet med ⏰ från vecka 38.",
+          "twin": {
+            "type": "single",
+            "q": "Repetition från vecka 38: Vad betyder **[[bag]]**?",
+            "options": [
+              "väska",
+              "bok",
+              "jacka",
+              "låda"
+            ],
+            "answer": 0,
+            "explain": "[[bag]] = väska 🎒",
+            "nudge": "Tänk på kortet med 🎒 från vecka 38."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ord-6-10",
+      "title": "Ord 6–10",
+      "learn": [
+        {
+          "title": "[[Children]] = barn",
+          "text": "Ett barn = [[a child]]. Flera barn = **[[children]]**.\nObs! På engelska blir flera barn ett eget ord.",
+          "visual": {
+            "type": "word",
+            "emoji": "🧒",
+            "en": "children",
+            "sv": "barn"
+          },
+          "example": {
+            "en": "The **children** are playing.",
+            "sv": "Barnen leker."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du ord 1–5? Fyll i: [[There are ___ ___ ___ cars in the city.]] (många) 📚",
+            "answer": [
+              "a lot of"
+            ],
+            "explain": "många = [[a lot of]]",
+            "wrongFeedback": {
+              "många": "Det är svenska! Skriv det engelska.",
+              "alotof": "Nästan! Det ska vara mellanslag mellan orden.",
+              "a lott of": "Nästan! Mittenordet har bara ett t.",
+              "alot of": "Nästan! Det ska vara mellanslag efter a.",
+              "a lot off": "Nästan! Sista ordet har bara ett f.",
+              "lot of": "Nästan! Det fattas ett litet ord i början.",
+              "a lot": "Nästan! Det fattas ett ord på slutet.",
+              "many": "[[many]] betyder också många – bra! Men veckans glosa har tre ord."
+            },
+            "nudge": "Tänk på kortet med 📚. Glosan har 3 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Laugh]] = skratta",
+          "text": "När något är roligt skrattar du. På engelska: **[[laugh]]**.\nKlurig stavning: **gh** låter som f!",
+          "visual": {
+            "type": "word",
+            "emoji": "😂",
+            "en": "laugh",
+            "sv": "skratta"
+          },
+          "example": {
+            "en": "We **laugh** at the funny film.",
+            "sv": "Vi skrattar åt den roliga filmen."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[The ___ are singing a song.]] (barnen) 🧒",
+            "answer": [
+              "children"
+            ],
+            "explain": "barn = [[children]]",
+            "wrongFeedback": {
+              "barn": "Det är svenska! Skriv det engelska ordet.",
+              "barnen": "Det är svenska! Skriv det engelska ordet.",
+              "childs": "Nästan! På engelska blir flera barn ett eget ord. Titta på kortet.",
+              "childen": "Nästan! Det fattas en bokstav nära slutet.",
+              "chilren": "Nästan! Det fattas en bokstav i mitten.",
+              "childrens": "Nästan! Det är en bokstav för mycket på slutet.",
+              "child": "[[child]] är ett barn. Här söker vi flera."
+            },
+            "nudge": "Tänk på kortet med 🧒. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Head teacher]] = rektor",
+          "text": "Den som bestämmer över hela skolan är rektorn. På engelska: **[[head teacher]]**.\n[[head]] = huvud, [[teacher]] = lärare – \"huvudläraren\"!",
+          "visual": {
+            "type": "word",
+            "emoji": "👩‍💼",
+            "en": "head teacher",
+            "sv": "rektor"
+          },
+          "example": {
+            "en": "Our **head teacher** visits our class.",
+            "sv": "Vår rektor hälsar på i vår klass."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[head teacher]]**?",
+            "options": [
+              "rektor",
+              "lärare",
+              "vaktmästare",
+              "skolsköterska"
+            ],
+            "answer": 0,
+            "explain": "[[head teacher]] = rektor 👩‍💼",
+            "nudge": "Tänk på kortet med 👩‍💼. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[I'm sorry]] = förlåt, jag ber om ursäkt",
+          "text": "När du har gjort fel säger du **[[I'm sorry]]** = Förlåt, jag ber om ursäkt.\n[[I'm]] är kort för [[I am]].",
+          "visual": {
+            "type": "word",
+            "emoji": "🙏",
+            "en": "I'm sorry",
+            "sv": "förlåt, jag ber om ursäkt"
+          },
+          "example": {
+            "en": "**I'm sorry**, I broke your pencil.",
+            "sv": "Förlåt, jag råkade ha sönder din penna."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[The ___ ___ talks to all the pupils.]] (rektorn) 👩‍💼",
+            "answer": [
+              "head teacher",
+              "headteacher"
+            ],
+            "explain": "rektor = [[head teacher]]",
+            "wrongFeedback": {
+              "rektor": "Det är svenska! Skriv det engelska.",
+              "rektorn": "Det är svenska! Skriv det engelska.",
+              "hed teacher": "Nästan! Titta på vokalerna i första ordet.",
+              "head techer": "Nästan! Det fattas en bokstav i andra ordet.",
+              "teacher": "Nästan! Det fattas ett ord i början.",
+              "head teatcher": "Nästan! Andra ordet har en bokstav för mycket.",
+              "principal": "[[principal]] säger man i USA. Veckans glosa är två ord."
+            },
+            "nudge": "Tänk på kortet med 👩‍💼. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Make mistakes]] = göra misstag",
+          "text": "Alla gör fel ibland – det är så man lär sig! På engelska: **[[make mistakes]]** = göra misstag.",
+          "visual": {
+            "type": "word",
+            "emoji": "✏️",
+            "en": "make mistakes",
+            "sv": "göra misstag"
+          },
+          "example": {
+            "en": "It's OK to **make mistakes**.",
+            "sv": "Det är okej att göra misstag."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[You bump into a friend by mistake. You say: ___]] 🙏",
+            "options": [
+              "[[I'm sorry]]",
+              "[[I'm happy]]",
+              "[[I'm hungry]]",
+              "[[I'm ready]]"
+            ],
+            "answer": 0,
+            "explain": "[[I'm sorry]] = förlåt, jag ber om ursäkt",
+            "wrongFeedback": {
+              "1": "[[I'm happy]] betyder jag är glad.",
+              "2": "[[I'm hungry]] betyder jag är hungrig.",
+              "3": "[[I'm ready]] betyder jag är redo."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[laugh]]**?",
+          "options": [
+            "skratta",
+            "gråta",
+            "le",
+            "skrika"
+          ],
+          "answer": 0,
+          "explain": "[[laugh]] = skratta 😂",
+          "nudge": "Tänk på kortet med 😂. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[make mistakes]]**?",
+            "options": [
+              "göra misstag",
+              "göra läxor",
+              "göra rätt",
+              "göra mat"
+            ],
+            "answer": 0,
+            "explain": "[[make mistakes]] = göra misstag ✏️",
+            "nudge": "Tänk på kortet med ✏️. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **barn** 🧒",
+          "answer": [
+            "children"
+          ],
+          "explain": "barn = [[children]]",
+          "wrongFeedback": {
+            "barn": "Det är svenska! Skriv det engelska ordet.",
+            "barnen": "Det är svenska! Skriv det engelska ordet.",
+            "childs": "Nästan! På engelska blir flera barn ett eget ord. Titta på kortet.",
+            "childen": "Nästan! Det fattas en bokstav nära slutet.",
+            "chilren": "Nästan! Det fattas en bokstav i mitten.",
+            "childrens": "Nästan! Det är en bokstav för mycket på slutet.",
+            "child": "[[child]] är ett barn. Här söker vi flera."
+          },
+          "nudge": "Tänk på kortet med 🧒. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **skratta** 😂",
+            "answer": [
+              "laugh"
+            ],
+            "explain": "skratta = [[laugh]]",
+            "wrongFeedback": {
+              "skratta": "Det är svenska! Skriv det engelska ordet.",
+              "laff": "Nästan! f-ljudet i slutet stavas med två andra bokstäver.",
+              "lagh": "Nästan! Det fattas en bokstav i mitten.",
+              "lauf": "Nästan! Ljudet f i slutet stavas annorlunda.",
+              "laught": "Nästan! Det är en bokstav för mycket på slutet."
+            },
+            "nudge": "Tänk på kortet med 😂. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[You bump into a friend by mistake. You say: ___]] 🙏",
+          "options": [
+            "[[I'm sorry]]",
+            "[[I'm happy]]",
+            "[[I'm hungry]]",
+            "[[I'm ready]]"
+          ],
+          "answer": 0,
+          "explain": "[[I'm sorry]] = förlåt, jag ber om ursäkt",
+          "wrongFeedback": {
+            "1": "[[I'm happy]] betyder jag är glad.",
+            "2": "[[I'm hungry]] betyder jag är hungrig.",
+            "3": "[[I'm ready]] betyder jag är redo."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[The boss of the whole school is the ___.]] 👩‍💼",
+            "options": [
+              "[[head teacher]]",
+              "[[teacher]]",
+              "[[headphones]]",
+              "[[doctor]]"
+            ],
+            "answer": 0,
+            "explain": "[[head teacher]] = rektor",
+            "wrongFeedback": {
+              "1": "[[teacher]] betyder lärare.",
+              "2": "[[headphones]] betyder hörlurar.",
+              "3": "[[doctor]] betyder läkare."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[The ___ ___ decides when the school has a party.]] (rektor) 👩‍💼",
+          "answer": [
+            "head teacher",
+            "headteacher"
+          ],
+          "explain": "rektor = [[head teacher]]",
+          "wrongFeedback": {
+            "rektor": "Det är svenska! Skriv det engelska.",
+            "rektorn": "Det är svenska! Skriv det engelska.",
+            "hed teacher": "Nästan! Titta på vokalerna i första ordet.",
+            "head techer": "Nästan! Det fattas en bokstav i andra ordet.",
+            "teacher": "Nästan! Det fattas ett ord i början.",
+            "head teatcher": "Nästan! Andra ordet har en bokstav för mycket.",
+            "principal": "[[principal]] säger man i USA. Veckans glosa är två ord."
+          },
+          "nudge": "Tänk på kortet med 👩‍💼. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[Oops, I stepped on your foot. ___ ___!]] (Förlåt) 🙏",
+            "answer": [
+              "i'm sorry"
+            ],
+            "explain": "förlåt, jag ber om ursäkt = [[I'm sorry]]",
+            "wrongFeedback": {
+              "förlåt": "Det är svenska! Skriv det engelska.",
+              "jag ber om ursäkt": "Det är svenska! Skriv det engelska.",
+              "förlåt, jag ber om ursäkt": "Det är svenska! Skriv det engelska.",
+              "förlåt jag ber om ursäkt": "Det är svenska! Skriv det engelska.",
+              "i'msorry": "Nästan! Det ska vara mellanslag mellan orden.",
+              "im sorry": "Nästan! Det fattas ett litet tecken i första ordet.",
+              "i am sorry": "Det betyder samma sak – bra! Men glosan är skriven kortare.",
+              "i'm sory": "Nästan! Sista ordet har två r.",
+              "i'm sorrey": "Nästan! Titta på slutet av sista ordet.",
+              "sorry": "Nästan! Det fattas ett ord i början."
+            },
+            "nudge": "Tänk på kortet med 🙏. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **skratta** på engelska? 😂",
+          "options": [
+            "[[laugh]]",
+            "[[cry]]",
+            "[[smile]]",
+            "[[love]]"
+          ],
+          "answer": 0,
+          "explain": "skratta = [[laugh]]",
+          "wrongFeedback": {
+            "1": "[[cry]] betyder gråta.",
+            "2": "[[smile]] betyder le.",
+            "3": "[[love]] betyder älska."
+          },
+          "nudge": "Tänk på kortet med 😂. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **göra misstag** på engelska? ✏️",
+            "options": [
+              "[[make mistakes]]",
+              "[[make friends]]",
+              "[[do homework]]",
+              "[[make a cake]]"
+            ],
+            "answer": 0,
+            "explain": "göra misstag = [[make mistakes]]",
+            "wrongFeedback": {
+              "1": "[[make friends]] betyder få vänner.",
+              "2": "[[do homework]] betyder göra läxor.",
+              "3": "[[make a cake]] betyder baka en tårta."
+            },
+            "nudge": "Tänk på kortet med ✏️. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **göra misstag** ✏️",
+          "answer": [
+            "make mistakes"
+          ],
+          "explain": "göra misstag = [[make mistakes]]",
+          "wrongFeedback": {
+            "göra misstag": "Det är svenska! Skriv det engelska.",
+            "gör misstag": "Det är svenska! Skriv det engelska.",
+            "makemistakes": "Nästan! Det ska vara mellanslag mellan orden.",
+            "make misstakes": "Nästan! Andra ordet har bara ett s i mitten.",
+            "make mistake": "Nästan! Det ska vara flera – titta på slutet.",
+            "do mistakes": "Nästan! På engelska använder man ett annat verb.",
+            "make mistaks": "Nästan! Det fattas en bokstav nära slutet.",
+            "mistakes": "Nästan! Det fattas ett ord i början."
+          },
+          "nudge": "Tänk på kortet med ✏️. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[Ten ___ are in the playground.]] (barn) 🧒",
+            "answer": [
+              "children"
+            ],
+            "explain": "barn = [[children]]",
+            "wrongFeedback": {
+              "barn": "Det är svenska! Skriv det engelska ordet.",
+              "barnen": "Det är svenska! Skriv det engelska ordet.",
+              "childs": "Nästan! På engelska blir flera barn ett eget ord. Titta på kortet.",
+              "childen": "Nästan! Det fattas en bokstav nära slutet.",
+              "chilren": "Nästan! Det fattas en bokstav i mitten.",
+              "childrens": "Nästan! Det är en bokstav för mycket på slutet.",
+              "child": "[[child]] är ett barn. Här söker vi flera."
+            },
+            "nudge": "Tänk på kortet med 🧒. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[laugh]] = skratta",
+            "[[I'm sorry]] = förlåt, jag ber om ursäkt",
+            "[[laugh]] = gråta",
+            "[[I'm sorry]] = tack så mycket"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[laugh]] = skratta och [[I'm sorry]] = förlåt, jag ber om ursäkt.",
+          "nudge": "Tänk på korten med 😂 och 🙏. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[head teacher]] = rektor",
+              "[[make mistakes]] = göra misstag",
+              "[[head teacher]] = lärare",
+              "[[make mistakes]] = göra läxor"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[head teacher]] = rektor och [[make mistakes]] = göra misstag.",
+            "nudge": "Tänk på korten med 👩‍💼 och ✏️. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Repetition från vecka 38: Vad betyder **[[late]]**?",
+          "options": [
+            "sen",
+            "tidig",
+            "snabb",
+            "trött"
+          ],
+          "answer": 0,
+          "explain": "[[late]] = sen 🐢",
+          "nudge": "Tänk på kortet med 🐢 från vecka 38.",
+          "twin": {
+            "type": "single",
+            "q": "Repetition från vecka 38: Vad betyder **[[Are you sure?]]**?",
+            "options": [
+              "är du säker?",
+              "är du trött?",
+              "är du klar?",
+              "är du arg?"
+            ],
+            "answer": 0,
+            "explain": "[[Are you sure?]] = är du säker? 🤨",
+            "nudge": "Tänk på kortet med 🤨 från vecka 38."
+          }
+        }
+      ]
+    }
+  ],
+  "mixed": [
+    {
+      "type": "single",
+      "q": "Vad betyder **[[everything]]**?",
+      "options": [
+        "allt",
+        "ingenting",
+        "något",
+        "alla"
+      ],
+      "answer": 0,
+      "explain": "[[everything]] = allt 🌍",
+      "nudge": "Tänk på kortet med 🌍. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[know]]**?",
+        "options": [
+          "veta",
+          "tro",
+          "undra",
+          "glömma"
+        ],
+        "answer": 0,
+        "explain": "[[know]] = veta 💡",
+        "nudge": "Tänk på kortet med 💡. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Do you ___ where my pen is?]] (veta) 💡",
+      "answer": [
+        "know"
+      ],
+      "explain": "veta = [[know]]",
+      "wrongFeedback": {
+        "veta": "Det är svenska! Skriv det engelska ordet.",
+        "vet": "Det är svenska! Skriv det engelska ordet.",
+        "now": "[[now]] betyder nu. Det fattas en tyst bokstav i början.",
+        "no": "[[no]] betyder nej. Det fattas två bokstäver.",
+        "knou": "Nästan! Titta på sista bokstaven.",
+        "kow": "Nästan! Det fattas en bokstav i mitten."
+      },
+      "nudge": "Tänk på kortet med 💡. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[Is ___ OK?]] (allt) 🌍",
+        "answer": [
+          "everything"
+        ],
+        "explain": "allt = [[everything]]",
+        "wrongFeedback": {
+          "allt": "Det är svenska! Skriv det engelska ordet.",
+          "evrything": "Nästan! Det fattas en bokstav i början.",
+          "everyting": "Nästan! Det fattas en bokstav i andra delen.",
+          "every thing": "Nästan! Det skrivs som ett ord.",
+          "everithing": "Nästan! Titta på vokalen i mitten.",
+          "everyone": "[[everyone]] betyder alla (personer). Glosan betyder allt."
+        },
+        "nudge": "Tänk på kortet med 🌍. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vilket passar? [[– Thanks for the pencil! – ___]] 😊",
+      "options": [
+        "[[You're welcome]]",
+        "[[Welcome]]",
+        "[[You're right]]",
+        "[[Thank you]]"
+      ],
+      "answer": 0,
+      "explain": "[[You're welcome]] = ingen orsak",
+      "wrongFeedback": {
+        "1": "[[Welcome]] betyder välkommen.",
+        "2": "[[You're right]] betyder du har rätt.",
+        "3": "[[Thank you]] betyder tack."
+      },
+      "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+      "twin": {
+        "type": "single",
+        "q": "Vilket passar? [[My school is close, so I ___ there.]] 🚶",
+        "options": [
+          "[[walk]]",
+          "[[work]]",
+          "[[talk]]",
+          "[[wake]]"
+        ],
+        "answer": 0,
+        "explain": "[[walk]] = gå",
+        "wrongFeedback": {
+          "1": "[[work]] betyder arbeta.",
+          "2": "[[talk]] betyder prata.",
+          "3": "[[wake]] betyder väcka."
+        },
+        "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **gå** 🚶",
+      "answer": [
+        "walk"
+      ],
+      "explain": "gå = [[walk]]",
+      "wrongFeedback": {
+        "gå": "Det är svenska! Skriv det engelska ordet.",
+        "går ut med": "Det är svenska! Skriv det engelska ordet.",
+        "går": "Det är svenska! Skriv det engelska ordet.",
+        "wok": "[[~wok~]] är en sorts stekpanna! Det fattas en bokstav.",
+        "wolk": "Nästan! Titta på vokalen.",
+        "wak": "Nästan! Det fattas en tyst bokstav.",
+        "work": "[[work]] betyder arbeta. Titta på vokalen."
+      },
+      "nudge": "Tänk på kortet med 🚶. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **Ingen orsak!** 😊",
+        "answer": [
+          "you're welcome"
+        ],
+        "explain": "ingen orsak = [[You're welcome]]",
+        "wrongFeedback": {
+          "ingen orsak": "Det är svenska! Skriv det engelska.",
+          "you'rewelcome": "Nästan! Det ska vara mellanslag mellan orden.",
+          "youre welcome": "Nästan! Det fattas ett litet tecken i första ordet.",
+          "your welcome": "Nästan! Första ordet ska vara en kort form av två ord – med apostrof.",
+          "you are welcome": "Det betyder samma sak – bra! Men glosan är skriven kortare.",
+          "you're welcom": "Nästan! Det fattas en bokstav på slutet.",
+          "you're wellcome": "Nästan! Andra ordet har bara ett l.",
+          "welcome": "Nästan! Det fattas ett ord i början."
+        },
+        "nudge": "Tänk på kortet med 😊. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad heter **många** på engelska? 📚",
+      "options": [
+        "[[a lot of]]",
+        "[[a piece of]]",
+        "[[a pair of]]",
+        "[[a little bit]]"
+      ],
+      "answer": 0,
+      "explain": "många = [[a lot of]]",
+      "wrongFeedback": {
+        "1": "[[a piece of]] betyder en bit.",
+        "2": "[[a pair of]] betyder ett par.",
+        "3": "[[a little bit]] betyder lite grann."
+      },
+      "nudge": "Tänk på kortet med 📚. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad heter **barn** på engelska? 🧒",
+        "options": [
+          "[[children]]",
+          "[[child]]",
+          "[[chicken]]",
+          "[[parents]]"
+        ],
+        "answer": 0,
+        "explain": "barn = [[children]]",
+        "wrongFeedback": {
+          "1": "[[child]] betyder ett barn.",
+          "2": "[[chicken]] betyder kyckling.",
+          "3": "[[parents]] betyder föräldrar."
+        },
+        "nudge": "Tänk på kortet med 🧒. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[The ___ are singing a song.]] (barnen) 🧒",
+      "answer": [
+        "children"
+      ],
+      "explain": "barn = [[children]]",
+      "wrongFeedback": {
+        "barn": "Det är svenska! Skriv det engelska ordet.",
+        "barnen": "Det är svenska! Skriv det engelska ordet.",
+        "childs": "Nästan! På engelska blir flera barn ett eget ord. Titta på kortet.",
+        "childen": "Nästan! Det fattas en bokstav nära slutet.",
+        "chilren": "Nästan! Det fattas en bokstav i mitten.",
+        "childrens": "Nästan! Det är en bokstav för mycket på slutet.",
+        "child": "[[child]] är ett barn. Här söker vi flera."
+      },
+      "nudge": "Tänk på kortet med 🧒. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[There are ___ ___ ___ cars in the city.]] (många) 📚",
+        "answer": [
+          "a lot of"
+        ],
+        "explain": "många = [[a lot of]]",
+        "wrongFeedback": {
+          "många": "Det är svenska! Skriv det engelska.",
+          "alotof": "Nästan! Det ska vara mellanslag mellan orden.",
+          "a lott of": "Nästan! Mittenordet har bara ett t.",
+          "alot of": "Nästan! Det ska vara mellanslag efter a.",
+          "a lot off": "Nästan! Sista ordet har bara ett f.",
+          "lot of": "Nästan! Det fattas ett litet ord i början.",
+          "a lot": "Nästan! Det fattas ett ord på slutet.",
+          "many": "[[many]] betyder också många – bra! Men veckans glosa har tre ord."
+        },
+        "nudge": "Tänk på kortet med 📚. Glosan har 3 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "multi",
+      "q": "Vilka två är rätt översatta? Välj 2.",
+      "options": [
+        "[[laugh]] = skratta",
+        "[[I'm sorry]] = förlåt, jag ber om ursäkt",
+        "[[laugh]] = gråta",
+        "[[I'm sorry]] = tack så mycket"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "[[laugh]] = skratta och [[I'm sorry]] = förlåt, jag ber om ursäkt.",
+      "nudge": "Tänk på korten med 😂 och 🙏. Läs varje alternativ noga.",
+      "twin": {
+        "type": "multi",
+        "q": "Vilka två är rätt översatta? Välj 2.",
+        "options": [
+          "[[head teacher]] = rektor",
+          "[[make mistakes]] = göra misstag",
+          "[[head teacher]] = lärare",
+          "[[make mistakes]] = göra läxor"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "explain": "[[head teacher]] = rektor och [[make mistakes]] = göra misstag.",
+        "nudge": "Tänk på korten med 👩‍💼 och ✏️. Läs varje alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **rektor** 👩‍💼",
+      "answer": [
+        "head teacher",
+        "headteacher"
+      ],
+      "explain": "rektor = [[head teacher]]",
+      "wrongFeedback": {
+        "rektor": "Det är svenska! Skriv det engelska.",
+        "rektorn": "Det är svenska! Skriv det engelska.",
+        "hed teacher": "Nästan! Titta på vokalerna i första ordet.",
+        "head techer": "Nästan! Det fattas en bokstav i andra ordet.",
+        "teacher": "Nästan! Det fattas ett ord i början.",
+        "head teatcher": "Nästan! Andra ordet har en bokstav för mycket.",
+        "principal": "[[principal]] säger man i USA. Veckans glosa är två ord."
+      },
+      "nudge": "Tänk på kortet med 👩‍💼. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **skratta** 😂",
+        "answer": [
+          "laugh"
+        ],
+        "explain": "skratta = [[laugh]]",
+        "wrongFeedback": {
+          "skratta": "Det är svenska! Skriv det engelska ordet.",
+          "laff": "Nästan! f-ljudet i slutet stavas med två andra bokstäver.",
+          "lagh": "Nästan! Det fattas en bokstav i mitten.",
+          "lauf": "Nästan! Ljudet f i slutet stavas annorlunda.",
+          "laught": "Nästan! Det är en bokstav för mycket på slutet."
+        },
+        "nudge": "Tänk på kortet med 😂. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad betyder **[[I'm sorry]]**?",
+      "options": [
+        "förlåt, jag ber om ursäkt",
+        "tack så mycket",
+        "ingen orsak",
+        "god morgon"
+      ],
+      "answer": 0,
+      "explain": "[[I'm sorry]] = förlåt, jag ber om ursäkt 🙏",
+      "nudge": "Tänk på kortet med 🙏. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[make mistakes]]**?",
+        "options": [
+          "göra misstag",
+          "göra läxor",
+          "göra rätt",
+          "göra mat"
+        ],
+        "answer": 0,
+        "explain": "[[make mistakes]] = göra misstag ✏️",
+        "nudge": "Tänk på kortet med ✏️. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[We learn when we ___ ___.]] (gör misstag) ✏️",
+      "answer": [
+        "make mistakes"
+      ],
+      "explain": "göra misstag = [[make mistakes]]",
+      "wrongFeedback": {
+        "göra misstag": "Det är svenska! Skriv det engelska.",
+        "gör misstag": "Det är svenska! Skriv det engelska.",
+        "makemistakes": "Nästan! Det ska vara mellanslag mellan orden.",
+        "make misstakes": "Nästan! Andra ordet har bara ett s i mitten.",
+        "make mistake": "Nästan! Det ska vara flera – titta på slutet.",
+        "do mistakes": "Nästan! På engelska använder man ett annat verb.",
+        "make mistaks": "Nästan! Det fattas en bokstav nära slutet.",
+        "mistakes": "Nästan! Det fattas ett ord i början."
+      },
+      "nudge": "Tänk på kortet med ✏️. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[___ ___, I forgot your birthday.]] (Förlåt) 🙏",
+        "answer": [
+          "i'm sorry"
+        ],
+        "explain": "förlåt, jag ber om ursäkt = [[I'm sorry]]",
+        "wrongFeedback": {
+          "förlåt": "Det är svenska! Skriv det engelska.",
+          "jag ber om ursäkt": "Det är svenska! Skriv det engelska.",
+          "förlåt, jag ber om ursäkt": "Det är svenska! Skriv det engelska.",
+          "förlåt jag ber om ursäkt": "Det är svenska! Skriv det engelska.",
+          "i'msorry": "Nästan! Det ska vara mellanslag mellan orden.",
+          "im sorry": "Nästan! Det fattas ett litet tecken i första ordet.",
+          "i am sorry": "Det betyder samma sak – bra! Men glosan är skriven kortare.",
+          "i'm sory": "Nästan! Sista ordet har två r.",
+          "i'm sorrey": "Nästan! Titta på slutet av sista ordet.",
+          "sorry": "Nästan! Det fattas ett ord i början."
+        },
+        "nudge": "Tänk på kortet med 🙏. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+      }
+    }
+  ],
+  "answerLang": "en"
+}

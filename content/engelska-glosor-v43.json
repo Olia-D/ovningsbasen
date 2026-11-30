@@ -1,0 +1,1200 @@
+{
+  "id": "engelska-glosor-v43",
+  "subject": "engelska",
+  "subjectName": "Engelska",
+  "title": "Glosor: lunch i köket",
+  "icon": "🥗",
+  "intro": "Hej, kadett! Veckans glosor handlar om **lunch och matlagning**.\nLär dig 5 ord i taget och tryck på 🔊 för att höra hur orden låter.\nGlosförhöret var på måndag 19 oktober. Nu repeterar du orden inför årsprovet!",
+  "topics": [
+    {
+      "id": "ord-1-5",
+      "title": "Ord 1–5",
+      "learn": [
+        {
+          "title": "[[Bowl]] = skål",
+          "text": "Flingor och soppa äter man ur en skål. På engelska: **[[bowl]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🥣",
+            "en": "bowl",
+            "sv": "skål"
+          },
+          "example": {
+            "en": "A **bowl** of soup, please.",
+            "sv": "En skål soppa, tack."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[bowl]]**?",
+            "options": [
+              "skål",
+              "kopp",
+              "tallrik",
+              "gryta"
+            ],
+            "answer": 0,
+            "explain": "[[bowl]] = skål 🥣",
+            "nudge": "Tänk på kortet med 🥣. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[Pan]] = stekpanna",
+          "text": "I en stekpanna steker man ägg och pannkakor. På engelska: **[[pan]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🍳",
+            "en": "pan",
+            "sv": "stekpanna"
+          },
+          "example": {
+            "en": "Put the eggs in the **pan**.",
+            "sv": "Lägg äggen i stekpannan."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[Put the fruit in the big ___.]] (skålen) 🥣",
+            "answer": [
+              "bowl"
+            ],
+            "explain": "skål = [[bowl]]",
+            "wrongFeedback": {
+              "skål": "Det är svenska! Skriv det engelska ordet.",
+              "skålen": "Det är svenska! Skriv det engelska ordet.",
+              "boul": "Nästan! Titta på bokstaven efter o.",
+              "bol": "Nästan! Det fattas en bokstav i mitten.",
+              "boll": "Nästan! Titta på bokstäverna i slutet.",
+              "bowel": "Nästan! Det är en bokstav för mycket."
+            },
+            "nudge": "Tänk på kortet med 🥣. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Lettuce]] = sallad (salladshuvud)",
+          "text": "Ett salladshuvud är grönt och krispigt. På engelska: **[[lettuce]]**.\nKlurig stavning: [[let-tuce]] – det låter som \"lettis\".",
+          "visual": {
+            "type": "word",
+            "emoji": "🥬",
+            "en": "lettuce",
+            "sv": "sallad (salladshuvud)"
+          },
+          "example": {
+            "en": "I put **lettuce** in my sandwich.",
+            "sv": "Jag lägger sallad på smörgåsen."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[Dad makes an omelette in the ___.]] 🍳",
+            "options": [
+              "[[pan]]",
+              "[[pen]]",
+              "[[pin]]",
+              "[[pot]]"
+            ],
+            "answer": 0,
+            "explain": "[[pan]] = stekpanna",
+            "wrongFeedback": {
+              "1": "[[pen]] betyder penna.",
+              "2": "[[pin]] betyder nål.",
+              "3": "[[pot]] betyder kastrull."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "title": "[[Cucumber]] = gurka",
+          "text": "En gurka är lång, grön och full av vatten. På engelska: **[[cucumber]]**.\nStavning: [[cu-cum-ber]].",
+          "visual": {
+            "type": "word",
+            "emoji": "🥒",
+            "en": "cucumber",
+            "sv": "gurka"
+          },
+          "example": {
+            "en": "I like **cucumber** in my sandwich.",
+            "sv": "Jag gillar gurka på smörgåsen."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[Wash the ___ before you make the salad.]] (salladen) 🥬",
+            "answer": [
+              "lettuce"
+            ],
+            "explain": "sallad (salladshuvud) = [[lettuce]]",
+            "wrongFeedback": {
+              "sallad": "Det är svenska! Skriv det engelska ordet.",
+              "salladen": "Det är svenska! Skriv det engelska ordet.",
+              "salladshuvud": "Det är svenska! Skriv det engelska ordet.",
+              "letuce": "Nästan! Det ska vara två t.",
+              "lettuse": "Nästan! Titta på bokstaven nära slutet.",
+              "lettis": "Nästan! Det låter så, men stavas annorlunda.",
+              "lettuc": "Nästan! Det fattas en bokstav på slutet.",
+              "salad": "[[salad]] är en sallad som maträtt. Glosan är själva salladshuvudet."
+            },
+            "nudge": "Tänk på kortet med 🥬. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Fry]] = steka",
+          "text": "Att laga mat med smör eller olja i en het panna är att steka. På engelska: **[[fry]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🥓",
+            "en": "fry",
+            "sv": "steka"
+          },
+          "example": {
+            "en": "We **fry** eggs for breakfast.",
+            "sv": "Vi steker ägg till frukost."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 4? Fyll i: [[A ___ is long and green.]] (gurka) 🥒",
+            "answer": [
+              "cucumber"
+            ],
+            "explain": "gurka = [[cucumber]]",
+            "wrongFeedback": {
+              "gurka": "Det är svenska! Skriv det engelska ordet.",
+              "cucumba": "Nästan! Titta på slutet av ordet.",
+              "cucomber": "Nästan! Titta på vokalen i mitten.",
+              "kukumber": "Nästan! Titta på bokstäverna med k-ljud.",
+              "cucumer": "Nästan! Det fattas en bokstav nära slutet."
+            },
+            "nudge": "Tänk på kortet med 🥒. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[pan]]**?",
+          "options": [
+            "stekpanna",
+            "kastrull",
+            "ugn",
+            "skål"
+          ],
+          "answer": 0,
+          "explain": "[[pan]] = stekpanna 🍳",
+          "nudge": "Tänk på kortet med 🍳. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[fry]]**?",
+            "options": [
+              "steka",
+              "koka",
+              "baka",
+              "frysa"
+            ],
+            "answer": 0,
+            "explain": "[[fry]] = steka 🥓",
+            "nudge": "Tänk på kortet med 🥓. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **skål** 🥣",
+          "answer": [
+            "bowl"
+          ],
+          "explain": "skål = [[bowl]]",
+          "wrongFeedback": {
+            "skål": "Det är svenska! Skriv det engelska ordet.",
+            "skålen": "Det är svenska! Skriv det engelska ordet.",
+            "boul": "Nästan! Titta på bokstaven efter o.",
+            "bol": "Nästan! Det fattas en bokstav i mitten.",
+            "boll": "Nästan! Titta på bokstäverna i slutet.",
+            "bowel": "Nästan! Det är en bokstav för mycket."
+          },
+          "nudge": "Tänk på kortet med 🥣. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[The ___ is very hot – be careful!]] (en sak man steker i) 🍳",
+            "answer": [
+              "pan"
+            ],
+            "explain": "stekpanna = [[pan]]",
+            "wrongFeedback": {
+              "stekpanna": "Det är svenska! Skriv det engelska ordet.",
+              "stekpannan": "Det är svenska! Skriv det engelska ordet.",
+              "en sak man steker i": "Det är svenska! Skriv det engelska ordet.",
+              "pann": "Nästan! Det ska bara vara ett n.",
+              "pen": "[[pen]] betyder penna! Titta på vokalen.",
+              "pän": "Nästan! På engelska har vokalen inga prickar.",
+              "frying pan": "Bra engelska! Men veckans glosa är bara ett ord."
+            },
+            "nudge": "Tänk på kortet med 🍳. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[Long, green and crunchy – it's a ___!]] 🥒",
+          "options": [
+            "[[cucumber]]",
+            "[[carrot]]",
+            "[[number]]",
+            "[[pepper]]"
+          ],
+          "answer": 0,
+          "explain": "[[cucumber]] = gurka",
+          "wrongFeedback": {
+            "1": "[[carrot]] betyder morot.",
+            "2": "[[number]] betyder nummer.",
+            "3": "[[pepper]] betyder paprika."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[Rabbits love to eat green ___.]] 🥬",
+            "options": [
+              "[[lettuce]]",
+              "[[letter]]",
+              "[[lemon]]",
+              "[[carrot]]"
+            ],
+            "answer": 0,
+            "explain": "[[lettuce]] = sallad (salladshuvud)",
+            "wrongFeedback": {
+              "1": "[[letter]] betyder brev.",
+              "2": "[[lemon]] betyder citron.",
+              "3": "[[carrot]] betyder morot."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[Put ___ and tomato in the sandwich.]] (sallad) 🥬",
+          "answer": [
+            "lettuce"
+          ],
+          "explain": "sallad (salladshuvud) = [[lettuce]]",
+          "wrongFeedback": {
+            "sallad": "Det är svenska! Skriv det engelska ordet.",
+            "salladen": "Det är svenska! Skriv det engelska ordet.",
+            "salladshuvud": "Det är svenska! Skriv det engelska ordet.",
+            "letuce": "Nästan! Det ska vara två t.",
+            "lettuse": "Nästan! Titta på bokstaven nära slutet.",
+            "lettis": "Nästan! Det låter så, men stavas annorlunda.",
+            "lettuc": "Nästan! Det fattas en bokstav på slutet.",
+            "salad": "[[salad]] är en sallad som maträtt. Glosan är själva salladshuvudet."
+          },
+          "nudge": "Tänk på kortet med 🥬. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[I put slices of ___ on my sandwich.]] (gurka) 🥒",
+            "answer": [
+              "cucumber"
+            ],
+            "explain": "gurka = [[cucumber]]",
+            "wrongFeedback": {
+              "gurka": "Det är svenska! Skriv det engelska ordet.",
+              "cucumba": "Nästan! Titta på slutet av ordet.",
+              "cucomber": "Nästan! Titta på vokalen i mitten.",
+              "kukumber": "Nästan! Titta på bokstäverna med k-ljud.",
+              "cucumer": "Nästan! Det fattas en bokstav nära slutet."
+            },
+            "nudge": "Tänk på kortet med 🥒. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad betyder **[[pan]]** i meningen? [[Put the eggs in the pan.]] 🍳",
+          "options": [
+            "stekpanna",
+            "kastrull",
+            "ugn",
+            "skål"
+          ],
+          "answer": 0,
+          "explain": "[[pan]] = stekpanna. Lägg äggen i stekpannan.",
+          "nudge": "Tänk på kortet med 🍳. Läs meningen en gång till.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **steka** på engelska? 🥓",
+            "options": [
+              "[[fry]]",
+              "[[fly]]",
+              "[[free]]",
+              "[[boil]]"
+            ],
+            "answer": 0,
+            "explain": "steka = [[fry]]",
+            "wrongFeedback": {
+              "1": "[[fly]] betyder flyga.",
+              "2": "[[free]] betyder gratis.",
+              "3": "[[boil]] betyder koka."
+            },
+            "nudge": "Tänk på kortet med 🥓. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **steka** 🥓",
+          "answer": [
+            "fry"
+          ],
+          "explain": "steka = [[fry]]",
+          "wrongFeedback": {
+            "steka": "Det är svenska! Skriv det engelska ordet.",
+            "steker": "Det är svenska! Skriv det engelska ordet.",
+            "fri": "Nästan! Titta på sista bokstaven.",
+            "frai": "Nästan! Det låter så, men stavas annorlunda.",
+            "fray": "Nästan! Det är en bokstav för mycket.",
+            "fly": "[[fly]] betyder flyga! Titta på bokstaven i mitten."
+          },
+          "nudge": "Tänk på kortet med 🥓. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[I eat cereal from a ___.]] (skål) 🥣",
+            "answer": [
+              "bowl"
+            ],
+            "explain": "skål = [[bowl]]",
+            "wrongFeedback": {
+              "skål": "Det är svenska! Skriv det engelska ordet.",
+              "skålen": "Det är svenska! Skriv det engelska ordet.",
+              "boul": "Nästan! Titta på bokstaven efter o.",
+              "bol": "Nästan! Det fattas en bokstav i mitten.",
+              "boll": "Nästan! Titta på bokstäverna i slutet.",
+              "bowel": "Nästan! Det är en bokstav för mycket."
+            },
+            "nudge": "Tänk på kortet med 🥣. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[pan]] = stekpanna",
+            "[[cucumber]] = gurka",
+            "[[pan]] = kastrull",
+            "[[cucumber]] = morot"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[pan]] = stekpanna och [[cucumber]] = gurka.",
+          "nudge": "Tänk på korten med 🍳 och 🥒. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[lettuce]] = sallad (salladshuvud)",
+              "[[fry]] = steka",
+              "[[lettuce]] = gurka",
+              "[[fry]] = koka"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[lettuce]] = sallad (salladshuvud) och [[fry]] = steka.",
+            "nudge": "Tänk på korten med 🥬 och 🥓. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Repetition från vecka 42: Vad betyder **[[have breakfast]]**?",
+          "options": [
+            "äta frukost",
+            "äta lunch",
+            "laga mat",
+            "borsta tänderna"
+          ],
+          "answer": 0,
+          "explain": "[[have breakfast]] = äta frukost 🥞",
+          "nudge": "Tänk på kortet med 🥞 från vecka 42.",
+          "twin": {
+            "type": "single",
+            "q": "Repetition från vecka 42: Vad betyder **[[butter]]**?",
+            "options": [
+              "smör",
+              "ost",
+              "mjölk",
+              "sylt"
+            ],
+            "answer": 0,
+            "explain": "[[butter]] = smör 🧈",
+            "nudge": "Tänk på kortet med 🧈 från vecka 42."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ord-6-10",
+      "title": "Ord 6–10",
+      "learn": [
+        {
+          "title": "[[Cook]] = laga mat",
+          "text": "När du gör i ordning mat lagar du mat. På engelska: **[[cook]]**.\nTips: en kock heter också [[cook]]!",
+          "visual": {
+            "type": "word",
+            "emoji": "👩‍🍳",
+            "en": "cook",
+            "sv": "laga mat"
+          },
+          "example": {
+            "en": "My dad likes to **cook** pasta.",
+            "sv": "Min pappa gillar att laga pasta."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du ord 1–5? Fyll i: [[Let's ___ some meatballs!]] (steka) 🥓",
+            "answer": [
+              "fry"
+            ],
+            "explain": "steka = [[fry]]",
+            "wrongFeedback": {
+              "steka": "Det är svenska! Skriv det engelska ordet.",
+              "steker": "Det är svenska! Skriv det engelska ordet.",
+              "fri": "Nästan! Titta på sista bokstaven.",
+              "frai": "Nästan! Det låter så, men stavas annorlunda.",
+              "fray": "Nästan! Det är en bokstav för mycket.",
+              "fly": "[[fly]] betyder flyga! Titta på bokstaven i mitten."
+            },
+            "nudge": "Tänk på kortet med 🥓. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Drink]] = dryck",
+          "text": "Saft, mjölk och vatten är drycker. På engelska: **[[drink]]**.\n[[drink]] betyder också dricka!",
+          "visual": {
+            "type": "word",
+            "emoji": "🥤",
+            "en": "drink",
+            "sv": "dryck"
+          },
+          "example": {
+            "en": "Can I have a **drink**, please?",
+            "sv": "Kan jag få något att dricka, tack?"
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[Can you ___ spaghetti?]] (laga) 👩‍🍳",
+            "answer": [
+              "cook"
+            ],
+            "explain": "laga mat = [[cook]]",
+            "wrongFeedback": {
+              "laga mat": "Det är svenska! Skriv det engelska ordet.",
+              "laga": "Det är svenska! Skriv det engelska ordet.",
+              "cok": "Nästan! Det fattas en bokstav i mitten.",
+              "kook": "Nästan! Första bokstaven är en annan.",
+              "cookk": "Nästan! Det är en bokstav för mycket.",
+              "kock": "Det är svenska! Skriv det engelska ordet."
+            },
+            "nudge": "Tänk på kortet med 👩‍🍳. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Glass]] = glas",
+          "text": "Man dricker vatten ur ett glas. På engelska: **[[glass]]**.\nStavning: två s på slutet.",
+          "visual": {
+            "type": "word",
+            "emoji": "🥛",
+            "en": "glass",
+            "sv": "glas"
+          },
+          "example": {
+            "en": "A **glass** of water, please.",
+            "sv": "Ett glas vatten, tack."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[glass]]**?",
+            "options": [
+              "glas",
+              "kopp",
+              "flaska",
+              "tallrik"
+            ],
+            "answer": 0,
+            "explain": "[[glass]] = glas 🥛",
+            "nudge": "Tänk på kortet med 🥛. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[Dessert]] = efterrätt",
+          "text": "Det goda som man äter efter maten är efterrätt. På engelska: **[[dessert]]**.\nObs! Två s i mitten. Med ett s blir det [[~desert~]] = öken!",
+          "visual": {
+            "type": "word",
+            "emoji": "🍨",
+            "en": "dessert",
+            "sv": "efterrätt"
+          },
+          "example": {
+            "en": "Apple pie is my favourite **dessert**.",
+            "sv": "Äppelpaj är min favoritefterrätt."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[Be careful! The ___ can break.]] (glaset) 🥛",
+            "answer": [
+              "glass"
+            ],
+            "explain": "glas = [[glass]]",
+            "wrongFeedback": {
+              "glaset": "Det är svenska! Skriv det engelska ordet.",
+              "glas": "Nästan! Det fattas en bokstav på slutet.",
+              "glasss": "Nästan! Det är en bokstav för mycket.",
+              "gless": "Nästan! Titta på vokalen.",
+              "grass": "[[grass]] betyder gräs! Titta på andra bokstaven."
+            },
+            "nudge": "Tänk på kortet med 🥛. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[What's wrong?]] = vad är det som är fel?",
+          "text": "När någon ser ledsen ut eller något har hänt frågar du **[[What's wrong?]]** = Vad är det som är fel?\n[[What's]] är kort för [[what is]].",
+          "visual": {
+            "type": "word",
+            "emoji": "😟",
+            "en": "What's wrong?",
+            "sv": "vad är det som är fel?"
+          },
+          "example": {
+            "en": "You look sad. **What's wrong?**",
+            "sv": "Du ser ledsen ut. Vad är det som är fel?"
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[After dinner we eat cake for ___.]] 🍨",
+            "options": [
+              "[[dessert]]",
+              "[[desert]]",
+              "[[starter]]",
+              "[[main course]]"
+            ],
+            "answer": 0,
+            "explain": "[[dessert]] = efterrätt",
+            "wrongFeedback": {
+              "1": "[[desert]] betyder öken.",
+              "2": "[[starter]] betyder förrätt.",
+              "3": "[[main course]] betyder huvudrätt."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[drink]]**?",
+          "options": [
+            "dryck",
+            "mat",
+            "efterrätt",
+            "frukt"
+          ],
+          "answer": 0,
+          "explain": "[[drink]] = dryck 🥤",
+          "nudge": "Tänk på kortet med 🥤. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[What's wrong?]]**?",
+            "options": [
+              "vad är det som är fel?",
+              "vad heter du?",
+              "vad är klockan?",
+              "vad gör du?"
+            ],
+            "answer": 0,
+            "explain": "[[What's wrong?]] = vad är det som är fel? 😟",
+            "nudge": "Tänk på kortet med 😟. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **laga mat** 👩‍🍳",
+          "answer": [
+            "cook"
+          ],
+          "explain": "laga mat = [[cook]]",
+          "wrongFeedback": {
+            "laga mat": "Det är svenska! Skriv det engelska ordet.",
+            "laga": "Det är svenska! Skriv det engelska ordet.",
+            "cok": "Nästan! Det fattas en bokstav i mitten.",
+            "kook": "Nästan! Första bokstaven är en annan.",
+            "cookk": "Nästan! Det är en bokstav för mycket.",
+            "kock": "Det är svenska! Skriv det engelska ordet."
+          },
+          "nudge": "Tänk på kortet med 👩‍🍳. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **dryck** 🥤",
+            "answer": [
+              "drink"
+            ],
+            "explain": "dryck = [[drink]]",
+            "wrongFeedback": {
+              "dryck": "Det är svenska! Skriv det engelska ordet.",
+              "drinck": "Nästan! Det är en bokstav för mycket.",
+              "dring": "Nästan! Titta på sista bokstaven.",
+              "drik": "Nästan! Det fattas en bokstav nära slutet.",
+              "drinc": "Nästan! Titta på sista bokstaven."
+            },
+            "nudge": "Tänk på kortet med 🥤. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[After dinner we eat cake for ___.]] 🍨",
+          "options": [
+            "[[dessert]]",
+            "[[desert]]",
+            "[[starter]]",
+            "[[main course]]"
+          ],
+          "answer": 0,
+          "explain": "[[dessert]] = efterrätt",
+          "wrongFeedback": {
+            "1": "[[desert]] betyder öken.",
+            "2": "[[starter]] betyder förrätt.",
+            "3": "[[main course]] betyder huvudrätt."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[Pour the water into a ___.]] 🥛",
+            "options": [
+              "[[glass]]",
+              "[[grass]]",
+              "[[class]]",
+              "[[gloves]]"
+            ],
+            "answer": 0,
+            "explain": "[[glass]] = glas",
+            "wrongFeedback": {
+              "1": "[[grass]] betyder gräs.",
+              "2": "[[class]] betyder klass.",
+              "3": "[[gloves]] betyder handskar."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[Can I have a ___ of milk?]] (glas) 🥛",
+          "answer": [
+            "glass"
+          ],
+          "explain": "glas = [[glass]]",
+          "wrongFeedback": {
+            "glaset": "Det är svenska! Skriv det engelska ordet.",
+            "glas": "Nästan! Det fattas en bokstav på slutet.",
+            "glasss": "Nästan! Det är en bokstav för mycket.",
+            "gless": "Nästan! Titta på vokalen.",
+            "grass": "[[grass]] betyder gräs! Titta på andra bokstaven."
+          },
+          "nudge": "Tänk på kortet med 🥛. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[We have ice cream for ___.]] (efterrätt) 🍨",
+            "answer": [
+              "dessert"
+            ],
+            "explain": "efterrätt = [[dessert]]",
+            "wrongFeedback": {
+              "efterrätt": "Det är svenska! Skriv det engelska ordet.",
+              "desert": "[[~desert~]] med ett s betyder öken! 🏜️",
+              "desserts": "Nästan! Här söker vi bara en.",
+              "dessertt": "Nästan! Det är en bokstav för mycket.",
+              "disert": "Nästan! Titta på vokalen och antalet s."
+            },
+            "nudge": "Tänk på kortet med 🍨. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **dryck** på engelska? 🥤",
+          "options": [
+            "[[drink]]",
+            "[[drive]]",
+            "[[milk]]",
+            "[[dream]]"
+          ],
+          "answer": 0,
+          "explain": "dryck = [[drink]]",
+          "wrongFeedback": {
+            "1": "[[drive]] betyder köra.",
+            "2": "[[milk]] betyder mjölk.",
+            "3": "[[dream]] betyder dröm."
+          },
+          "nudge": "Tänk på kortet med 🥤. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **Vad är det som är fel?** på engelska? 😟",
+            "options": [
+              "[[What's wrong?]]",
+              "[[What's your name?]]",
+              "[[What time is it?]]",
+              "[[Where is it?]]"
+            ],
+            "answer": 0,
+            "explain": "vad är det som är fel? = [[What's wrong?]]",
+            "wrongFeedback": {
+              "1": "[[What's your name?]] betyder vad heter du?.",
+              "2": "[[What time is it?]] betyder vad är klockan?.",
+              "3": "[[Where is it?]] betyder var är den?."
+            },
+            "nudge": "Tänk på kortet med 😟. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **Vad är det som är fel?** 😟",
+          "answer": [
+            "what's wrong"
+          ],
+          "explain": "vad är det som är fel? = [[What's wrong?]]",
+          "wrongFeedback": {
+            "vad är det som är fel": "Det är svenska! Skriv det engelska.",
+            "what'swrong": "Nästan! Det ska vara mellanslag mellan orden.",
+            "whats wrong": "Nästan! Det fattas ett litet tecken i första ordet.",
+            "what is wrong": "Det betyder samma sak – bra! Men glosan är skriven kortare.",
+            "what's rong": "Nästan! Sista ordet börjar med en tyst bokstav.",
+            "wats wrong": "Nästan! Titta på första ordet.",
+            "what's wrang": "Nästan! Titta på vokalen i sista ordet.",
+            "wrong": "Nästan! Det fattas ett ord i början."
+          },
+          "nudge": "Tänk på kortet med 😟. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[I help my mum ___ dinner.]] (laga) 👩‍🍳",
+            "answer": [
+              "cook"
+            ],
+            "explain": "laga mat = [[cook]]",
+            "wrongFeedback": {
+              "laga mat": "Det är svenska! Skriv det engelska ordet.",
+              "laga": "Det är svenska! Skriv det engelska ordet.",
+              "cok": "Nästan! Det fattas en bokstav i mitten.",
+              "kook": "Nästan! Första bokstaven är en annan.",
+              "cookk": "Nästan! Det är en bokstav för mycket.",
+              "kock": "Det är svenska! Skriv det engelska ordet."
+            },
+            "nudge": "Tänk på kortet med 👩‍🍳. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[drink]] = dryck",
+            "[[dessert]] = efterrätt",
+            "[[drink]] = mat",
+            "[[dessert]] = förrätt"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[drink]] = dryck och [[dessert]] = efterrätt.",
+          "nudge": "Tänk på korten med 🥤 och 🍨. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[glass]] = glas",
+              "[[What's wrong?]] = vad är det som är fel?",
+              "[[glass]] = kopp",
+              "[[What's wrong?]] = vad heter du?"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[glass]] = glas och [[What's wrong?]] = vad är det som är fel?.",
+            "nudge": "Tänk på korten med 🥛 och 😟. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Repetition från vecka 42: Vad betyder **[[important]]**?",
+          "options": [
+            "viktig",
+            "onödig",
+            "lätt",
+            "svår"
+          ],
+          "answer": 0,
+          "explain": "[[important]] = viktig ❗",
+          "nudge": "Tänk på kortet med ❗ från vecka 42.",
+          "twin": {
+            "type": "single",
+            "q": "Repetition från vecka 42: Vad betyder **[[tin]]**?",
+            "options": [
+              "konservburk",
+              "flaska",
+              "påse",
+              "låda"
+            ],
+            "answer": 0,
+            "explain": "[[tin]] = konservburk 🥫",
+            "nudge": "Tänk på kortet med 🥫 från vecka 42."
+          }
+        }
+      ]
+    }
+  ],
+  "mixed": [
+    {
+      "type": "single",
+      "q": "Vad betyder **[[bowl]]**?",
+      "options": [
+        "skål",
+        "kopp",
+        "tallrik",
+        "gryta"
+      ],
+      "answer": 0,
+      "explain": "[[bowl]] = skål 🥣",
+      "nudge": "Tänk på kortet med 🥣. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[pan]]**?",
+        "options": [
+          "stekpanna",
+          "kastrull",
+          "ugn",
+          "skål"
+        ],
+        "answer": 0,
+        "explain": "[[pan]] = stekpanna 🍳",
+        "nudge": "Tänk på kortet med 🍳. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[The ___ is very hot – be careful!]] (en sak man steker i) 🍳",
+      "answer": [
+        "pan"
+      ],
+      "explain": "stekpanna = [[pan]]",
+      "wrongFeedback": {
+        "stekpanna": "Det är svenska! Skriv det engelska ordet.",
+        "stekpannan": "Det är svenska! Skriv det engelska ordet.",
+        "en sak man steker i": "Det är svenska! Skriv det engelska ordet.",
+        "pann": "Nästan! Det ska bara vara ett n.",
+        "pen": "[[pen]] betyder penna! Titta på vokalen.",
+        "pän": "Nästan! På engelska har vokalen inga prickar.",
+        "frying pan": "Bra engelska! Men veckans glosa är bara ett ord."
+      },
+      "nudge": "Tänk på kortet med 🍳. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[Put the fruit in the big ___.]] (skålen) 🥣",
+        "answer": [
+          "bowl"
+        ],
+        "explain": "skål = [[bowl]]",
+        "wrongFeedback": {
+          "skål": "Det är svenska! Skriv det engelska ordet.",
+          "skålen": "Det är svenska! Skriv det engelska ordet.",
+          "boul": "Nästan! Titta på bokstaven efter o.",
+          "bol": "Nästan! Det fattas en bokstav i mitten.",
+          "boll": "Nästan! Titta på bokstäverna i slutet.",
+          "bowel": "Nästan! Det är en bokstav för mycket."
+        },
+        "nudge": "Tänk på kortet med 🥣. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vilket passar? [[Rabbits love to eat green ___.]] 🥬",
+      "options": [
+        "[[lettuce]]",
+        "[[letter]]",
+        "[[lemon]]",
+        "[[carrot]]"
+      ],
+      "answer": 0,
+      "explain": "[[lettuce]] = sallad (salladshuvud)",
+      "wrongFeedback": {
+        "1": "[[letter]] betyder brev.",
+        "2": "[[lemon]] betyder citron.",
+        "3": "[[carrot]] betyder morot."
+      },
+      "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+      "twin": {
+        "type": "single",
+        "q": "Vilket passar? [[Long, green and crunchy – it's a ___!]] 🥒",
+        "options": [
+          "[[cucumber]]",
+          "[[carrot]]",
+          "[[number]]",
+          "[[pepper]]"
+        ],
+        "answer": 0,
+        "explain": "[[cucumber]] = gurka",
+        "wrongFeedback": {
+          "1": "[[carrot]] betyder morot.",
+          "2": "[[number]] betyder nummer.",
+          "3": "[[pepper]] betyder paprika."
+        },
+        "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **gurka** 🥒",
+      "answer": [
+        "cucumber"
+      ],
+      "explain": "gurka = [[cucumber]]",
+      "wrongFeedback": {
+        "gurka": "Det är svenska! Skriv det engelska ordet.",
+        "cucumba": "Nästan! Titta på slutet av ordet.",
+        "cucomber": "Nästan! Titta på vokalen i mitten.",
+        "kukumber": "Nästan! Titta på bokstäverna med k-ljud.",
+        "cucumer": "Nästan! Det fattas en bokstav nära slutet."
+      },
+      "nudge": "Tänk på kortet med 🥒. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **sallad (salladshuvud)** 🥬",
+        "answer": [
+          "lettuce"
+        ],
+        "explain": "sallad (salladshuvud) = [[lettuce]]",
+        "wrongFeedback": {
+          "sallad": "Det är svenska! Skriv det engelska ordet.",
+          "salladen": "Det är svenska! Skriv det engelska ordet.",
+          "salladshuvud": "Det är svenska! Skriv det engelska ordet.",
+          "letuce": "Nästan! Det ska vara två t.",
+          "lettuse": "Nästan! Titta på bokstaven nära slutet.",
+          "lettis": "Nästan! Det låter så, men stavas annorlunda.",
+          "lettuc": "Nästan! Det fattas en bokstav på slutet.",
+          "salad": "[[salad]] är en sallad som maträtt. Glosan är själva salladshuvudet."
+        },
+        "nudge": "Tänk på kortet med 🥬. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad heter **steka** på engelska? 🥓",
+      "options": [
+        "[[fry]]",
+        "[[fly]]",
+        "[[free]]",
+        "[[boil]]"
+      ],
+      "answer": 0,
+      "explain": "steka = [[fry]]",
+      "wrongFeedback": {
+        "1": "[[fly]] betyder flyga.",
+        "2": "[[free]] betyder gratis.",
+        "3": "[[boil]] betyder koka."
+      },
+      "nudge": "Tänk på kortet med 🥓. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad heter **laga mat** på engelska? 👩‍🍳",
+        "options": [
+          "[[cook]]",
+          "[[book]]",
+          "[[look]]",
+          "[[clean]]"
+        ],
+        "answer": 0,
+        "explain": "laga mat = [[cook]]",
+        "wrongFeedback": {
+          "1": "[[book]] betyder bok.",
+          "2": "[[look]] betyder titta.",
+          "3": "[[clean]] betyder städa."
+        },
+        "nudge": "Tänk på kortet med 👩‍🍳. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Can you ___ spaghetti?]] (laga) 👩‍🍳",
+      "answer": [
+        "cook"
+      ],
+      "explain": "laga mat = [[cook]]",
+      "wrongFeedback": {
+        "laga mat": "Det är svenska! Skriv det engelska ordet.",
+        "laga": "Det är svenska! Skriv det engelska ordet.",
+        "cok": "Nästan! Det fattas en bokstav i mitten.",
+        "kook": "Nästan! Första bokstaven är en annan.",
+        "cookk": "Nästan! Det är en bokstav för mycket.",
+        "kock": "Det är svenska! Skriv det engelska ordet."
+      },
+      "nudge": "Tänk på kortet med 👩‍🍳. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[Let's ___ some meatballs!]] (steka) 🥓",
+        "answer": [
+          "fry"
+        ],
+        "explain": "steka = [[fry]]",
+        "wrongFeedback": {
+          "steka": "Det är svenska! Skriv det engelska ordet.",
+          "steker": "Det är svenska! Skriv det engelska ordet.",
+          "fri": "Nästan! Titta på sista bokstaven.",
+          "frai": "Nästan! Det låter så, men stavas annorlunda.",
+          "fray": "Nästan! Det är en bokstav för mycket.",
+          "fly": "[[fly]] betyder flyga! Titta på bokstaven i mitten."
+        },
+        "nudge": "Tänk på kortet med 🥓. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "multi",
+      "q": "Vilka två är rätt översatta? Välj 2.",
+      "options": [
+        "[[drink]] = dryck",
+        "[[dessert]] = efterrätt",
+        "[[drink]] = mat",
+        "[[dessert]] = förrätt"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "[[drink]] = dryck och [[dessert]] = efterrätt.",
+      "nudge": "Tänk på korten med 🥤 och 🍨. Läs varje alternativ noga.",
+      "twin": {
+        "type": "multi",
+        "q": "Vilka två är rätt översatta? Välj 2.",
+        "options": [
+          "[[glass]] = glas",
+          "[[What's wrong?]] = vad är det som är fel?",
+          "[[glass]] = kopp",
+          "[[What's wrong?]] = vad heter du?"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "explain": "[[glass]] = glas och [[What's wrong?]] = vad är det som är fel?.",
+        "nudge": "Tänk på korten med 🥛 och 😟. Läs varje alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **glas** 🥛",
+      "answer": [
+        "glass"
+      ],
+      "explain": "glas = [[glass]]",
+      "wrongFeedback": {
+        "glaset": "Det är svenska! Skriv det engelska ordet.",
+        "glas": "Nästan! Det fattas en bokstav på slutet.",
+        "glasss": "Nästan! Det är en bokstav för mycket.",
+        "gless": "Nästan! Titta på vokalen.",
+        "grass": "[[grass]] betyder gräs! Titta på andra bokstaven."
+      },
+      "nudge": "Tänk på kortet med 🥛. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **dryck** 🥤",
+        "answer": [
+          "drink"
+        ],
+        "explain": "dryck = [[drink]]",
+        "wrongFeedback": {
+          "dryck": "Det är svenska! Skriv det engelska ordet.",
+          "drinck": "Nästan! Det är en bokstav för mycket.",
+          "dring": "Nästan! Titta på sista bokstaven.",
+          "drik": "Nästan! Det fattas en bokstav nära slutet.",
+          "drinc": "Nästan! Titta på sista bokstaven."
+        },
+        "nudge": "Tänk på kortet med 🥤. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad betyder **[[dessert]]**?",
+      "options": [
+        "efterrätt",
+        "förrätt",
+        "huvudrätt",
+        "mellanmål"
+      ],
+      "answer": 0,
+      "explain": "[[dessert]] = efterrätt 🍨",
+      "nudge": "Tänk på kortet med 🍨. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[What's wrong?]]**?",
+        "options": [
+          "vad är det som är fel?",
+          "vad heter du?",
+          "vad är klockan?",
+          "vad gör du?"
+        ],
+        "answer": 0,
+        "explain": "[[What's wrong?]] = vad är det som är fel? 😟",
+        "nudge": "Tänk på kortet med 😟. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Why are you crying? ___ ___?]] (Vad är det som är fel) 😟",
+      "answer": [
+        "what's wrong"
+      ],
+      "explain": "vad är det som är fel? = [[What's wrong?]]",
+      "wrongFeedback": {
+        "vad är det som är fel": "Det är svenska! Skriv det engelska.",
+        "what'swrong": "Nästan! Det ska vara mellanslag mellan orden.",
+        "whats wrong": "Nästan! Det fattas ett litet tecken i första ordet.",
+        "what is wrong": "Det betyder samma sak – bra! Men glosan är skriven kortare.",
+        "what's rong": "Nästan! Sista ordet börjar med en tyst bokstav.",
+        "wats wrong": "Nästan! Titta på första ordet.",
+        "what's wrang": "Nästan! Titta på vokalen i sista ordet.",
+        "wrong": "Nästan! Det fattas ett ord i början."
+      },
+      "nudge": "Tänk på kortet med 😟. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[What's for ___? – Apple pie!]] (efterrätt) 🍨",
+        "answer": [
+          "dessert"
+        ],
+        "explain": "efterrätt = [[dessert]]",
+        "wrongFeedback": {
+          "efterrätt": "Det är svenska! Skriv det engelska ordet.",
+          "desert": "[[~desert~]] med ett s betyder öken! 🏜️",
+          "desserts": "Nästan! Här söker vi bara en.",
+          "dessertt": "Nästan! Det är en bokstav för mycket.",
+          "disert": "Nästan! Titta på vokalen och antalet s."
+        },
+        "nudge": "Tänk på kortet med 🍨. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    }
+  ],
+  "answerLang": "en"
+}

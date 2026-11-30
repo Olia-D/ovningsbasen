@@ -1,0 +1,1212 @@
+{
+  "id": "engelska-glosor-v40",
+  "subject": "engelska",
+  "subjectName": "Engelska",
+  "title": "Glosor: böcker och hemligheter",
+  "icon": "📚",
+  "intro": "Hej, kadett! Veckans glosor handlar om **böcker, överraskningar och hemligheter**.\nLär dig 5 ord i taget och tryck på 🔊 för att höra hur orden låter.\nGlosförhöret var på måndag 28 september. Nu repeterar du orden inför årsprovet!",
+  "topics": [
+    {
+      "id": "ord-1-5",
+      "title": "Ord 1–5",
+      "learn": [
+        {
+          "title": "[[Judge]] = döma",
+          "text": "Att bestämma vad man tycker om något, eller vem som vinner, är att döma. På engelska: **[[judge]]**.\nOrdspråk: [[Don't judge a book by its cover.]] = Döm inte en bok efter omslaget.",
+          "visual": {
+            "type": "word",
+            "emoji": "⚖️",
+            "en": "judge",
+            "sv": "döma"
+          },
+          "example": {
+            "en": "Don't **judge** people by their clothes.",
+            "sv": "Döm inte människor efter deras kläder."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[judge]]**?",
+            "options": [
+              "döma",
+              "hjälpa",
+              "läsa",
+              "gissa"
+            ],
+            "answer": 0,
+            "explain": "[[judge]] = döma ⚖️",
+            "nudge": "Tänk på kortet med ⚖️. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[Cover]] = omslag",
+          "text": "Framsidan på en bok kallas omslag. På engelska: **[[cover]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "📕",
+            "en": "cover",
+            "sv": "omslag"
+          },
+          "example": {
+            "en": "The book has a red **cover**.",
+            "sv": "Boken har ett rött omslag."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[Three teachers ___ the singing contest.]] (dömer) ⚖️",
+            "answer": [
+              "judge"
+            ],
+            "explain": "döma = [[judge]]",
+            "wrongFeedback": {
+              "döma": "Det är svenska! Skriv det engelska ordet.",
+              "dömer": "Det är svenska! Skriv det engelska ordet.",
+              "juge": "Nästan! Det fattas en bokstav före g.",
+              "jugde": "Nästan! Titta på ordningen på de två bokstäverna före e.",
+              "judg": "Nästan! Det fattas en bokstav på slutet.",
+              "jutch": "Nästan! Slutet av ordet stavas annorlunda."
+            },
+            "nudge": "Tänk på kortet med ⚖️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Surprise]] = överraskning",
+          "text": "Något du inte visste skulle hända är en överraskning. På engelska: **[[surprise]]**.\nStavning: [[sur]] + [[prise]].",
+          "visual": {
+            "type": "word",
+            "emoji": "🎁",
+            "en": "surprise",
+            "sv": "överraskning"
+          },
+          "example": {
+            "en": "We have a **surprise** for you!",
+            "sv": "Vi har en överraskning till dig!"
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[Look at the front of the book. The ___ is blue.]] 📕",
+            "options": [
+              "[[cover]]",
+              "[[pencil]]",
+              "[[corner]]",
+              "[[page]]"
+            ],
+            "answer": 0,
+            "explain": "[[cover]] = omslag",
+            "wrongFeedback": {
+              "1": "[[pencil]] betyder penna.",
+              "2": "[[corner]] betyder hörn.",
+              "3": "[[page]] betyder sida."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "title": "[[Eat]] = äta",
+          "text": "Att äta mat heter **[[eat]]** på engelska.\nBara tre bokstäver!",
+          "visual": {
+            "type": "word",
+            "emoji": "🍽️",
+            "en": "eat",
+            "sv": "äta"
+          },
+          "example": {
+            "en": "I **eat** an apple every day.",
+            "sv": "Jag äter ett äpple varje dag."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[The party was a big ___.]] (överraskning) 🎁",
+            "answer": [
+              "surprise"
+            ],
+            "explain": "överraskning = [[surprise]]",
+            "wrongFeedback": {
+              "överraskning": "Det är svenska! Skriv det engelska ordet.",
+              "suprise": "Nästan! Det fattas en bokstav efter u.",
+              "surprice": "Nästan! Titta på bokstaven nära slutet.",
+              "surprize": "Nästan! Titta på bokstaven nära slutet.",
+              "serprise": "Nästan! Titta på första vokalen."
+            },
+            "nudge": "Tänk på kortet med 🎁. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Normally]] = vanligtvis",
+          "text": "Det man brukar göra gör man vanligtvis. På engelska: **[[normally]]**.\nStavning: [[normal]] + [[ly]] – två l i mitten!",
+          "visual": {
+            "type": "word",
+            "emoji": "🔁",
+            "en": "normally",
+            "sv": "vanligtvis"
+          },
+          "example": {
+            "en": "I **normally** walk to school.",
+            "sv": "Jag går vanligtvis till skolan."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 4? Fyll i: [[Pandas ___ bamboo.]] (äter) 🍽️",
+            "answer": [
+              "eat"
+            ],
+            "explain": "äta = [[eat]]",
+            "wrongFeedback": {
+              "äta": "Det är svenska! Skriv det engelska ordet.",
+              "äter": "Det är svenska! Skriv det engelska ordet.",
+              "eet": "Nästan! Titta på vokalerna.",
+              "iit": "Nästan! Det låter så, men stavas annorlunda.",
+              "eath": "Nästan! Det är en bokstav för mycket.",
+              "it": "Nästan! Titta på vokalerna i början."
+            },
+            "nudge": "Tänk på kortet med 🍽️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[cover]]**?",
+          "options": [
+            "omslag",
+            "sida",
+            "kapitel",
+            "bokhylla"
+          ],
+          "answer": 0,
+          "explain": "[[cover]] = omslag 📕",
+          "nudge": "Tänk på kortet med 📕. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[normally]]**?",
+            "options": [
+              "vanligtvis",
+              "aldrig",
+              "ibland",
+              "snart"
+            ],
+            "answer": 0,
+            "explain": "[[normally]] = vanligtvis 🔁",
+            "nudge": "Tänk på kortet med 🔁. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **döma** ⚖️",
+          "answer": [
+            "judge"
+          ],
+          "explain": "döma = [[judge]]",
+          "wrongFeedback": {
+            "döma": "Det är svenska! Skriv det engelska ordet.",
+            "dömer": "Det är svenska! Skriv det engelska ordet.",
+            "juge": "Nästan! Det fattas en bokstav före g.",
+            "jugde": "Nästan! Titta på ordningen på de två bokstäverna före e.",
+            "judg": "Nästan! Det fattas en bokstav på slutet.",
+            "jutch": "Nästan! Slutet av ordet stavas annorlunda."
+          },
+          "nudge": "Tänk på kortet med ⚖️. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **omslag** 📕",
+            "answer": [
+              "cover"
+            ],
+            "explain": "omslag = [[cover]]",
+            "wrongFeedback": {
+              "omslag": "Det är svenska! Skriv det engelska ordet.",
+              "omslaget": "Det är svenska! Skriv det engelska ordet.",
+              "cuver": "Nästan! Titta på första vokalen.",
+              "kover": "Nästan! Första bokstaven är en annan.",
+              "covver": "Nästan! Det är en bokstav för mycket.",
+              "cower": "Nästan! Titta på bokstaven i mitten."
+            },
+            "nudge": "Tänk på kortet med 📕. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[I am hungry. I want to ___ something.]] 🍽️",
+          "options": [
+            "[[eat]]",
+            "[[drink]]",
+            "[[sleep]]",
+            "[[eight]]"
+          ],
+          "answer": 0,
+          "explain": "[[eat]] = äta",
+          "wrongFeedback": {
+            "1": "[[drink]] betyder dricka.",
+            "2": "[[sleep]] betyder sova.",
+            "3": "[[eight]] betyder åtta."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[It's a ___ party – don't tell Dad!]] 🎁",
+            "options": [
+              "[[surprise]]",
+              "[[sunrise]]",
+              "[[prize]]",
+              "[[supper]]"
+            ],
+            "answer": 0,
+            "explain": "[[surprise]] = överraskning",
+            "wrongFeedback": {
+              "1": "[[sunrise]] betyder soluppgång.",
+              "2": "[[prize]] betyder pris.",
+              "3": "[[supper]] betyder kvällsmat."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[Close your eyes! I have a ___ for you.]] (överraskning) 🎁",
+          "answer": [
+            "surprise"
+          ],
+          "explain": "överraskning = [[surprise]]",
+          "wrongFeedback": {
+            "överraskning": "Det är svenska! Skriv det engelska ordet.",
+            "suprise": "Nästan! Det fattas en bokstav efter u.",
+            "surprice": "Nästan! Titta på bokstaven nära slutet.",
+            "surprize": "Nästan! Titta på bokstaven nära slutet.",
+            "serprise": "Nästan! Titta på första vokalen."
+          },
+          "nudge": "Tänk på kortet med 🎁. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[I like to ___ pancakes.]] (äta) 🍽️",
+            "answer": [
+              "eat"
+            ],
+            "explain": "äta = [[eat]]",
+            "wrongFeedback": {
+              "äta": "Det är svenska! Skriv det engelska ordet.",
+              "äter": "Det är svenska! Skriv det engelska ordet.",
+              "eet": "Nästan! Titta på vokalerna.",
+              "iit": "Nästan! Det låter så, men stavas annorlunda.",
+              "eath": "Nästan! Det är en bokstav för mycket.",
+              "it": "Nästan! Titta på vokalerna i början."
+            },
+            "nudge": "Tänk på kortet med 🍽️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **omslag** på engelska? 📕",
+          "options": [
+            "[[cover]]",
+            "[[pencil]]",
+            "[[corner]]",
+            "[[page]]"
+          ],
+          "answer": 0,
+          "explain": "omslag = [[cover]]",
+          "wrongFeedback": {
+            "1": "[[pencil]] betyder penna.",
+            "2": "[[corner]] betyder hörn.",
+            "3": "[[page]] betyder sida."
+          },
+          "nudge": "Tänk på kortet med 📕. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **vanligtvis** på engelska? 🔁",
+            "options": [
+              "[[normally]]",
+              "[[never]]",
+              "[[sometimes]]",
+              "[[nicely]]"
+            ],
+            "answer": 0,
+            "explain": "vanligtvis = [[normally]]",
+            "wrongFeedback": {
+              "1": "[[never]] betyder aldrig.",
+              "2": "[[sometimes]] betyder ibland.",
+              "3": "[[nicely]] betyder snällt."
+            },
+            "nudge": "Tänk på kortet med 🔁. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **vanligtvis** 🔁",
+          "answer": [
+            "normally"
+          ],
+          "explain": "vanligtvis = [[normally]]",
+          "wrongFeedback": {
+            "vanligtvis": "Det är svenska! Skriv det engelska ordet.",
+            "normaly": "Nästan! Det ska vara två l i mitten.",
+            "normallly": "Nästan! Det är en bokstav för mycket.",
+            "normalli": "Nästan! Titta på sista bokstaven.",
+            "normal": "Nästan! Det fattas två bokstäver på slutet.",
+            "usually": "[[usually]] betyder också vanligtvis – bra! Men veckans glosa är ett annat ord."
+          },
+          "nudge": "Tänk på kortet med 🔁. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[You can't ___ a person by their shoes.]] (döma) ⚖️",
+            "answer": [
+              "judge"
+            ],
+            "explain": "döma = [[judge]]",
+            "wrongFeedback": {
+              "döma": "Det är svenska! Skriv det engelska ordet.",
+              "dömer": "Det är svenska! Skriv det engelska ordet.",
+              "juge": "Nästan! Det fattas en bokstav före g.",
+              "jugde": "Nästan! Titta på ordningen på de två bokstäverna före e.",
+              "judg": "Nästan! Det fattas en bokstav på slutet.",
+              "jutch": "Nästan! Slutet av ordet stavas annorlunda."
+            },
+            "nudge": "Tänk på kortet med ⚖️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[cover]] = omslag",
+            "[[eat]] = äta",
+            "[[cover]] = sida",
+            "[[eat]] = dricka"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[cover]] = omslag och [[eat]] = äta.",
+          "nudge": "Tänk på korten med 📕 och 🍽️. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[surprise]] = överraskning",
+              "[[normally]] = vanligtvis",
+              "[[surprise]] = fest",
+              "[[normally]] = aldrig"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[surprise]] = överraskning och [[normally]] = vanligtvis.",
+            "nudge": "Tänk på korten med 🎁 och 🔁. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Repetition från vecka 39: Vad betyder **[[everything]]**?",
+          "options": [
+            "allt",
+            "ingenting",
+            "något",
+            "alla"
+          ],
+          "answer": 0,
+          "explain": "[[everything]] = allt 🌍",
+          "nudge": "Tänk på kortet med 🌍 från vecka 39.",
+          "twin": {
+            "type": "single",
+            "q": "Repetition från vecka 39: Vad betyder **[[children]]**?",
+            "options": [
+              "barn",
+              "vuxna",
+              "föräldrar",
+              "elever"
+            ],
+            "answer": 0,
+            "explain": "[[children]] = barn 🧒",
+            "nudge": "Tänk på kortet med 🧒 från vecka 39."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ord-6-10",
+      "title": "Ord 6–10",
+      "learn": [
+        {
+          "title": "[[Boring]] = tråkig",
+          "text": "Något som inte alls är kul är tråkigt. På engelska: **[[boring]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "😴",
+            "en": "boring",
+            "sv": "tråkig"
+          },
+          "example": {
+            "en": "This film is **boring**.",
+            "sv": "Den här filmen är tråkig."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du ord 1–5? Fyll i: [[___ I go to bed at nine.]] (Vanligtvis) 🔁",
+            "answer": [
+              "normally"
+            ],
+            "explain": "vanligtvis = [[normally]]",
+            "wrongFeedback": {
+              "vanligtvis": "Det är svenska! Skriv det engelska ordet.",
+              "normaly": "Nästan! Det ska vara två l i mitten.",
+              "normallly": "Nästan! Det är en bokstav för mycket.",
+              "normalli": "Nästan! Titta på sista bokstaven.",
+              "normal": "Nästan! Det fattas två bokstäver på slutet.",
+              "usually": "[[usually]] betyder också vanligtvis – bra! Men veckans glosa är ett annat ord."
+            },
+            "nudge": "Tänk på kortet med 🔁. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Meet]] = träffas, möta",
+          "text": "När två personer ses träffas de. På engelska: **[[meet]]**.\nObs! [[meet]] stavas med **ee**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🤝",
+            "en": "meet",
+            "sv": "träffas, möta"
+          },
+          "example": {
+            "en": "Let's **meet** at the park.",
+            "sv": "Vi träffas i parken."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[The book was so ___ that I fell asleep.]] (tråkig) 😴",
+            "answer": [
+              "boring"
+            ],
+            "explain": "tråkig = [[boring]]",
+            "wrongFeedback": {
+              "tråkig": "Det är svenska! Skriv det engelska ordet.",
+              "tråkigt": "Det är svenska! Skriv det engelska ordet.",
+              "booring": "Nästan! Det är en bokstav för mycket i början.",
+              "borring": "Nästan! Det ska bara vara ett r.",
+              "bording": "Nästan! Det är en bokstav för mycket i mitten.",
+              "boreing": "Nästan! Titta på mitten av ordet."
+            },
+            "nudge": "Tänk på kortet med 😴. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Secret]] = hemlighet",
+          "text": "Något som bara du får veta är en hemlighet. På engelska: **[[secret]]**.\nStavning: [[se]] + [[cret]], med c.",
+          "visual": {
+            "type": "word",
+            "emoji": "🤫",
+            "en": "secret",
+            "sv": "hemlighet"
+          },
+          "example": {
+            "en": "Can you keep a **secret**?",
+            "sv": "Kan du hålla en hemlighet?"
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[secret]]**?",
+            "options": [
+              "hemlighet",
+              "lögn",
+              "nyhet",
+              "skatt"
+            ],
+            "answer": 0,
+            "explain": "[[secret]] = hemlighet 🤫",
+            "nudge": "Tänk på kortet med 🤫. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[Inside]] = insida",
+          "text": "Det som är innanför kallas insida. På engelska: **[[inside]]** = [[in]] + [[side]] (sida).\n[[inside]] kan också betyda inne.",
+          "visual": {
+            "type": "word",
+            "emoji": "📦",
+            "en": "inside",
+            "sv": "insida"
+          },
+          "example": {
+            "en": "It's cold, let's play **inside**.",
+            "sv": "Det är kallt, vi leker inne."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[I have a ___ hiding place.]] (hemligt) 🤫",
+            "answer": [
+              "secret"
+            ],
+            "explain": "hemlighet = [[secret]]",
+            "wrongFeedback": {
+              "hemlighet": "Det är svenska! Skriv det engelska ordet.",
+              "hemligt": "Det är svenska! Skriv det engelska ordet.",
+              "secrit": "Nästan! Titta på vokalen nära slutet.",
+              "sekret": "Nästan! Titta på bokstaven i mitten – det är ingen k.",
+              "secreat": "Nästan! Det är en bokstav för mycket.",
+              "seecret": "Nästan! Det är en bokstav för mycket i början."
+            },
+            "nudge": "Tänk på kortet med 🤫. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Outside]] = utsida",
+          "text": "Det som är utanför kallas utsida. På engelska: **[[outside]]** = [[out]] (ut) + [[side]] (sida).\n[[outside]] kan också betyda ute.",
+          "visual": {
+            "type": "word",
+            "emoji": "🌳",
+            "en": "outside",
+            "sv": "utsida"
+          },
+          "example": {
+            "en": "The kids play **outside**.",
+            "sv": "Barnen leker ute."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[Open the box. What is ___?]] 📦",
+            "options": [
+              "[[inside]]",
+              "[[beside]]",
+              "[[side]]",
+              "[[upstairs]]"
+            ],
+            "answer": 0,
+            "explain": "[[inside]] = insida",
+            "wrongFeedback": {
+              "1": "[[beside]] betyder bredvid.",
+              "2": "[[side]] betyder sida.",
+              "3": "[[upstairs]] betyder på övervåningen."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[meet]]**?",
+          "options": [
+            "träffas, möta",
+            "säga hej då",
+            "vänta",
+            "ringa"
+          ],
+          "answer": 0,
+          "explain": "[[meet]] = träffas, möta 🤝",
+          "nudge": "Tänk på kortet med 🤝. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[outside]]**?",
+            "options": [
+              "utsida",
+              "insida",
+              "baksida",
+              "ovansida"
+            ],
+            "answer": 0,
+            "explain": "[[outside]] = utsida 🌳",
+            "nudge": "Tänk på kortet med 🌳. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **tråkig** 😴",
+          "answer": [
+            "boring"
+          ],
+          "explain": "tråkig = [[boring]]",
+          "wrongFeedback": {
+            "tråkig": "Det är svenska! Skriv det engelska ordet.",
+            "tråkigt": "Det är svenska! Skriv det engelska ordet.",
+            "booring": "Nästan! Det är en bokstav för mycket i början.",
+            "borring": "Nästan! Det ska bara vara ett r.",
+            "bording": "Nästan! Det är en bokstav för mycket i mitten.",
+            "boreing": "Nästan! Titta på mitten av ordet."
+          },
+          "nudge": "Tänk på kortet med 😴. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **träffas, möta** 🤝",
+            "answer": [
+              "meet"
+            ],
+            "explain": "träffas, möta = [[meet]]",
+            "wrongFeedback": {
+              "träffas": "Det är svenska! Skriv det engelska ordet.",
+              "möta": "Det är svenska! Skriv det engelska ordet.",
+              "träffa": "Det är svenska! Skriv det engelska ordet.",
+              "träffas, möta": "Det är svenska! Skriv det engelska ordet.",
+              "träffar": "Det är svenska! Skriv det engelska ordet.",
+              "träffas möta": "Det är svenska! Skriv det engelska ordet.",
+              "mete": "Nästan! Titta på slutet.",
+              "miit": "Nästan! Det låter så, men stavas annorlunda.",
+              "met": "Nästan! Det fattas en bokstav i mitten.",
+              "mit": "Nästan! Titta på vokalerna."
+            },
+            "nudge": "Tänk på kortet med 🤝. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[Open the box. What is ___?]] 📦",
+          "options": [
+            "[[inside]]",
+            "[[beside]]",
+            "[[side]]",
+            "[[upstairs]]"
+          ],
+          "answer": 0,
+          "explain": "[[inside]] = insida",
+          "wrongFeedback": {
+            "1": "[[beside]] betyder bredvid.",
+            "2": "[[side]] betyder sida.",
+            "3": "[[upstairs]] betyder på övervåningen."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[Don't tell anyone – it's a ___!]] 🤫",
+            "options": [
+              "[[secret]]",
+              "[[sweet]]",
+              "[[second]]",
+              "[[seven]]"
+            ],
+            "answer": 0,
+            "explain": "[[secret]] = hemlighet",
+            "wrongFeedback": {
+              "1": "[[sweet]] betyder söt.",
+              "2": "[[second]] betyder sekund.",
+              "3": "[[seven]] betyder sju."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[Shh! It's a ___.]] (hemlighet) 🤫",
+          "answer": [
+            "secret"
+          ],
+          "explain": "hemlighet = [[secret]]",
+          "wrongFeedback": {
+            "hemlighet": "Det är svenska! Skriv det engelska ordet.",
+            "hemligt": "Det är svenska! Skriv det engelska ordet.",
+            "secrit": "Nästan! Titta på vokalen nära slutet.",
+            "sekret": "Nästan! Titta på bokstaven i mitten – det är ingen k.",
+            "secreat": "Nästan! Det är en bokstav för mycket.",
+            "seecret": "Nästan! Det är en bokstav för mycket i början."
+          },
+          "nudge": "Tänk på kortet med 🤫. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[The ___ of the box is red.]] (insidan) 📦",
+            "answer": [
+              "inside"
+            ],
+            "explain": "insida = [[inside]]",
+            "wrongFeedback": {
+              "insida": "Det är svenska! Skriv det engelska ordet.",
+              "insidan": "Det är svenska! Skriv det engelska ordet.",
+              "inne": "Det är svenska! Skriv det engelska ordet.",
+              "insid": "Nästan! Det fattas en bokstav på slutet.",
+              "inseid": "Nästan! Titta på vokalerna.",
+              "in side": "Nästan! Det skrivs som ett ord.",
+              "insaid": "Nästan! Det låter så, men stavas annorlunda."
+            },
+            "nudge": "Tänk på kortet med 📦. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **träffas, möta** på engelska? 🤝",
+          "options": [
+            "[[meet]]",
+            "[[need]]",
+            "[[greet]]",
+            "[[mean]]"
+          ],
+          "answer": 0,
+          "explain": "träffas, möta = [[meet]]",
+          "wrongFeedback": {
+            "1": "[[need]] betyder behöva.",
+            "2": "[[greet]] betyder hälsa.",
+            "3": "[[mean]] betyder betyda."
+          },
+          "nudge": "Tänk på kortet med 🤝. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **utsida** på engelska? 🌳",
+            "options": [
+              "[[outside]]",
+              "[[out]]",
+              "[[beside]]",
+              "[[downstairs]]"
+            ],
+            "answer": 0,
+            "explain": "utsida = [[outside]]",
+            "wrongFeedback": {
+              "1": "[[out]] betyder ut.",
+              "2": "[[beside]] betyder bredvid.",
+              "3": "[[downstairs]] betyder på nedervåningen."
+            },
+            "nudge": "Tänk på kortet med 🌳. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **utsida** 🌳",
+          "answer": [
+            "outside"
+          ],
+          "explain": "utsida = [[outside]]",
+          "wrongFeedback": {
+            "utsida": "Det är svenska! Skriv det engelska ordet.",
+            "utsidan": "Det är svenska! Skriv det engelska ordet.",
+            "ute": "Det är svenska! Skriv det engelska ordet.",
+            "outsid": "Nästan! Det fattas en bokstav på slutet.",
+            "autside": "Nästan! Titta på vokalerna i början.",
+            "out side": "Nästan! Det skrivs som ett ord.",
+            "outsaid": "Nästan! Det låter så, men stavas annorlunda."
+          },
+          "nudge": "Tänk på kortet med 🌳. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[Waiting for the bus is ___.]] (tråkigt) 😴",
+            "answer": [
+              "boring"
+            ],
+            "explain": "tråkig = [[boring]]",
+            "wrongFeedback": {
+              "tråkig": "Det är svenska! Skriv det engelska ordet.",
+              "tråkigt": "Det är svenska! Skriv det engelska ordet.",
+              "booring": "Nästan! Det är en bokstav för mycket i början.",
+              "borring": "Nästan! Det ska bara vara ett r.",
+              "bording": "Nästan! Det är en bokstav för mycket i mitten.",
+              "boreing": "Nästan! Titta på mitten av ordet."
+            },
+            "nudge": "Tänk på kortet med 😴. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[meet]] = träffas, möta",
+            "[[inside]] = insida",
+            "[[meet]] = säga hej då",
+            "[[inside]] = utsida"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[meet]] = träffas, möta och [[inside]] = insida.",
+          "nudge": "Tänk på korten med 🤝 och 📦. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[secret]] = hemlighet",
+              "[[outside]] = utsida",
+              "[[secret]] = lögn",
+              "[[outside]] = insida"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[secret]] = hemlighet och [[outside]] = utsida.",
+            "nudge": "Tänk på korten med 🤫 och 🌳. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Repetition från vecka 39: Vad betyder **[[You're welcome]]**?",
+          "options": [
+            "ingen orsak",
+            "förlåt",
+            "hej då",
+            "grattis"
+          ],
+          "answer": 0,
+          "explain": "[[You're welcome]] = ingen orsak 😊",
+          "nudge": "Tänk på kortet med 😊 från vecka 39.",
+          "twin": {
+            "type": "single",
+            "q": "Repetition från vecka 39: Vad betyder **[[head teacher]]**?",
+            "options": [
+              "rektor",
+              "lärare",
+              "vaktmästare",
+              "skolsköterska"
+            ],
+            "answer": 0,
+            "explain": "[[head teacher]] = rektor 👩‍💼",
+            "nudge": "Tänk på kortet med 👩‍💼 från vecka 39."
+          }
+        }
+      ]
+    }
+  ],
+  "mixed": [
+    {
+      "type": "single",
+      "q": "Vad betyder **[[judge]]**?",
+      "options": [
+        "döma",
+        "hjälpa",
+        "läsa",
+        "gissa"
+      ],
+      "answer": 0,
+      "explain": "[[judge]] = döma ⚖️",
+      "nudge": "Tänk på kortet med ⚖️. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[cover]]**?",
+        "options": [
+          "omslag",
+          "sida",
+          "kapitel",
+          "bokhylla"
+        ],
+        "answer": 0,
+        "explain": "[[cover]] = omslag 📕",
+        "nudge": "Tänk på kortet med 📕. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[I love the picture on the ___.]] (omslaget) 📕",
+      "answer": [
+        "cover"
+      ],
+      "explain": "omslag = [[cover]]",
+      "wrongFeedback": {
+        "omslag": "Det är svenska! Skriv det engelska ordet.",
+        "omslaget": "Det är svenska! Skriv det engelska ordet.",
+        "cuver": "Nästan! Titta på första vokalen.",
+        "kover": "Nästan! Första bokstaven är en annan.",
+        "covver": "Nästan! Det är en bokstav för mycket.",
+        "cower": "Nästan! Titta på bokstaven i mitten."
+      },
+      "nudge": "Tänk på kortet med 📕. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[Three teachers ___ the singing contest.]] (dömer) ⚖️",
+        "answer": [
+          "judge"
+        ],
+        "explain": "döma = [[judge]]",
+        "wrongFeedback": {
+          "döma": "Det är svenska! Skriv det engelska ordet.",
+          "dömer": "Det är svenska! Skriv det engelska ordet.",
+          "juge": "Nästan! Det fattas en bokstav före g.",
+          "jugde": "Nästan! Titta på ordningen på de två bokstäverna före e.",
+          "judg": "Nästan! Det fattas en bokstav på slutet.",
+          "jutch": "Nästan! Slutet av ordet stavas annorlunda."
+        },
+        "nudge": "Tänk på kortet med ⚖️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vilket passar? [[It's a ___ party – don't tell Dad!]] 🎁",
+      "options": [
+        "[[surprise]]",
+        "[[sunrise]]",
+        "[[prize]]",
+        "[[supper]]"
+      ],
+      "answer": 0,
+      "explain": "[[surprise]] = överraskning",
+      "wrongFeedback": {
+        "1": "[[sunrise]] betyder soluppgång.",
+        "2": "[[prize]] betyder pris.",
+        "3": "[[supper]] betyder kvällsmat."
+      },
+      "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+      "twin": {
+        "type": "single",
+        "q": "Vilket passar? [[I am hungry. I want to ___ something.]] 🍽️",
+        "options": [
+          "[[eat]]",
+          "[[drink]]",
+          "[[sleep]]",
+          "[[eight]]"
+        ],
+        "answer": 0,
+        "explain": "[[eat]] = äta",
+        "wrongFeedback": {
+          "1": "[[drink]] betyder dricka.",
+          "2": "[[sleep]] betyder sova.",
+          "3": "[[eight]] betyder åtta."
+        },
+        "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **äta** 🍽️",
+      "answer": [
+        "eat"
+      ],
+      "explain": "äta = [[eat]]",
+      "wrongFeedback": {
+        "äta": "Det är svenska! Skriv det engelska ordet.",
+        "äter": "Det är svenska! Skriv det engelska ordet.",
+        "eet": "Nästan! Titta på vokalerna.",
+        "iit": "Nästan! Det låter så, men stavas annorlunda.",
+        "eath": "Nästan! Det är en bokstav för mycket.",
+        "it": "Nästan! Titta på vokalerna i början."
+      },
+      "nudge": "Tänk på kortet med 🍽️. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **överraskning** 🎁",
+        "answer": [
+          "surprise"
+        ],
+        "explain": "överraskning = [[surprise]]",
+        "wrongFeedback": {
+          "överraskning": "Det är svenska! Skriv det engelska ordet.",
+          "suprise": "Nästan! Det fattas en bokstav efter u.",
+          "surprice": "Nästan! Titta på bokstaven nära slutet.",
+          "surprize": "Nästan! Titta på bokstaven nära slutet.",
+          "serprise": "Nästan! Titta på första vokalen."
+        },
+        "nudge": "Tänk på kortet med 🎁. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad heter **vanligtvis** på engelska? 🔁",
+      "options": [
+        "[[normally]]",
+        "[[never]]",
+        "[[sometimes]]",
+        "[[nicely]]"
+      ],
+      "answer": 0,
+      "explain": "vanligtvis = [[normally]]",
+      "wrongFeedback": {
+        "1": "[[never]] betyder aldrig.",
+        "2": "[[sometimes]] betyder ibland.",
+        "3": "[[nicely]] betyder snällt."
+      },
+      "nudge": "Tänk på kortet med 🔁. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad heter **tråkig** på engelska? 😴",
+        "options": [
+          "[[boring]]",
+          "[[bring]]",
+          "[[born]]",
+          "[[funny]]"
+        ],
+        "answer": 0,
+        "explain": "tråkig = [[boring]]",
+        "wrongFeedback": {
+          "1": "[[bring]] betyder ta med.",
+          "2": "[[born]] betyder född.",
+          "3": "[[funny]] betyder rolig."
+        },
+        "nudge": "Tänk på kortet med 😴. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[The book was so ___ that I fell asleep.]] (tråkig) 😴",
+      "answer": [
+        "boring"
+      ],
+      "explain": "tråkig = [[boring]]",
+      "wrongFeedback": {
+        "tråkig": "Det är svenska! Skriv det engelska ordet.",
+        "tråkigt": "Det är svenska! Skriv det engelska ordet.",
+        "booring": "Nästan! Det är en bokstav för mycket i början.",
+        "borring": "Nästan! Det ska bara vara ett r.",
+        "bording": "Nästan! Det är en bokstav för mycket i mitten.",
+        "boreing": "Nästan! Titta på mitten av ordet."
+      },
+      "nudge": "Tänk på kortet med 😴. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[___ I go to bed at nine.]] (Vanligtvis) 🔁",
+        "answer": [
+          "normally"
+        ],
+        "explain": "vanligtvis = [[normally]]",
+        "wrongFeedback": {
+          "vanligtvis": "Det är svenska! Skriv det engelska ordet.",
+          "normaly": "Nästan! Det ska vara två l i mitten.",
+          "normallly": "Nästan! Det är en bokstav för mycket.",
+          "normalli": "Nästan! Titta på sista bokstaven.",
+          "normal": "Nästan! Det fattas två bokstäver på slutet.",
+          "usually": "[[usually]] betyder också vanligtvis – bra! Men veckans glosa är ett annat ord."
+        },
+        "nudge": "Tänk på kortet med 🔁. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "multi",
+      "q": "Vilka två är rätt översatta? Välj 2.",
+      "options": [
+        "[[meet]] = träffas, möta",
+        "[[inside]] = insida",
+        "[[meet]] = säga hej då",
+        "[[inside]] = utsida"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "[[meet]] = träffas, möta och [[inside]] = insida.",
+      "nudge": "Tänk på korten med 🤝 och 📦. Läs varje alternativ noga.",
+      "twin": {
+        "type": "multi",
+        "q": "Vilka två är rätt översatta? Välj 2.",
+        "options": [
+          "[[secret]] = hemlighet",
+          "[[outside]] = utsida",
+          "[[secret]] = lögn",
+          "[[outside]] = insida"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "explain": "[[secret]] = hemlighet och [[outside]] = utsida.",
+        "nudge": "Tänk på korten med 🤫 och 🌳. Läs varje alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **hemlighet** 🤫",
+      "answer": [
+        "secret"
+      ],
+      "explain": "hemlighet = [[secret]]",
+      "wrongFeedback": {
+        "hemlighet": "Det är svenska! Skriv det engelska ordet.",
+        "hemligt": "Det är svenska! Skriv det engelska ordet.",
+        "secrit": "Nästan! Titta på vokalen nära slutet.",
+        "sekret": "Nästan! Titta på bokstaven i mitten – det är ingen k.",
+        "secreat": "Nästan! Det är en bokstav för mycket.",
+        "seecret": "Nästan! Det är en bokstav för mycket i början."
+      },
+      "nudge": "Tänk på kortet med 🤫. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **träffas, möta** 🤝",
+        "answer": [
+          "meet"
+        ],
+        "explain": "träffas, möta = [[meet]]",
+        "wrongFeedback": {
+          "träffas": "Det är svenska! Skriv det engelska ordet.",
+          "möta": "Det är svenska! Skriv det engelska ordet.",
+          "träffa": "Det är svenska! Skriv det engelska ordet.",
+          "träffas, möta": "Det är svenska! Skriv det engelska ordet.",
+          "träffar": "Det är svenska! Skriv det engelska ordet.",
+          "träffas möta": "Det är svenska! Skriv det engelska ordet.",
+          "mete": "Nästan! Titta på slutet.",
+          "miit": "Nästan! Det låter så, men stavas annorlunda.",
+          "met": "Nästan! Det fattas en bokstav i mitten.",
+          "mit": "Nästan! Titta på vokalerna."
+        },
+        "nudge": "Tänk på kortet med 🤝. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad betyder **[[inside]]**?",
+      "options": [
+        "insida",
+        "utsida",
+        "framsida",
+        "baksida"
+      ],
+      "answer": 0,
+      "explain": "[[inside]] = insida 📦",
+      "nudge": "Tänk på kortet med 📦. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[outside]]**?",
+        "options": [
+          "utsida",
+          "insida",
+          "baksida",
+          "ovansida"
+        ],
+        "answer": 0,
+        "explain": "[[outside]] = utsida 🌳",
+        "nudge": "Tänk på kortet med 🌳. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Let's play ___ in the snow.]] (ute) 🌳",
+      "answer": [
+        "outside"
+      ],
+      "explain": "utsida = [[outside]]",
+      "wrongFeedback": {
+        "utsida": "Det är svenska! Skriv det engelska ordet.",
+        "utsidan": "Det är svenska! Skriv det engelska ordet.",
+        "ute": "Det är svenska! Skriv det engelska ordet.",
+        "outsid": "Nästan! Det fattas en bokstav på slutet.",
+        "autside": "Nästan! Titta på vokalerna i början.",
+        "out side": "Nästan! Det skrivs som ett ord.",
+        "outsaid": "Nästan! Det låter så, men stavas annorlunda."
+      },
+      "nudge": "Tänk på kortet med 🌳. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[It's raining. Let's stay ___.]] (inne) 📦",
+        "answer": [
+          "inside"
+        ],
+        "explain": "insida = [[inside]]",
+        "wrongFeedback": {
+          "insida": "Det är svenska! Skriv det engelska ordet.",
+          "insidan": "Det är svenska! Skriv det engelska ordet.",
+          "inne": "Det är svenska! Skriv det engelska ordet.",
+          "insid": "Nästan! Det fattas en bokstav på slutet.",
+          "inseid": "Nästan! Titta på vokalerna.",
+          "in side": "Nästan! Det skrivs som ett ord.",
+          "insaid": "Nästan! Det låter så, men stavas annorlunda."
+        },
+        "nudge": "Tänk på kortet med 📦. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    }
+  ],
+  "answerLang": "en"
+}

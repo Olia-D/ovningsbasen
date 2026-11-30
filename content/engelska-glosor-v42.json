@@ -1,0 +1,1209 @@
+{
+  "id": "engelska-glosor-v42",
+  "subject": "engelska",
+  "subjectName": "Engelska",
+  "title": "Glosor: frukost",
+  "icon": "🥞",
+  "intro": "Hej, kadett! Veckans glosor handlar om **frukost**.\nLär dig 5 ord i taget och tryck på 🔊 för att höra hur orden låter.\nGlosförhöret var på måndag 12 oktober. Nu repeterar du orden inför årsprovet!",
+  "topics": [
+    {
+      "id": "ord-1-5",
+      "title": "Ord 1–5",
+      "learn": [
+        {
+          "title": "[[Have breakfast]] = äta frukost",
+          "text": "När du äter frukost på morgonen säger man **[[have breakfast]]**.\nObs! På engelska \"har\" man frukost: [[have]].",
+          "visual": {
+            "type": "word",
+            "emoji": "🥞",
+            "en": "have breakfast",
+            "sv": "äta frukost"
+          },
+          "example": {
+            "en": "I **have breakfast** at seven.",
+            "sv": "Jag äter frukost klockan sju."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[have breakfast]]**?",
+            "options": [
+              "äta frukost",
+              "äta lunch",
+              "laga mat",
+              "borsta tänderna"
+            ],
+            "answer": 0,
+            "explain": "[[have breakfast]] = äta frukost 🥞",
+            "nudge": "Tänk på kortet med 🥞. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[Beautiful]] = vacker",
+          "text": "Något som är jättefint är vackert. På engelska: **[[beautiful]]**.\nKlurig stavning: [[beau-ti-ful]] – bara ett l på slutet!",
+          "visual": {
+            "type": "word",
+            "emoji": "🌸",
+            "en": "beautiful",
+            "sv": "vacker"
+          },
+          "example": {
+            "en": "What a **beautiful** flower!",
+            "sv": "Vilken vacker blomma!"
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[We ___ ___ in the kitchen.]] (äter frukost) 🥞",
+            "answer": [
+              "have breakfast"
+            ],
+            "explain": "äta frukost = [[have breakfast]]",
+            "wrongFeedback": {
+              "äta frukost": "Det är svenska! Skriv det engelska.",
+              "äter frukost": "Det är svenska! Skriv det engelska.",
+              "havebreakfast": "Nästan! Det ska vara mellanslag mellan orden.",
+              "have breakfest": "Nästan! Titta på vokalen nära slutet av andra ordet.",
+              "have brekfast": "Nästan! Det fattas en bokstav i andra ordet.",
+              "eat breakfast": "Bra engelska! Men glosan börjar med ett annat verb.",
+              "breakfast": "Nästan! Det fattas ett ord i början.",
+              "have breckfast": "Nästan! Titta på mitten av andra ordet."
+            },
+            "nudge": "Tänk på kortet med 🥞. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Important]] = viktig",
+          "text": "Något som betyder mycket är viktigt. På engelska: **[[important]]**.\nStavning: [[im-por-tant]].",
+          "visual": {
+            "type": "word",
+            "emoji": "❗",
+            "en": "important",
+            "sv": "viktig"
+          },
+          "example": {
+            "en": "Water is **important** for plants.",
+            "sv": "Vatten är viktigt för växter."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[Look at the rainbow! It's ___.]] 🌸",
+            "options": [
+              "[[beautiful]]",
+              "[[beauty]]",
+              "[[careful]]",
+              "[[useful]]"
+            ],
+            "answer": 0,
+            "explain": "[[beautiful]] = vacker",
+            "wrongFeedback": {
+              "1": "[[beauty]] betyder skönhet.",
+              "2": "[[careful]] betyder försiktig.",
+              "3": "[[useful]] betyder användbar."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "title": "[[Knife]] = kniv",
+          "text": "Med en kniv skär man maten. På engelska: **[[knife]]**.\nObs! k i början hörs inte. Man säger \"najf\".",
+          "visual": {
+            "type": "word",
+            "emoji": "🔪",
+            "en": "knife",
+            "sv": "kniv"
+          },
+          "example": {
+            "en": "I cut the bread with a **knife**.",
+            "sv": "Jag skär brödet med en kniv."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[This is an ___ letter.]] (viktigt) ❗",
+            "answer": [
+              "important"
+            ],
+            "explain": "viktig = [[important]]",
+            "wrongFeedback": {
+              "viktig": "Det är svenska! Skriv det engelska ordet.",
+              "viktigt": "Det är svenska! Skriv det engelska ordet.",
+              "importent": "Nästan! Titta på vokalen nära slutet.",
+              "importand": "Nästan! Titta på sista bokstaven.",
+              "impotant": "Nästan! Det fattas en bokstav i mitten.",
+              "importan": "Nästan! Det fattas en bokstav på slutet."
+            },
+            "nudge": "Tänk på kortet med ❗. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Fork]] = gaffel",
+          "text": "Med en gaffel tar man upp maten. På engelska: **[[fork]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🍴",
+            "en": "fork",
+            "sv": "gaffel"
+          },
+          "example": {
+            "en": "I eat pasta with a **fork**.",
+            "sv": "Jag äter pasta med en gaffel."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 4? Fyll i: [[Be careful with the sharp ___.]] (kniven) 🔪",
+            "answer": [
+              "knife"
+            ],
+            "explain": "kniv = [[knife]]",
+            "wrongFeedback": {
+              "kniv": "Det är svenska! Skriv det engelska ordet.",
+              "kniven": "Det är svenska! Skriv det engelska ordet.",
+              "nife": "Nästan! Det fattas en tyst bokstav i början.",
+              "knif": "Nästan! Det fattas en bokstav på slutet.",
+              "knive": "Nästan! Titta på bokstaven nära slutet.",
+              "naif": "Nästan! Det låter så, men stavas annorlunda."
+            },
+            "nudge": "Tänk på kortet med 🔪. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[beautiful]]**?",
+          "options": [
+            "vacker",
+            "ful",
+            "smutsig",
+            "gammal"
+          ],
+          "answer": 0,
+          "explain": "[[beautiful]] = vacker 🌸",
+          "nudge": "Tänk på kortet med 🌸. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[fork]]**?",
+            "options": [
+              "gaffel",
+              "kniv",
+              "sked",
+              "kopp"
+            ],
+            "answer": 0,
+            "explain": "[[fork]] = gaffel 🍴",
+            "nudge": "Tänk på kortet med 🍴. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **äta frukost** 🥞",
+          "answer": [
+            "have breakfast"
+          ],
+          "explain": "äta frukost = [[have breakfast]]",
+          "wrongFeedback": {
+            "äta frukost": "Det är svenska! Skriv det engelska.",
+            "äter frukost": "Det är svenska! Skriv det engelska.",
+            "havebreakfast": "Nästan! Det ska vara mellanslag mellan orden.",
+            "have breakfest": "Nästan! Titta på vokalen nära slutet av andra ordet.",
+            "have brekfast": "Nästan! Det fattas en bokstav i andra ordet.",
+            "eat breakfast": "Bra engelska! Men glosan börjar med ett annat verb.",
+            "breakfast": "Nästan! Det fattas ett ord i början.",
+            "have breckfast": "Nästan! Titta på mitten av andra ordet."
+          },
+          "nudge": "Tänk på kortet med 🥞. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **vacker** 🌸",
+            "answer": [
+              "beautiful"
+            ],
+            "explain": "vacker = [[beautiful]]",
+            "wrongFeedback": {
+              "vacker": "Det är svenska! Skriv det engelska ordet.",
+              "beautifull": "Nästan! Det ska bara vara ett l på slutet.",
+              "beutiful": "Nästan! Det fattas en bokstav i början.",
+              "beatiful": "Nästan! Det fattas en bokstav i början.",
+              "bjutiful": "Nästan! Det låter så, men stavas annorlunda.",
+              "pretty": "[[pretty]] betyder också vacker – bra! Men veckans glosa är ett annat ord."
+            },
+            "nudge": "Tänk på kortet med 🌸. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[Mum cuts the cake with a ___.]] 🔪",
+          "options": [
+            "[[knife]]",
+            "[[spoon]]",
+            "[[knee]]",
+            "[[wife]]"
+          ],
+          "answer": 0,
+          "explain": "[[knife]] = kniv",
+          "wrongFeedback": {
+            "1": "[[spoon]] betyder sked.",
+            "2": "[[knee]] betyder knä.",
+            "3": "[[wife]] betyder fru."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[Wear a helmet! It's very ___.]] ❗",
+            "options": [
+              "[[important]]",
+              "[[impossible]]",
+              "[[elephant]]",
+              "[[instrument]]"
+            ],
+            "answer": 0,
+            "explain": "[[important]] = viktig",
+            "wrongFeedback": {
+              "1": "[[impossible]] betyder omöjlig.",
+              "2": "[[elephant]] betyder elefant.",
+              "3": "[[instrument]] betyder instrument."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[It is ___ to sleep well.]] (viktigt) ❗",
+          "answer": [
+            "important"
+          ],
+          "explain": "viktig = [[important]]",
+          "wrongFeedback": {
+            "viktig": "Det är svenska! Skriv det engelska ordet.",
+            "viktigt": "Det är svenska! Skriv det engelska ordet.",
+            "importent": "Nästan! Titta på vokalen nära slutet.",
+            "importand": "Nästan! Titta på sista bokstaven.",
+            "impotant": "Nästan! Det fattas en bokstav i mitten.",
+            "importan": "Nästan! Det fattas en bokstav på slutet."
+          },
+          "nudge": "Tänk på kortet med ❗. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[Use a ___ to cut the apple.]] (kniv) 🔪",
+            "answer": [
+              "knife"
+            ],
+            "explain": "kniv = [[knife]]",
+            "wrongFeedback": {
+              "kniv": "Det är svenska! Skriv det engelska ordet.",
+              "kniven": "Det är svenska! Skriv det engelska ordet.",
+              "nife": "Nästan! Det fattas en tyst bokstav i början.",
+              "knif": "Nästan! Det fattas en bokstav på slutet.",
+              "knive": "Nästan! Titta på bokstaven nära slutet.",
+              "naif": "Nästan! Det låter så, men stavas annorlunda."
+            },
+            "nudge": "Tänk på kortet med 🔪. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **vacker** på engelska? 🌸",
+          "options": [
+            "[[beautiful]]",
+            "[[beauty]]",
+            "[[careful]]",
+            "[[useful]]"
+          ],
+          "answer": 0,
+          "explain": "vacker = [[beautiful]]",
+          "wrongFeedback": {
+            "1": "[[beauty]] betyder skönhet.",
+            "2": "[[careful]] betyder försiktig.",
+            "3": "[[useful]] betyder användbar."
+          },
+          "nudge": "Tänk på kortet med 🌸. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **gaffel** på engelska? 🍴",
+            "options": [
+              "[[fork]]",
+              "[[spoon]]",
+              "[[frog]]",
+              "[[form]]"
+            ],
+            "answer": 0,
+            "explain": "gaffel = [[fork]]",
+            "wrongFeedback": {
+              "1": "[[spoon]] betyder sked.",
+              "2": "[[frog]] betyder groda.",
+              "3": "[[form]] betyder blankett."
+            },
+            "nudge": "Tänk på kortet med 🍴. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **gaffel** 🍴",
+          "answer": [
+            "fork"
+          ],
+          "explain": "gaffel = [[fork]]",
+          "wrongFeedback": {
+            "gaffel": "Det är svenska! Skriv det engelska ordet.",
+            "gaffeln": "Det är svenska! Skriv det engelska ordet.",
+            "fok": "Nästan! Det fattas en bokstav i mitten.",
+            "forck": "Nästan! Det är en bokstav för mycket.",
+            "fårk": "Nästan! På engelska stavas vokalen annorlunda.",
+            "folk": "Nästan! Titta på bokstaven i mitten."
+          },
+          "nudge": "Tänk på kortet med 🍴. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[I ___ ___ before school.]] (äter frukost) 🥞",
+            "answer": [
+              "have breakfast"
+            ],
+            "explain": "äta frukost = [[have breakfast]]",
+            "wrongFeedback": {
+              "äta frukost": "Det är svenska! Skriv det engelska.",
+              "äter frukost": "Det är svenska! Skriv det engelska.",
+              "havebreakfast": "Nästan! Det ska vara mellanslag mellan orden.",
+              "have breakfest": "Nästan! Titta på vokalen nära slutet av andra ordet.",
+              "have brekfast": "Nästan! Det fattas en bokstav i andra ordet.",
+              "eat breakfast": "Bra engelska! Men glosan börjar med ett annat verb.",
+              "breakfast": "Nästan! Det fattas ett ord i början.",
+              "have breckfast": "Nästan! Titta på mitten av andra ordet."
+            },
+            "nudge": "Tänk på kortet med 🥞. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[beautiful]] = vacker",
+            "[[knife]] = kniv",
+            "[[beautiful]] = ful",
+            "[[knife]] = gaffel"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[beautiful]] = vacker och [[knife]] = kniv.",
+          "nudge": "Tänk på korten med 🌸 och 🔪. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[important]] = viktig",
+              "[[fork]] = gaffel",
+              "[[important]] = onödig",
+              "[[fork]] = kniv"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[important]] = viktig och [[fork]] = gaffel.",
+            "nudge": "Tänk på korten med ❗ och 🍴. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Repetition från vecka 41: Vad betyder **[[hilarious]]**?",
+          "options": [
+            "rolig, lustig",
+            "ledsen",
+            "sur",
+            "rädd"
+          ],
+          "answer": 0,
+          "explain": "[[hilarious]] = rolig, lustig 🤣",
+          "nudge": "Tänk på kortet med 🤣 från vecka 41.",
+          "twin": {
+            "type": "single",
+            "q": "Repetition från vecka 41: Vad betyder **[[adventure]]**?",
+            "options": [
+              "äventyr",
+              "olycka",
+              "läxa",
+              "dröm"
+            ],
+            "answer": 0,
+            "explain": "[[adventure]] = äventyr 🗺️",
+            "nudge": "Tänk på kortet med 🗺️ från vecka 41."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ord-6-10",
+      "title": "Ord 6–10",
+      "learn": [
+        {
+          "title": "[[Butter]] = smör",
+          "text": "Smör brer man på smörgåsen. På engelska: **[[butter]]**.\nStavning: två t i mitten.",
+          "visual": {
+            "type": "word",
+            "emoji": "🧈",
+            "en": "butter",
+            "sv": "smör"
+          },
+          "example": {
+            "en": "I put **butter** on my bread.",
+            "sv": "Jag brer smör på brödet."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du ord 1–5? Fyll i: [[Put the ___ next to the plate.]] (gaffeln) 🍴",
+            "answer": [
+              "fork"
+            ],
+            "explain": "gaffel = [[fork]]",
+            "wrongFeedback": {
+              "gaffel": "Det är svenska! Skriv det engelska ordet.",
+              "gaffeln": "Det är svenska! Skriv det engelska ordet.",
+              "fok": "Nästan! Det fattas en bokstav i mitten.",
+              "forck": "Nästan! Det är en bokstav för mycket.",
+              "fårk": "Nästan! På engelska stavas vokalen annorlunda.",
+              "folk": "Nästan! Titta på bokstaven i mitten."
+            },
+            "nudge": "Tänk på kortet med 🍴. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Boil]] = koka",
+          "text": "När vatten blir så varmt att det bubblar kokar det. På engelska: **[[boil]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "♨️",
+            "en": "boil",
+            "sv": "koka"
+          },
+          "example": {
+            "en": "**Boil** the water for the pasta.",
+            "sv": "Koka vattnet till pastan."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[Melt the ___ in the microwave.]] (smöret) 🧈",
+            "answer": [
+              "butter"
+            ],
+            "explain": "smör = [[butter]]",
+            "wrongFeedback": {
+              "smör": "Det är svenska! Skriv det engelska ordet.",
+              "smöret": "Det är svenska! Skriv det engelska ordet.",
+              "buter": "Nästan! Det ska vara två t.",
+              "batter": "Nästan! Titta på första vokalen.",
+              "buttar": "Nästan! Titta på vokalen nära slutet.",
+              "better": "[[better]] betyder bättre. Titta på första vokalen."
+            },
+            "nudge": "Tänk på kortet med 🧈. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Tin]] = konservburk",
+          "text": "En burk av metall med mat i kallas konservburk. På brittisk engelska: **[[tin]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🥫",
+            "en": "tin",
+            "sv": "konservburk"
+          },
+          "example": {
+            "en": "Open the **tin** of beans.",
+            "sv": "Öppna konservburken med bönor."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[tin]]**?",
+            "options": [
+              "konservburk",
+              "flaska",
+              "påse",
+              "låda"
+            ],
+            "answer": 0,
+            "explain": "[[tin]] = konservburk 🥫",
+            "nudge": "Tänk på kortet med 🥫. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[Cup]] = mugg",
+          "text": "Ur en mugg dricker man varm choklad eller te. På engelska: **[[cup]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "☕",
+            "en": "cup",
+            "sv": "mugg"
+          },
+          "example": {
+            "en": "A **cup** of hot chocolate, please.",
+            "sv": "En mugg varm choklad, tack."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[Can you open this ___ of tomatoes?]] (konservburk) 🥫",
+            "answer": [
+              "tin"
+            ],
+            "explain": "konservburk = [[tin]]",
+            "wrongFeedback": {
+              "konservburk": "Det är svenska! Skriv det engelska ordet.",
+              "konservburken": "Det är svenska! Skriv det engelska ordet.",
+              "tinn": "Nästan! Det ska bara vara ett n.",
+              "ten": "[[ten]] betyder tio. Titta på vokalen.",
+              "teen": "Nästan! Det ska bara vara en vokal i mitten.",
+              "can": "[[can]] säger man i USA. Veckans glosa är ett annat ord."
+            },
+            "nudge": "Tänk på kortet med 🥫. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Flask]] = termos",
+          "text": "I en termos håller drycken sig varm länge. På engelska: **[[flask]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🧉",
+            "en": "flask",
+            "sv": "termos"
+          },
+          "example": {
+            "en": "I bring hot tea in a **flask**.",
+            "sv": "Jag tar med varmt te i en termos."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[Grandpa drinks his coffee from a big ___.]] ☕",
+            "options": [
+              "[[cup]]",
+              "[[cap]]",
+              "[[cut]]",
+              "[[glass]]"
+            ],
+            "answer": 0,
+            "explain": "[[cup]] = mugg",
+            "wrongFeedback": {
+              "1": "[[cap]] betyder keps.",
+              "2": "[[cut]] betyder skära.",
+              "3": "[[glass]] betyder glas."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[boil]]**?",
+          "options": [
+            "koka",
+            "frysa",
+            "steka",
+            "skära"
+          ],
+          "answer": 0,
+          "explain": "[[boil]] = koka ♨️",
+          "nudge": "Tänk på kortet med ♨️. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[flask]]**?",
+            "options": [
+              "termos",
+              "kastrull",
+              "kylskåp",
+              "handduk"
+            ],
+            "answer": 0,
+            "explain": "[[flask]] = termos 🧉",
+            "nudge": "Tänk på kortet med 🧉. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **smör** 🧈",
+          "answer": [
+            "butter"
+          ],
+          "explain": "smör = [[butter]]",
+          "wrongFeedback": {
+            "smör": "Det är svenska! Skriv det engelska ordet.",
+            "smöret": "Det är svenska! Skriv det engelska ordet.",
+            "buter": "Nästan! Det ska vara två t.",
+            "batter": "Nästan! Titta på första vokalen.",
+            "buttar": "Nästan! Titta på vokalen nära slutet.",
+            "better": "[[better]] betyder bättre. Titta på första vokalen."
+          },
+          "nudge": "Tänk på kortet med 🧈. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **koka** ♨️",
+            "answer": [
+              "boil"
+            ],
+            "explain": "koka = [[boil]]",
+            "wrongFeedback": {
+              "koka": "Det är svenska! Skriv det engelska ordet.",
+              "kokar": "Det är svenska! Skriv det engelska ordet.",
+              "boyl": "Nästan! Titta på vokalerna.",
+              "boill": "Nästan! Det ska bara vara ett l.",
+              "bojl": "Nästan! Det låter så, men stavas annorlunda.",
+              "bol": "Nästan! Det fattas en bokstav i mitten."
+            },
+            "nudge": "Tänk på kortet med ♨️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[Grandpa drinks his coffee from a big ___.]] ☕",
+          "options": [
+            "[[cup]]",
+            "[[cap]]",
+            "[[cut]]",
+            "[[glass]]"
+          ],
+          "answer": 0,
+          "explain": "[[cup]] = mugg",
+          "wrongFeedback": {
+            "1": "[[cap]] betyder keps.",
+            "2": "[[cut]] betyder skära.",
+            "3": "[[glass]] betyder glas."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[The soup comes in a ___ from the shop.]] 🥫",
+            "options": [
+              "[[tin]]",
+              "[[tea]]",
+              "[[ten]]",
+              "[[bin]]"
+            ],
+            "answer": 0,
+            "explain": "[[tin]] = konservburk",
+            "wrongFeedback": {
+              "1": "[[tea]] betyder te.",
+              "2": "[[ten]] betyder tio.",
+              "3": "[[bin]] betyder soptunna."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[There are beans in the ___.]] (konservburken) 🥫",
+          "answer": [
+            "tin"
+          ],
+          "explain": "konservburk = [[tin]]",
+          "wrongFeedback": {
+            "konservburk": "Det är svenska! Skriv det engelska ordet.",
+            "konservburken": "Det är svenska! Skriv det engelska ordet.",
+            "tinn": "Nästan! Det ska bara vara ett n.",
+            "ten": "[[ten]] betyder tio. Titta på vokalen.",
+            "teen": "Nästan! Det ska bara vara en vokal i mitten.",
+            "can": "[[can]] säger man i USA. Veckans glosa är ett annat ord."
+          },
+          "nudge": "Tänk på kortet med 🥫. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[I drink tea from a ___.]] (mugg) ☕",
+            "answer": [
+              "cup"
+            ],
+            "explain": "mugg = [[cup]]",
+            "wrongFeedback": {
+              "mugg": "Det är svenska! Skriv det engelska ordet.",
+              "cap": "[[cap]] betyder keps! 🧢 Titta på vokalen.",
+              "kup": "Nästan! Första bokstaven är en annan.",
+              "cupp": "Nästan! Det ska bara vara ett p.",
+              "mug": "[[mug]] betyder också mugg – bra! Men veckans glosa är ett annat ord."
+            },
+            "nudge": "Tänk på kortet med ☕. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **koka** på engelska? ♨️",
+          "options": [
+            "[[boil]]",
+            "[[ball]]",
+            "[[oil]]",
+            "[[bowl]]"
+          ],
+          "answer": 0,
+          "explain": "koka = [[boil]]",
+          "wrongFeedback": {
+            "1": "[[ball]] betyder boll.",
+            "2": "[[oil]] betyder olja.",
+            "3": "[[bowl]] betyder skål."
+          },
+          "nudge": "Tänk på kortet med ♨️. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **termos** på engelska? 🧉",
+            "options": [
+              "[[flask]]",
+              "[[flag]]",
+              "[[flat]]",
+              "[[fast]]"
+            ],
+            "answer": 0,
+            "explain": "termos = [[flask]]",
+            "wrongFeedback": {
+              "1": "[[flag]] betyder flagga.",
+              "2": "[[flat]] betyder lägenhet.",
+              "3": "[[fast]] betyder snabb."
+            },
+            "nudge": "Tänk på kortet med 🧉. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **termos** 🧉",
+          "answer": [
+            "flask"
+          ],
+          "explain": "termos = [[flask]]",
+          "wrongFeedback": {
+            "termos": "Det är svenska! Skriv det engelska ordet.",
+            "termosen": "Det är svenska! Skriv det engelska ordet.",
+            "flasc": "Nästan! Titta på sista bokstaven.",
+            "flaks": "Nästan! Titta på ordningen på de sista bokstäverna.",
+            "flassk": "Nästan! Det ska bara vara ett s.",
+            "thermos": "[[thermos]] går också – bra! Men veckans glosa är ett kortare ord."
+          },
+          "nudge": "Tänk på kortet med 🧉. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[I want bread with ___ and cheese.]] (smör) 🧈",
+            "answer": [
+              "butter"
+            ],
+            "explain": "smör = [[butter]]",
+            "wrongFeedback": {
+              "smör": "Det är svenska! Skriv det engelska ordet.",
+              "smöret": "Det är svenska! Skriv det engelska ordet.",
+              "buter": "Nästan! Det ska vara två t.",
+              "batter": "Nästan! Titta på första vokalen.",
+              "buttar": "Nästan! Titta på vokalen nära slutet.",
+              "better": "[[better]] betyder bättre. Titta på första vokalen."
+            },
+            "nudge": "Tänk på kortet med 🧈. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[boil]] = koka",
+            "[[cup]] = mugg",
+            "[[boil]] = frysa",
+            "[[cup]] = tallrik"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[boil]] = koka och [[cup]] = mugg.",
+          "nudge": "Tänk på korten med ♨️ och ☕. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[tin]] = konservburk",
+              "[[flask]] = termos",
+              "[[tin]] = flaska",
+              "[[flask]] = kastrull"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[tin]] = konservburk och [[flask]] = termos.",
+            "nudge": "Tänk på korten med 🥫 och 🧉. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Repetition från vecka 41: Vad betyder **[[forest]]**?",
+          "options": [
+            "skog",
+            "sjö",
+            "berg",
+            "äng"
+          ],
+          "answer": 0,
+          "explain": "[[forest]] = skog 🌲",
+          "nudge": "Tänk på kortet med 🌲 från vecka 41.",
+          "twin": {
+            "type": "single",
+            "q": "Repetition från vecka 41: Vad betyder **[[exhausted]]**?",
+            "options": [
+              "utmattad",
+              "pigg",
+              "hungrig",
+              "glad"
+            ],
+            "answer": 0,
+            "explain": "[[exhausted]] = utmattad 🥵",
+            "nudge": "Tänk på kortet med 🥵 från vecka 41."
+          }
+        }
+      ]
+    }
+  ],
+  "mixed": [
+    {
+      "type": "single",
+      "q": "Vad betyder **[[have breakfast]]**?",
+      "options": [
+        "äta frukost",
+        "äta lunch",
+        "laga mat",
+        "borsta tänderna"
+      ],
+      "answer": 0,
+      "explain": "[[have breakfast]] = äta frukost 🥞",
+      "nudge": "Tänk på kortet med 🥞. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[beautiful]]**?",
+        "options": [
+          "vacker",
+          "ful",
+          "smutsig",
+          "gammal"
+        ],
+        "answer": 0,
+        "explain": "[[beautiful]] = vacker 🌸",
+        "nudge": "Tänk på kortet med 🌸. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[She has a ___ dress.]] (vacker) 🌸",
+      "answer": [
+        "beautiful"
+      ],
+      "explain": "vacker = [[beautiful]]",
+      "wrongFeedback": {
+        "vacker": "Det är svenska! Skriv det engelska ordet.",
+        "beautifull": "Nästan! Det ska bara vara ett l på slutet.",
+        "beutiful": "Nästan! Det fattas en bokstav i början.",
+        "beatiful": "Nästan! Det fattas en bokstav i början.",
+        "bjutiful": "Nästan! Det låter så, men stavas annorlunda.",
+        "pretty": "[[pretty]] betyder också vacker – bra! Men veckans glosa är ett annat ord."
+      },
+      "nudge": "Tänk på kortet med 🌸. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[We ___ ___ in the kitchen.]] (äter frukost) 🥞",
+        "answer": [
+          "have breakfast"
+        ],
+        "explain": "äta frukost = [[have breakfast]]",
+        "wrongFeedback": {
+          "äta frukost": "Det är svenska! Skriv det engelska.",
+          "äter frukost": "Det är svenska! Skriv det engelska.",
+          "havebreakfast": "Nästan! Det ska vara mellanslag mellan orden.",
+          "have breakfest": "Nästan! Titta på vokalen nära slutet av andra ordet.",
+          "have brekfast": "Nästan! Det fattas en bokstav i andra ordet.",
+          "eat breakfast": "Bra engelska! Men glosan börjar med ett annat verb.",
+          "breakfast": "Nästan! Det fattas ett ord i början.",
+          "have breckfast": "Nästan! Titta på mitten av andra ordet."
+        },
+        "nudge": "Tänk på kortet med 🥞. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vilket passar? [[Wear a helmet! It's very ___.]] ❗",
+      "options": [
+        "[[important]]",
+        "[[impossible]]",
+        "[[elephant]]",
+        "[[instrument]]"
+      ],
+      "answer": 0,
+      "explain": "[[important]] = viktig",
+      "wrongFeedback": {
+        "1": "[[impossible]] betyder omöjlig.",
+        "2": "[[elephant]] betyder elefant.",
+        "3": "[[instrument]] betyder instrument."
+      },
+      "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+      "twin": {
+        "type": "single",
+        "q": "Vilket passar? [[Mum cuts the cake with a ___.]] 🔪",
+        "options": [
+          "[[knife]]",
+          "[[spoon]]",
+          "[[knee]]",
+          "[[wife]]"
+        ],
+        "answer": 0,
+        "explain": "[[knife]] = kniv",
+        "wrongFeedback": {
+          "1": "[[spoon]] betyder sked.",
+          "2": "[[knee]] betyder knä.",
+          "3": "[[wife]] betyder fru."
+        },
+        "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **kniv** 🔪",
+      "answer": [
+        "knife"
+      ],
+      "explain": "kniv = [[knife]]",
+      "wrongFeedback": {
+        "kniv": "Det är svenska! Skriv det engelska ordet.",
+        "kniven": "Det är svenska! Skriv det engelska ordet.",
+        "nife": "Nästan! Det fattas en tyst bokstav i början.",
+        "knif": "Nästan! Det fattas en bokstav på slutet.",
+        "knive": "Nästan! Titta på bokstaven nära slutet.",
+        "naif": "Nästan! Det låter så, men stavas annorlunda."
+      },
+      "nudge": "Tänk på kortet med 🔪. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **viktig** ❗",
+        "answer": [
+          "important"
+        ],
+        "explain": "viktig = [[important]]",
+        "wrongFeedback": {
+          "viktig": "Det är svenska! Skriv det engelska ordet.",
+          "viktigt": "Det är svenska! Skriv det engelska ordet.",
+          "importent": "Nästan! Titta på vokalen nära slutet.",
+          "importand": "Nästan! Titta på sista bokstaven.",
+          "impotant": "Nästan! Det fattas en bokstav i mitten.",
+          "importan": "Nästan! Det fattas en bokstav på slutet."
+        },
+        "nudge": "Tänk på kortet med ❗. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad heter **gaffel** på engelska? 🍴",
+      "options": [
+        "[[fork]]",
+        "[[spoon]]",
+        "[[frog]]",
+        "[[form]]"
+      ],
+      "answer": 0,
+      "explain": "gaffel = [[fork]]",
+      "wrongFeedback": {
+        "1": "[[spoon]] betyder sked.",
+        "2": "[[frog]] betyder groda.",
+        "3": "[[form]] betyder blankett."
+      },
+      "nudge": "Tänk på kortet med 🍴. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad heter **smör** på engelska? 🧈",
+        "options": [
+          "[[butter]]",
+          "[[better]]",
+          "[[cheese]]",
+          "[[bottle]]"
+        ],
+        "answer": 0,
+        "explain": "smör = [[butter]]",
+        "wrongFeedback": {
+          "1": "[[better]] betyder bättre.",
+          "2": "[[cheese]] betyder ost.",
+          "3": "[[bottle]] betyder flaska."
+        },
+        "nudge": "Tänk på kortet med 🧈. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Melt the ___ in the microwave.]] (smöret) 🧈",
+      "answer": [
+        "butter"
+      ],
+      "explain": "smör = [[butter]]",
+      "wrongFeedback": {
+        "smör": "Det är svenska! Skriv det engelska ordet.",
+        "smöret": "Det är svenska! Skriv det engelska ordet.",
+        "buter": "Nästan! Det ska vara två t.",
+        "batter": "Nästan! Titta på första vokalen.",
+        "buttar": "Nästan! Titta på vokalen nära slutet.",
+        "better": "[[better]] betyder bättre. Titta på första vokalen."
+      },
+      "nudge": "Tänk på kortet med 🧈. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[Put the ___ next to the plate.]] (gaffeln) 🍴",
+        "answer": [
+          "fork"
+        ],
+        "explain": "gaffel = [[fork]]",
+        "wrongFeedback": {
+          "gaffel": "Det är svenska! Skriv det engelska ordet.",
+          "gaffeln": "Det är svenska! Skriv det engelska ordet.",
+          "fok": "Nästan! Det fattas en bokstav i mitten.",
+          "forck": "Nästan! Det är en bokstav för mycket.",
+          "fårk": "Nästan! På engelska stavas vokalen annorlunda.",
+          "folk": "Nästan! Titta på bokstaven i mitten."
+        },
+        "nudge": "Tänk på kortet med 🍴. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "multi",
+      "q": "Vilka två är rätt översatta? Välj 2.",
+      "options": [
+        "[[boil]] = koka",
+        "[[cup]] = mugg",
+        "[[boil]] = frysa",
+        "[[cup]] = tallrik"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "[[boil]] = koka och [[cup]] = mugg.",
+      "nudge": "Tänk på korten med ♨️ och ☕. Läs varje alternativ noga.",
+      "twin": {
+        "type": "multi",
+        "q": "Vilka två är rätt översatta? Välj 2.",
+        "options": [
+          "[[tin]] = konservburk",
+          "[[flask]] = termos",
+          "[[tin]] = flaska",
+          "[[flask]] = kastrull"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "explain": "[[tin]] = konservburk och [[flask]] = termos.",
+        "nudge": "Tänk på korten med 🥫 och 🧉. Läs varje alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **konservburk** 🥫",
+      "answer": [
+        "tin"
+      ],
+      "explain": "konservburk = [[tin]]",
+      "wrongFeedback": {
+        "konservburk": "Det är svenska! Skriv det engelska ordet.",
+        "konservburken": "Det är svenska! Skriv det engelska ordet.",
+        "tinn": "Nästan! Det ska bara vara ett n.",
+        "ten": "[[ten]] betyder tio. Titta på vokalen.",
+        "teen": "Nästan! Det ska bara vara en vokal i mitten.",
+        "can": "[[can]] säger man i USA. Veckans glosa är ett annat ord."
+      },
+      "nudge": "Tänk på kortet med 🥫. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **koka** ♨️",
+        "answer": [
+          "boil"
+        ],
+        "explain": "koka = [[boil]]",
+        "wrongFeedback": {
+          "koka": "Det är svenska! Skriv det engelska ordet.",
+          "kokar": "Det är svenska! Skriv det engelska ordet.",
+          "boyl": "Nästan! Titta på vokalerna.",
+          "boill": "Nästan! Det ska bara vara ett l.",
+          "bojl": "Nästan! Det låter så, men stavas annorlunda.",
+          "bol": "Nästan! Det fattas en bokstav i mitten."
+        },
+        "nudge": "Tänk på kortet med ♨️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad betyder **[[cup]]**?",
+      "options": [
+        "mugg",
+        "tallrik",
+        "skål",
+        "sked"
+      ],
+      "answer": 0,
+      "explain": "[[cup]] = mugg ☕",
+      "nudge": "Tänk på kortet med ☕. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[flask]]**?",
+        "options": [
+          "termos",
+          "kastrull",
+          "kylskåp",
+          "handduk"
+        ],
+        "answer": 0,
+        "explain": "[[flask]] = termos 🧉",
+        "nudge": "Tänk på kortet med 🧉. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Keep the soup warm in the ___.]] (termosen) 🧉",
+      "answer": [
+        "flask"
+      ],
+      "explain": "termos = [[flask]]",
+      "wrongFeedback": {
+        "termos": "Det är svenska! Skriv det engelska ordet.",
+        "termosen": "Det är svenska! Skriv det engelska ordet.",
+        "flasc": "Nästan! Titta på sista bokstaven.",
+        "flaks": "Nästan! Titta på ordningen på de sista bokstäverna.",
+        "flassk": "Nästan! Det ska bara vara ett s.",
+        "thermos": "[[thermos]] går också – bra! Men veckans glosa är ett kortare ord."
+      },
+      "nudge": "Tänk på kortet med 🧉. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[Can I have a ___ of hot chocolate?]] (mugg) ☕",
+        "answer": [
+          "cup"
+        ],
+        "explain": "mugg = [[cup]]",
+        "wrongFeedback": {
+          "mugg": "Det är svenska! Skriv det engelska ordet.",
+          "cap": "[[cap]] betyder keps! 🧢 Titta på vokalen.",
+          "kup": "Nästan! Första bokstaven är en annan.",
+          "cupp": "Nästan! Det ska bara vara ett p.",
+          "mug": "[[mug]] betyder också mugg – bra! Men veckans glosa är ett annat ord."
+        },
+        "nudge": "Tänk på kortet med ☕. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    }
+  ],
+  "answerLang": "en"
+}

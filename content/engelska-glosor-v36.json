@@ -1,0 +1,1185 @@
+{
+  "id": "engelska-glosor-v36",
+  "subject": "engelska",
+  "subjectName": "Engelska",
+  "title": "Glosor: människor och hem",
+  "icon": "🏠",
+  "intro": "Hej, kadett! Veckans glosor handlar om **människor och hem**.\nLär dig 5 ord i taget och tryck på 🔊 för att höra hur orden låter.\nGlosförhöret var på måndag 31 augusti. Nu repeterar du orden inför årsprovet!",
+  "topics": [
+    {
+      "id": "ord-1-5",
+      "title": "Ord 1–5",
+      "learn": [
+        {
+          "title": "[[Teacher]] = lärare",
+          "text": "Den som undervisar i skolan är en lärare. På engelska: **[[teacher]]**.\nTips: [[teach]] betyder undervisa. Lägg till **er** så blir det en person!",
+          "visual": {
+            "type": "word",
+            "emoji": "👩‍🏫",
+            "en": "teacher",
+            "sv": "lärare"
+          },
+          "example": {
+            "en": "My **teacher** is very kind.",
+            "sv": "Min lärare är väldigt snäll."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[teacher]]**?",
+            "options": [
+              "lärare",
+              "elev",
+              "rektor",
+              "förälder"
+            ],
+            "answer": 0,
+            "explain": "[[teacher]] = lärare 👩‍🏫",
+            "nudge": "Tänk på kortet med 👩‍🏫. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[Be a fan of]] = gilla väldigt mycket",
+          "text": "Gillar du ett lag eller en artist jättemycket? Då är du ett fan! På engelska: **[[be a fan of]]**.\nExempel: [[I am a fan of]] = Jag gillar … väldigt mycket.",
+          "visual": {
+            "type": "word",
+            "emoji": "⭐",
+            "en": "be a fan of",
+            "sv": "gilla väldigt mycket"
+          },
+          "example": {
+            "en": "I **am a fan of** dinosaurs.",
+            "sv": "Jag gillar dinosaurier väldigt mycket."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[The ___ is writing on the board.]] (läraren) 👩‍🏫",
+            "answer": [
+              "teacher"
+            ],
+            "explain": "lärare = [[teacher]]",
+            "wrongFeedback": {
+              "lärare": "Det är svenska! Skriv det engelska ordet.",
+              "läraren": "Det är svenska! Skriv det engelska ordet.",
+              "techer": "Nästan! Det fattas en bokstav i mitten.",
+              "teatcher": "Nästan! Det är en bokstav för mycket i mitten.",
+              "ticher": "Nästan! Titta på vokalerna i början.",
+              "teacer": "Nästan! Det fattas en bokstav före er."
+            },
+            "nudge": "Tänk på kortet med 👩‍🏫. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Tall]] = lång",
+          "text": "En giraff är lång. En person kan också vara lång. På engelska: **[[tall]]**.\nKnep: [[tall]] stavas som det svenska trädet tall – men betyder lång!",
+          "visual": {
+            "type": "word",
+            "emoji": "🦒",
+            "en": "tall",
+            "sv": "lång"
+          },
+          "example": {
+            "en": "A giraffe is very **tall**.",
+            "sv": "En giraff är väldigt lång."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[Sam loves his football team. He will always ___ ___ ___ ___ them.]] ⭐",
+            "options": [
+              "[[be a fan of]]",
+              "[[be afraid of]]",
+              "[[be good at]]",
+              "[[be tired]]"
+            ],
+            "answer": 0,
+            "explain": "[[be a fan of]] = gilla väldigt mycket",
+            "wrongFeedback": {
+              "1": "[[be afraid of]] betyder vara rädd för.",
+              "2": "[[be good at]] betyder vara bra på.",
+              "3": "[[be tired]] betyder vara trött."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "title": "[[Plants]] = växter",
+          "text": "Blommor och träd är växter. En växt = [[plant]]. Flera växter = **[[plants]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🪴",
+            "en": "plants",
+            "sv": "växter"
+          },
+          "example": {
+            "en": "**Plants** need water and sun.",
+            "sv": "Växter behöver vatten och sol."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[The giraffe is ___.]] (lång) 🦒",
+            "answer": [
+              "tall"
+            ],
+            "explain": "lång = [[tall]]",
+            "wrongFeedback": {
+              "lång": "Det är svenska! Skriv det engelska ordet.",
+              "tal": "Nästan! Det fattas en bokstav på slutet.",
+              "toll": "Nästan! Titta på vokalen.",
+              "taal": "Nästan! Titta på vokalerna.",
+              "long": "[[long]] betyder också lång – men om saker, som en lång orm. För personer säger man ett annat ord."
+            },
+            "nudge": "Tänk på kortet med 🦒. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Left]] = vänster",
+          "text": "Vänster hand, vänster fot. På engelska: **[[left]]**.\nKnep: håll upp vänster hand med handflatan bort från dig, pekfingret upp och tummen ut. Den bildar ett L, som i [[left]]!",
+          "visual": {
+            "type": "word",
+            "emoji": "⬅️",
+            "en": "left",
+            "sv": "vänster"
+          },
+          "example": {
+            "en": "Turn **left** at the shop.",
+            "sv": "Sväng vänster vid affären."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 4? Fyll i: [[___ need water to grow.]] (Växter) 🪴",
+            "answer": [
+              "plants"
+            ],
+            "explain": "växter = [[plants]]",
+            "wrongFeedback": {
+              "växter": "Det är svenska! Skriv det engelska ordet.",
+              "plant": "Nästan! Det ska vara flera – titta på slutet av ordet.",
+              "plans": "Nästan! Det fattas en bokstav före s.",
+              "plats": "Nästan! Det fattas en bokstav i mitten.",
+              "plantes": "Nästan! Det är en bokstav för mycket före s."
+            },
+            "nudge": "Tänk på kortet med 🪴. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[be a fan of]]**?",
+          "options": [
+            "gilla väldigt mycket",
+            "vara rädd för",
+            "inte bry sig om",
+            "spela fotboll"
+          ],
+          "answer": 0,
+          "explain": "[[be a fan of]] = gilla väldigt mycket ⭐",
+          "nudge": "Tänk på kortet med ⭐. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[left]]**?",
+            "options": [
+              "vänster",
+              "höger",
+              "rakt fram",
+              "bakom"
+            ],
+            "answer": 0,
+            "explain": "[[left]] = vänster ⬅️",
+            "nudge": "Tänk på kortet med ⬅️. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **lärare** 👩‍🏫",
+          "answer": [
+            "teacher"
+          ],
+          "explain": "lärare = [[teacher]]",
+          "wrongFeedback": {
+            "lärare": "Det är svenska! Skriv det engelska ordet.",
+            "läraren": "Det är svenska! Skriv det engelska ordet.",
+            "techer": "Nästan! Det fattas en bokstav i mitten.",
+            "teatcher": "Nästan! Det är en bokstav för mycket i mitten.",
+            "ticher": "Nästan! Titta på vokalerna i början.",
+            "teacer": "Nästan! Det fattas en bokstav före er."
+          },
+          "nudge": "Tänk på kortet med 👩‍🏫. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **gilla väldigt mycket** ⭐",
+            "answer": [
+              "be a fan of"
+            ],
+            "explain": "gilla väldigt mycket = [[be a fan of]]",
+            "wrongFeedback": {
+              "gilla väldigt mycket": "Det är svenska! Skriv det engelska.",
+              "beafanof": "Nästan! Det ska vara mellanslag mellan orden.",
+              "be a fan off": "Nästan! Sista ordet har en bokstav för mycket.",
+              "be fan of": "Nästan! Det fattas ett litet ord i mitten.",
+              "a fan of": "Nästan! Det fattas ett ord i början.",
+              "be a fun of": "[[~fun~]] betyder kul. Titta på vokalen i tredje ordet.",
+              "be a fan": "Nästan! Det fattas ett ord på slutet."
+            },
+            "nudge": "Tänk på kortet med ⭐. Glosan har 4 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[I give water to my ___ every day.]] 🪴",
+          "options": [
+            "[[plants]]",
+            "[[planets]]",
+            "[[pants]]",
+            "[[books]]"
+          ],
+          "answer": 0,
+          "explain": "[[plants]] = växter",
+          "wrongFeedback": {
+            "1": "[[planets]] betyder planeter.",
+            "2": "[[pants]] betyder byxor.",
+            "3": "[[books]] betyder böcker."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[Basketball players are often very ___.]] 🦒",
+            "options": [
+              "[[tall]]",
+              "[[short]]",
+              "[[slow]]",
+              "[[tiny]]"
+            ],
+            "answer": 0,
+            "explain": "[[tall]] = lång",
+            "wrongFeedback": {
+              "1": "[[short]] betyder kort.",
+              "2": "[[slow]] betyder långsam.",
+              "3": "[[tiny]] betyder pytteliten."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[My dad is very ___.]] (lång) 🦒",
+          "answer": [
+            "tall"
+          ],
+          "explain": "lång = [[tall]]",
+          "wrongFeedback": {
+            "lång": "Det är svenska! Skriv det engelska ordet.",
+            "tal": "Nästan! Det fattas en bokstav på slutet.",
+            "toll": "Nästan! Titta på vokalen.",
+            "taal": "Nästan! Titta på vokalerna.",
+            "long": "[[long]] betyder också lång – men om saker, som en lång orm. För personer säger man ett annat ord."
+          },
+          "nudge": "Tänk på kortet med 🦒. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[Our classroom has many green ___.]] (växter) 🪴",
+            "answer": [
+              "plants"
+            ],
+            "explain": "växter = [[plants]]",
+            "wrongFeedback": {
+              "växter": "Det är svenska! Skriv det engelska ordet.",
+              "plant": "Nästan! Det ska vara flera – titta på slutet av ordet.",
+              "plans": "Nästan! Det fattas en bokstav före s.",
+              "plats": "Nästan! Det fattas en bokstav i mitten.",
+              "plantes": "Nästan! Det är en bokstav för mycket före s."
+            },
+            "nudge": "Tänk på kortet med 🪴. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **gilla väldigt mycket** på engelska? ⭐",
+          "options": [
+            "[[be a fan of]]",
+            "[[be afraid of]]",
+            "[[be good at]]",
+            "[[be tired]]"
+          ],
+          "answer": 0,
+          "explain": "gilla väldigt mycket = [[be a fan of]]",
+          "wrongFeedback": {
+            "1": "[[be afraid of]] betyder vara rädd för.",
+            "2": "[[be good at]] betyder vara bra på.",
+            "3": "[[be tired]] betyder vara trött."
+          },
+          "nudge": "Tänk på kortet med ⭐. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **vänster** på engelska? ⬅️",
+            "options": [
+              "[[left]]",
+              "[[right]]",
+              "[[light]]",
+              "[[lift]]"
+            ],
+            "answer": 0,
+            "explain": "vänster = [[left]]",
+            "wrongFeedback": {
+              "1": "[[right]] betyder höger.",
+              "2": "[[light]] betyder ljus.",
+              "3": "[[lift]] betyder hiss."
+            },
+            "nudge": "Tänk på kortet med ⬅️. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **vänster** ⬅️",
+          "answer": [
+            "left"
+          ],
+          "explain": "vänster = [[left]]",
+          "wrongFeedback": {
+            "vänster": "Det är svenska! Skriv det engelska ordet.",
+            "lefft": "Nästan! Det är en bokstav för mycket.",
+            "lift": "[[~lift~]] betyder hiss. Titta på vokalen.",
+            "leaft": "Nästan! Titta på vokalerna.",
+            "right": "[[right]] betyder höger – motsatsen!"
+          },
+          "nudge": "Tänk på kortet med ⬅️. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[My ___ gives us homework.]] (lärare) 👩‍🏫",
+            "answer": [
+              "teacher"
+            ],
+            "explain": "lärare = [[teacher]]",
+            "wrongFeedback": {
+              "lärare": "Det är svenska! Skriv det engelska ordet.",
+              "läraren": "Det är svenska! Skriv det engelska ordet.",
+              "techer": "Nästan! Det fattas en bokstav i mitten.",
+              "teatcher": "Nästan! Det är en bokstav för mycket i mitten.",
+              "ticher": "Nästan! Titta på vokalerna i början.",
+              "teacer": "Nästan! Det fattas en bokstav före er."
+            },
+            "nudge": "Tänk på kortet med 👩‍🏫. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[be a fan of]] = gilla väldigt mycket",
+            "[[plants]] = växter",
+            "[[be a fan of]] = vara rädd för",
+            "[[plants]] = djur"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[be a fan of]] = gilla väldigt mycket och [[plants]] = växter.",
+          "nudge": "Tänk på korten med ⭐ och 🪴. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[tall]] = lång",
+              "[[left]] = vänster",
+              "[[tall]] = kort",
+              "[[left]] = höger"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[tall]] = lång och [[left]] = vänster.",
+            "nudge": "Tänk på korten med 🦒 och ⬅️. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad betyder **[[plants]]** i meningen? [[Plants need water and sun.]] 🪴",
+          "options": [
+            "växter",
+            "djur",
+            "stenar",
+            "fönster"
+          ],
+          "answer": 0,
+          "explain": "[[plants]] = växter. Växter behöver vatten och sol.",
+          "nudge": "Tänk på kortet med 🪴. Läs meningen en gång till.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[tall]]** i meningen? [[A giraffe is very tall.]] 🦒",
+            "options": [
+              "lång",
+              "kort",
+              "stor",
+              "tung"
+            ],
+            "answer": 0,
+            "explain": "[[tall]] = lång. En giraff är väldigt lång.",
+            "nudge": "Tänk på kortet med 🦒. Läs meningen en gång till."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ord-6-10",
+      "title": "Ord 6–10",
+      "learn": [
+        {
+          "title": "[[Partner]] = sambo",
+          "text": "Två vuxna som bor ihop är sambo. På engelska säger man **[[partner]]**.\nOrdet låter nästan som på svenska: partner!",
+          "visual": {
+            "type": "word",
+            "emoji": "💑",
+            "en": "partner",
+            "sv": "sambo"
+          },
+          "example": {
+            "en": "My mum lives with her **partner**.",
+            "sv": "Min mamma bor med sin sambo."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du ord 1–5? Fyll i: [[Turn ___ at the school.]] (vänster) ⬅️",
+            "answer": [
+              "left"
+            ],
+            "explain": "vänster = [[left]]",
+            "wrongFeedback": {
+              "vänster": "Det är svenska! Skriv det engelska ordet.",
+              "lefft": "Nästan! Det är en bokstav för mycket.",
+              "lift": "[[~lift~]] betyder hiss. Titta på vokalen.",
+              "leaft": "Nästan! Titta på vokalerna.",
+              "right": "[[right]] betyder höger – motsatsen!"
+            },
+            "nudge": "Tänk på kortet med ⬅️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Small]] = liten",
+          "text": "En mus är liten. På engelska: **[[small]]**.\nStavning: två l på slutet!",
+          "visual": {
+            "type": "word",
+            "emoji": "🐭",
+            "en": "small",
+            "sv": "liten"
+          },
+          "example": {
+            "en": "A mouse is **small**.",
+            "sv": "En mus är liten."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[Mum's ___ makes pancakes on Sundays.]] (sambo) 💑",
+            "answer": [
+              "partner"
+            ],
+            "explain": "sambo = [[partner]]",
+            "wrongFeedback": {
+              "sambo": "Det är svenska! Skriv det engelska ordet.",
+              "partener": "Nästan! Det är en bokstav för mycket i mitten.",
+              "parner": "Nästan! Det fattas en bokstav i mitten.",
+              "partnar": "Nästan! Titta på vokalen i slutet.",
+              "partnör": "Nästan! På engelska slutar ordet med två andra bokstäver."
+            },
+            "nudge": "Tänk på kortet med 💑. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Flat]] = lägenhet",
+          "text": "En lägenhet är en bostad i ett hus med många våningar. På brittisk engelska: **[[flat]]**.\nI USA säger man [[apartment]], men vi lär oss glosan från listan.",
+          "visual": {
+            "type": "word",
+            "emoji": "🏢",
+            "en": "flat",
+            "sv": "lägenhet"
+          },
+          "example": {
+            "en": "We live in a **flat** in Stockholm.",
+            "sv": "Vi bor i en lägenhet i Stockholm."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[flat]]**?",
+            "options": [
+              "lägenhet",
+              "villa",
+              "trädgård",
+              "hiss"
+            ],
+            "answer": 0,
+            "explain": "[[flat]] = lägenhet 🏢",
+            "nudge": "Tänk på kortet med 🏢. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[Husband]] = man/make",
+          "text": "När två är gifta kallas mannen för make. På engelska: **[[husband]]**.\nKnep: ordet börjar som svenskans hus och slutar med [[band]]!",
+          "visual": {
+            "type": "word",
+            "emoji": "🤵",
+            "en": "husband",
+            "sv": "man/make"
+          },
+          "example": {
+            "en": "My aunt's **husband** is called Tom.",
+            "sv": "Min mosters man heter Tom."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[There are two bedrooms in our ___.]] (lägenhet) 🏢",
+            "answer": [
+              "flat"
+            ],
+            "explain": "lägenhet = [[flat]]",
+            "wrongFeedback": {
+              "lägenhet": "Det är svenska! Skriv det engelska ordet.",
+              "flatt": "Nästan! Det är en bokstav för mycket.",
+              "fla": "Nästan! Det fattas en bokstav.",
+              "flet": "Nästan! Titta på vokalen.",
+              "apartment": "Bra engelska – det betyder också lägenhet! Men veckans glosa är ett kortare ord."
+            },
+            "nudge": "Tänk på kortet med 🏢. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Woman]] = kvinna",
+          "text": "En vuxen tjej är en kvinna. På engelska: **[[woman]]**.\nObs! En kvinna = [[a woman]]. Flera kvinnor = [[women]].",
+          "visual": {
+            "type": "word",
+            "emoji": "👩",
+            "en": "woman",
+            "sv": "kvinna"
+          },
+          "example": {
+            "en": "The **woman** has a red bike.",
+            "sv": "Kvinnan har en röd cykel."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[Tom and Anna are married. Tom is Anna's ___.]] 🤵",
+            "options": [
+              "[[husband]]",
+              "[[wife]]",
+              "[[brother]]",
+              "[[house]]"
+            ],
+            "answer": 0,
+            "explain": "[[husband]] = man/make",
+            "wrongFeedback": {
+              "1": "[[wife]] betyder fru.",
+              "2": "[[brother]] betyder bror.",
+              "3": "[[house]] betyder hus."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[small]]**?",
+          "options": [
+            "liten",
+            "stor",
+            "tjock",
+            "snabb"
+          ],
+          "answer": 0,
+          "explain": "[[small]] = liten 🐭",
+          "nudge": "Tänk på kortet med 🐭. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[woman]]**?",
+            "options": [
+              "kvinna",
+              "man",
+              "flicka",
+              "farmor"
+            ],
+            "answer": 0,
+            "explain": "[[woman]] = kvinna 👩",
+            "nudge": "Tänk på kortet med 👩. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **sambo** 💑",
+          "answer": [
+            "partner"
+          ],
+          "explain": "sambo = [[partner]]",
+          "wrongFeedback": {
+            "sambo": "Det är svenska! Skriv det engelska ordet.",
+            "partener": "Nästan! Det är en bokstav för mycket i mitten.",
+            "parner": "Nästan! Det fattas en bokstav i mitten.",
+            "partnar": "Nästan! Titta på vokalen i slutet.",
+            "partnör": "Nästan! På engelska slutar ordet med två andra bokstäver."
+          },
+          "nudge": "Tänk på kortet med 💑. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **liten** 🐭",
+            "answer": [
+              "small"
+            ],
+            "explain": "liten = [[small]]",
+            "wrongFeedback": {
+              "liten": "Det är svenska! Skriv det engelska ordet.",
+              "smal": "Nästan! Det fattas en bokstav på slutet.",
+              "smoll": "Nästan! Titta på vokalen.",
+              "smaal": "Nästan! Titta på vokalerna.",
+              "little": "[[little]] betyder också liten – bra! Men veckans glosa är ett annat ord."
+            },
+            "nudge": "Tänk på kortet med 🐭. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[Tom and Anna are married. Tom is Anna's ___.]] 🤵",
+          "options": [
+            "[[husband]]",
+            "[[wife]]",
+            "[[brother]]",
+            "[[house]]"
+          ],
+          "answer": 0,
+          "explain": "[[husband]] = man/make",
+          "wrongFeedback": {
+            "1": "[[wife]] betyder fru.",
+            "2": "[[brother]] betyder bror.",
+            "3": "[[house]] betyder hus."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[We live in a ___ on the fifth floor.]] 🏢",
+            "options": [
+              "[[flat]]",
+              "[[house]]",
+              "[[garden]]",
+              "[[floor]]"
+            ],
+            "answer": 0,
+            "explain": "[[flat]] = lägenhet",
+            "wrongFeedback": {
+              "1": "[[house]] betyder hus.",
+              "2": "[[garden]] betyder trädgård.",
+              "3": "[[floor]] betyder våning."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[Our ___ is on the third floor.]] (lägenhet) 🏢",
+          "answer": [
+            "flat"
+          ],
+          "explain": "lägenhet = [[flat]]",
+          "wrongFeedback": {
+            "lägenhet": "Det är svenska! Skriv det engelska ordet.",
+            "flatt": "Nästan! Det är en bokstav för mycket.",
+            "fla": "Nästan! Det fattas en bokstav.",
+            "flet": "Nästan! Titta på vokalen.",
+            "apartment": "Bra engelska – det betyder också lägenhet! Men veckans glosa är ett kortare ord."
+          },
+          "nudge": "Tänk på kortet med 🏢. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[Grandma's ___ is my grandpa.]] (make) 🤵",
+            "answer": [
+              "husband"
+            ],
+            "explain": "man/make = [[husband]]",
+            "wrongFeedback": {
+              "make": "Det är svenska! Skriv det engelska ordet.",
+              "man/make": "Det är svenska! Skriv det engelska ordet.",
+              "husbend": "Nästan! Titta på vokalen i slutet.",
+              "husban": "Nästan! Det fattas en bokstav på slutet.",
+              "hasband": "Nästan! Titta på vokalen i början.",
+              "man": "[[man]] betyder en vuxen man. För make finns ett eget ord."
+            },
+            "nudge": "Tänk på kortet med 🤵. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **liten** på engelska? 🐭",
+          "options": [
+            "[[small]]",
+            "[[smell]]",
+            "[[big]]",
+            "[[smart]]"
+          ],
+          "answer": 0,
+          "explain": "liten = [[small]]",
+          "wrongFeedback": {
+            "1": "[[smell]] betyder lukta.",
+            "2": "[[big]] betyder stor.",
+            "3": "[[smart]] betyder smart."
+          },
+          "nudge": "Tänk på kortet med 🐭. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **kvinna** på engelska? 👩",
+            "options": [
+              "[[woman]]",
+              "[[women]]",
+              "[[girl]]",
+              "[[wife]]"
+            ],
+            "answer": 0,
+            "explain": "kvinna = [[woman]]",
+            "wrongFeedback": {
+              "1": "[[women]] betyder kvinnor.",
+              "2": "[[girl]] betyder flicka.",
+              "3": "[[wife]] betyder fru."
+            },
+            "nudge": "Tänk på kortet med 👩. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **kvinna** 👩",
+          "answer": [
+            "woman"
+          ],
+          "explain": "kvinna = [[woman]]",
+          "wrongFeedback": {
+            "kvinna": "Det är svenska! Skriv det engelska ordet.",
+            "women": "Nästan! Det ordet betyder flera. Här söker vi en enda.",
+            "womam": "Nästan! Titta på sista bokstaven.",
+            "wooman": "Nästan! Det är en bokstav för mycket i början.",
+            "voman": "Nästan! Titta på första bokstaven."
+          },
+          "nudge": "Tänk på kortet med 👩. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[My aunt lives with her ___.]] (sambo) 💑",
+            "answer": [
+              "partner"
+            ],
+            "explain": "sambo = [[partner]]",
+            "wrongFeedback": {
+              "sambo": "Det är svenska! Skriv det engelska ordet.",
+              "partener": "Nästan! Det är en bokstav för mycket i mitten.",
+              "parner": "Nästan! Det fattas en bokstav i mitten.",
+              "partnar": "Nästan! Titta på vokalen i slutet.",
+              "partnör": "Nästan! På engelska slutar ordet med två andra bokstäver."
+            },
+            "nudge": "Tänk på kortet med 💑. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[small]] = liten",
+            "[[husband]] = man/make",
+            "[[small]] = stor",
+            "[[husband]] = fru"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[small]] = liten och [[husband]] = man/make.",
+          "nudge": "Tänk på korten med 🐭 och 🤵. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[flat]] = lägenhet",
+              "[[woman]] = kvinna",
+              "[[flat]] = villa",
+              "[[woman]] = man"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[flat]] = lägenhet och [[woman]] = kvinna.",
+            "nudge": "Tänk på korten med 🏢 och 👩. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad betyder **[[husband]]** i meningen? [[My aunt's husband is called Tom.]] 🤵",
+          "options": [
+            "man/make",
+            "fru",
+            "bror",
+            "pappa"
+          ],
+          "answer": 0,
+          "explain": "[[husband]] = man/make. Min mosters man heter Tom.",
+          "nudge": "Tänk på kortet med 🤵. Läs meningen en gång till.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[flat]]** i meningen? [[We live in a flat in Stockholm.]] 🏢",
+            "options": [
+              "lägenhet",
+              "villa",
+              "trädgård",
+              "hiss"
+            ],
+            "answer": 0,
+            "explain": "[[flat]] = lägenhet. Vi bor i en lägenhet i Stockholm.",
+            "nudge": "Tänk på kortet med 🏢. Läs meningen en gång till."
+          }
+        }
+      ]
+    }
+  ],
+  "mixed": [
+    {
+      "type": "single",
+      "q": "Vad betyder **[[teacher]]**?",
+      "options": [
+        "lärare",
+        "elev",
+        "rektor",
+        "förälder"
+      ],
+      "answer": 0,
+      "explain": "[[teacher]] = lärare 👩‍🏫",
+      "nudge": "Tänk på kortet med 👩‍🏫. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[be a fan of]]**?",
+        "options": [
+          "gilla väldigt mycket",
+          "vara rädd för",
+          "inte bry sig om",
+          "spela fotboll"
+        ],
+        "answer": 0,
+        "explain": "[[be a fan of]] = gilla väldigt mycket ⭐",
+        "nudge": "Tänk på kortet med ⭐. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[You must ___ ___ ___ ___ pizza! You eat it every day.]] (gilla väldigt mycket) ⭐",
+      "answer": [
+        "be a fan of"
+      ],
+      "explain": "gilla väldigt mycket = [[be a fan of]]",
+      "wrongFeedback": {
+        "gilla väldigt mycket": "Det är svenska! Skriv det engelska.",
+        "beafanof": "Nästan! Det ska vara mellanslag mellan orden.",
+        "be a fan off": "Nästan! Sista ordet har en bokstav för mycket.",
+        "be fan of": "Nästan! Det fattas ett litet ord i mitten.",
+        "a fan of": "Nästan! Det fattas ett ord i början.",
+        "be a fun of": "[[~fun~]] betyder kul. Titta på vokalen i tredje ordet.",
+        "be a fan": "Nästan! Det fattas ett ord på slutet."
+      },
+      "nudge": "Tänk på kortet med ⭐. Glosan har 4 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[The ___ is writing on the board.]] (läraren) 👩‍🏫",
+        "answer": [
+          "teacher"
+        ],
+        "explain": "lärare = [[teacher]]",
+        "wrongFeedback": {
+          "lärare": "Det är svenska! Skriv det engelska ordet.",
+          "läraren": "Det är svenska! Skriv det engelska ordet.",
+          "techer": "Nästan! Det fattas en bokstav i mitten.",
+          "teatcher": "Nästan! Det är en bokstav för mycket i mitten.",
+          "ticher": "Nästan! Titta på vokalerna i början.",
+          "teacer": "Nästan! Det fattas en bokstav före er."
+        },
+        "nudge": "Tänk på kortet med 👩‍🏫. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vilket passar? [[Basketball players are often very ___.]] 🦒",
+      "options": [
+        "[[tall]]",
+        "[[short]]",
+        "[[slow]]",
+        "[[tiny]]"
+      ],
+      "answer": 0,
+      "explain": "[[tall]] = lång",
+      "wrongFeedback": {
+        "1": "[[short]] betyder kort.",
+        "2": "[[slow]] betyder långsam.",
+        "3": "[[tiny]] betyder pytteliten."
+      },
+      "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+      "twin": {
+        "type": "single",
+        "q": "Vilket passar? [[I give water to my ___ every day.]] 🪴",
+        "options": [
+          "[[plants]]",
+          "[[planets]]",
+          "[[pants]]",
+          "[[books]]"
+        ],
+        "answer": 0,
+        "explain": "[[plants]] = växter",
+        "wrongFeedback": {
+          "1": "[[planets]] betyder planeter.",
+          "2": "[[pants]] betyder byxor.",
+          "3": "[[books]] betyder böcker."
+        },
+        "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **växter** 🪴",
+      "answer": [
+        "plants"
+      ],
+      "explain": "växter = [[plants]]",
+      "wrongFeedback": {
+        "växter": "Det är svenska! Skriv det engelska ordet.",
+        "plant": "Nästan! Det ska vara flera – titta på slutet av ordet.",
+        "plans": "Nästan! Det fattas en bokstav före s.",
+        "plats": "Nästan! Det fattas en bokstav i mitten.",
+        "plantes": "Nästan! Det är en bokstav för mycket före s."
+      },
+      "nudge": "Tänk på kortet med 🪴. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **lång** 🦒",
+        "answer": [
+          "tall"
+        ],
+        "explain": "lång = [[tall]]",
+        "wrongFeedback": {
+          "lång": "Det är svenska! Skriv det engelska ordet.",
+          "tal": "Nästan! Det fattas en bokstav på slutet.",
+          "toll": "Nästan! Titta på vokalen.",
+          "taal": "Nästan! Titta på vokalerna.",
+          "long": "[[long]] betyder också lång – men om saker, som en lång orm. För personer säger man ett annat ord."
+        },
+        "nudge": "Tänk på kortet med 🦒. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad heter **vänster** på engelska? ⬅️",
+      "options": [
+        "[[left]]",
+        "[[right]]",
+        "[[light]]",
+        "[[lift]]"
+      ],
+      "answer": 0,
+      "explain": "vänster = [[left]]",
+      "wrongFeedback": {
+        "1": "[[right]] betyder höger.",
+        "2": "[[light]] betyder ljus.",
+        "3": "[[lift]] betyder hiss."
+      },
+      "nudge": "Tänk på kortet med ⬅️. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad heter **sambo** på engelska? 💑",
+        "options": [
+          "[[partner]]",
+          "[[neighbour]]",
+          "[[cousin]]",
+          "[[painter]]"
+        ],
+        "answer": 0,
+        "explain": "sambo = [[partner]]",
+        "wrongFeedback": {
+          "1": "[[neighbour]] betyder granne.",
+          "2": "[[cousin]] betyder kusin.",
+          "3": "[[painter]] betyder målare."
+        },
+        "nudge": "Tänk på kortet med 💑. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Mum's ___ makes pancakes on Sundays.]] (sambo) 💑",
+      "answer": [
+        "partner"
+      ],
+      "explain": "sambo = [[partner]]",
+      "wrongFeedback": {
+        "sambo": "Det är svenska! Skriv det engelska ordet.",
+        "partener": "Nästan! Det är en bokstav för mycket i mitten.",
+        "parner": "Nästan! Det fattas en bokstav i mitten.",
+        "partnar": "Nästan! Titta på vokalen i slutet.",
+        "partnör": "Nästan! På engelska slutar ordet med två andra bokstäver."
+      },
+      "nudge": "Tänk på kortet med 💑. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[Turn ___ at the school.]] (vänster) ⬅️",
+        "answer": [
+          "left"
+        ],
+        "explain": "vänster = [[left]]",
+        "wrongFeedback": {
+          "vänster": "Det är svenska! Skriv det engelska ordet.",
+          "lefft": "Nästan! Det är en bokstav för mycket.",
+          "lift": "[[~lift~]] betyder hiss. Titta på vokalen.",
+          "leaft": "Nästan! Titta på vokalerna.",
+          "right": "[[right]] betyder höger – motsatsen!"
+        },
+        "nudge": "Tänk på kortet med ⬅️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "multi",
+      "q": "Vilka två är rätt översatta? Välj 2.",
+      "options": [
+        "[[small]] = liten",
+        "[[husband]] = man/make",
+        "[[small]] = stor",
+        "[[husband]] = fru"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "[[small]] = liten och [[husband]] = man/make.",
+      "nudge": "Tänk på korten med 🐭 och 🤵. Läs varje alternativ noga.",
+      "twin": {
+        "type": "multi",
+        "q": "Vilka två är rätt översatta? Välj 2.",
+        "options": [
+          "[[flat]] = lägenhet",
+          "[[woman]] = kvinna",
+          "[[flat]] = villa",
+          "[[woman]] = man"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "explain": "[[flat]] = lägenhet och [[woman]] = kvinna.",
+        "nudge": "Tänk på korten med 🏢 och 👩. Läs varje alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **lägenhet** 🏢",
+      "answer": [
+        "flat"
+      ],
+      "explain": "lägenhet = [[flat]]",
+      "wrongFeedback": {
+        "lägenhet": "Det är svenska! Skriv det engelska ordet.",
+        "flatt": "Nästan! Det är en bokstav för mycket.",
+        "fla": "Nästan! Det fattas en bokstav.",
+        "flet": "Nästan! Titta på vokalen.",
+        "apartment": "Bra engelska – det betyder också lägenhet! Men veckans glosa är ett kortare ord."
+      },
+      "nudge": "Tänk på kortet med 🏢. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **liten** 🐭",
+        "answer": [
+          "small"
+        ],
+        "explain": "liten = [[small]]",
+        "wrongFeedback": {
+          "liten": "Det är svenska! Skriv det engelska ordet.",
+          "smal": "Nästan! Det fattas en bokstav på slutet.",
+          "smoll": "Nästan! Titta på vokalen.",
+          "smaal": "Nästan! Titta på vokalerna.",
+          "little": "[[little]] betyder också liten – bra! Men veckans glosa är ett annat ord."
+        },
+        "nudge": "Tänk på kortet med 🐭. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad betyder **[[husband]]**?",
+      "options": [
+        "man/make",
+        "fru",
+        "bror",
+        "pappa"
+      ],
+      "answer": 0,
+      "explain": "[[husband]] = man/make 🤵",
+      "nudge": "Tänk på kortet med 🤵. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[woman]]**?",
+        "options": [
+          "kvinna",
+          "man",
+          "flicka",
+          "farmor"
+        ],
+        "answer": 0,
+        "explain": "[[woman]] = kvinna 👩",
+        "nudge": "Tänk på kortet med 👩. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[My mum is a ___.]] (kvinna) 👩",
+      "answer": [
+        "woman"
+      ],
+      "explain": "kvinna = [[woman]]",
+      "wrongFeedback": {
+        "kvinna": "Det är svenska! Skriv det engelska ordet.",
+        "women": "Nästan! Det ordet betyder flera. Här söker vi en enda.",
+        "womam": "Nästan! Titta på sista bokstaven.",
+        "wooman": "Nästan! Det är en bokstav för mycket i början.",
+        "voman": "Nästan! Titta på första bokstaven."
+      },
+      "nudge": "Tänk på kortet med 👩. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[She married her ___ in June.]] (make) 🤵",
+        "answer": [
+          "husband"
+        ],
+        "explain": "man/make = [[husband]]",
+        "wrongFeedback": {
+          "make": "Det är svenska! Skriv det engelska ordet.",
+          "man/make": "Det är svenska! Skriv det engelska ordet.",
+          "husbend": "Nästan! Titta på vokalen i slutet.",
+          "husban": "Nästan! Det fattas en bokstav på slutet.",
+          "hasband": "Nästan! Titta på vokalen i början.",
+          "man": "[[man]] betyder en vuxen man. För make finns ett eget ord."
+        },
+        "nudge": "Tänk på kortet med 🤵. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    }
+  ],
+  "answerLang": "en"
+}

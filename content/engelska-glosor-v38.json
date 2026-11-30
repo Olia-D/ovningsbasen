@@ -1,0 +1,1215 @@
+{
+  "id": "engelska-glosor-v38",
+  "subject": "engelska",
+  "subjectName": "Engelska",
+  "title": "Glosor: morgon och tid",
+  "icon": "⏰",
+  "intro": "Hej, kadett! Veckans glosor handlar om **morgonen och tiden**.\nLär dig 5 ord i taget och tryck på 🔊 för att höra hur orden låter.\nGlosförhöret var på måndag 14 september. Nu repeterar du orden inför årsprovet!",
+  "topics": [
+    {
+      "id": "ord-1-5",
+      "title": "Ord 1–5",
+      "learn": [
+        {
+          "title": "[[Wake up]] = vakna",
+          "text": "När du slutar sova på morgonen vaknar du. På engelska: **[[wake up]]**.\nTvå ord: [[wake]] + [[up]].",
+          "visual": {
+            "type": "word",
+            "emoji": "⏰",
+            "en": "wake up",
+            "sv": "vakna"
+          },
+          "example": {
+            "en": "I **wake up** at seven.",
+            "sv": "Jag vaknar klockan sju."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[wake up]]**?",
+            "options": [
+              "vakna",
+              "somna",
+              "äta frukost",
+              "borsta tänderna"
+            ],
+            "answer": 0,
+            "explain": "[[wake up]] = vakna ⏰",
+            "nudge": "Tänk på kortet med ⏰. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[Half past five]] = halv sex",
+          "text": "Klockan 5:30 säger vi **halv sex** på svenska. På engelska säger man **[[half past five]]** – en halvtimme **efter** fem!\nKnep: svenskan tänker framåt mot sex, engelskan bakåt från fem.",
+          "visual": {
+            "type": "word",
+            "emoji": "🕠",
+            "en": "half past five",
+            "sv": "halv sex"
+          },
+          "example": {
+            "en": "I eat dinner at **half past five**.",
+            "sv": "Jag äter middag halv sex."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[Please ___ ___! The sun is shining.]] (Vakna) ⏰",
+            "answer": [
+              "wake up"
+            ],
+            "explain": "vakna = [[wake up]]",
+            "wrongFeedback": {
+              "vakna": "Det är svenska! Skriv det engelska.",
+              "vaknar": "Det är svenska! Skriv det engelska.",
+              "wakeup": "Nästan! Det ska vara mellanslag mellan orden.",
+              "weak up": "Nästan! Titta på vokalerna i första ordet.",
+              "wake upp": "Nästan! Andra ordet har bara ett p.",
+              "wake": "Nästan! Glosan har två ord.",
+              "vake up": "Nästan! Titta på första bokstaven."
+            },
+            "nudge": "Tänk på kortet med ⏰. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Late]] = sen",
+          "text": "Om du kommer efter att lektionen har börjat är du sen. På engelska: **[[late]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🐢",
+            "en": "late",
+            "sv": "sen"
+          },
+          "example": {
+            "en": "Hurry, we are **late**!",
+            "sv": "Skynda, vi är sena!"
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[The clock shows 5:30. It's ___.]] 🕠",
+            "options": [
+              "[[half past five]]",
+              "[[half past six]]",
+              "[[five o'clock]]",
+              "[[half past four]]"
+            ],
+            "answer": 0,
+            "explain": "[[half past five]] = halv sex",
+            "wrongFeedback": {
+              "1": "[[half past six]] betyder halv sju.",
+              "2": "[[five o'clock]] betyder klockan fem.",
+              "3": "[[half past four]] betyder halv fem."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "title": "[[Quick]] = snabb",
+          "text": "Något som går fort är snabbt. På engelska: **[[quick]]**.\nStavning: **qu** i början och **ck** på slutet.",
+          "visual": {
+            "type": "word",
+            "emoji": "⚡",
+            "en": "quick",
+            "sv": "snabb"
+          },
+          "example": {
+            "en": "A cheetah is very **quick**.",
+            "sv": "En gepard är väldigt snabb."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[The bus is ___ again.]] (sen) 🐢",
+            "answer": [
+              "late"
+            ],
+            "explain": "sen = [[late]]",
+            "wrongFeedback": {
+              "sen": "Det är svenska! Skriv det engelska ordet.",
+              "sena": "Det är svenska! Skriv det engelska ordet.",
+              "lait": "Nästan! Titta på vokalerna.",
+              "leit": "Nästan! Det låter så, men stavas annorlunda.",
+              "lat": "Nästan! Det fattas en bokstav på slutet.",
+              "laet": "Nästan! Titta på ordningen på de två sista bokstäverna."
+            },
+            "nudge": "Tänk på kortet med 🐢. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Time]] = tid",
+          "text": "Klockan visar tiden. På engelska: **[[time]]**.\n[[What time is it?]] = Vad är klockan?",
+          "visual": {
+            "type": "word",
+            "emoji": "🕰️",
+            "en": "time",
+            "sv": "tid"
+          },
+          "example": {
+            "en": "What **time** is it?",
+            "sv": "Vad är klockan?"
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 4? Fyll i: [[My dog is very ___.]] (snabb) ⚡",
+            "answer": [
+              "quick"
+            ],
+            "explain": "snabb = [[quick]]",
+            "wrongFeedback": {
+              "snabb": "Det är svenska! Skriv det engelska ordet.",
+              "kwick": "Nästan! Början stavas med två andra bokstäver.",
+              "quik": "Nästan! Det fattas en bokstav före k.",
+              "quck": "Nästan! Det fattas en bokstav efter qu.",
+              "qwick": "Nästan! Titta på andra bokstaven.",
+              "fast": "[[fast]] betyder också snabb – bra! Men veckans glosa är ett annat ord."
+            },
+            "nudge": "Tänk på kortet med ⚡. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[half past five]]**?",
+          "options": [
+            "halv sex",
+            "halv fem",
+            "fem över fem",
+            "kvart i sex"
+          ],
+          "answer": 0,
+          "explain": "[[half past five]] = halv sex 🕠",
+          "nudge": "Tänk på kortet med 🕠. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[time]]**?",
+            "options": [
+              "tid",
+              "väder",
+              "dag",
+              "klocka"
+            ],
+            "answer": 0,
+            "explain": "[[time]] = tid 🕰️",
+            "nudge": "Tänk på kortet med 🕰️. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **vakna** ⏰",
+          "answer": [
+            "wake up"
+          ],
+          "explain": "vakna = [[wake up]]",
+          "wrongFeedback": {
+            "vakna": "Det är svenska! Skriv det engelska.",
+            "vaknar": "Det är svenska! Skriv det engelska.",
+            "wakeup": "Nästan! Det ska vara mellanslag mellan orden.",
+            "weak up": "Nästan! Titta på vokalerna i första ordet.",
+            "wake upp": "Nästan! Andra ordet har bara ett p.",
+            "wake": "Nästan! Glosan har två ord.",
+            "vake up": "Nästan! Titta på första bokstaven."
+          },
+          "nudge": "Tänk på kortet med ⏰. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **halv sex** 🕠",
+            "answer": [
+              "half past five"
+            ],
+            "explain": "halv sex = [[half past five]]",
+            "wrongFeedback": {
+              "halv sex": "Det är svenska! Skriv det engelska.",
+              "halfpastfive": "Nästan! Det ska vara mellanslag mellan orden.",
+              "half past six": "Nästan! På engelska räknar man från timmen som har gått – inte den som kommer.",
+              "half past 5": "Nästan! Skriv siffran med bokstäver.",
+              "half pas five": "Nästan! Det fattas en bokstav i mitten.",
+              "half passed five": "Nästan! Mittenordet ska vara kortare.",
+              "haf past five": "Nästan! Det fattas en bokstav i första ordet.",
+              "half past fiv": "Nästan! Det fattas en bokstav på slutet."
+            },
+            "nudge": "Tänk på kortet med 🕠. Glosan har 3 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[A rabbit is ___, but a snail is slow.]] ⚡",
+          "options": [
+            "[[quick]]",
+            "[[quiet]]",
+            "[[slow]]",
+            "[[thick]]"
+          ],
+          "answer": 0,
+          "explain": "[[quick]] = snabb",
+          "wrongFeedback": {
+            "1": "[[quiet]] betyder tyst.",
+            "2": "[[slow]] betyder långsam.",
+            "3": "[[thick]] betyder tjock."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[The film started at six. We came at seven. We were ___.]] 🐢",
+            "options": [
+              "[[late]]",
+              "[[early]]",
+              "[[lazy]]",
+              "[[slow]]"
+            ],
+            "answer": 0,
+            "explain": "[[late]] = sen",
+            "wrongFeedback": {
+              "1": "[[early]] betyder tidig.",
+              "2": "[[lazy]] betyder lat.",
+              "3": "[[slow]] betyder långsam."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[Hurry up! We are ___ for school.]] (sena) 🐢",
+          "answer": [
+            "late"
+          ],
+          "explain": "sen = [[late]]",
+          "wrongFeedback": {
+            "sen": "Det är svenska! Skriv det engelska ordet.",
+            "sena": "Det är svenska! Skriv det engelska ordet.",
+            "lait": "Nästan! Titta på vokalerna.",
+            "leit": "Nästan! Det låter så, men stavas annorlunda.",
+            "lat": "Nästan! Det fattas en bokstav på slutet.",
+            "laet": "Nästan! Titta på ordningen på de två sista bokstäverna."
+          },
+          "nudge": "Tänk på kortet med 🐢. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[Be ___! The bus is coming.]] (snabb) ⚡",
+            "answer": [
+              "quick"
+            ],
+            "explain": "snabb = [[quick]]",
+            "wrongFeedback": {
+              "snabb": "Det är svenska! Skriv det engelska ordet.",
+              "kwick": "Nästan! Början stavas med två andra bokstäver.",
+              "quik": "Nästan! Det fattas en bokstav före k.",
+              "quck": "Nästan! Det fattas en bokstav efter qu.",
+              "qwick": "Nästan! Titta på andra bokstaven.",
+              "fast": "[[fast]] betyder också snabb – bra! Men veckans glosa är ett annat ord."
+            },
+            "nudge": "Tänk på kortet med ⚡. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **halv sex** på engelska? 🕠",
+          "options": [
+            "[[half past five]]",
+            "[[half past six]]",
+            "[[five o'clock]]",
+            "[[half past four]]"
+          ],
+          "answer": 0,
+          "explain": "halv sex = [[half past five]]",
+          "wrongFeedback": {
+            "1": "[[half past six]] betyder halv sju.",
+            "2": "[[five o'clock]] betyder klockan fem.",
+            "3": "[[half past four]] betyder halv fem."
+          },
+          "nudge": "Tänk på kortet med 🕠. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **tid** på engelska? 🕰️",
+            "options": [
+              "[[time]]",
+              "[[team]]",
+              "[[day]]",
+              "[[clock]]"
+            ],
+            "answer": 0,
+            "explain": "tid = [[time]]",
+            "wrongFeedback": {
+              "1": "[[team]] betyder lag.",
+              "2": "[[day]] betyder dag.",
+              "3": "[[clock]] betyder klocka."
+            },
+            "nudge": "Tänk på kortet med 🕰️. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **tid** 🕰️",
+          "answer": [
+            "time"
+          ],
+          "explain": "tid = [[time]]",
+          "wrongFeedback": {
+            "tid": "Det är svenska! Skriv det engelska ordet.",
+            "tajm": "Nästan! Det låter så, men stavas annorlunda.",
+            "tim": "Nästan! Det fattas en bokstav på slutet.",
+            "taim": "Nästan! Titta på vokalerna.",
+            "tiem": "Nästan! Titta på ordningen på de sista bokstäverna."
+          },
+          "nudge": "Tänk på kortet med 🕰️. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[I ___ ___ when the alarm rings.]] (vaknar) ⏰",
+            "answer": [
+              "wake up"
+            ],
+            "explain": "vakna = [[wake up]]",
+            "wrongFeedback": {
+              "vakna": "Det är svenska! Skriv det engelska.",
+              "vaknar": "Det är svenska! Skriv det engelska.",
+              "wakeup": "Nästan! Det ska vara mellanslag mellan orden.",
+              "weak up": "Nästan! Titta på vokalerna i första ordet.",
+              "wake upp": "Nästan! Andra ordet har bara ett p.",
+              "wake": "Nästan! Glosan har två ord.",
+              "vake up": "Nästan! Titta på första bokstaven."
+            },
+            "nudge": "Tänk på kortet med ⏰. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[half past five]] = halv sex",
+            "[[quick]] = snabb",
+            "[[half past five]] = halv fem",
+            "[[quick]] = långsam"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[half past five]] = halv sex och [[quick]] = snabb.",
+          "nudge": "Tänk på korten med 🕠 och ⚡. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[late]] = sen",
+              "[[time]] = tid",
+              "[[late]] = tidig",
+              "[[time]] = väder"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[late]] = sen och [[time]] = tid.",
+            "nudge": "Tänk på korten med 🐢 och 🕰️. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Repetition från vecka 37: Vad betyder **[[pupil]]**?",
+          "options": [
+            "elev",
+            "lärare",
+            "rektor",
+            "klass"
+          ],
+          "answer": 0,
+          "explain": "[[pupil]] = elev 🧑‍🎓",
+          "nudge": "Tänk på kortet med 🧑‍🎓 från vecka 37.",
+          "twin": {
+            "type": "single",
+            "q": "Repetition från vecka 37: Vad betyder **[[run]]**?",
+            "options": [
+              "springa",
+              "gå",
+              "hoppa",
+              "simma"
+            ],
+            "answer": 0,
+            "explain": "[[run]] = springa 🏃",
+            "nudge": "Tänk på kortet med 🏃 från vecka 37."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ord-6-10",
+      "title": "Ord 6–10",
+      "learn": [
+        {
+          "title": "[[Bag]] = väska",
+          "text": "I en väska bär du dina saker. På engelska: **[[bag]]**.",
+          "visual": {
+            "type": "word",
+            "emoji": "🎒",
+            "en": "bag",
+            "sv": "väska"
+          },
+          "example": {
+            "en": "My **bag** is full of books.",
+            "sv": "Min väska är full av böcker."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du ord 1–5? Fyll i: [[We have no ___ to play now.]] (tid) 🕰️",
+            "answer": [
+              "time"
+            ],
+            "explain": "tid = [[time]]",
+            "wrongFeedback": {
+              "tid": "Det är svenska! Skriv det engelska ordet.",
+              "tajm": "Nästan! Det låter så, men stavas annorlunda.",
+              "tim": "Nästan! Det fattas en bokstav på slutet.",
+              "taim": "Nästan! Titta på vokalerna.",
+              "tiem": "Nästan! Titta på ordningen på de sista bokstäverna."
+            },
+            "nudge": "Tänk på kortet med 🕰️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Kitchen]] = kök",
+          "text": "Rummet där man lagar mat är köket. På engelska: **[[kitchen]]**.\nStavning: [[kit]] + **ch** + [[en]].",
+          "visual": {
+            "type": "word",
+            "emoji": "🧂",
+            "en": "kitchen",
+            "sv": "kök"
+          },
+          "example": {
+            "en": "Mum is making soup in the **kitchen**.",
+            "sv": "Mamma gör soppa i köket."
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 1? Fyll i: [[Don't forget your PE ___!]] (väska) 🎒",
+            "answer": [
+              "bag"
+            ],
+            "explain": "väska = [[bag]]",
+            "wrongFeedback": {
+              "väska": "Det är svenska! Skriv det engelska ordet.",
+              "bagg": "Nästan! Det är en bokstav för mycket.",
+              "beg": "Nästan! Titta på vokalen.",
+              "back": "[[back]] betyder rygg eller tillbaka. Titta på slutet.",
+              "bäg": "Nästan! På engelska har vokalen inga prickar."
+            },
+            "nudge": "Tänk på kortet med 🎒. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Are you sure?]] = är du säker?",
+          "text": "När du vill kolla att någon verkligen menar det frågar du **[[Are you sure?]]**\nTips: [[sure]] börjar med **s**, fast det låter som sj.",
+          "visual": {
+            "type": "word",
+            "emoji": "🤨",
+            "en": "Are you sure?",
+            "sv": "är du säker?"
+          },
+          "example": {
+            "en": "**Are you sure?** It's very cold outside.",
+            "sv": "Är du säker? Det är väldigt kallt ute."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vad betyder **[[Are you sure?]]**?",
+            "options": [
+              "är du säker?",
+              "är du trött?",
+              "är du klar?",
+              "är du arg?"
+            ],
+            "answer": 0,
+            "explain": "[[Are you sure?]] = är du säker? 🤨",
+            "nudge": "Tänk på kortet med 🤨. Läs alla alternativ noga."
+          }
+        },
+        {
+          "title": "[[Not at all]] = inte alls",
+          "text": "När svaret är ett starkt nej kan du säga **[[not at all]]** = inte alls.",
+          "visual": {
+            "type": "word",
+            "emoji": "🙅",
+            "en": "not at all",
+            "sv": "inte alls"
+          },
+          "example": {
+            "en": "Are you tired? – **Not at all!**",
+            "sv": "Är du trött? – Inte alls!"
+          },
+          "try": {
+            "type": "text",
+            "strict": true,
+            "q": "Minns du kort 3? Fyll i: [[The answer is ten? ___ ___ ___?]] (Är du säker) 🤨",
+            "answer": [
+              "are you sure"
+            ],
+            "explain": "är du säker? = [[Are you sure?]]",
+            "wrongFeedback": {
+              "är du säker": "Det är svenska! Skriv det engelska.",
+              "areyousure": "Nästan! Det ska vara mellanslag mellan orden.",
+              "are you shure": "Nästan! Titta på hur sista ordet stavas.",
+              "are you sur": "Nästan! Det fattas en bokstav i sista ordet.",
+              "you sure": "Nästan! Det fattas ett ord i början.",
+              "are you shore": "[[~shore~]] betyder strand! 🏖️ Titta på sista ordet igen.",
+              "are u sure": "Nästan! Mittenordet ska skrivas ut helt."
+            },
+            "nudge": "Tänk på kortet med 🤨. Glosan har 3 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "title": "[[Think]] = tro, tänka",
+          "text": "När du funderar tänker du. På engelska: **[[think]]**.\n[[I think…]] = Jag tror…",
+          "visual": {
+            "type": "word",
+            "emoji": "🤔",
+            "en": "think",
+            "sv": "tro, tänka"
+          },
+          "example": {
+            "en": "I **think** it will rain.",
+            "sv": "Jag tror att det kommer att regna."
+          },
+          "try": {
+            "type": "single",
+            "q": "Vilket passar? [[Is this game boring? – No, ___!]] 🙅",
+            "options": [
+              "[[not at all]]",
+              "[[not yet]]",
+              "[[all right]]",
+              "[[at last]]"
+            ],
+            "answer": 0,
+            "explain": "[[not at all]] = inte alls",
+            "wrongFeedback": {
+              "1": "[[not yet]] betyder inte än.",
+              "2": "[[all right]] betyder okej.",
+              "3": "[[at last]] betyder äntligen."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        }
+      ],
+      "test": [
+        {
+          "type": "single",
+          "q": "Vad betyder **[[kitchen]]**?",
+          "options": [
+            "kök",
+            "badrum",
+            "sovrum",
+            "vardagsrum"
+          ],
+          "answer": 0,
+          "explain": "[[kitchen]] = kök 🧂",
+          "nudge": "Tänk på kortet med 🧂. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad betyder **[[think]]**?",
+            "options": [
+              "tro, tänka",
+              "veta",
+              "säga",
+              "glömma"
+            ],
+            "answer": 0,
+            "explain": "[[think]] = tro, tänka 🤔",
+            "nudge": "Tänk på kortet med 🤔. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **väska** 🎒",
+          "answer": [
+            "bag"
+          ],
+          "explain": "väska = [[bag]]",
+          "wrongFeedback": {
+            "väska": "Det är svenska! Skriv det engelska ordet.",
+            "bagg": "Nästan! Det är en bokstav för mycket.",
+            "beg": "Nästan! Titta på vokalen.",
+            "back": "[[back]] betyder rygg eller tillbaka. Titta på slutet.",
+            "bäg": "Nästan! På engelska har vokalen inga prickar."
+          },
+          "nudge": "Tänk på kortet med 🎒. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Skriv på engelska: **kök** 🧂",
+            "answer": [
+              "kitchen"
+            ],
+            "explain": "kök = [[kitchen]]",
+            "wrongFeedback": {
+              "kök": "Det är svenska! Skriv det engelska ordet.",
+              "köket": "Det är svenska! Skriv det engelska ordet.",
+              "kichen": "Nästan! Det fattas en bokstav i mitten.",
+              "kitchin": "Nästan! Titta på vokalen i slutet.",
+              "kitshen": "Nästan! Titta på ljudet i mitten.",
+              "kitchten": "Nästan! Det är en bokstav för mycket.",
+              "chicken": "[[chicken]] betyder kyckling! 🐔 Titta på början av ordet."
+            },
+            "nudge": "Tänk på kortet med 🧂. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vilket passar? [[Is this game boring? – No, ___!]] 🙅",
+          "options": [
+            "[[not at all]]",
+            "[[not yet]]",
+            "[[all right]]",
+            "[[at last]]"
+          ],
+          "answer": 0,
+          "explain": "[[not at all]] = inte alls",
+          "wrongFeedback": {
+            "1": "[[not yet]] betyder inte än.",
+            "2": "[[all right]] betyder okej.",
+            "3": "[[at last]] betyder äntligen."
+          },
+          "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+          "twin": {
+            "type": "single",
+            "q": "Vilket passar? [[– I can eat ten pizzas! – Really? ___]] 🤨",
+            "options": [
+              "[[Are you sure?]]",
+              "[[Are you OK?]]",
+              "[[Are you ready?]]",
+              "[[Are you hungry?]]"
+            ],
+            "answer": 0,
+            "explain": "[[Are you sure?]] = är du säker?",
+            "wrongFeedback": {
+              "1": "[[Are you OK?]] betyder är du okej?.",
+              "2": "[[Are you ready?]] betyder är du redo?.",
+              "3": "[[Are you hungry?]] betyder är du hungrig?."
+            },
+            "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Fyll i: [[You want to swim in the icy sea? ___ ___ ___?]] (Är du säker) 🤨",
+          "answer": [
+            "are you sure"
+          ],
+          "explain": "är du säker? = [[Are you sure?]]",
+          "wrongFeedback": {
+            "är du säker": "Det är svenska! Skriv det engelska.",
+            "areyousure": "Nästan! Det ska vara mellanslag mellan orden.",
+            "are you shure": "Nästan! Titta på hur sista ordet stavas.",
+            "are you sur": "Nästan! Det fattas en bokstav i sista ordet.",
+            "you sure": "Nästan! Det fattas ett ord i början.",
+            "are you shore": "[[~shore~]] betyder strand! 🏖️ Titta på sista ordet igen.",
+            "are u sure": "Nästan! Mittenordet ska skrivas ut helt."
+          },
+          "nudge": "Tänk på kortet med 🤨. Glosan har 3 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[Is the film scary? – ___ ___ ___!]] (Inte alls) 🙅",
+            "answer": [
+              "not at all"
+            ],
+            "explain": "inte alls = [[not at all]]",
+            "wrongFeedback": {
+              "inte alls": "Det är svenska! Skriv det engelska.",
+              "notatall": "Nästan! Det ska vara mellanslag mellan orden.",
+              "not at al": "Nästan! Sista ordet har två l.",
+              "not all": "Nästan! Det fattas ett litet ord i mitten.",
+              "not at alll": "Nästan! Sista ordet har en bokstav för mycket.",
+              "nott at all": "Nästan! Första ordet har en bokstav för mycket."
+            },
+            "nudge": "Tänk på kortet med 🙅. Glosan har 3 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Vad heter **kök** på engelska? 🧂",
+          "options": [
+            "[[kitchen]]",
+            "[[chicken]]",
+            "[[kitten]]",
+            "[[bedroom]]"
+          ],
+          "answer": 0,
+          "explain": "kök = [[kitchen]]",
+          "wrongFeedback": {
+            "1": "[[chicken]] betyder kyckling.",
+            "2": "[[kitten]] betyder kattunge.",
+            "3": "[[bedroom]] betyder sovrum."
+          },
+          "nudge": "Tänk på kortet med 🧂. Läs alla alternativ noga.",
+          "twin": {
+            "type": "single",
+            "q": "Vad heter **tro, tänka** på engelska? 🤔",
+            "options": [
+              "[[think]]",
+              "[[thing]]",
+              "[[thank]]",
+              "[[drink]]"
+            ],
+            "answer": 0,
+            "explain": "tro, tänka = [[think]]",
+            "wrongFeedback": {
+              "1": "[[thing]] betyder sak.",
+              "2": "[[thank]] betyder tacka.",
+              "3": "[[drink]] betyder dricka."
+            },
+            "nudge": "Tänk på kortet med 🤔. Läs alla alternativ noga."
+          }
+        },
+        {
+          "type": "text",
+          "strict": true,
+          "q": "Skriv på engelska: **tro, tänka** 🤔",
+          "answer": [
+            "think"
+          ],
+          "explain": "tro, tänka = [[think]]",
+          "wrongFeedback": {
+            "tro": "Det är svenska! Skriv det engelska ordet.",
+            "tänka": "Det är svenska! Skriv det engelska ordet.",
+            "tro, tänka": "Det är svenska! Skriv det engelska ordet.",
+            "tror": "Det är svenska! Skriv det engelska ordet.",
+            "tro tänka": "Det är svenska! Skriv det engelska ordet.",
+            "tink": "Nästan! Början stavas med två bokstäver.",
+            "fink": "Nästan! Titta på början av ordet.",
+            "thing": "[[thing]] betyder sak. Titta på sista bokstaven.",
+            "thinc": "Nästan! Titta på sista bokstaven."
+          },
+          "nudge": "Tänk på kortet med 🤔. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+          "twin": {
+            "type": "text",
+            "strict": true,
+            "q": "Fyll i: [[I put my books in my ___.]] (väska) 🎒",
+            "answer": [
+              "bag"
+            ],
+            "explain": "väska = [[bag]]",
+            "wrongFeedback": {
+              "väska": "Det är svenska! Skriv det engelska ordet.",
+              "bagg": "Nästan! Det är en bokstav för mycket.",
+              "beg": "Nästan! Titta på vokalen.",
+              "back": "[[back]] betyder rygg eller tillbaka. Titta på slutet.",
+              "bäg": "Nästan! På engelska har vokalen inga prickar."
+            },
+            "nudge": "Tänk på kortet med 🎒. Säg ordet tyst för dig själv och skriv ljud för ljud."
+          }
+        },
+        {
+          "type": "multi",
+          "q": "Vilka två är rätt översatta? Välj 2.",
+          "options": [
+            "[[kitchen]] = kök",
+            "[[not at all]] = inte alls",
+            "[[kitchen]] = badrum",
+            "[[not at all]] = helt och hållet"
+          ],
+          "answer": [
+            0,
+            1
+          ],
+          "explain": "[[kitchen]] = kök och [[not at all]] = inte alls.",
+          "nudge": "Tänk på korten med 🧂 och 🙅. Läs varje alternativ noga.",
+          "twin": {
+            "type": "multi",
+            "q": "Vilka två är rätt översatta? Välj 2.",
+            "options": [
+              "[[Are you sure?]] = är du säker?",
+              "[[think]] = tro, tänka",
+              "[[Are you sure?]] = är du trött?",
+              "[[think]] = veta"
+            ],
+            "answer": [
+              0,
+              1
+            ],
+            "explain": "[[Are you sure?]] = är du säker? och [[think]] = tro, tänka.",
+            "nudge": "Tänk på korten med 🤨 och 🤔. Läs varje alternativ noga."
+          }
+        },
+        {
+          "type": "single",
+          "q": "Repetition från vecka 37: Vad betyder **[[at home]]**?",
+          "options": [
+            "hemma",
+            "i skolan",
+            "borta",
+            "ute"
+          ],
+          "answer": 0,
+          "explain": "[[at home]] = hemma 🏠",
+          "nudge": "Tänk på kortet med 🏠 från vecka 37.",
+          "twin": {
+            "type": "single",
+            "q": "Repetition från vecka 37: Vad betyder **[[rat]]**?",
+            "options": [
+              "råtta",
+              "mus",
+              "katt",
+              "kanin"
+            ],
+            "answer": 0,
+            "explain": "[[rat]] = råtta 🐀",
+            "nudge": "Tänk på kortet med 🐀 från vecka 37."
+          }
+        }
+      ]
+    }
+  ],
+  "mixed": [
+    {
+      "type": "single",
+      "q": "Vad betyder **[[wake up]]**?",
+      "options": [
+        "vakna",
+        "somna",
+        "äta frukost",
+        "borsta tänderna"
+      ],
+      "answer": 0,
+      "explain": "[[wake up]] = vakna ⏰",
+      "nudge": "Tänk på kortet med ⏰. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[half past five]]**?",
+        "options": [
+          "halv sex",
+          "halv fem",
+          "fem över fem",
+          "kvart i sex"
+        ],
+        "answer": 0,
+        "explain": "[[half past five]] = halv sex 🕠",
+        "nudge": "Tänk på kortet med 🕠. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Football starts at ___ ___ ___.]] (halv sex) 🕠",
+      "answer": [
+        "half past five"
+      ],
+      "explain": "halv sex = [[half past five]]",
+      "wrongFeedback": {
+        "halv sex": "Det är svenska! Skriv det engelska.",
+        "halfpastfive": "Nästan! Det ska vara mellanslag mellan orden.",
+        "half past six": "Nästan! På engelska räknar man från timmen som har gått – inte den som kommer.",
+        "half past 5": "Nästan! Skriv siffran med bokstäver.",
+        "half pas five": "Nästan! Det fattas en bokstav i mitten.",
+        "half passed five": "Nästan! Mittenordet ska vara kortare.",
+        "haf past five": "Nästan! Det fattas en bokstav i första ordet.",
+        "half past fiv": "Nästan! Det fattas en bokstav på slutet."
+      },
+      "nudge": "Tänk på kortet med 🕠. Glosan har 3 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[Please ___ ___! The sun is shining.]] (Vakna) ⏰",
+        "answer": [
+          "wake up"
+        ],
+        "explain": "vakna = [[wake up]]",
+        "wrongFeedback": {
+          "vakna": "Det är svenska! Skriv det engelska.",
+          "vaknar": "Det är svenska! Skriv det engelska.",
+          "wakeup": "Nästan! Det ska vara mellanslag mellan orden.",
+          "weak up": "Nästan! Titta på vokalerna i första ordet.",
+          "wake upp": "Nästan! Andra ordet har bara ett p.",
+          "wake": "Nästan! Glosan har två ord.",
+          "vake up": "Nästan! Titta på första bokstaven."
+        },
+        "nudge": "Tänk på kortet med ⏰. Glosan har 2 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vilket passar? [[The film started at six. We came at seven. We were ___.]] 🐢",
+      "options": [
+        "[[late]]",
+        "[[early]]",
+        "[[lazy]]",
+        "[[slow]]"
+      ],
+      "answer": 0,
+      "explain": "[[late]] = sen",
+      "wrongFeedback": {
+        "1": "[[early]] betyder tidig.",
+        "2": "[[lazy]] betyder lat.",
+        "3": "[[slow]] betyder långsam."
+      },
+      "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?",
+      "twin": {
+        "type": "single",
+        "q": "Vilket passar? [[A rabbit is ___, but a snail is slow.]] ⚡",
+        "options": [
+          "[[quick]]",
+          "[[quiet]]",
+          "[[slow]]",
+          "[[thick]]"
+        ],
+        "answer": 0,
+        "explain": "[[quick]] = snabb",
+        "wrongFeedback": {
+          "1": "[[quiet]] betyder tyst.",
+          "2": "[[slow]] betyder långsam.",
+          "3": "[[thick]] betyder tjock."
+        },
+        "nudge": "Läs meningen och tänk på vad den betyder. Vilket passar in?"
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **snabb** ⚡",
+      "answer": [
+        "quick"
+      ],
+      "explain": "snabb = [[quick]]",
+      "wrongFeedback": {
+        "snabb": "Det är svenska! Skriv det engelska ordet.",
+        "kwick": "Nästan! Början stavas med två andra bokstäver.",
+        "quik": "Nästan! Det fattas en bokstav före k.",
+        "quck": "Nästan! Det fattas en bokstav efter qu.",
+        "qwick": "Nästan! Titta på andra bokstaven.",
+        "fast": "[[fast]] betyder också snabb – bra! Men veckans glosa är ett annat ord."
+      },
+      "nudge": "Tänk på kortet med ⚡. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **sen** 🐢",
+        "answer": [
+          "late"
+        ],
+        "explain": "sen = [[late]]",
+        "wrongFeedback": {
+          "sen": "Det är svenska! Skriv det engelska ordet.",
+          "sena": "Det är svenska! Skriv det engelska ordet.",
+          "lait": "Nästan! Titta på vokalerna.",
+          "leit": "Nästan! Det låter så, men stavas annorlunda.",
+          "lat": "Nästan! Det fattas en bokstav på slutet.",
+          "laet": "Nästan! Titta på ordningen på de två sista bokstäverna."
+        },
+        "nudge": "Tänk på kortet med 🐢. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad heter **tid** på engelska? 🕰️",
+      "options": [
+        "[[time]]",
+        "[[team]]",
+        "[[day]]",
+        "[[clock]]"
+      ],
+      "answer": 0,
+      "explain": "tid = [[time]]",
+      "wrongFeedback": {
+        "1": "[[team]] betyder lag.",
+        "2": "[[day]] betyder dag.",
+        "3": "[[clock]] betyder klocka."
+      },
+      "nudge": "Tänk på kortet med 🕰️. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad heter **väska** på engelska? 🎒",
+        "options": [
+          "[[bag]]",
+          "[[bed]]",
+          "[[box]]",
+          "[[book]]"
+        ],
+        "answer": 0,
+        "explain": "väska = [[bag]]",
+        "wrongFeedback": {
+          "1": "[[bed]] betyder säng.",
+          "2": "[[box]] betyder låda.",
+          "3": "[[book]] betyder bok."
+        },
+        "nudge": "Tänk på kortet med 🎒. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Don't forget your PE ___!]] (väska) 🎒",
+      "answer": [
+        "bag"
+      ],
+      "explain": "väska = [[bag]]",
+      "wrongFeedback": {
+        "väska": "Det är svenska! Skriv det engelska ordet.",
+        "bagg": "Nästan! Det är en bokstav för mycket.",
+        "beg": "Nästan! Titta på vokalen.",
+        "back": "[[back]] betyder rygg eller tillbaka. Titta på slutet.",
+        "bäg": "Nästan! På engelska har vokalen inga prickar."
+      },
+      "nudge": "Tänk på kortet med 🎒. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[We have no ___ to play now.]] (tid) 🕰️",
+        "answer": [
+          "time"
+        ],
+        "explain": "tid = [[time]]",
+        "wrongFeedback": {
+          "tid": "Det är svenska! Skriv det engelska ordet.",
+          "tajm": "Nästan! Det låter så, men stavas annorlunda.",
+          "tim": "Nästan! Det fattas en bokstav på slutet.",
+          "taim": "Nästan! Titta på vokalerna.",
+          "tiem": "Nästan! Titta på ordningen på de sista bokstäverna."
+        },
+        "nudge": "Tänk på kortet med 🕰️. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "multi",
+      "q": "Vilka två är rätt översatta? Välj 2.",
+      "options": [
+        "[[kitchen]] = kök",
+        "[[not at all]] = inte alls",
+        "[[kitchen]] = badrum",
+        "[[not at all]] = helt och hållet"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explain": "[[kitchen]] = kök och [[not at all]] = inte alls.",
+      "nudge": "Tänk på korten med 🧂 och 🙅. Läs varje alternativ noga.",
+      "twin": {
+        "type": "multi",
+        "q": "Vilka två är rätt översatta? Välj 2.",
+        "options": [
+          "[[Are you sure?]] = är du säker?",
+          "[[think]] = tro, tänka",
+          "[[Are you sure?]] = är du trött?",
+          "[[think]] = veta"
+        ],
+        "answer": [
+          0,
+          1
+        ],
+        "explain": "[[Are you sure?]] = är du säker? och [[think]] = tro, tänka.",
+        "nudge": "Tänk på korten med 🤨 och 🤔. Läs varje alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Skriv på engelska: **Är du säker?** 🤨",
+      "answer": [
+        "are you sure"
+      ],
+      "explain": "är du säker? = [[Are you sure?]]",
+      "wrongFeedback": {
+        "är du säker": "Det är svenska! Skriv det engelska.",
+        "areyousure": "Nästan! Det ska vara mellanslag mellan orden.",
+        "are you shure": "Nästan! Titta på hur sista ordet stavas.",
+        "are you sur": "Nästan! Det fattas en bokstav i sista ordet.",
+        "you sure": "Nästan! Det fattas ett ord i början.",
+        "are you shore": "[[~shore~]] betyder strand! 🏖️ Titta på sista ordet igen.",
+        "are u sure": "Nästan! Mittenordet ska skrivas ut helt."
+      },
+      "nudge": "Tänk på kortet med 🤨. Glosan har 3 ord. Säg orden tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Skriv på engelska: **kök** 🧂",
+        "answer": [
+          "kitchen"
+        ],
+        "explain": "kök = [[kitchen]]",
+        "wrongFeedback": {
+          "kök": "Det är svenska! Skriv det engelska ordet.",
+          "köket": "Det är svenska! Skriv det engelska ordet.",
+          "kichen": "Nästan! Det fattas en bokstav i mitten.",
+          "kitchin": "Nästan! Titta på vokalen i slutet.",
+          "kitshen": "Nästan! Titta på ljudet i mitten.",
+          "kitchten": "Nästan! Det är en bokstav för mycket.",
+          "chicken": "[[chicken]] betyder kyckling! 🐔 Titta på början av ordet."
+        },
+        "nudge": "Tänk på kortet med 🧂. Säg ordet tyst för dig själv och skriv ljud för ljud."
+      }
+    },
+    {
+      "type": "single",
+      "q": "Vad betyder **[[not at all]]**?",
+      "options": [
+        "inte alls",
+        "helt och hållet",
+        "lite grann",
+        "ofta"
+      ],
+      "answer": 0,
+      "explain": "[[not at all]] = inte alls 🙅",
+      "nudge": "Tänk på kortet med 🙅. Läs alla alternativ noga.",
+      "twin": {
+        "type": "single",
+        "q": "Vad betyder **[[think]]**?",
+        "options": [
+          "tro, tänka",
+          "veta",
+          "säga",
+          "glömma"
+        ],
+        "answer": 0,
+        "explain": "[[think]] = tro, tänka 🤔",
+        "nudge": "Tänk på kortet med 🤔. Läs alla alternativ noga."
+      }
+    },
+    {
+      "type": "text",
+      "strict": true,
+      "q": "Fyll i: [[Let me ___ about it.]] (tänka) 🤔",
+      "answer": [
+        "think"
+      ],
+      "explain": "tro, tänka = [[think]]",
+      "wrongFeedback": {
+        "tro": "Det är svenska! Skriv det engelska ordet.",
+        "tänka": "Det är svenska! Skriv det engelska ordet.",
+        "tro, tänka": "Det är svenska! Skriv det engelska ordet.",
+        "tror": "Det är svenska! Skriv det engelska ordet.",
+        "tro tänka": "Det är svenska! Skriv det engelska ordet.",
+        "tink": "Nästan! Början stavas med två bokstäver.",
+        "fink": "Nästan! Titta på början av ordet.",
+        "thing": "[[thing]] betyder sak. Titta på sista bokstaven.",
+        "thinc": "Nästan! Titta på sista bokstaven."
+      },
+      "nudge": "Tänk på kortet med 🤔. Säg ordet tyst för dig själv och skriv ljud för ljud.",
+      "twin": {
+        "type": "text",
+        "strict": true,
+        "q": "Fyll i: [[– Are you hungry? – No, ___ ___ ___!]] (inte alls) 🙅",
+        "answer": [
+          "not at all"
+        ],
+        "explain": "inte alls = [[not at all]]",
+        "wrongFeedback": {
+          "inte alls": "Det är svenska! Skriv det engelska.",
+          "notatall": "Nästan! Det ska vara mellanslag mellan orden.",
+          "not at al": "Nästan! Sista ordet har två l.",
+          "not all": "Nästan! Det fattas ett litet ord i mitten.",
+          "not at alll": "Nästan! Sista ordet har en bokstav för mycket.",
+          "nott at all": "Nästan! Första ordet har en bokstav för mycket."
+        },
+        "nudge": "Tänk på kortet med 🙅. Glosan har 3 ord. Säg orden tyst för dig själv och skriv ljud för ljud."
+      }
+    }
+  ],
+  "answerLang": "en"
+}
