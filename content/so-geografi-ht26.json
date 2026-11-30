@@ -1,0 +1,1803 @@
+{
+ "id": "so-geografi-ht26",
+ "subject": "so",
+ "subjectName": "SO",
+ "title": "Geografiprov: Sverige och kartan",
+ "icon": "🗺️",
+ "intro": "Hej, kadett! Det här är **geografiprovet** från hösten, nu som övning.\nDu kan det om **Sveriges delar**, **kartan**, **naturlandskapet** och **årstider, väder och klimat**.\nVälj en del när du har tid – en sak i taget!",
+ "topics": [
+  {
+   "id": "sveriges-delar",
+   "title": "Sveriges delar",
+   "learn": [
+    {
+     "title": "Sverige har 25 landskap",
+     "text": "Sverige är indelat i **25 landskap**. Ett landskap är en av Sveriges geografiska delar. Skåne, Uppland och Lappland är landskap.",
+     "visual": {
+      "type": "emoji",
+      "text": "🗺️ → 25 landskap",
+      "caption": "ett land · många landskap"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vad är ett landskap?",
+      "options": [
+       "En av Sveriges 25 delar",
+       "Ett land i Norden",
+       "En stor stad",
+       "En världsdel"
+      ],
+      "answer": 0,
+      "explain": "Ett **landskap** är en av Sveriges 25 delar.",
+      "wrongFeedback": {
+       "1": "Norden är flera länder tillsammans.",
+       "2": "Landskapen finns både i städer och på landet.",
+       "3": "Världsdelarna är mycket större än landskapen."
+      },
+      "nudge": "Läs rubriken på kortet igen."
+     }
+    },
+    {
+     "title": "Tre landsdelar",
+     "text": "Landskapen är grupperade i **tre landsdelar**: **Götaland** i söder, **Svealand** i mitten och **Norrland** i norr.",
+     "visual": {
+      "type": "emoji",
+      "text": "⬆️ Norrland   ⏺️ Svealand   ⬇️ Götaland",
+      "caption": "norr → söder"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilken landsdel ligger längst i norr?",
+      "options": [
+       "Norrland",
+       "Svealand",
+       "Götaland",
+       "Skåne"
+      ],
+      "answer": 0,
+      "explain": "**Norrland** ligger längst i norr.",
+      "wrongFeedback": {
+       "1": "Svealand ligger i mitten.",
+       "2": "Den ligger längst ner på kartan.",
+       "3": "Skåne är ett landskap, inte en landsdel."
+      },
+      "nudge": "Titta på pilarna på kortet: vilken pekar uppåt (norr)?"
+     }
+    },
+    {
+     "title": "Tätort och glesbygd",
+     "text": "I en **tätort** bor många människor nära varandra, till exempel i en stad. I **glesbygd** bor få människor, långt ifrån varandra.",
+     "visual": {
+      "type": "emoji",
+      "text": "🏙️ tätort   🌲🏡 glesbygd",
+      "caption": "många nära varandra · få långt ifrån varandra"
+     },
+     "try": {
+      "type": "single",
+      "q": "Var bor många människor nära varandra?",
+      "options": [
+       "I en tätort",
+       "I glesbygd",
+       "I en skog",
+       "På en sjö"
+      ],
+      "answer": 0,
+      "explain": "I en **tätort** bor många nära varandra.",
+      "wrongFeedback": {
+       "1": "Där bor få människor.",
+       "2": "I skogen bor oftast få människor.",
+       "3": "På en sjö bor nästan ingen."
+      },
+      "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga."
+     }
+    },
+    {
+     "title": "Norden, grannländer och Europa",
+     "text": "**Norden** är Sverige, Norge, Danmark, Finland och Island. Sverige har landgräns mot **Norge** och **Finland**. Sverige ligger i världsdelen **Europa**.",
+     "visual": {
+      "type": "emoji",
+      "text": "🇸🇪 🇳🇴 🇩🇰 🇫🇮 🇮🇸",
+      "caption": "Norden = fem länder"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket land hör till Norden?",
+      "options": [
+       "Danmark",
+       "Tyskland",
+       "Polen",
+       "Estland"
+      ],
+      "answer": 0,
+      "explain": "**Danmark** ingår i Norden.",
+      "wrongFeedback": {
+       "1": "Tyskland ligger söder om Östersjön men ingår inte i Norden.",
+       "2": "Polen ligger söder om Östersjön men ingår inte i Norden.",
+       "3": "Estland ingår inte i Norden."
+      },
+      "nudge": "Läs om Norden på kortet: vilka fem länder ingår?"
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "text",
+     "q": "Hur många landskap har Sverige? Skriv bara talet.",
+     "answer": [
+      "25"
+     ],
+     "explain": "Sverige har **25** landskap.",
+     "wrongFeedback": {
+      "3": "Det är för få. Tänk på kortet med 🗺️.",
+      "30": "Det är för många. Tänk på kortet med 🗺️."
+     },
+     "nudge": "Tänk på det första kortet. Skriv bara ett tal.",
+     "twin": {
+      "type": "text",
+      "q": "Hur många landsdelar har Sverige? Skriv bara talet.",
+      "answer": [
+       "3",
+       "tre"
+      ],
+      "explain": "Sverige har **3** landsdelar.",
+      "wrongFeedback": {
+       "2": "Det är för få. Räkna dem på kortet.",
+       "4": "Det är för många. Räkna dem på kortet."
+      },
+      "nudge": "Tänk på kortet med pilarna. Skriv bara ett tal."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilken landsdel ligger längst i söder?",
+     "options": [
+      "Götaland",
+      "Svealand",
+      "Norrland",
+      "Uppland"
+     ],
+     "answer": 0,
+     "explain": "**Götaland** ligger längst i söder.",
+     "wrongFeedback": {
+      "1": "Den ligger i mitten.",
+      "2": "Den ligger längst i norr.",
+      "3": "Uppland är ett landskap, inte en landsdel."
+     },
+     "nudge": "Tänk på ordningen: Norrland, Svealand, ... Vilken kommer sist?",
+     "twin": {
+      "type": "single",
+      "q": "Vilken landsdel ligger i mitten?",
+      "options": [
+       "Svealand",
+       "Götaland",
+       "Norrland",
+       "Skåne"
+      ],
+      "answer": 0,
+      "explain": "**Svealand** ligger i mitten.",
+      "wrongFeedback": {
+       "1": "Den ligger längst i söder.",
+       "2": "Den ligger längst i norr.",
+       "3": "Skåne är ett landskap, inte en landsdel."
+      },
+      "nudge": "Tänk på kortet med pilarna: vad ligger mellan norr och söder?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vad är en tätort?",
+     "options": [
+      "En plats där många bor nära varandra",
+      "Ett område där få människor bor",
+      "Ett landskap",
+      "Ett land i Norden"
+     ],
+     "answer": 0,
+     "explain": "I en **tätort** bor många människor nära varandra.",
+     "wrongFeedback": {
+      "1": "Det är en glesbygd.",
+      "2": "Det är ett landskap.",
+      "3": "Det är länder, inte bostadsområden."
+     },
+     "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga.",
+     "twin": {
+      "type": "single",
+      "q": "Vad är glesbygd?",
+      "options": [
+       "Ett område där få människor bor",
+       "En plats där många bor nära varandra",
+       "En landsdel",
+       "En stor sjö"
+      ],
+      "answer": 0,
+      "explain": "I **glesbygd** bor få människor, långt ifrån varandra.",
+      "wrongFeedback": {
+       "1": "Det är en tätort.",
+       "2": "Landsdelarna är Götaland, Svealand och Norrland.",
+       "3": "En sjö är vatten, inte ett bostadsområde."
+      },
+      "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga."
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två länder har Sverige landgräns mot? Välj 2.",
+     "options": [
+      "Norge",
+      "Finland",
+      "Danmark",
+      "Estland"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "Sverige gränsar till **Norge** och **Finland** på land. 🇳🇴 🇫🇮",
+     "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga.",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två av dessa länder ingår i Norden? Välj 2.",
+      "options": [
+       "Danmark",
+       "Island",
+       "Polen",
+       "Estland"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explain": "**Danmark** och **Island** ingår i Norden. 🇩🇰 🇮🇸",
+      "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Hur många länder ingår i Norden?",
+     "options": [
+      "5",
+      "3",
+      "4",
+      "7"
+     ],
+     "answer": 0,
+     "explain": "Norden är **5** länder.",
+     "wrongFeedback": {
+      "1": "Det är för få. Räkna länderna på kortet.",
+      "2": "Det är för få. Räkna länderna på kortet.",
+      "3": "Det är för många. Räkna länderna på kortet."
+     },
+     "nudge": "Räkna flaggorna på kortet om Norden.",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Vilken världsdel ligger Sverige i?",
+      "options": [
+       "Europa",
+       "Asien",
+       "Afrika",
+       "Nordamerika"
+      ],
+      "answer": 0,
+      "explain": "Sverige ligger i **Europa**.",
+      "wrongFeedback": {
+       "1": "Asien ligger längre österut.",
+       "2": "Afrika ligger långt söderut.",
+       "3": "Nordamerika ligger på andra sidan Atlanten."
+      },
+      "nudge": "Läs sista kortet i Sveriges delar."
+     }
+    },
+    {
+     "type": "text",
+     "q": "Vilket land i Norden är en ö långt ute i havet? Skriv landets namn.",
+     "answer": [
+      "Island"
+     ],
+     "explain": "**Island** är en ö långt ute i havet. 🇮🇸",
+     "wrongFeedback": {
+      "grönland": "Grönland ingår inte i Norden som ett eget land. Tänk på de fem länderna på kortet."
+     },
+     "nudge": "Titta på de fem flaggorna på kortet. Vilket land är en ö?",
+     "twin": {
+      "type": "text",
+      "q": "Vilket land i Norden ligger öster om Sverige? Skriv landets namn.",
+      "answer": [
+       "Finland"
+      ],
+      "explain": "**Finland** ligger öster om Sverige. 🇫🇮",
+      "wrongFeedback": {
+       "norge": "Norge ligger väster om Sverige. Tänk på riktningen."
+      },
+      "nudge": "Titta på de fem flaggorna på kortet. Vilket land ligger åt öster?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Stockholm är en stor ...",
+     "options": [
+      "tätort",
+      "glesbygd",
+      "landsdel",
+      "världsdel"
+     ],
+     "answer": 0,
+     "explain": "Stockholm är en **tätort**: många bor nära varandra.",
+     "wrongFeedback": {
+      "1": "I en glesbygd bor få människor.",
+      "2": "Landsdelarna är Götaland, Svealand och Norrland.",
+      "3": "Europa är en världsdel."
+     },
+     "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga.",
+     "twin": {
+      "type": "single",
+      "q": "Ett område med några få hus och mycket skog är ...",
+      "options": [
+       "glesbygd",
+       "tätort",
+       "landskap",
+       "Norden"
+      ],
+      "answer": 0,
+      "explain": "Där bor få människor: **glesbygd**.",
+      "wrongFeedback": {
+       "1": "I en tätort bor många människor nära varandra.",
+       "2": "Ett landskap är en av Sveriges 25 delar.",
+       "3": "Norden är fem länder tillsammans."
+      },
+      "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Skåne är ett ...",
+     "options": [
+      "landskap",
+      "landsdel",
+      "land",
+      "världsdel"
+     ],
+     "answer": 0,
+     "explain": "**Skåne** är ett landskap. Det ligger i landsdelen Götaland.",
+     "wrongFeedback": {
+      "1": "Landsdelarna är Götaland, Svealand och Norrland.",
+      "2": "Sverige är ett land.",
+      "3": "Europa är en världsdel."
+     },
+     "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga.",
+     "twin": {
+      "type": "single",
+      "q": "Norrland är en ...",
+      "options": [
+       "landsdel",
+       "landskap",
+       "stad",
+       "ö"
+      ],
+      "answer": 0,
+      "explain": "**Norrland** är en landsdel. Den ligger längst i norr.",
+      "wrongFeedback": {
+       "1": "Ett landskap är en mindre del, till exempel Lappland.",
+       "2": "Norrland är mycket större än en stad.",
+       "3": "Norrland sitter ihop med resten av Sverige."
+      },
+      "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kartan",
+   "title": "Kartan",
+   "learn": [
+    {
+     "title": "En karta är en förminskad bild",
+     "text": "En **karta** är en **förminskad bild** av en plats. Den hjälper dig att se var saker finns och hur du tar dig dit.",
+     "visual": {
+      "type": "emoji",
+      "text": "🌍 → 🗺️",
+      "caption": "stor plats → liten bild"
+     },
+     "try": {
+      "type": "single",
+      "q": "Varför är en karta förminskad?",
+      "options": [
+       "Så att den får plats på ett papper",
+       "Så att den blir svårare att läsa",
+       "Så att platsen blir mindre på riktigt",
+       "Så att färgerna syns bättre"
+      ],
+      "answer": 0,
+      "explain": "Kartan är **förminskad** så att en stor plats får plats på ett papper.",
+      "wrongFeedback": {
+       "1": "Tvärtom – en karta ska vara lätt att använda.",
+       "2": "Platsen på riktigt förändras inte.",
+       "3": "Färgerna har med förminskningen att göra mycket lite."
+      },
+      "nudge": "Tänk: hur stor är Sverige, och hur stor är en karta?"
+     }
+    },
+    {
+     "title": "Väderstrecken",
+     "text": "De fyra **väderstrecken** är **norr, söder, öster** och **väster**. På de flesta kartor är norr uppåt.",
+     "visual": {
+      "type": "emoji",
+      "text": "⬆️ norr   ⬇️ söder   ➡️ öster   ⬅️ väster",
+      "caption": "fyra väderstreck"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket väderstreck ligger rakt åt andra hållet från norr?",
+      "options": [
+       "söder",
+       "öster",
+       "väster",
+       "uppåt"
+      ],
+      "answer": 0,
+      "explain": "Mitt emot **norr** är **söder**.",
+      "wrongFeedback": {
+       "1": "Öster är åt sidan.",
+       "2": "Väster är åt sidan.",
+       "3": "Uppåt är en riktning på papperet, inte ett väderstreck."
+      },
+      "nudge": "Titta på pilarna: vilken pekar åt motsatt håll från norr?"
+     }
+    },
+    {
+     "title": "Karttecken och teckenförklaring",
+     "text": "**Karttecken** är symboler på kartan. **Teckenförklaringen** visar vad symbolerna betyder. Blå färg betyder vatten, till exempel hav och sjöar.",
+     "visual": {
+      "type": "emoji",
+      "text": "🔵 vatten   ✈️ flygplats   🚉 station",
+      "caption": "tecken + förklaring"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vad visar en teckenförklaring?",
+      "options": [
+       "Vad kartans symboler betyder",
+       "Hur långt det är mellan två städer",
+       "Vilket väder det blir",
+       "Var norr finns"
+      ],
+      "answer": 0,
+      "explain": "En **teckenförklaring** visar vad symbolerna på kartan betyder.",
+      "wrongFeedback": {
+       "1": "Det visar man med skalan.",
+       "2": "Kartan visar inte vädret.",
+       "3": "Det visar väderstrecken."
+      },
+      "nudge": "Läs rubriken på kortet igen."
+     }
+    },
+    {
+     "title": "Skala, skalstock och register",
+     "text": "**Skalan** visar hur mycket kartan är förminskad. Med en **skalstock** kan du mäta avstånd. **Registret** är en alfabetisk lista över platser i en kartbok.",
+     "visual": {
+      "type": "emoji",
+      "text": "📏 skalstock   📖 register A–Ö",
+      "caption": "mäta · slå upp"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vad använder du för att mäta ett avstånd på kartan?",
+      "options": [
+       "En skalstock",
+       "Ett register",
+       "En teckenförklaring",
+       "Ett väderstreck"
+      ],
+      "answer": 0,
+      "explain": "Med en **skalstock** mäter du avstånd på kartan.",
+      "wrongFeedback": {
+       "1": "Registret hjälper dig att hitta platser.",
+       "2": "Den förklarar symbolerna.",
+       "3": "Väderstrecken visar riktningar."
+      },
+      "nudge": "Vilket ord på kortet har med mätning att göra?"
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Vilket väderstreck är mitt emot öster?",
+     "options": [
+      "väster",
+      "norr",
+      "söder",
+      "nedåt"
+     ],
+     "answer": 0,
+     "explain": "Mitt emot **öster** är **väster**.",
+     "wrongFeedback": {
+      "1": "Norr är åt sidan från öster.",
+      "2": "Söder är åt sidan från öster.",
+      "3": "Nedåt är ingen väderstreck."
+     },
+     "nudge": "Titta på pilarna på kortet om väderstrecken.",
+     "twin": {
+      "type": "single",
+      "q": "Vilket väderstreck är mitt emot väster?",
+      "options": [
+       "öster",
+       "söder",
+       "norr",
+       "uppåt"
+      ],
+      "answer": 0,
+      "explain": "Mitt emot **väster** är **öster**.",
+      "wrongFeedback": {
+       "1": "Söder är åt sidan från väster.",
+       "2": "Norr är åt sidan från väster.",
+       "3": "Uppåt är ingen väderstreck."
+      },
+      "nudge": "Titta på pilarna på kortet om väderstrecken."
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två är väderstreck? Välj 2.",
+     "options": [
+      "norr",
+      "väster",
+      "skala",
+      "teckenförklaring"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "**Norr** och **väster** är väderstreck.",
+     "nudge": "Tänk på de fyra pilarna på väderstreckskortet.",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två är väderstreck? Välj 2.",
+      "options": [
+       "söder",
+       "öster",
+       "skalstock",
+       "skala"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explain": "**Söder** och **öster** är väderstreck.",
+      "nudge": "Tänk på de fyra pilarna på väderstreckskortet."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vad betyder blå färg på en vanlig karta?",
+     "options": [
+      "vatten",
+      "berg",
+      "skog",
+      "stad"
+     ],
+     "answer": 0,
+     "explain": "Blå färg betyder **vatten**, till exempel hav och sjöar. 🔵",
+     "wrongFeedback": {
+      "1": "Berg brukar ha en annan färg.",
+      "2": "Skog visas oftast med en annan färg.",
+      "3": "Städer visas oftast med en annan färg."
+     },
+     "nudge": "Tänk på kortet med 🔵: vad är blått i verkligheten?",
+     "twin": {
+      "type": "single",
+      "q": "Var hittar du vad kartans symboler betyder?",
+      "options": [
+       "i teckenförklaringen",
+       "i registret",
+       "i skalan",
+       "på väderstrecken"
+      ],
+      "answer": 0,
+      "explain": "Symbolerna förklaras i **teckenförklaringen**.",
+      "wrongFeedback": {
+       "1": "Registret är en lista över platser.",
+       "2": "Skalan visar förminskningen.",
+       "3": "Väderstrecken visar riktningar."
+      },
+      "nudge": "Läs kortet om symbolerna: var förklaras de?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vad kan en karta hjälpa oss med?",
+     "options": [
+      "att hitta en plats och hitta rätt väg",
+      "att veta vilket väder det blir",
+      "att lära oss läsa",
+      "att räkna pengar"
+     ],
+     "answer": 0,
+     "explain": "En karta visar var platser ligger och hur man kommer dit.",
+     "wrongFeedback": {
+      "1": "Det visar en väderprognos.",
+      "2": "Det gör man med böcker.",
+      "3": "Det gör man med siffror."
+     },
+     "nudge": "Tänk på det första kortet: vad visar en karta?",
+     "twin": {
+      "type": "single",
+      "q": "Vad visar skalan på en karta?",
+      "options": [
+       "hur mycket kartan är förminskad",
+       "vad symbolerna betyder",
+       "var norr är",
+       "alla städer i landet"
+      ],
+      "answer": 0,
+      "explain": "**Skalan** visar hur mycket kartan är förminskad.",
+      "wrongFeedback": {
+       "1": "Det visar teckenförklaringen.",
+       "2": "Det visar väderstrecken.",
+       "3": "Det står i registret."
+      },
+      "nudge": "Läs kortet om skala, skalstock och register."
+     }
+    },
+    {
+     "type": "text",
+     "q": "Vad kallas en alfabetisk lista över platser i en kartbok? Skriv ordet.",
+     "answer": [
+      "register"
+     ],
+     "explain": "Listan kallas **register**. 📖",
+     "wrongFeedback": {
+      "teckenförklaring": "Teckenförklaringen förklarar symboler. Vilket ord är en lista över platser?"
+     },
+     "nudge": "Tänk på sista kortet: listan är ordnad A–Ö.",
+     "twin": {
+      "type": "text",
+      "q": "Vad kallas symbolerna på en karta? Skriv ordet.",
+      "answer": [
+       "karttecken"
+      ],
+      "explain": "Symbolerna kallas **karttecken**. 🔵",
+      "wrongFeedback": {
+       "skala": "Skalan visar förminskningen. Vilket ord är symbolerna?"
+      },
+      "nudge": "Tänk på kortet med 🔵 ✈️ 🚉: vad kallas symbolerna?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Du letar efter en stad i kartboken. Vad gör du först?",
+     "options": [
+      "Slår upp staden i registret",
+      "Mäter med skalstocken",
+      "Läser teckenförklaringen",
+      "Tittar efter blå färg"
+     ],
+     "answer": 0,
+     "explain": "Du hittar stadens plats i **registret**. 📖",
+     "wrongFeedback": {
+      "1": "Skalstocken använder du när du vet var staden är.",
+      "2": "Den förklarar symboler.",
+      "3": "Blå färg betyder vatten."
+     },
+     "nudge": "Vilken lista är ordnad efter alfabetet?",
+     "twin": {
+      "type": "single",
+      "q": "Hur mäter du ett avstånd på en karta?",
+      "options": [
+       "Med en skalstock",
+       "Med ett register",
+       "Med en symbol",
+       "Med ett väderstreck"
+      ],
+      "answer": 0,
+      "explain": "Du mäter avstånd med en **skalstock**. 📏",
+      "wrongFeedback": {
+       "1": "Registret hittar platser.",
+       "2": "En symbol är inget mätverktyg.",
+       "3": "Väderstrecken visar riktning."
+      },
+      "nudge": "Vilket ord har med mätning att göra?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "naturlandskapet",
+   "title": "Naturlandskapet",
+   "learn": [
+    {
+     "title": "Naturlandskap",
+     "text": "**Naturlandskap** är berg, sjöar, skogar och annan natur. Landskapet ser olika ut på olika platser.",
+     "visual": {
+      "type": "emoji",
+      "text": "⛰️ 🌲 🏞️",
+      "caption": "berg · skog · sjö"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket av dessa är naturlandskap?",
+      "options": [
+       "en skog",
+       "en bro",
+       "ett hus",
+       "en väg"
+      ],
+      "answer": 0,
+      "explain": "En **skog** är naturlandskap.",
+      "wrongFeedback": {
+       "1": "En bro är byggd av människor.",
+       "2": "Ett hus är byggt av människor.",
+       "3": "En väg är byggd av människor."
+      },
+      "nudge": "Naturlandskap är sådant som inte är byggt av människor."
+     }
+    },
+    {
+     "title": "Vind och vatten förändrar landskapet",
+     "text": "Landskapet förändras hela tiden. **Vind** och **vatten** kan långsamt slipa bort berg och flytta sand och jord. Det tar väldigt lång tid.",
+     "visual": {
+      "type": "emoji",
+      "text": "💨 💧 → ⛰️ blir mjukare",
+      "caption": "förändras långsamt"
+     },
+     "try": {
+      "type": "single",
+      "q": "Hur snabbt förändrar vind och vatten ett berg?",
+      "options": [
+       "Mycket långsamt",
+       "På en timme",
+       "På en dag",
+       "Aldrig"
+      ],
+      "answer": 0,
+      "explain": "Förändringen går **mycket långsamt**.",
+      "wrongFeedback": {
+       "1": "Det går mycket långsammare.",
+       "2": "Det går mycket långsammare.",
+       "3": "Förändringen sker, men långsamt."
+      },
+      "nudge": "Läs sista meningen på kortet."
+     }
+    },
+    {
+     "title": "Istiden och inlandsisen",
+     "text": "För länge sedan var det en **istid**: en lång period med mycket stora isområden. Ett tjockt täcke av is över land kallas **inlandsis**. Isen smälte för ungefär 10 000 år sedan.",
+     "visual": {
+      "type": "emoji",
+      "text": "❄️ 🧊 ⛰️",
+      "caption": "istid · inlandsis"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vad var en istid?",
+      "options": [
+       "En lång period med stora isområden",
+       "En kall dag i januari",
+       "En sjö som frös",
+       "Ett snöfall"
+      ],
+      "answer": 0,
+      "explain": "En **istid** är en lång period med stora isområden.",
+      "wrongFeedback": {
+       "1": "Istiden varade mycket längre än en dag.",
+       "2": "En istid är mycket större än en sjö.",
+       "3": "Ett snöfall är bara en liten del av vädret."
+      },
+      "nudge": "Läs begreppet istid på kortet."
+     }
+    },
+    {
+     "title": "Spår efter isen och landhöjning",
+     "text": "Inlandsisen flyttade stora stenar långt bort. En sådan sten kallas **flyttblock**. När isen smälte höjde sig marken långsamt. Det kallas **landhöjning** och sker än i dag.",
+     "visual": {
+      "type": "emoji",
+      "text": "🪨 flyttblock   ⬆️ landhöjning",
+      "caption": "spår efter isen"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vad kallas en stor sten som isen flyttat?",
+      "options": [
+       "flyttblock",
+       "ett berg",
+       "en glaciär",
+       "en dal"
+      ],
+      "answer": 0,
+      "explain": "En stor sten som isen flyttat kallas ett **flyttblock**.",
+      "wrongFeedback": {
+       "1": "Ett berg sitter fast i marken.",
+       "2": "En glaciär är is, inte sten.",
+       "3": "En dal är en sänka mellan berg."
+      },
+      "nudge": "Titta på första ordet på kortet."
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Vad är naturlandskap?",
+     "options": [
+      "Berg, sjöar, skogar och annan natur",
+      "Alla städer i Sverige",
+      "Vägar och broar",
+      "Ett kartverk"
+     ],
+     "answer": 0,
+     "explain": "**Naturlandskap** är berg, sjöar, skogar och annan natur.",
+     "wrongFeedback": {
+      "1": "Städer är byggda av människor.",
+      "2": "De är byggda av människor.",
+      "3": "Ett kartverk är en bok."
+     },
+     "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga.",
+     "twin": {
+      "type": "single",
+      "q": "Vad är en inlandsis?",
+      "options": [
+       "Ett stort, tjockt täcke av is över land",
+       "En sjö med is på",
+       "Ett snöigt berg",
+       "En kall dag"
+      ],
+      "answer": 0,
+      "explain": "En **inlandsis** är ett stort, tjockt täcke av is över land.",
+      "wrongFeedback": {
+       "1": "Det är mycket mindre.",
+       "2": "En inlandsis täcker stora delar av landet.",
+       "3": "Det är en väderbeskrivning."
+      },
+      "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vad är ett flyttblock?",
+     "options": [
+      "En stor sten som inlandsisen flyttat",
+      "En byggsten i ett hus",
+      "Ett isblock i en frys",
+      "En bit trä"
+     ],
+     "answer": 0,
+     "explain": "Ett **flyttblock** är en stor sten som inlandsisen flyttat.",
+     "wrongFeedback": {
+      "1": "Det är en stor sten i naturen.",
+      "2": "Det är inte is.",
+      "3": "Det är sten, inte trä."
+     },
+     "nudge": "Läs sista kortet.",
+     "twin": {
+      "type": "single",
+      "q": "Vad menas med landhöjning?",
+      "options": [
+       "Att marken långsamt höjer sig",
+       "Att ett berg rasar",
+       "Att en sjö torkar",
+       "Att isen kommer"
+      ],
+      "answer": 0,
+      "explain": "**Landhöjning** betyder att marken långsamt höjer sig.",
+      "wrongFeedback": {
+       "1": "Landhöjning är en långsam förändring.",
+       "2": "Det handlar om marken, inte om sjöar.",
+       "3": "Landhöjning sker när isen försvunnit."
+      },
+      "nudge": "Läs sista kortet."
+     }
+    },
+    {
+     "type": "text",
+     "q": "Vad kallas ett stort och tjockt täcke av is över land? Skriv ordet.",
+     "answer": [
+      "inlandsis"
+     ],
+     "explain": "Det kallas **inlandsis**. 🧊",
+     "wrongFeedback": {
+      "istid": "Istiden är perioden. Vad kallas själva isen?"
+     },
+     "nudge": "Tänk på kortet om istiden: ordet börjar på in...",
+     "twin": {
+      "type": "text",
+      "q": "Vad kallas en lång period med mycket stora isområden? Skriv ordet.",
+      "answer": [
+       "istid"
+      ],
+      "explain": "Perioden kallas **istid**. ❄️",
+      "wrongFeedback": {
+       "inlandsis": "Det är själva isen. Vad kallas perioden?"
+      },
+      "nudge": "Tänk på det tredje kortet: perioden har med is och tid att göra."
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två är naturlandskap? Välj 2.",
+     "options": [
+      "en sjö",
+      "ett berg",
+      "en bro",
+      "ett torg"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "En **sjö** och ett **berg** är naturlandskap.",
+     "nudge": "Naturlandskap är sådant som inte är byggt av människor.",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två är naturlandskap? Välj 2.",
+      "options": [
+       "en skog",
+       "ett vattenfall",
+       "ett hus",
+       "en väg"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explain": "En **skog** och ett **vattenfall** är naturlandskap.",
+      "nudge": "Naturlandskap är sådant som inte är byggt av människor."
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vad kan förändra landskapet över lång tid? Välj 2.",
+     "options": [
+      "vind",
+      "vatten",
+      "klockor",
+      "böcker"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "**Vind** och **vatten** kan förändra landskapet.",
+     "nudge": "Tänk på kortet om vad som slipar bort berg.",
+     "twin": {
+      "type": "multi",
+      "q": "Vad kan förändra landskapet över lång tid? Välj 2.",
+      "options": [
+       "vatten",
+       "vind",
+       "skor",
+       "bollar"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explain": "**Vatten** och **vind** kan förändra landskapet.",
+      "nudge": "Tänk på kortet om vad som slipar bort berg."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Hur kan en stor sten ligga mitt på en åker, långt från närmaste berg?",
+     "options": [
+      "Inlandsisen har flyttat den",
+      "Någon har ramlat med den",
+      "Den har växt där",
+      "Den har regnat ned"
+     ],
+     "answer": 0,
+     "explain": "Inlandsisen flyttade stenen: ett **flyttblock**. 🪨",
+     "wrongFeedback": {
+      "1": "Det skulle vara en mycket stor sten.",
+      "2": "Stenar växer inte.",
+      "3": "Stenar regnar inte."
+     },
+     "nudge": "Vilken sak flyttade stora stenar för länge sedan?",
+     "twin": {
+      "type": "single",
+      "q": "Varför höjer sig marken på vissa platser i Sverige?",
+      "options": [
+       "Efter istiden höjer sig marken långsamt",
+       "För att regnet trycker uppåt",
+       "För att människor bygger",
+       "För att solen drar upp den"
+      ],
+      "answer": 0,
+      "explain": "Efter istiden höjer sig marken långsamt: **landhöjning**.",
+      "wrongFeedback": {
+       "1": "Regn trycker inte upp marken.",
+       "2": "Människor flyttar inte hela landet.",
+       "3": "Solen drar inte upp marken."
+      },
+      "nudge": "Läs om landhöjning på sista kortet."
+     }
+    },
+    {
+     "type": "single",
+     "q": "När var den senaste istiden slut?",
+     "options": [
+      "För ungefär 10 000 år sedan",
+      "För ungefär 10 år sedan",
+      "För ungefär 100 år sedan",
+      "I förra veckan"
+     ],
+     "answer": 0,
+     "explain": "Isen smälte för ungefär **10 000 år sedan**.",
+     "wrongFeedback": {
+      "1": "Det är för nära i tiden.",
+      "2": "Det är mycket längre sedan.",
+      "3": "Det är mycket längre sedan."
+     },
+     "nudge": "Titta på kortet om istiden.",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Vilka spår efter inlandsisen kan vi se i dag?",
+      "options": [
+       "flyttblock",
+       "pyramider",
+       "stenhus",
+       "vulkaner"
+      ],
+      "answer": 0,
+      "explain": "Ett **flyttblock** är ett spår efter inlandsisen.",
+      "wrongFeedback": {
+       "1": "Pyramider ligger inte i Sverige.",
+       "2": "Hus är byggda av människor.",
+       "3": "Isen gjorde inga vulkaner."
+      },
+      "nudge": "Läs om spår efter isen på sista kortet."
+     }
+    }
+   ]
+  },
+  {
+   "id": "arstider-vader-klimat",
+   "title": "Årstider, väder och klimat",
+   "learn": [
+    {
+     "title": "De fyra årstiderna",
+     "text": "I Sverige har vi fyra årstider: **vinter, vår, sommar** och **höst**. Sverige ligger på **norra halvklotet**, Jordens halva norr om ekvatorn.",
+     "visual": {
+      "type": "emoji",
+      "text": "❄️ 🌷 ☀️ 🍂",
+      "caption": "vinter · vår · sommar · höst"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilken årstid kommer närmast efter våren?",
+      "options": [
+       "sommar",
+       "höst",
+       "vinter",
+       "regn"
+      ],
+      "answer": 0,
+      "explain": "Efter våren kommer **sommaren**.",
+      "wrongFeedback": {
+       "1": "Tänk på ordningen på symbolerna.",
+       "2": "Den kommer ännu senare.",
+       "3": "Regn är inte en årstid."
+      },
+      "nudge": "Titta på symbolerna på kortet i ordning."
+     }
+    },
+    {
+     "title": "Varför har vi årstider?",
+     "text": "Jorden lutar och går ett varv runt solen på ett år. Därför får vi olika mycket solljus under året. När solen står högt är det varmt och ljust, när den står lågt är det kallt och mörkt.",
+     "visual": {
+      "type": "emoji",
+      "text": "🌍 ↻ ☀️",
+      "caption": "ett varv runt solen = ett år"
+     },
+     "try": {
+      "type": "single",
+      "q": "Hur lång tid tar ett varv runt solen?",
+      "options": [
+       "ett år",
+       "en dag",
+       "en månad",
+       "en vecka"
+      ],
+      "answer": 0,
+      "explain": "Ett varv runt solen tar **ett år**.",
+      "wrongFeedback": {
+       "1": "En dag är ett varv runt Jorden själv.",
+       "2": "Det är för kort tid.",
+       "3": "Det är för kort tid."
+      },
+      "nudge": "Läs andra meningen på kortet."
+     }
+    },
+    {
+     "title": "Väder och klimat",
+     "text": "**Väder** är hur det är ute en kort tid, till exempel idag är det soligt och 7 grader. **Klimat** är hur vädret brukar vara under lång tid.",
+     "visual": {
+      "type": "emoji",
+      "text": "🌦️ väder (idag)   📈 klimat (långt)",
+      "caption": "kort tid · lång tid"
+     },
+     "try": {
+      "type": "single",
+      "q": "Är det väder eller klimat? ”Igår regnade det på skolgården.”",
+      "options": [
+       "väder",
+       "klimat",
+       "årstid",
+       "landskap"
+      ],
+      "answer": 0,
+      "explain": "Att det regnade igår är **väder**.",
+      "wrongFeedback": {
+       "1": "Klimat är hur vädret brukar vara under lång tid.",
+       "2": "Årstiderna är vinter, vår, sommar och höst.",
+       "3": "Landskap är en del av Sverige."
+      },
+      "nudge": "Handlar det om en kort tid eller en lång tid?"
+     }
+    },
+    {
+     "title": "Temperatur, nederbörd och växthuseffekt",
+     "text": "**Temperatur** är hur varmt eller kallt det är. **Nederbörd** är regn, snö eller hagel som faller. **Växthuseffekt**: gaser i luften håller kvar en del av jordens värme. Klimatet är kallare i norra Sverige än i södra.",
+     "visual": {
+      "type": "emoji",
+      "text": "🌡️ temperatur   🌧️ ❄️ nederbörd",
+      "caption": "grader · regn · snö"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vad mäter man i grader?",
+      "options": [
+       "temperatur",
+       "nederbörd",
+       "klimat",
+       "årstid"
+      ],
+      "answer": 0,
+      "explain": "**Temperatur** mäter man i grader.",
+      "wrongFeedback": {
+       "1": "Nederbörd mäter man i hur mycket regn eller snö som faller.",
+       "2": "Klimat är hur vädret brukar vara.",
+       "3": "Årstid är en del av året."
+      },
+      "nudge": "Läs begreppet på kortet: hur varmt eller kallt."
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Vilken årstid kommer efter vintern?",
+     "options": [
+      "vår",
+      "höst",
+      "sommar",
+      "lov"
+     ],
+     "answer": 0,
+     "explain": "Efter vintern kommer **våren**.",
+     "wrongFeedback": {
+      "1": "Den kommer före vintern.",
+      "2": "Den kommer först senare på året.",
+      "3": "Lov är inte en årstid."
+     },
+     "nudge": "Titta på symbolerna på kortet i ordning.",
+     "twin": {
+      "type": "single",
+      "q": "Vilken årstid kommer efter sommaren?",
+      "options": [
+       "höst",
+       "vår",
+       "vinter",
+       "sol"
+      ],
+      "answer": 0,
+      "explain": "Efter sommaren kommer **hösten**.",
+      "wrongFeedback": {
+       "1": "Den kommer efter vintern.",
+       "2": "Den kommer ännu senare.",
+       "3": "Sol är ingen årstid."
+      },
+      "nudge": "Titta på symbolerna på kortet i ordning."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket av dessa är nederbörd?",
+     "options": [
+      "snö",
+      "temperatur",
+      "vind",
+      "sol"
+     ],
+     "answer": 0,
+     "explain": "**Snö** är nederbörd. 🌨️",
+     "wrongFeedback": {
+      "1": "Temperatur är hur varmt eller kallt det är.",
+      "2": "Vind är luft som rör sig.",
+      "3": "Sol är ljus från solen."
+     },
+     "nudge": "Tänk på kortet med 🌧️ ❄️: vad faller ner?",
+     "twin": {
+      "type": "single",
+      "q": "Vad kallas hur varmt eller kallt det är?",
+      "options": [
+       "temperatur",
+       "nederbörd",
+       "klimat",
+       "växthuseffekt"
+      ],
+      "answer": 0,
+      "explain": "Det kallas **temperatur**. 🌡️",
+      "wrongFeedback": {
+       "1": "Det är regn, snö eller hagel.",
+       "2": "Klimat är hur vädret brukar vara under lång tid.",
+       "3": "Det handlar om gaser i luften."
+      },
+      "nudge": "Tänk på kortet med 🌡️."
+     }
+    },
+    {
+     "type": "single",
+     "q": "”Idag är det soligt och 7 grader.” Är det väder eller klimat?",
+     "options": [
+      "väder",
+      "klimat",
+      "årstid",
+      "nederbörd"
+     ],
+     "answer": 0,
+     "explain": "Det är **väder**: en kort tid.",
+     "wrongFeedback": {
+      "1": "Klimat gäller en lång tid.",
+      "2": "Årstiderna är vinter, vår, sommar och höst.",
+      "3": "Nederbörd är regn, snö eller hagel."
+     },
+     "nudge": "Handlar det om idag eller om en lång tid?",
+     "twin": {
+      "type": "single",
+      "q": "”I Norrland är vintrarna oftast kalla och långa.” Är det väder eller klimat?",
+      "options": [
+       "klimat",
+       "väder",
+       "nederbörd",
+       "temperatur"
+      ],
+      "answer": 0,
+      "explain": "Det är **klimat**: hur det brukar vara under lång tid.",
+      "wrongFeedback": {
+       "1": "Väder gäller en kort tid.",
+       "2": "Nederbörd är regn, snö eller hagel.",
+       "3": "Temperatur är hur varmt eller kallt det är just nu."
+      },
+      "nudge": "Handlar det om idag eller om en lång tid?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Varför har vi olika årstider?",
+     "options": [
+      "Jorden lutar och går runt solen",
+      "Solen flyttar sig närmare",
+      "Månen drar i Jorden",
+      "Moln styr årstiderna"
+     ],
+     "answer": 0,
+     "explain": "Jorden lutar och går ett varv runt solen på ett år.",
+     "wrongFeedback": {
+      "1": "Solen står kvar där den är.",
+      "2": "Månen styr inte årstiderna.",
+      "3": "Moln ger väder, inte årstider."
+     },
+     "nudge": "Läs kortet ”Varför har vi årstider?”.",
+     "twin": {
+      "type": "single",
+      "q": "Hur lång är en årstidscykel?",
+      "options": [
+       "Ett år",
+       "Ett dygn",
+       "En månad",
+       "Tio år"
+      ],
+      "answer": 0,
+      "explain": "Alla fyra årstider tillsammans tar **ett år**.",
+      "wrongFeedback": {
+       "1": "Ett dygn är en dag och natt.",
+       "2": "Det är för kort.",
+       "3": "Det är för långt."
+      },
+      "nudge": "Läs andra kortet."
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två är nederbörd? Välj 2.",
+     "options": [
+      "regn",
+      "snö",
+      "sol",
+      "vind"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "**Regn** och **snö** är nederbörd.",
+     "nudge": "Tänk på det som faller ner från himlen.",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två är nederbörd? Välj 2.",
+      "options": [
+       "hagel",
+       "regn",
+       "temperatur",
+       "klimat"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explain": "**Hagel** och **regn** är nederbörd.",
+      "nudge": "Tänk på det som faller ner från himlen."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vad är växthuseffekt?",
+     "options": [
+      "Gaser i luften håller kvar jordens värme",
+      "Att växter blir stora",
+      "Att solen går ned",
+      "Att det regnar mycket"
+     ],
+     "answer": 0,
+     "explain": "Gaser i luften håller kvar en del av jordens värme.",
+     "wrongFeedback": {
+      "1": "Det handlar om luften, inte om växters storlek.",
+      "2": "Det är ingenting man kallar växthuseffekt.",
+      "3": "Det är nederbörd."
+     },
+     "nudge": "Läs sista kortet.",
+     "twin": {
+      "type": "single",
+      "q": "Var är klimatet oftast varmast i Sverige?",
+      "options": [
+       "I södra Sverige",
+       "I norra Sverige",
+       "På ett berg",
+       "I en grotta"
+      ],
+      "answer": 0,
+      "explain": "I **södra Sverige** är klimatet oftast varmast.",
+      "wrongFeedback": {
+       "1": "I norr är det oftast kallare.",
+       "2": "På höga berg är det oftast kallare.",
+       "3": "Det handlar om var i landet man är."
+      },
+      "nudge": "Läs sista meningen på sista kortet."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilken årstid har de längsta dagarna i Sverige?",
+     "options": [
+      "sommar",
+      "vinter",
+      "höst",
+      "vår"
+     ],
+     "answer": 0,
+     "explain": "På **sommaren** är dagarna längst.",
+     "wrongFeedback": {
+      "1": "På vintern är dagarna kortast.",
+      "2": "På hösten blir dagarna kortare.",
+      "3": "På våren blir dagarna längre."
+     },
+     "nudge": "Tänk på när det är ljust länge på kvällen.",
+     "twin": {
+      "type": "single",
+      "q": "Vilken årstid har de kortaste dagarna i Sverige?",
+      "options": [
+       "vinter",
+       "sommar",
+       "vår",
+       "höst"
+      ],
+      "answer": 0,
+      "explain": "På **vintern** är dagarna kortast.",
+      "wrongFeedback": {
+       "1": "På sommaren är dagarna längst.",
+       "2": "På våren blir dagarna längre.",
+       "3": "På hösten blir dagarna kortare, men inte kortast."
+      },
+      "nudge": "Tänk på när det är mörkt tidigt."
+     }
+    },
+    {
+     "type": "single",
+     "q": "På vilket halvklot ligger Sverige?",
+     "options": [
+      "norra halvklotet",
+      "södra halvklotet",
+      "västra halvklotet",
+      "östra halvklotet"
+     ],
+     "answer": 0,
+     "explain": "Sverige ligger på **norra halvklotet**.",
+     "wrongFeedback": {
+      "1": "Det ligger söder om ekvatorn.",
+      "2": "Det är en annan indelning.",
+      "3": "Det är en annan indelning."
+     },
+     "nudge": "Läs första kortet: norr om ekvatorn.",
+     "twin": {
+      "type": "single",
+      "q": "Vad kallas det som faller som regn, snö eller hagel?",
+      "options": [
+       "nederbörd",
+       "temperatur",
+       "växthuseffekt",
+       "klimat"
+      ],
+      "answer": 0,
+      "explain": "Regn, snö och hagel kallas **nederbörd**.",
+      "wrongFeedback": {
+       "1": "Temperatur är hur varmt det är.",
+       "2": "Växthuseffekt handlar om gaser i luften.",
+       "3": "Klimat är hur vädret brukar vara."
+      },
+      "nudge": "Läs begreppet på sista kortet."
+     }
+    }
+   ]
+  }
+ ],
+ "mixed": [
+  {
+   "type": "single",
+   "q": "Hur många landskap har Sverige?",
+   "options": [
+    "25",
+    "3",
+    "5",
+    "12"
+   ],
+   "answer": 0,
+   "explain": "Sverige har **25** landskap.",
+   "wrongFeedback": {
+    "1": "Så många är landsdelarna.",
+    "2": "Så många länder ingår i Norden.",
+    "3": "Det är för få."
+   },
+   "nudge": "Tänk på första kortet om Sveriges delar.",
+   "keepOrder": true,
+   "twin": {
+    "type": "single",
+    "q": "Hur många landsdelar har Sverige?",
+    "options": [
+     "3",
+     "25",
+     "5",
+     "10"
+    ],
+    "answer": 0,
+    "explain": "Sverige har **3** landsdelar.",
+    "wrongFeedback": {
+     "1": "Så många är landskapen.",
+     "2": "Så många länder ingår i Norden.",
+     "3": "Det är för många."
+    },
+    "nudge": "Tänk på kortet med pilarna.",
+    "keepOrder": true
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vilken landsdel ligger i mitten av Sverige?",
+   "options": [
+    "Svealand",
+    "Norrland",
+    "Götaland",
+    "Skåne"
+   ],
+   "answer": 0,
+   "explain": "**Svealand** ligger i mitten.",
+   "wrongFeedback": {
+    "1": "Den ligger längst i norr.",
+    "2": "Den ligger i söder.",
+    "3": "Skåne är ett landskap."
+   },
+   "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga.",
+   "twin": {
+    "type": "single",
+    "q": "Vilken landsdel ligger längst i söder?",
+    "options": [
+     "Götaland",
+     "Norrland",
+     "Svealand",
+     "Lappland"
+    ],
+    "answer": 0,
+    "explain": "**Götaland** ligger längst i söder.",
+    "wrongFeedback": {
+     "1": "Den ligger längst i norr.",
+     "2": "Den ligger i mitten.",
+     "3": "Lappland är ett landskap."
+    },
+    "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vilket av länderna ingår i Norden?",
+   "options": [
+    "Island",
+    "Polen",
+    "Tyskland",
+    "Estland"
+   ],
+   "answer": 0,
+   "explain": "**Island** ingår i Norden.",
+   "wrongFeedback": {
+    "1": "Polen ingår inte i Norden.",
+    "2": "Tyskland ingår inte i Norden.",
+    "3": "Estland ingår inte i Norden."
+   },
+   "nudge": "De fem Nordenländerna finns på kortet.",
+   "twin": {
+    "type": "single",
+    "q": "Vilket av länderna ingår i Norden?",
+    "options": [
+     "Finland",
+     "Frankrike",
+     "Spanien",
+     "Italien"
+    ],
+    "answer": 0,
+    "explain": "**Finland** ingår i Norden.",
+    "wrongFeedback": {
+     "1": "Frankrike ingår inte i Norden.",
+     "2": "Spanien ingår inte i Norden.",
+     "3": "Italien ingår inte i Norden."
+    },
+    "nudge": "De fem Nordenländerna finns på kortet."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vilket väderstreck är mitt emot söder?",
+   "options": [
+    "norr",
+    "öster",
+    "väster",
+    "uppåt"
+   ],
+   "answer": 0,
+   "explain": "Mitt emot **söder** är **norr**.",
+   "wrongFeedback": {
+    "1": "Öster är åt sidan.",
+    "2": "Väster är åt sidan.",
+    "3": "Uppåt är ingen väderstreck."
+   },
+   "nudge": "Titta på pilarna på väderstreckskortet.",
+   "twin": {
+    "type": "single",
+    "q": "Vilket väderstreck är mitt emot norr?",
+    "options": [
+     "söder",
+     "väster",
+     "öster",
+     "nedåt"
+    ],
+    "answer": 0,
+    "explain": "Mitt emot **norr** är **söder**.",
+    "wrongFeedback": {
+     "1": "Väster är åt sidan.",
+     "2": "Öster är åt sidan.",
+     "3": "Nedåt är ingen väderstreck."
+    },
+    "nudge": "Titta på pilarna på väderstreckskortet."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vad betyder en teckenförklaring på en karta?",
+   "options": [
+    "Den visar vad symbolerna betyder",
+    "Den visar vilket väder det blir",
+    "Den mäter avstånd",
+    "Den listar alla städer"
+   ],
+   "answer": 0,
+   "explain": "En **teckenförklaring** förklarar kartans symboler.",
+   "wrongFeedback": {
+    "1": "Kartan visar inte vädret.",
+    "2": "Det gör en skalstock.",
+    "3": "Det gör registret."
+   },
+   "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga.",
+   "twin": {
+    "type": "single",
+    "q": "Vad är ett register i en kartbok?",
+    "options": [
+     "En alfabetisk lista över platser",
+     "En lista över symboler",
+     "En skalstock",
+     "Ett väderstreck"
+    ],
+    "answer": 0,
+    "explain": "Ett **register** är en alfabetisk lista över platser.",
+    "wrongFeedback": {
+     "1": "Det är teckenförklaringen.",
+     "2": "En skalstock mäter avstånd.",
+     "3": "Väderstrecken visar riktning."
+    },
+    "nudge": "Tänk på det du läste på korten. Läs alla alternativen noga."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vad är ett flyttblock?",
+   "options": [
+    "En stor sten som isen flyttat",
+    "En byggsten i ett hus",
+    "Ett isblock i en frys",
+    "Ett berg"
+   ],
+   "answer": 0,
+   "explain": "Ett **flyttblock** är en stor sten som inlandsisen flyttat.",
+   "wrongFeedback": {
+    "1": "Det är en sten i naturen.",
+    "2": "Det är inte is.",
+    "3": "Ett berg sitter fast i marken."
+   },
+   "nudge": "Läs om spåren efter isen.",
+   "twin": {
+    "type": "single",
+    "q": "Vad är en inlandsis?",
+    "options": [
+     "Ett tjockt täcke av is över land",
+     "En frusen sjö",
+     "Ett berg",
+     "Regn som fryser"
+    ],
+    "answer": 0,
+    "explain": "En **inlandsis** är ett tjockt täcke av is över land.",
+    "wrongFeedback": {
+     "1": "Det är mycket mindre.",
+     "2": "Ett berg är sten, inte is.",
+     "3": "Det är nederbörd."
+    },
+    "nudge": "Läs om istiden."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vad är skillnaden mellan väder och klimat?",
+   "options": [
+    "Väder är en kort tid, klimat är en lång tid",
+    "Väder är lång tid, klimat är kort tid",
+    "Det är samma sak",
+    "Klimat finns bara på sommaren"
+   ],
+   "answer": 0,
+   "explain": "**Väder** gäller en kort tid. **Klimat** gäller en lång tid.",
+   "wrongFeedback": {
+    "1": "Det är tvärtom.",
+    "2": "De betyder olika.",
+    "3": "Klimat finns hela året."
+   },
+   "nudge": "Läs kortet om väder och klimat.",
+   "twin": {
+    "type": "single",
+    "q": "Vilket är klimat?",
+    "options": [
+     "Sommaren är ofta varm i södra Sverige",
+     "Det regnar nu",
+     "Solen skiner idag",
+     "Det blåser lite just nu"
+    ],
+    "answer": 0,
+    "explain": "Hur det brukar vara under lång tid är **klimat**.",
+    "wrongFeedback": {
+     "1": "Det gäller just nu: väder.",
+     "2": "Det gäller idag: väder.",
+     "3": "Det gäller just nu: väder."
+    },
+    "nudge": "Läs kortet om väder och klimat."
+   }
+  },
+  {
+   "type": "multi",
+   "q": "Vilka två är nederbörd? Välj 2.",
+   "options": [
+    "snö",
+    "regn",
+    "sol",
+    "vind"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "**Snö** och **regn** är nederbörd.",
+   "nudge": "Tänk på det som faller ner.",
+   "twin": {
+    "type": "multi",
+    "q": "Vilka två är nederbörd? Välj 2.",
+    "options": [
+     "hagel",
+     "snö",
+     "temperatur",
+     "klimat"
+    ],
+    "answer": [
+     0,
+     1
+    ],
+    "explain": "**Hagel** och **snö** är nederbörd.",
+    "nudge": "Tänk på det som faller ner."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vilken årstid kommer efter hösten?",
+   "options": [
+    "vinter",
+    "vår",
+    "sommar",
+    "regn"
+   ],
+   "answer": 0,
+   "explain": "Efter hösten kommer **vintern**.",
+   "wrongFeedback": {
+    "1": "Den kommer efter den rätta årstiden.",
+    "2": "Den kommer ännu senare.",
+    "3": "Regn är inte en årstid."
+   },
+   "nudge": "Titta på årstidskortet.",
+   "twin": {
+    "type": "single",
+    "q": "Vilken årstid kommer efter våren?",
+    "options": [
+     "sommar",
+     "höst",
+     "vinter",
+     "sol"
+    ],
+    "answer": 0,
+    "explain": "Efter våren kommer **sommaren**.",
+    "wrongFeedback": {
+     "1": "Den kommer efter den rätta årstiden.",
+     "2": "Den kommer ännu senare.",
+     "3": "Sol är ingen årstid."
+    },
+    "nudge": "Titta på årstidskortet."
+   }
+  },
+  {
+   "type": "text",
+   "q": "Vad kallas hur varmt eller kallt det är? Skriv ordet.",
+   "answer": [
+    "temperatur"
+   ],
+   "explain": "Det kallas **temperatur**.",
+   "wrongFeedback": {
+    "klimat": "Klimat är hur vädret brukar vara under lång tid. Vilket ord handlar om grader?"
+   },
+   "nudge": "Tänk på kortet med 🌡️.",
+   "twin": {
+    "type": "text",
+    "q": "Vad kallas en lång period med mycket stora isområden? Skriv ordet.",
+    "answer": [
+     "istid"
+    ],
+    "explain": "Det kallas **istid**.",
+    "wrongFeedback": {
+     "inlandsis": "Det är själva isen. Vad kallas perioden?"
+    },
+    "nudge": "Tänk på kortet om isen som täckte landet."
+   }
+  }
+ ]
+}

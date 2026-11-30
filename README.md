@@ -7,6 +7,13 @@
 - `content/*.json`: ett uppdrag per fil
 - `tests/walkthrough.py`: automatisk genomgång (Playwright)
 
+## Hela läsåret och årsprov
+
+- `#/year/<ämne>` visar alla uppdrag i datumordning, med stjärnor och medaljer. `#/year/all` visar alla ämnen.
+- Årsprov (per ämne och för alla ämnen) byggs automatiskt av alla provfrågor i alla uppdrag. Nya uppdrag blir med i provet av sig självt. Försöken sparas.
+- **Ta aldrig bort eller byt id på färdiga uppdrag** (varken i `content/manifest.json` eller i `content/*.json`). Framsteg och årsprov bygger på dem. Nya uppdrag läggs bara till. Sätt `dueDate` så hamnar de rätt i läsåret.
+- På sidan Läsåret finns "Spara kopia" och "Läs in kopia" för säkerhetskopia av framstegen (läggs ihop, tar inget bort).
+
 ## Synk mellan enheter (valfritt)
 
 Framsteg sparas i webbläsaren. För att synka mellan enheter används Firebase Firestore (gratis Spark-plan) via REST, utan SDK:

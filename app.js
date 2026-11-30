@@ -799,12 +799,166 @@
     return loadAssignmentRaw(id).then(function (d) { answerLang = d.answerLang || null; applyTheme(d.subject); return d; });
   }
   function loadAssignmentRaw(id) {
+    if (id.indexOf('exam-') === 0) return buildExam(id.slice(5));
     if (cache[id]) return Promise.resolve(cache[id]);
     return loadManifest().then(function (m) {
       var a = m.assignments.filter(function (x) { return x.id === id; })[0];
       if (!a) throw new Error('Hittar inte uppdraget');
       return getJSON(a.file).then(function (d) { cache[id] = d; return d; });
     });
+  }
+
+  // ---------- Årsprov: final exams built from every finished or running assignment of the year ----------
+  var EKEY = 'ovb-exam-v1', EXAM_PASS = 0.7;
+  function examN(sid) { return sid === 'all' ? 30 : 20; }
+  function qTexts(q) {
+    var t = [q.q, q.explain, q.nudge, q.hint]; (q.options || []).forEach(function (o) { t.push(o); });
+    Object.keys(q.wrongFeedback || {}).forEach(function (k) { t.push(q.wrongFeedback[k]); });
+    if (q.visual) t.push(q.visual.caption, q.visual.label, q.visual.text);
+    return t.filter(function (x) { return x && typeof x === 'string'; });
+  }
+  function leaksInto(a, b) { return a.type === 'text' && qTexts(b).some(function (t) { return hasAnswer(a, t); }); }
+  function pairLeaks(p, q) {
+    for (var v = 0; v < 2; v++) {
+      var a = v && p.twin ? p.twin : p, b = v && q.twin ? q.twin : q;
+      if (leaksInto(a, b) || leaksInto(b, a)) return true;
+    }
+    return false;
+  }
+  function examPool(all, sid) {
+    var out = [];
+    all.list.forEach(function (x) {
+      if (x.d.kind === 'missions' || !x.d.topics || (sid !== 'all' && x.a.subject !== sid)) return;
+      x.d.topics.forEach(function (t) {
+        var r = peek(x.a.id + '/' + t.id);
+        t.test.forEach(function (q, i) {
+          var w = 1; if (r.best == null) w += 2; else if (r.best / t.test.length < 0.7) w += 1; if ((r.missed || []).indexOf(i) >= 0) w += 3;
+          out.push({ key: x.a.id + '|' + t.id + '|' + i, aid: x.a.id, w: w, q: Object.assign({}, q, { _lang: x.d.answerLang || null, _src: { aid: x.a.id, tid: t.id, at: x.a.title, tt: t.title } }) });
+        });
+      });
+    });
+    return out;
+  }
+  // an even draw over all assignments; topics that were missed or never practised weigh more; a typed answer is never visible in another picked question
+  function drawExam(pool, n) {
+    var groups = {}, order = [], chosen = [];
+    pool.forEach(function (p) { if (!groups[p.aid]) { groups[p.aid] = []; order.push(p.aid); } groups[p.aid].push(p); });
+    order = shuffle(order);
+    var guard = 0;
+    while (chosen.length < n && guard++ < 5000 && order.some(function (a) { return groups[a].length; })) {
+      order.forEach(function (a) {
+        var g = groups[a], ok = false;
+        while (!ok && g.length && chosen.length < n) {
+          var tot = g.reduce(function (s, p) { return s + p.w; }, 0), x = Math.random() * tot, k = 0;
+          while (k < g.length - 1 && (x -= g[k].w) >= 0) k++;
+          var p = g.splice(k, 1)[0];
+          if (!chosen.some(function (c) { return pairLeaks(c.q, p.q); })) { chosen.push(p); ok = true; }
+        }
+      });
+    }
+    return chosen;
+  }
+  function readExamKeys(id) { try { var s = JSON.parse(sessionStorage.getItem(EKEY)); return s && s.id === id && Array.isArray(s.keys) ? s.keys : null; } catch (e) { return null; } }
+  function buildExam(sid) {
+    return loadAll().then(function (all) {
+      var id = 'exam-' + sid, pool = examPool(all, sid), saved = readExamKeys(id), picked = null;
+      if (saved) { var byKey = {}; pool.forEach(function (p) { byKey[p.key] = p; }); picked = saved.map(function (k) { return byKey[k]; }); if (picked.some(function (p) { return !p; })) picked = null; }
+      if (!picked) {
+        picked = drawExam(pool, Math.min(examN(sid), pool.length));
+        try { sessionStorage.setItem(EKEY, JSON.stringify({ id: id, keys: picked.map(function (p) { return p.key; }) })); } catch (e) { }
+        var br = rec(id + '/mixed'); if (br.burned && br.burned.length) { br.burned = []; saveProgress(); }
+      }
+      var sub = all.m.subjects.filter(function (x) { return x.id === sid; })[0];
+      return { id: id, exam: true, subject: sid, subjectName: sub ? sub.name : 'Alla ämnen', title: 'Årsprov: ' + (sub ? sub.name : 'alla ämnen'), topics: [], mixedTitle: 'Årsprov', mixed: picked.map(function (p) { return p.q; }) };
+    });
+  }
+  function examHist(sid) { var h = (progress.exams || {})[sid]; return Array.isArray(h) ? h : []; }
+  function pct(r, n) { return n ? Math.round(100 * r / n) : 0; }
+  function examCard(all, sid) {
+    var pool = examPool(all, sid), id = 'exam-' + sid, hist = examHist(sid), medal = (progress.medals || []).indexOf(id) >= 0;
+    var name = sid === 'all' ? 'alla ämnen' : ((all.m.subjects.filter(function (x) { return x.id === sid; })[0] || {}).name || '');
+    var n = Math.min(examN(sid), pool.length);
+    var h = '<section class="card exam" aria-labelledby="ex-' + sid + '"><h2 id="ex-' + sid + '" style="margin-top:0">' + ico('trophy', 24) + ' Årsprov: ' + esc(name) + (medal ? ' <span class="pill won">🏅 Årets mästare</span>' : '') + '</h2>';
+    if (pool.length < 5) return h + '<p class="note">Årsprovet öppnas när det finns minst 5 frågor.</p></section>';
+    h += '<p>' + n + ' frågor från alla uppdrag i ' + esc(name) + ' under året. Du kan göra provet när du vill, hur många gånger du vill. Alla försök sparas. Klarar du minst ' + Math.round(EXAM_PASS * 100) + ' % får du en medalj.</p>';
+    if (hist.length) {
+      var best = hist.reduce(function (m, x) { return Math.max(m, pct(x.r, x.n)); }, 0), last = hist[hist.length - 1];
+      h += '<p class="note">' + hist.length + (hist.length === 1 ? ' försök' : ' försök') + ' · bäst ' + best + ' % · senast ' + esc(String(last.t).slice(0, 10)) + ': ' + last.r + ' av ' + last.n + '</p>';
+      if (last.w && last.w.length) h += '<p class="note">Öva mer på: ' + last.w.map(function (w) { return w.id ? '<a href="#/a/' + esc(w.id) + (w.tid ? '/t/' + esc(w.tid) + '/learn/0' : '') + '">' + esc(w.n) + '</a>' : esc(w.n); }).join(' · ') + '</p>';
+      if (hist.length > 1) h += '<details class="exhist"><summary>Alla försök</summary><ul>' + hist.slice().reverse().map(function (x) { return '<li>' + esc(String(x.t).slice(0, 10)) + ' · ' + x.r + ' av ' + x.n + ' (' + pct(x.r, x.n) + ' %)</li>'; }).join('') + '</ul></details>';
+    }
+    return h + '<a class="btn wide" href="#/a/' + id + '/mixed">' + (hist.length ? 'Gör årsprovet igen' : 'Starta årsprovet') + ' · ' + n + ' frågor' + ico('arrow', 20) + '</a></section>';
+  }
+  // ---------- Hela läsåret: every assignment in date order, nothing is ever removed ----------
+  function yearOrder(list) {
+    return list.slice().sort(function (p, q) {
+      var a = p.a.dueDate || '9999', b = q.a.dueDate || '9999';
+      return a < b ? -1 : a > b ? 1 : p.a.id < q.a.id ? -1 : 1;
+    });
+  }
+  function starTotals(x) {
+    var st = stationsFor(x.d), got = 0, max = 0, done = st.filter(function (s) { return s.status === 'won'; }).length;
+    if (x.d.kind !== 'missions') st.forEach(function (s) { max += 3; if (s.r.best != null) got += starsFor(s.r.best, s.len) || 0; });
+    return { st: st, got: got, max: max, done: done };
+  }
+  function yearRow(x, i) {
+    var t = starTotals(x), medal = t.done === t.st.length && t.st.length > 0;
+    return '<li class="yrow' + (medal ? ' won' : t.done ? ' part' : '') + '"><a class="lrow" href="#/a/' + esc(x.a.id) + '"><span class="ynode" aria-hidden="true">' + (medal ? '🏅' : i + 1) + '</span>' + tile(x.a, x.d) +
+      '<span class="lt"><b>' + esc(x.a.title) + '</b><span class="lm"><span class="note">' + esc(x.a.week || '') + (x.a.dueDate ? ' · ' + esc(x.a.dueDate) : '') + '</span>' + (t.max ? '<span class="note">★ ' + t.got + ' av ' + t.max + '</span>' : '') + '</span></span>' + ring(t.done, t.st.length) + '</a></li>';
+  }
+  function backupCard() {
+    return '<section class="card backup"><h2 style="margin-top:0">Spara och flytta framsteg</h2><p class="note">Framstegen sparas i webbläsaren (och i molnet om synk är på). Spara gärna en kopia ibland. Att läsa in en kopia lägger bara till – inget tas bort.</p>' +
+      '<div class="stack"><button class="btn secondary wide" type="button" id="bk-save">Spara kopia (fil)</button><label class="btn secondary wide filebtn" for="bk-file">Läs in kopia</label><input id="bk-file" class="sr" type="file" accept=".json,application/json"></div><div id="bk-msg" role="status" aria-live="polite"></div></section>';
+  }
+  function wireBackup() {
+    var sv = app.querySelector('#bk-save'), fi = app.querySelector('#bk-file'), msg = app.querySelector('#bk-msg'); if (!sv || !fi) return;
+    sv.addEventListener('click', function () {
+      try {
+        var d = new Date(), name = 'ovningsbasen-kopia-' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + '.json';
+        var blob = new Blob([JSON.stringify({ app: 'ovningsbasen', v: 1, saved: d.toISOString(), progress: progress })], { type: 'application/json' });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        msg.innerHTML = '<p class="note">Kopian är sparad som ' + esc(name) + '.</p>';
+      } catch (e) { msg.innerHTML = '<p class="lostline">Kunde inte spara kopian här.</p>'; }
+    });
+    fi.addEventListener('change', function () {
+      var f = fi.files && fi.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        try {
+          var o = JSON.parse(rd.result), p = o && o.app === 'ovningsbasen' ? o.progress : null;
+          if (!p || typeof p !== 'object' || Array.isArray(p) || (p.items && typeof p.items !== 'object')) throw new Error('bad');
+          if (!confirm('Läsa in kopian? Den läggs ihop med det som redan finns här. Inget tas bort.')) return;
+          var merged = mergeProgress(progress, p); Object.keys(progress).forEach(function (k) { delete progress[k]; }); Object.assign(progress, merged); saveProgress();
+          msg.innerHTML = '<p class="note">Klart! Kopian är inläst.</p>'; route();
+        } catch (e) { msg.innerHTML = '<p class="lostline">Filen verkar inte vara en kopia från Övningsbasen.</p>'; }
+      };
+      rd.readAsText(f);
+    });
+  }
+  function viewYear(sid) {
+    focusMode(false);
+    loadAll().then(function (all) {
+      var subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0], html;
+      if (sid !== 'all' && !subj) { location.replace('#/year/all'); return; }
+      applyTheme(sid === 'all' ? null : sid); renderSide(all, sid === 'all' ? 'year' : sid);
+      if (sid === 'all') {
+        var tot = 0, won = 0, stars = 0, smax = 0;
+        all.list.forEach(function (x) { var t = starTotals(x); tot++; if (t.done === t.st.length && t.st.length) won++; stars += t.got; smax += t.max; });
+        html = storageBanner() + '<section class="ahead yearhead"><h1>' + ico('cal', 28) + ' Hela läsåret</h1><p class="note">' + tot + ' uppdrag · ' + won + ' med medalj · ★ ' + stars + ' av ' + smax + '. Allt du gjort sparas.</p></section>' + examCard(all, 'all') +
+          '<h2>Ämnen</h2><ul class="later">' + all.m.subjects.filter(function (s) { return all.list.some(function (x) { return x.a.subject === s.id; }); }).map(function (s) {
+            var mine = all.list.filter(function (x) { return x.a.subject === s.id; }), d = 0; mine.forEach(function (x) { var t = starTotals(x); if (t.done === t.st.length && t.st.length) d++; });
+            return '<li><a class="lrow" href="#/year/' + s.id + '"><span class="tile-ic t-' + s.id + '">' + subjIco(s.id) + '</span><span class="lt"><b>' + esc(s.name) + '</b><span class="lm note">' + mine.length + ' uppdrag</span></span>' + ring(d, mine.length) + '</a></li>';
+          }).join('') + '</ul>' + backupCard();
+        setView(html); wireBackup(); return;
+      }
+      var mine = yearOrder(all.list.filter(function (x) { return x.a.subject === sid; })), done = 0, stars = 0, smax = 0;
+      mine.forEach(function (x) { var t = starTotals(x); if (t.done === t.st.length && t.st.length) done++; stars += t.got; smax += t.max; });
+      html = banner(subj, [], null) + '<section class="ahead yearhead"><h2>' + ico('cal', 24) + ' Hela läsåret i ' + esc(subj.name) + '</h2><p class="note">' + mine.length + ' uppdrag · ' + done + ' med medalj · ★ ' + stars + ' av ' + smax + '</p></section>' + examCard(all, sid) +
+        '<ol class="yr" aria-label="Alla uppdrag i ' + esc(subj.name) + '">' + mine.map(yearRow).join('') + '</ol><p class="note yrnote">Gamla uppdrag finns kvar och går att öva på hur många gånger du vill.</p>' +
+        '<p><a class="more" href="#/year/all">' + ico('cal', 18) + ' Hela läsåret, alla ämnen</a></p>';
+      setView(html);
+    }).catch(showError);
   }
 
   // ---------- views ----------
@@ -896,6 +1050,12 @@
     out.extraToday = (bx.d || '') > (ax.d || '') ? bx : (ax.d === bx.d && (bx.n || 0) > (ax.n || 0) ? bx : ax);
     var as = Array.isArray(a.seenU) ? a.seenU : [], bs = Array.isArray(b.seenU) ? b.seenU : [];
     out.seenU = as.concat(bs.filter(function (i) { return as.indexOf(i) < 0; }));
+    var ae = a.exams && typeof a.exams === 'object' ? a.exams : {}, be = b.exams && typeof b.exams === 'object' ? b.exams : {}, ex = {};
+    Object.keys(ae).concat(Object.keys(be)).forEach(function (k) {
+      if (ex[k]) return; var seen = {};
+      ex[k] = (Array.isArray(ae[k]) ? ae[k] : []).concat(Array.isArray(be[k]) ? be[k] : []).filter(function (h) { if (!h || !h.t || seen[h.t]) return false; seen[h.t] = 1; return true; }).sort(function (p, q) { return p.t < q.t ? -1 : 1; }).slice(-40);
+    });
+    out.exams = ex;
     out.ts = Math.max(a.ts || 0, b.ts || 0);
     return out;
   }
@@ -1057,6 +1217,7 @@
     clipboard: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4"/>',
     repeat: '<path d="M4 11a8 8 0 0 1 14-5l2 2M20 4v4h-4M20 13a8 8 0 0 1-14 5l-2-2M4 20v-4h4"/>',
     medal: '<circle cx="12" cy="15" r="6"/><path d="M8.5 3 12 9l3.5-6"/>',
+    cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
     map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
@@ -1352,6 +1513,7 @@
       h += '<a class="navi' + (active === s.id ? ' on' : '') + (any ? '' : ' dim') + '" data-s="' + s.id + '" href="#/s/' + s.id + '"' + (active === s.id ? ' aria-current="page"' : '') + '><span class="ni">' + subjIco(s.id) + '</span><span class="nl">' + esc(s.name) + '</span>' + (open ? '<span class="nb" aria-label="' + open + ' att göra">' + open + '</span>' : '') + '</a>';
     });
     h += '<a class="navi' + (active === 'hangar' ? ' on' : '') + '" data-s="hangar" href="#/hangar"' + (active === 'hangar' ? ' aria-current="page"' : '') + '><span class="ni">' + ico('hangar') + '</span><span class="nl">Hangaren</span>' + (unseenIds().length ? '<span class="nb" aria-label="' + unseenIds().length + ' nytt">Nytt!</span>' : '') + '</a>';
+    h += '<a class="navi' + (active === 'year' ? ' on' : '') + '" data-s="year" href="#/year/all"' + (active === 'year' ? ' aria-current="page"' : '') + '><span class="ni">' + ico('cal') + '</span><span class="nl">Läsåret</span></a>';
     var sb = document.querySelector('.synk'); if (sb) { sb.hidden = !SYNC; sb.classList.toggle('on', !!(SYNC && syncCode())); }
     side.innerHTML = h;
     var on = side.querySelector('.on');
@@ -1411,6 +1573,7 @@
             return '<li><a class="lrow" href="#/a/' + x.a.id + '">' + tile(x.a, x.d) + '<span class="lt"><b>' + esc(x.a.title) + '</b><span class="lm note">' + esc(x.a.week || '') + (isDone(x) ? ' · medalj klar' : '') + '</span></span><span aria-hidden="true">›</span></a></li>';
           }).join('') + '</ul>' : '') + '</details>';
       }
+      html += '<p class="yrlink"><a class="more" href="#/year/all">' + ico('cal', 18) + ' Hela läsåret och årsprov</a></p>';
       setView(html);
     }).catch(showError);
   }
@@ -1503,7 +1666,7 @@
       chips = '<nav class="tasks" aria-label="Uppdrag i ' + esc(subj.name) + '">' + act.map(function (x) { return chip(x, false); }).join('') +
         (rest.length ? (act.length ? '<span class="tsep">Tidigare</span>' : '') + rest.map(function (x) { return chip(x, true); }).join('') : '') + '</nav>';
     }
-    return storageBanner() + '<section class="banner"><div class="brow"><h1>' + subjIco(subj.id, 26) + ' ' + esc(subj.name) + '</h1><div class="bcadet">' + cadetSVG(rankIdx(progress.xp || 0), medalCount(), 54) + xpBar() + '</div></div><a class="hangbtn" href="#/hangar">' + ico('hangar', 18) + ' Hangaren' + (unseenIds().length ? ' · Nytt!' : '') + '</a>' + chips + '</section>';
+    return storageBanner() + '<section class="banner"><div class="brow"><h1>' + subjIco(subj.id, 26) + ' ' + esc(subj.name) + '</h1><div class="bcadet">' + cadetSVG(rankIdx(progress.xp || 0), medalCount(), 54) + xpBar() + '</div></div><a class="hangbtn" href="#/hangar">' + ico('hangar', 18) + ' Hangaren' + (unseenIds().length ? ' · Nytt!' : '') + '</a> <a class="hangbtn" href="#/year/' + subj.id + '">' + ico('cal', 18) + ' Hela läsåret</a>' + chips + '</section>';
   }
   function renderSubjectMap(all, aid) {
     var x = all.list.filter(function (y) { return y.a.id === aid; })[0];
@@ -1626,7 +1789,7 @@
   function saveSession() {
     try { sessionStorage.setItem(SKEY, JSON.stringify({ aid: session.a.id, tid: session.tid, idxs: session.idxs, pos: session.pos, right: session.right, second: session.second, missed: session.missed, retry: session.retry, twinRun: session.twinRun, att: session.att || null })); } catch (e) { }
   }
-  function clearSession() { try { sessionStorage.removeItem(SKEY); } catch (e) { } }
+  function clearSession() { try { sessionStorage.removeItem(SKEY); sessionStorage.removeItem(EKEY); } catch (e) { } }
   function readSession(aid, tid, wantRetry) {
     try { var s = JSON.parse(sessionStorage.getItem(SKEY)); if (s && s.aid === aid && s.tid === tid && !!s.retry === !!wantRetry && s.pos <= s.idxs.length) return s; } catch (e) { }
     return null;
@@ -1656,7 +1819,8 @@
     if (s.pos >= n) return renderQuizEnd();
     saveSession();
     var base = s.all[s.idxs[s.pos]], useTwin = !!base.twin && !!s.twinRun, q = useTwin ? base.twin : base;
-    var html = '<div class="row between"><a class="crumb cancel" href="#/a/' + s.a.id + '">← Avbryt</a><span class="note">' + (s.retry ? 'Öva igen · ' : '') + esc(s.title) + '</span></div>' +
+    if (s.a.exam) answerLang = base._lang || null;
+    var html = '<div class="row between"><a class="crumb cancel" href="' + (s.a.exam ? '#/year/' + s.a.id.slice(5) : '#/a/' + s.a.id) + '">← Avbryt</a><span class="note">' + (s.retry ? 'Öva igen · ' : '') + esc(s.title) + '</span></div>' +
       '<div class="progress" aria-hidden="true"><i style="width:' + Math.round(100 * s.pos / n) + '%"></i></div>' +
       '<p class="note" style="margin:0 0 4px">' + (s.a.kind === 'missions' ? 'Uppdrag ' : 'Fråga ') + (s.pos + 1) + ' av ' + n + '</p>' +
       '<div class="card qbox pop"></div>';
@@ -1679,19 +1843,20 @@
       nb.addEventListener('click', function () { if (used) return; used = true; renderQuizStep(); });
       try { nb.focus({ preventScroll: true }); } catch (e) { }
       try { b.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { }
-    }, { resume: resume, burned: burnedQ, cardLink: s.tid === 'mixed' ? '#/a/' + s.a.id : '#/a/' + s.a.id + '/t/' + s.tid + '/learn/0', onMiss: function (st) { st.pos = s.pos; s.att = st; saveSession(); } });
+    }, { resume: resume, burned: burnedQ, cardLink: s.a.exam ? (base._src ? '#/a/' + base._src.aid + '/t/' + base._src.tid + '/learn/0' : '#/year/' + s.a.id.slice(5)) : s.tid === 'mixed' ? '#/a/' + s.a.id : '#/a/' + s.a.id + '/t/' + s.tid + '/learn/0', onMiss: function (st) { st.pos = s.pos; s.att = st; saveSession(); } });
   }
 
   function renderQuizEnd() {
     var s = session, n = s.idxs.length, key = s.a.id + '/' + s.tid, r = rec(key);
     clearSession();
-    try { history.replaceState(null, '', '#/a/' + s.a.id); } catch (e) { }
+    try { history.replaceState(null, '', s.a.exam ? '#/year/' + s.a.id.slice(5) : '#/a/' + s.a.id); } catch (e) { }
     var isM = s.a.kind === 'missions';
     // points: full only for a first run or a new best; retakes and practice give a little, so memorising doesn't pay
     var prevBest = r.best, sec = s.second || 0, today = (function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })(new Date()), openBefore = openIds();
     // the "extra" points for repeating something already done are paid once per day and test, so easy retakes can't be farmed for rank
     var mDone = isM && r.mdone, core = isM ? (s.retry || mDone ? 0 : n * 10) : s.retry ? 0 : (prevBest == null ? s.right * 10 + sec * 2 : Math.max(0, s.right - prevBest) * 10);
-    var extra = isM ? (s.retry || mDone ? n * 5 : 0) : s.retry ? s.right * 3 + sec : (prevBest == null ? 0 : s.right * 2 + sec * 2);
+    if (s.a.exam) { core = prevBest == null ? s.right * 3 : Math.max(0, s.right - prevBest) * 3; } // the exam repeats things already practised: a few points for a new best, no farming
+    var extra = s.a.exam ? 0 : isM ? (s.retry || mDone ? n * 5 : 0) : s.retry ? s.right * 3 + sec : (prevBest == null ? 0 : s.right * 2 + sec * 2);
     // extra points: once per test and day, and at most 60 m of them per day in total
     var xd = progress.extraToday && progress.extraToday.d === today ? progress.extraToday : { d: today, n: 0 };
     var allowed = r.extraDay === today ? 0 : Math.max(0, Math.min(extra, 60 - xd.n));
@@ -1707,6 +1872,14 @@
     else { r.missed = s.missed.slice(); if (!s.missed.length) r.practiced = true; }
     delete selected[s.a.id];
     r.updated = new Date().toISOString();
+    var weakList = [];
+    if (s.a.exam) {
+      r.missed = []; r.burned = []; // a new draw every time, so question numbers mean nothing next time
+      var wk = {}; s.missed.forEach(function (i) { var sr = s.all[i] && s.all[i]._src; if (sr) { var k = sr.aid + '|' + sr.tid; wk[k] = wk[k] || { id: sr.aid, tid: sr.tid, n: sr.tt + ' (' + sr.at + ')', c: 0 }; wk[k].c++; } });
+      weakList = Object.keys(wk).map(function (k) { return wk[k]; }).sort(function (p, q) { return q.c - p.c; }).slice(0, 4).map(function (w) { return { id: w.id, tid: w.tid, n: w.n }; });
+      var sidE = s.a.id.slice(5); progress.exams = progress.exams && typeof progress.exams === 'object' ? progress.exams : {};
+      progress.exams[sidE] = (Array.isArray(progress.exams[sidE]) ? progress.exams[sidE] : []).concat([{ t: r.updated, r: s.right, n: n, w: weakList }]).slice(-40);
+    }
     saveProgress();
     var newMedal = allWon(stationsFor(s.a)) && awardMedal(s.a.id);
     var unlocked = openIds().filter(function (i) { return openBefore.indexOf(i) < 0; });
@@ -1731,6 +1904,19 @@
       '<div class="stack">' + (ratio < 0.5 ? learnBtn + retryBtn : retryBtn + learnBtn) +
       '<a class="btn secondary wide" href="#/a/' + s.a.id + '">🗺️ Till kartan</a></div>' +
       (unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
+    if (s.a.exam) {
+      var sidX = s.a.id.slice(5), pass = ratio >= EXAM_PASS, hist = examHist(sidX);
+      html = '<div class="card result pop"><div class="big">' + (pass ? '🏆' : '💪') + '</div><p class="score">' + s.right + ' av ' + n + ' rätt</p><p>' + starHTML(starsFor(s.right, n)) + '</p>' +
+        '<p class="lead">' + (pass ? (s.right === n ? 'Fullpott på årsprovet!' : 'Årsprovet klarat! Riktigt starkt jobbat.') : 'Bra kämpat! Det här provet har alla uppdrag från hela året. Varje försök gör dig starkare.') + '</p>' +
+        '<p><span class="badge">' + (gained ? '+' + gained + ' m' : 'Bra övat!') + '</span></p>' +
+        (capped ? '<p class="note">Du har redan fått extrapoäng för det här provet i dag (eller nått dagens max på 60 m). I morgon ger det poäng igen!</p>' : '') +
+        (before !== after ? '<p class="lead">🎖️ Ny grad: <b>' + after + '</b>!</p>' : '') +
+        (newMedal ? '<p class="lead">🏅 Du fick medaljen Årets mästare!</p><div class="levelup">' + cadetSVG(rankIdx(progress.xp), medalCount(), 96) + '</div>' : '') + '</div>' +
+        (weakList.length ? '<div class="card"><h2 style="margin-top:0">Öva mer på</h2><ul class="later">' + weakList.map(function (w) { return '<li><a class="lrow" href="#/a/' + esc(w.id) + '/t/' + esc(w.tid) + '/learn/0"><span class="lt"><b>' + esc(w.n) + '</b></span><span aria-hidden="true">›</span></a></li>'; }).join('') + '</ul></div>' : '') +
+        '<div class="stack"><a class="btn wide" href="#/a/' + esc(s.a.id) + '/mixed">Nytt försök</a><a class="btn secondary wide" href="#/year/' + esc(sidX) + '">Till läsåret</a></div>' +
+        (unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
+      setView(html); return;
+    }
     if (isM) {
       var mm = s.missed.length;
       html = '<div class="card result pop"><div class="big">🎖️</div><p class="score">' + n + ' uppdrag klara!</p>' +
@@ -1761,9 +1947,12 @@
   function route() {
     var h = location.hash.replace(/^#\/?/, '').split('/');
     if (h[0] === 'sync') { applyTheme(null); return viewSync(h[1]); }
+    if (h[0] === 'year') { return viewYear(h[1] || 'all'); }
     if (h[0] === 'hangar') { applyTheme(null); return viewHangar(); }
     if (h[0] === 's' && h[1]) { applyTheme(h[1]); return viewSubject(h[1]); }
     if (h[0] === 'a' && h[1]) {
+      if (h[1].indexOf('exam-') === 0 && h[2] !== 'mixed') { location.replace('#/year/' + h[1].slice(5)); return; }
+      if (h[1].indexOf('exam-') === 0 && h[3] === 'retry') { location.replace('#/year/' + h[1].slice(5)); return; }
       if (h[2] === 'mixed') return startQuiz(h[1], 'mixed', h[3] === 'retry' ? 'missed' : undefined);
       if (h[2] === 't' && h[3]) {
         if (h[4] === 'learn') return viewLearn(h[1], h[3], parseInt(h[5] || '0', 10) || 0);

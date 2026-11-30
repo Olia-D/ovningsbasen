@@ -123,6 +123,18 @@
    "file": "content/matte-brak-v47.json",
    "parts": 3,
    "dueDate": "2026-11-19"
+  },
+  {
+   "id": "so-geografi-ht26",
+   "subject": "so",
+   "title": "Geografiprov: Sverige och kartan",
+   "icon": "🗺️",
+   "week": "Hösten 2026",
+   "dueLabel": "Geografiprov",
+   "summary": "Sveriges delar, kartan, naturlandskapet och årstider, väder och klimat. Tillbaka som övning.",
+   "parts": 4,
+   "file": "content/so-geografi-ht26.json",
+   "dueDate": "2026-11-20"
   }
  ]
 }

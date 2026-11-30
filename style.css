@@ -516,3 +516,18 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 .unlocknote{text-align:center;margin-top:14px}
 .unlocknote a{font-weight:700}
 .pk-lock .sr{color:inherit}
+
+/* Hela läsåret + Årsprov */
+.yearhead h1{display:flex;align-items:center;gap:10px;margin:14px 0 4px}
+.yr{list-style:none;margin:12px 0 0;padding:0 0 0 18px;display:grid;gap:10px;border-left:4px dashed var(--acc);margin-left:14px}
+.yrow{position:relative}
+.yrow .ynode{flex:0 0 auto;min-width:30px;height:30px;border-radius:999px;background:var(--sky);color:var(--deep);font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.yrow.won .ynode{background:#FFE9B0}
+.yrow.part .ynode{background:#D7F0E3;color:#0B5A36}
+.yrnote,.yrlink{text-align:center;margin-top:14px}
+.exam{margin-top:14px;border:2px solid var(--acc)}
+.exam .pill.won{background:#FFE9B0;color:#5C3D00}
+.exhist ul{margin:6px 0 0;padding-left:18px}
+.backup .filebtn{display:flex;align-items:center;justify-content:center;cursor:pointer;text-align:center}
+.backup .stack:has(#bk-file:focus-visible) .filebtn{outline:3px solid var(--gold);outline-offset:2px}
+.hangbtn + .hangbtn{margin-left:14px}
