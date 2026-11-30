@@ -106,8 +106,8 @@ p{margin:8px 0}
 @media (max-width:379px){.brand span{display:none}.tonext{display:none}}
 details.hint{margin:8px 0}
 details.hint summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
-.stars{color:#e0a100}
-.stars .off{color:#a9b6c6}
+.stars{color:#8F5B00}
+.stars .off{color:#B8C3D1}
 .tabs{flex-wrap:wrap;overflow:visible}
 .nw{white-space:nowrap}
 .vis svg{max-width:520px}
@@ -200,7 +200,7 @@ button.bm-box{cursor:pointer}
 .navi .ni{font-size:22px;line-height:1}
 .navi.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .navi.dim{opacity:.6}
-.navi .nb{min-width:24px;height:24px;border-radius:12px;background:#e85d04;color:#fff;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.navi .nb{min-width:24px;height:24px;border-radius:12px;background:#C2410C;color:#fff;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
 .navi:focus-visible{outline:3px solid #0F5E95;outline-offset:2px}
 body.focus .side{display:none}
 @media (min-width:900px){
@@ -474,3 +474,45 @@ body[data-theme="space"] .node{background:rgba(7,11,36,.55)}
 .opt.sel:not(.right):not(.wrong),.dirbtn.sel:not(.right):not(.wrong),.chip.sel:not(.right):not(.wrong){border-color:var(--navy);background:#EEF1F6;box-shadow:inset 0 0 0 1px var(--navy)}
 .tchip .tm{opacity:1}.tchip.old{opacity:.88}
 .opt input{accent-color:var(--navy)}
+/* ---------- Hangaren: pick a world and a character ---------- */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hangbtn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.65);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.hangbtn:hover{background:rgba(255,255,255,.14)}
+.hangbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hangar h1{display:flex;align-items:center;gap:10px;font-size:26px;margin:6px 0 4px}
+.hangar h2{font-size:21px;margin:24px 0 10px}
+.hangprev{display:flex;align-items:flex-end;justify-content:center;gap:16px;margin:14px 0 4px}
+.hp-art{border-radius:20px;padding:20px 18px 12px;display:flex;overflow:hidden}
+.hp-art svg{display:block;height:auto;max-width:100%}
+.hangprev .cadet{flex:0 0 auto}
+.hangnow{text-align:center;margin:4px 0 0}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+.pick{font:inherit;text-align:left;display:flex;flex-direction:column;border:3px solid #c9d5e3;background:#fff;border-radius:18px;padding:0;overflow:hidden;cursor:pointer;color:var(--navy)}
+.pick:hover:not([disabled]){border-color:#8aa0bd}
+.pick.sel{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.pick:focus-visible{outline:3px solid #0F5E95;outline-offset:3px}
+.pick[disabled]{cursor:default}
+.pk-art{display:flex;align-items:center;justify-content:center;height:96px;padding:6px;overflow:hidden}
+.pk-art svg{display:block;max-width:100%;height:auto}
+.pk-auto{background:linear-gradient(135deg,#145B8E,#6B3FA0 50%,#137391);color:#fff}
+.pk-char{background:#E3ECF6;height:112px;padding:4px}
+.pk-char svg{height:104px;width:auto}
+.pick.locked .pk-art{filter:grayscale(1);opacity:.45}
+.pk-t{display:flex;flex-direction:column;gap:2px;padding:8px 12px 12px}
+.pk-t b{font-size:18px;overflow-wrap:anywhere}
+.pk-t span{font-size:14px;color:#3D4A5C}
+.pk-t em{font-style:normal;font-size:14px;font-weight:700;display:block;margin-top:4px;line-height:1.35}.pk-t em svg{vertical-align:-2px;margin-right:4px}.pk-on,.pk-new{display:inline-block!important;align-self:flex-start}
+.pk-on{color:#fff;background:var(--navy);border-radius:999px;padding:2px 10px;align-self:flex-start}
+.pk-new{color:#5C3D00;background:#FFE9B0;border-radius:999px;padding:2px 10px;align-self:flex-start}
+.pk-lock{color:#3D4A5C}
+.levelup+p a,.result .lead a{font-weight:700}
+@media (max-width:420px){.picks{grid-template-columns:repeat(2,1fr)}.hp-art{padding:14px 12px 8px}.hp-art svg{width:120px}}
+/* reviewer fixes: quiz and lesson screens ignore the chosen world's colours, so green/orange/amber only ever mean right/wrong/almost there */
+body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb;--deep:#0B2E55;--deep2:#145B8E}
+.pick.locked{cursor:default}
+.pick.locked:hover{border-color:#c9d5e3}
+.hangbtn{border:0;min-height:44px;padding:4px 2px;margin-top:6px;font-size:15px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.hangbtn:hover{background:transparent;text-decoration-thickness:2px}
+.unlocknote{text-align:center;margin-top:14px}
+.unlocknote a{font-weight:700}
+.pk-lock .sr{color:inherit}

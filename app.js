@@ -880,6 +880,8 @@
       if (items[k]) return;
       var x = ai[k] || {}, y = bi[k] || {}, newer = (y.updated || '') > (x.updated || '') ? y : x, m = JSON.parse(JSON.stringify(newer));
       if (x.learned || y.learned) m.learned = true;
+      if (x.extraDay || y.extraDay) m.extraDay = (x.extraDay || '') > (y.extraDay || '') ? x.extraDay : y.extraDay;
+      if (x.mdone || y.mdone) m.mdone = true;
       if (x.best != null || y.best != null) m.best = Math.max(x.best == null ? -1 : x.best, y.best == null ? -1 : y.best);
       if (!m.times && (x.times || y.times)) { m.times = x.times || y.times; m.self = x.self || y.self; }
       items[k] = m;
@@ -888,6 +890,12 @@
     out.medals = (a.medals || []).concat((b.medals || []).filter(function (id) { return (a.medals || []).indexOf(id) < 0; }));
     var bNewer = (b.ts || 0) > (a.ts || 0);
     out.pos = bNewer ? Object.assign({}, a.pos, b.pos) : Object.assign({}, b.pos, a.pos);
+    if ((b.prefTs || 0) > (a.prefTs || 0)) { out.char = b.char; out.theme = b.theme; }
+    out.prefTs = Math.max(a.prefTs || 0, b.prefTs || 0);
+    var ax = a.extraToday || {}, bx = b.extraToday || {};
+    out.extraToday = (bx.d || '') > (ax.d || '') ? bx : (ax.d === bx.d && (bx.n || 0) > (ax.n || 0) ? bx : ax);
+    var as = Array.isArray(a.seenU) ? a.seenU : [], bs = Array.isArray(b.seenU) ? b.seenU : [];
+    out.seenU = as.concat(bs.filter(function (i) { return as.indexOf(i) < 0; }));
     out.ts = Math.max(a.ts || 0, b.ts || 0);
     return out;
   }
@@ -1041,6 +1049,8 @@
   // ---------- art: one flat, rounded style (icons, captain, submarine) ----------
   var ICONS = {
     pie: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>',
+    hangar: '<path d="M3 20V10l9-6 9 6v10"/><path d="M8 20v-6h8v6"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     speech: '<path d="M4 5h16v11H10l-6 4z"/>',
     cards: '<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/>',
     blocks: '<rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><rect x="8" y="3" width="8" height="8" rx="1.5"/>',
@@ -1077,8 +1087,73 @@
 
   // the captain: rank shows on cap and shoulders, medals on the chest; pose = rest | cheer | think
   function rankIdx(xp) { var k = 0; for (var i = 0; i < RANKS.length; i++) if (xp >= RANKS[i][0]) k = i; return k; }
-  function cadetSVG(rk, medals, size, pose) {
-    var s = '', gold = '#FFC94A', navy = '#1B3A6B', dark = '#0F2547', ink = '#14213D', skin = '#F6CBA6';
+  // ---------- Hangaren: characters (unlocked by medals) and worlds/themes (unlocked by rank) ----------
+  var CHARS = [
+    { id: 'kapten', name: 'Sjökapten', medals: 0, body: '#1B3A6B', dark: '#0F2547', skin: '#F6CBA6' },
+    { id: 'pilot', name: 'Pilot', medals: 1, body: '#7A4E2B', dark: '#4A2E17', skin: '#F6CBA6' },
+    { id: 'lokforare', name: 'Lokförare', medals: 2, body: '#2F5DA8', dark: '#14295A', skin: '#F6CBA6' },
+    { id: 'astronaut', name: 'Astronaut', medals: 3, body: '#B9C8DD', dark: '#5A6B85', skin: '#F6CBA6' },
+    { id: 'upptackare', name: 'Upptäckare', medals: 4, body: '#A8955A', dark: '#5F5128', skin: '#F6CBA6' },
+    { id: 'robot', name: 'Robot', medals: 6, body: '#3E5A7A', dark: '#223650', skin: '#B9C6D6' }
+  ];
+  var THEMES = [
+    { id: 'sea', name: 'Hav', what: 'Ubåt', xp: 0, art: 'linear-gradient(180deg,#45AAD6,#145B8E 55%,#082A4D)' },
+    { id: 'sky', name: 'Himmel', what: 'Flygplan', xp: 100, art: 'linear-gradient(180deg,#2A74C6,#86C6F1 70%,#BDE3F8)' },
+    { id: 'rail', name: 'Räls', what: 'Tåg', xp: 250, art: 'linear-gradient(180deg,#2A1B5E,#4B2C85 40%,#8A4BA8 75%,#D9778F)' },
+    { id: 'space', name: 'Rymd', what: 'Raket', xp: 500, art: 'linear-gradient(180deg,#070B24,#10163D 50%,#2B2266)' },
+    { id: 'ship', name: 'Skepp', what: 'Segelfartyg', xp: 900, art: 'linear-gradient(180deg,#8FE0DC,#3DB9C8 40%,#137391)' }
+  ];
+  function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function charOpen(c) { return medalCount() >= c.medals; }
+  function themeOpen(t) { return (progress.xp || 0) >= t.xp; }
+  function curChar() { var c = byId(CHARS, progress.char); return c && charOpen(c) ? c : CHARS[0]; }
+  function favTheme() { var t = byId(THEMES, progress.theme); return t && themeOpen(t) ? t.id : null; }
+  function openIds() {
+    var out = [];
+    THEMES.forEach(function (t) { if (themeOpen(t)) out.push('t:' + t.id); });
+    CHARS.forEach(function (c) { if (charOpen(c)) out.push('c:' + c.id); });
+    return out;
+  }
+  function unseenIds() { var seen = Array.isArray(progress.seenU) ? progress.seenU : []; return openIds().filter(function (i) { return seen.indexOf(i) < 0 && i !== 't:sea' && i !== 'c:kapten'; }); }
+  function unlockName(i) { return (i.charAt(0) === 't' ? 'världen ' : 'figuren ') + (byId(i.charAt(0) === 't' ? THEMES : CHARS, i.slice(2)) || {}).name; }
+  // the head part of a character inside the round window of a vehicle (local coords: window centre 140,64, glass radius 15)
+  function winHead(id) {
+    var face = '<circle cx="140" cy="69" r="8" fill="#F6CBA6"/>';
+    var eyes = '<circle cx="137" cy="70" r="1.2" fill="#14213D"/><circle cx="143" cy="70" r="1.2" fill="#14213D"/><path d="M137.5 73 Q140 75 142.5 73" stroke="#14213D" stroke-width="1.2" fill="none" stroke-linecap="round"/>';
+    if (id === 'pilot') return face + '<path d="M131 64 Q131 52 140 52 Q149 52 149 64 Q140 61 131 64Z" fill="#8A5A2B"/><rect x="131" y="59" width="18" height="2.4" fill="#3A2A1A"/><circle cx="136" cy="59.5" r="3.2" fill="#3A2A1A"/><circle cx="136" cy="59.5" r="2" fill="#8FD3EA"/><circle cx="144" cy="59.5" r="3.2" fill="#3A2A1A"/><circle cx="144" cy="59.5" r="2" fill="#8FD3EA"/>' + eyes;
+    if (id === 'lokforare') return face + '<path d="M131 64 Q132 53 140 53 Q148 53 149 64Z" fill="#2F5DA8"/><rect x="131" y="62" width="18" height="3" rx="1" fill="#14295A"/><circle cx="140" cy="59.5" r="2" fill="#FFC94A"/>' + eyes;
+    if (id === 'astronaut') return face + '<path d="M132 66 Q132 58 140 58 Q148 58 148 66 Q144 62 140 62 Q136 62 132 66Z" fill="#7A4A2A"/>' + eyes + '<circle cx="140" cy="64" r="12.5" fill="none" stroke="#E9EEF5" stroke-width="3"/>';
+    if (id === 'upptackare') return face + '<ellipse cx="140" cy="62" rx="12.5" ry="3" fill="#C9A56B"/><path d="M133 62 Q133 52 140 52 Q147 52 147 62Z" fill="#D9B97E"/><rect x="133" y="58.5" width="14" height="2.6" fill="#7A4A2A"/>' + eyes;
+    if (id === 'robot') return '<rect x="131" y="56" width="18" height="17" rx="4" fill="#B9C6D6"/><rect x="133.5" y="59" width="13" height="9" rx="3" fill="#1F3350"/><circle cx="137" cy="63" r="1.8" fill="#5FE3E3"/><circle cx="143" cy="63" r="1.8" fill="#5FE3E3"/><path d="M137 66.5 H143" stroke="#5FE3E3" stroke-width="1" stroke-linecap="round"/><path d="M140 56 V53" stroke="#8FA2B8" stroke-width="1.6"/>';
+    return face + '<path d="M131 64 Q132 54 140 54 Q148 54 149 64 Z" fill="#fff"/><rect x="131" y="62" width="18" height="3.5" rx="1.5" fill="#1B3A6B"/>' + eyes;
+  }
+  // head + hat for the big figure (viewBox 120x140, head centre 60,62)
+  function figHat(id, rk, gold, navy, dark) {
+    if (id === 'pilot') return '<path d="M32 52 Q29 20 60 19 Q91 20 88 52 Q60 40 32 52 Z" fill="#8A5A2B"/><path d="M31 46 Q24 60 33 70 L41 58 Z" fill="#7A4E26"/><path d="M89 46 Q96 60 87 70 L79 58 Z" fill="#7A4E26"/><rect x="30" y="36" width="60" height="5" rx="2" fill="#3A2A1A"/>' +
+      '<circle cx="47" cy="36" r="8.5" fill="#3A2A1A"/><circle cx="47" cy="36" r="6" fill="#8FD3EA"/><circle cx="73" cy="36" r="8.5" fill="#3A2A1A"/><circle cx="73" cy="36" r="6" fill="#8FD3EA"/><path d="M43 33 Q45 31 48 31" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M69 33 Q71 31 74 31" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+    if (id === 'lokforare') return '<path d="M31 46 Q32 20 60 19 Q88 20 89 46 Z" fill="#2F5DA8"/><path d="M46 22 Q43 34 44 45 M60 19 V45 M74 22 Q77 34 76 45" stroke="#E9EEF5" stroke-width="2.2" fill="none"/><rect x="29" y="40" width="62" height="8" rx="3" fill="#14295A"/>' +
+      '<path d="M34 47 Q60 58 86 47 Q85 53 60 56 Q35 53 34 47 Z" fill="#14295A"/><circle cx="60" cy="44" r="5.5" fill="' + gold + '"/><circle cx="60" cy="44" r="2.2" fill="#14295A"/>';
+    if (id === 'astronaut') return '<path d="M33 58 Q33 31 60 30 Q87 31 87 58 Q78 42 60 42 Q42 42 33 58 Z" fill="#7A4A2A"/>';
+    if (id === 'upptackare') return '<ellipse cx="60" cy="42" rx="44" ry="10" fill="#C9A56B"/><path d="M36 42 Q36 17 60 16 Q84 17 84 42 Z" fill="#D9B97E"/><rect x="36" y="33" width="48" height="8" fill="#7A4A2A"/><path d="M34 44 Q60 52 86 44" stroke="#A98A52" stroke-width="2" fill="none"/>';
+    // kapten: rank shows on the cap
+    var h = '<path d="M31 44 Q33 20 60 19 Q87 20 89 44 Z" fill="' + (rk >= 3 ? navy : '#fff') + '"/>';
+    h += '<rect x="30" y="39" width="60" height="9" rx="3" fill="' + (rk >= 3 ? dark : navy) + '"/>';
+    if (rk >= 3) h += '<rect x="30" y="41" width="60" height="1.8" fill="' + gold + '"/>' + (rk >= 5 ? '<rect x="30" y="44.4" width="60" height="1.8" fill="' + gold + '"/>' : '');
+    h += '<path d="M34 47 Q60 57 86 47 Q85 53 60 56 Q35 53 34 47 Z" fill="' + dark + '"/>';
+    if (rk >= 3) h += '<path d="M34 47 Q60 57 86 47" fill="none" stroke="' + gold + '" stroke-width="1.6"/>';
+    return h + (rk >= 7 ? '<path d="M60 23.5l2 4 4.4.6-3.2 3.1.8 4.4-4-2.1-4 2.1.8-4.4-3.2-3.1 4.4-.6z" fill="' + gold + '"/>' : '<circle cx="60" cy="30" r="5.5" fill="' + gold + '"/>');
+  }
+  function robotHead(pose) {
+    var c = '#5FE3E3', s = '<rect x="52" y="84" width="16" height="14" rx="3" fill="#8FA2B8"/><circle cx="31" cy="62" r="7" fill="#8FA2B8"/><circle cx="89" cy="62" r="7" fill="#8FA2B8"/>' +
+      '<rect x="30" y="33" width="60" height="54" rx="13" fill="#B9C6D6"/><rect x="37" y="44" width="46" height="34" rx="9" fill="#1F3350"/><path d="M60 33 V20" stroke="#8FA2B8" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="15" r="5.5" fill="#FFC94A"/>';
+    if (pose === 'cheer') s += '<path d="M43 61 Q49 52 55 61 M65 61 Q71 52 77 61" fill="none" stroke="' + c + '" stroke-width="3.4" stroke-linecap="round"/><path d="M48 67 Q60 80 72 67 Z" fill="' + c + '"/>';
+    else if (pose === 'think') s += '<circle cx="49" cy="58" r="5.5" fill="' + c + '"/><circle cx="71" cy="58" r="3.4" fill="' + c + '"/><path d="M51 70 L69 67" stroke="' + c + '" stroke-width="3" stroke-linecap="round"/>';
+    else s += '<circle cx="49" cy="58" r="5.5" fill="' + c + '"/><circle cx="71" cy="58" r="5.5" fill="' + c + '"/><circle cx="50.6" cy="56.4" r="1.6" fill="#fff"/><circle cx="72.6" cy="56.4" r="1.6" fill="#fff"/><rect x="50" y="67" width="20" height="4" rx="2" fill="' + c + '" fill-opacity=".85"/>';
+    return s;
+  }
+  function cadetSVG(rk, medals, size, pose, ch) {
+    var C = byId(CHARS, ch) || curChar();
+    var s = '', gold = '#FFC94A', navy = C.body, dark = C.dark, ink = '#14213D', skin = C.skin;
     if (pose === 'cheer') s += '<path d="M38 110 Q22 96 18 72" fill="none" stroke="' + navy + '" stroke-width="11" stroke-linecap="round"/><path d="M82 110 Q98 96 102 72" fill="none" stroke="' + navy + '" stroke-width="11" stroke-linecap="round"/><circle cx="18" cy="67" r="6.5" fill="' + skin + '"/><circle cx="102" cy="67" r="6.5" fill="' + skin + '"/>';
     s += '<path d="M28 140 Q28 100 60 98 Q92 100 92 140 Z" fill="' + navy + '"/><path d="M50 99 L60 114 L70 99 Z" fill="#fff"/>';
     s += '<circle cx="60" cy="122" r="2.4" fill="' + gold + '"/><circle cx="60" cy="132" r="2.4" fill="' + gold + '"/>';
@@ -1097,27 +1172,28 @@
       s += '<rect x="' + (mx - 2.5) + '" y="111" width="5" height="6" fill="' + cols[m] + '"/><circle cx="' + mx + '" cy="121" r="3.2" fill="' + gold + '"/>';
     }
     if (medals > 3) s += '<text x="90" y="134" font-size="9" font-family="Lexend,sans-serif" font-weight="700" fill="' + gold + '" text-anchor="end">+' + (medals - 3) + '</text>';
-    s += '<rect x="53" y="84" width="14" height="16" rx="4" fill="#E9B48C"/><circle cx="33" cy="64" r="6" fill="#F0BC95"/><circle cx="87" cy="64" r="6" fill="#F0BC95"/>';
-    s += '<circle cx="60" cy="62" r="27" fill="' + skin + '"/>';
-    s += '<path d="M34 58 Q34 48 41 46 L39 62 Z" fill="#7A4A2A"/><path d="M86 58 Q86 48 79 46 L81 62 Z" fill="#7A4A2A"/>';
-    s += '<path d="M31 44 Q33 20 60 19 Q87 20 89 44 Z" fill="' + (rk >= 3 ? navy : '#fff') + '"/>';
-    s += '<rect x="30" y="39" width="60" height="9" rx="3" fill="' + (rk >= 3 ? dark : navy) + '"/>';
-    if (rk >= 3) s += '<rect x="30" y="41" width="60" height="1.8" fill="' + gold + '"/>' + (rk >= 5 ? '<rect x="30" y="44.4" width="60" height="1.8" fill="' + gold + '"/>' : '');
-    s += '<path d="M34 47 Q60 57 86 47 Q85 53 60 56 Q35 53 34 47 Z" fill="' + dark + '"/>';
-    if (rk >= 3) s += '<path d="M34 47 Q60 57 86 47" fill="none" stroke="' + gold + '" stroke-width="1.6"/>';
-    s += rk >= 7 ? '<path d="M60 23.5l2 4 4.4.6-3.2 3.1.8 4.4-4-2.1-4 2.1.8-4.4-3.2-3.1 4.4-.6z" fill="' + gold + '"/>' : '<circle cx="60" cy="30" r="5.5" fill="' + gold + '"/>';
-    if (pose === 'cheer') {
-      s += '<path d="M45.5 66 Q49 61 52.5 66" fill="none" stroke="' + ink + '" stroke-width="2.6" stroke-linecap="round"/><path d="M67.5 66 Q71 61 74.5 66" fill="none" stroke="' + ink + '" stroke-width="2.6" stroke-linecap="round"/>';
-      s += '<circle cx="42" cy="74" r="4.5" fill="#FF8F7A" fill-opacity=".45"/><circle cx="78" cy="74" r="4.5" fill="#FF8F7A" fill-opacity=".45"/><path d="M50 75 Q60 90 70 75 Z" fill="#8A2F2F"/>';
-    } else if (pose === 'think') {
-      s += '<ellipse cx="51" cy="63" rx="3" ry="3.6" fill="' + ink + '"/><ellipse cx="73" cy="63" rx="3" ry="3.6" fill="' + ink + '"/><circle cx="52" cy="61.8" r="1" fill="#fff"/><circle cx="74" cy="61.8" r="1" fill="#fff"/>';
-      s += '<circle cx="42" cy="74" r="4.5" fill="#FF8F7A" fill-opacity=".45"/><path d="M54 79 Q60 77 66 80" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round"/>';
-      s += '<path d="M86 116 Q86 100 74 93" fill="none" stroke="' + navy + '" stroke-width="11" stroke-linecap="round"/><circle cx="71" cy="89" r="6.5" fill="' + skin + '"/>';
+    var arm = '<path d="M86 116 Q86 100 74 93" fill="none" stroke="' + navy + '" stroke-width="11" stroke-linecap="round"/><circle cx="71" cy="89" r="6.5" fill="' + skin + '"/>';
+    if (C.id === 'robot') {
+      s += robotHead(pose);
     } else {
-      s += '<ellipse cx="49" cy="65" rx="3.2" ry="4" fill="' + ink + '"/><ellipse cx="71" cy="65" rx="3.2" ry="4" fill="' + ink + '"/><circle cx="50.2" cy="63.5" r="1.1" fill="#fff"/><circle cx="72.2" cy="63.5" r="1.1" fill="#fff"/>';
-      s += '<circle cx="42" cy="74" r="4.5" fill="#FF8F7A" fill-opacity=".45"/><circle cx="78" cy="74" r="4.5" fill="#FF8F7A" fill-opacity=".45"/><path d="M52 77 Q60 84 68 77" fill="none" stroke="' + ink + '" stroke-width="2.6" stroke-linecap="round"/>';
+      s += '<rect x="53" y="84" width="14" height="16" rx="4" fill="#E9B48C"/><circle cx="33" cy="64" r="6" fill="#F0BC95"/><circle cx="87" cy="64" r="6" fill="#F0BC95"/>';
+      s += '<circle cx="60" cy="62" r="27" fill="' + skin + '"/>';
+      if (C.id === 'kapten' || C.id === 'astronaut') s += '<path d="M34 58 Q34 48 41 46 L39 62 Z" fill="#7A4A2A"/><path d="M86 58 Q86 48 79 46 L81 62 Z" fill="#7A4A2A"/>';
+      s += figHat(C.id, rk, gold, navy, dark);
+      if (pose === 'cheer') {
+        s += '<path d="M45.5 66 Q49 61 52.5 66" fill="none" stroke="' + ink + '" stroke-width="2.6" stroke-linecap="round"/><path d="M67.5 66 Q71 61 74.5 66" fill="none" stroke="' + ink + '" stroke-width="2.6" stroke-linecap="round"/>';
+        s += '<circle cx="42" cy="74" r="4.5" fill="#FF8F7A" fill-opacity=".45"/><circle cx="78" cy="74" r="4.5" fill="#FF8F7A" fill-opacity=".45"/><path d="M50 75 Q60 90 70 75 Z" fill="#8A2F2F"/>';
+      } else if (pose === 'think') {
+        s += '<ellipse cx="51" cy="63" rx="3" ry="3.6" fill="' + ink + '"/><ellipse cx="73" cy="63" rx="3" ry="3.6" fill="' + ink + '"/><circle cx="52" cy="61.8" r="1" fill="#fff"/><circle cx="74" cy="61.8" r="1" fill="#fff"/>';
+        s += '<circle cx="42" cy="74" r="4.5" fill="#FF8F7A" fill-opacity=".45"/><path d="M54 79 Q60 77 66 80" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round"/>';
+      } else {
+        s += '<ellipse cx="49" cy="65" rx="3.2" ry="4" fill="' + ink + '"/><ellipse cx="71" cy="65" rx="3.2" ry="4" fill="' + ink + '"/><circle cx="50.2" cy="63.5" r="1.1" fill="#fff"/><circle cx="72.2" cy="63.5" r="1.1" fill="#fff"/>';
+        s += '<circle cx="42" cy="74" r="4.5" fill="#FF8F7A" fill-opacity=".45"/><circle cx="78" cy="74" r="4.5" fill="#FF8F7A" fill-opacity=".45"/><path d="M52 77 Q60 84 68 77" fill="none" stroke="' + ink + '" stroke-width="2.6" stroke-linecap="round"/>';
+      }
+      if (C.id === 'astronaut') s += '<circle cx="60" cy="62" r="35" fill="#8FD3EA" fill-opacity=".16" stroke="#E9EEF5" stroke-width="6"/><path d="M37 44 Q43 33 55 30" stroke="#fff" stroke-opacity=".85" stroke-width="3.4" fill="none" stroke-linecap="round"/><rect x="38" y="93" width="44" height="10" rx="5" fill="#C9D5E3"/>';
     }
-    return '<svg class="cadet" viewBox="0 0 120 140" width="' + size + '" height="' + Math.round(size * 140 / 120) + '" role="img" aria-label="Din kapten: ' + RANKS[rk][1] + (medals ? ', ' + medals + (medals === 1 ? ' medalj' : ' medaljer') : '') + '">' + s + '</svg>';
+    if (pose === 'think') s += arm;
+    return '<svg class="cadet" viewBox="0 0 120 140" width="' + size + '" height="' + Math.round(size * 140 / 120) + '" role="img" aria-label="Din figur (' + C.name.toLowerCase() + '): ' + RANKS[rk][1] + (medals ? ', ' + medals + (medals === 1 ? ' medalj' : ' medaljer') : '') + '">' + s + '</svg>';
   }
   // the submarine, with the captain looking out of the big window
   function subSVG(w, label) {
@@ -1129,10 +1205,8 @@
       '<path d="M46 46 H112" stroke="#FFE19A" stroke-width="4" stroke-linecap="round"/>' +
       '<circle cx="56" cy="66" r="9" fill="#E9EEF5"/><circle cx="56" cy="66" r="6" fill="#5FC2E3"/><circle cx="86" cy="66" r="9" fill="#E9EEF5"/><circle cx="86" cy="66" r="6" fill="#5FC2E3"/>' +
       '<circle cx="110" cy="54" r="1.6" fill="#E39B2E"/><circle cx="110" cy="84" r="1.6" fill="#E39B2E"/>' +
-      '<circle cx="140" cy="64" r="20" fill="#E9EEF5"/><circle cx="140" cy="64" r="15" fill="#8FD3EA"/><circle cx="140" cy="69" r="8" fill="#F6CBA6"/>' +
-      '<path d="M131 64 Q132 54 140 54 Q148 54 149 64 Z" fill="#fff"/><rect x="131" y="62" width="18" height="3.5" rx="1.5" fill="#1B3A6B"/>' +
-      '<circle cx="137" cy="70" r="1.2" fill="#14213D"/><circle cx="143" cy="70" r="1.2" fill="#14213D"/><path d="M137.5 73 Q140 75 142.5 73" stroke="#14213D" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
-      '<path d="M128 57 Q131 51 138 50" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="178" cy="66" r="3" fill="#FFF3C4"/></svg>';
+      captainWin(140, 64, 20) +
+      '<circle cx="178" cy="66" r="3" fill="#FFF3C4"/></svg>';
   }
 
   // ---------- subject themes: each subject gets its own vehicle, scenery and colours ----------
@@ -1145,19 +1219,17 @@
     space: { unit: 'km', vehicle: 'Raketen', won: 'Du har landat på planeten – du fick en medalj!', wait: 'Raketen landar när alla stationer är klara' },
     ship: { unit: 'km', vehicle: 'Skeppet', won: 'Du hittade ön – du fick en medalj!', wait: 'Ön dyker upp när alla stationer är klara' }
   };
-  function themeOf(sid) { return THEME_OF[sid] || 'sea'; }
+  function themeOf(sid) { return favTheme() || THEME_OF[sid] || 'sea'; }
   function applyTheme(sid) {
-    var t = sid ? themeOf(sid) : 'sea';
+    var t = themeOf(sid);
     document.body.setAttribute('data-theme', t);
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEME_BAR[t]);
   }
   // the captain looking out of a round window, centred on (cx, cy) with radius r
-  function captainWin(cx, cy, r) {
+  function captainWin(cx, cy, r, ch) {
     var k = r / 20;
     return '<g transform="translate(' + (cx - 140 * k).toFixed(2) + ' ' + (cy - 64 * k).toFixed(2) + ') scale(' + k.toFixed(3) + ')">' +
-      '<circle cx="140" cy="64" r="20" fill="#E9EEF5"/><circle cx="140" cy="64" r="15" fill="#8FD3EA"/><circle cx="140" cy="69" r="8" fill="#F6CBA6"/>' +
-      '<path d="M131 64 Q132 54 140 54 Q148 54 149 64 Z" fill="#fff"/><rect x="131" y="62" width="18" height="3.5" rx="1.5" fill="#1B3A6B"/>' +
-      '<circle cx="137" cy="70" r="1.2" fill="#14213D"/><circle cx="143" cy="70" r="1.2" fill="#14213D"/><path d="M137.5 73 Q140 75 142.5 73" stroke="#14213D" stroke-width="1.2" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="140" cy="64" r="20" fill="#E9EEF5"/><circle cx="140" cy="64" r="15" fill="#8FD3EA"/>' + winHead(ch || curChar().id) +
       '<path d="M128 57 Q131 51 138 50" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>';
   }
   function vehicleWrap(w, inner, label) {
@@ -1279,12 +1351,16 @@
       if (!any && active !== s.id) return; // subjects without any homework stay hidden
       h += '<a class="navi' + (active === s.id ? ' on' : '') + (any ? '' : ' dim') + '" data-s="' + s.id + '" href="#/s/' + s.id + '"' + (active === s.id ? ' aria-current="page"' : '') + '><span class="ni">' + subjIco(s.id) + '</span><span class="nl">' + esc(s.name) + '</span>' + (open ? '<span class="nb" aria-label="' + open + ' att göra">' + open + '</span>' : '') + '</a>';
     });
+    h += '<a class="navi' + (active === 'hangar' ? ' on' : '') + '" data-s="hangar" href="#/hangar"' + (active === 'hangar' ? ' aria-current="page"' : '') + '><span class="ni">' + ico('hangar') + '</span><span class="nl">Hangaren</span>' + (unseenIds().length ? '<span class="nb" aria-label="' + unseenIds().length + ' nytt">Nytt!</span>' : '') + '</a>';
     var sb = document.querySelector('.synk'); if (sb) { sb.hidden = !SYNC; sb.classList.toggle('on', !!(SYNC && syncCode())); }
     side.innerHTML = h;
     var on = side.querySelector('.on');
     if (on && side.scrollWidth > side.clientWidth + 2) { var d = on.getBoundingClientRect().left - side.getBoundingClientRect().left; side.scrollLeft += d - 16; }
   }
-  function focusMode(on) { document.body.classList.toggle('focus', !!on); }
+  function focusMode(on) {
+    document.body.classList.toggle('focus', !!on);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', on ? '#0B2E55' : THEME_BAR[document.body.getAttribute('data-theme')] || '#0B2E55');
+  }
 
   // ---------- Start: one next step, then "Sen" and "Repetera" ----------
   function sortActive(list) {
@@ -1299,7 +1375,7 @@
       var act = sortActive(all.list), next = act[0];
       var html = storageBanner() + '<section class="sea-hero"><span class="rays" aria-hidden="true"></span>' +
         '<span class="bubs" aria-hidden="true"><i></i><i></i><i></i></span>' +
-        '<div class="hero-top"><div class="hero-sub bob">' + subSVG(180, 'Ubåten med din kapten') + '</div>' +
+        '<div class="hero-top"><div class="hero-sub bob">' + vehicleFor(null, 180, 'Ditt fordon med din figur') + '</div>' +
         '<p class="speech"><b>Hej, kadett!</b><span>' + (next ? 'Dags för nästa dyk.' : 'Allt är klart just nu. Snyggt jobbat!') + '</span></p></div>' +
         xpBar() + '</section>';
       if (next) {
@@ -1340,6 +1416,56 @@
   }
 
   // ---------- subject: banner + task bar + route map ----------
+  // ---------- Hangaren: pick your world (unlocked by rank) and your character (unlocked by medals) ----------
+  function viewHangar() {
+    focusMode(false);
+    loadAll().then(function (all) {
+      renderSide(all, 'hangar');
+      var xp = progress.xp || 0, med = medalCount(), rk = rankIdx(xp), fav = favTheme(), cc = curChar();
+      var fresh = unseenIds();
+      var html = storageBanner() + '<section class="hangar"><h1>' + ico('hangar', 28) + ' Hangaren</h1>' +
+        '<p class="lead">Välj din figur och din värld. Du låser upp fler när du övar: världar med meter, figurer med medaljer.</p>' +
+        '<div class="hangprev" aria-hidden="true"><div class="hp-art" style="background:' + (fav ? byId(THEMES, fav).art : 'linear-gradient(180deg,#45AAD6,#145B8E 55%,#082A4D)') + '">' + vehicleFor(null, 150) + '</div>' + cadetSVG(rk, med, 96, 'cheer') + '</div>' +
+        '<p class="note hangnow">Din figur: <b>' + esc(cc.name) + '</b> · Din värld: <b>' + (fav ? esc(byId(THEMES, fav).name) : 'automatisk') + '</b></p>' +
+        '<p class="sr" id="hangsay" role="status" aria-live="polite"></p>' +
+        '<h2>Din värld</h2><p class="note">Automatiskt rekommenderas: då syns vilket ämne du övar. Du kan redan se Himmel, Räls, Rymd och Skepp i några ämnen – när du låser upp en värld kan du välja den i alla ämnen.</p><div class="picks" role="group" aria-label="Välj värld">';
+      html += '<button type="button" class="pick' + (!fav ? ' sel' : '') + '" data-kind="theme" data-id="auto" aria-pressed="' + (!fav) + '"><span class="pk-art pk-auto" aria-hidden="true">' + ico('repeat', 34) + '</span><span class="pk-t"><b>Automatiskt</b><span>Varje ämne har sin egen värld</span>' + (!fav ? '<em class="pk-on">Vald</em>' : '') + '</span></button>';
+      THEMES.forEach(function (t) {
+        var open = xp >= t.xp, on = fav === t.id;
+        html += '<button type="button" class="pick' + (on ? ' sel' : '') + (open ? '' : ' locked') + '" data-kind="theme" data-id="' + t.id + '" aria-pressed="' + on + '"' + (open ? '' : ' aria-disabled="true"') + '>' +
+          '<span class="pk-art" style="background:' + t.art + '" aria-hidden="true">' + VEHICLE[t.id](84) + '</span>' +
+          '<span class="pk-t"><b>' + esc(t.name) + '</b><span>' + esc(t.what) + '</span>' +
+          (on ? '<em class="pk-on">Vald</em>' : open ? (fresh.indexOf('t:' + t.id) >= 0 ? '<em class="pk-new">Ny!</em>' : '') : '<em class="pk-lock">' + ico('lock', 14) + ' Ännu ' + (t.xp - xp) + ' m<span class="sr">. Låst. Du behöver ' + (t.xp - xp) + ' meter till.</span></em>') + '</span></button>';
+      });
+      html += '</div><h2>Din figur</h2><p class="note">Du får en medalj när alla delar i ett uppdrag är klara.</p><div class="picks" role="group" aria-label="Välj figur">';
+      CHARS.forEach(function (c) {
+        var open = med >= c.medals, on = cc.id === c.id, left = c.medals - med;
+        html += '<button type="button" class="pick' + (on ? ' sel' : '') + (open ? '' : ' locked') + '" data-kind="char" data-id="' + c.id + '" aria-pressed="' + on + '"' + (open ? '' : ' aria-disabled="true"') + '>' +
+          '<span class="pk-art pk-char" aria-hidden="true">' + cadetSVG(rk, med, 70, 'rest', c.id) + '</span>' +
+          '<span class="pk-t"><b>' + esc(c.name) + '</b>' +
+          (on ? '<em class="pk-on">Vald</em>' : open ? (fresh.indexOf('c:' + c.id) >= 0 ? '<em class="pk-new">Ny!</em>' : '') : '<em class="pk-lock">' + ico('lock', 14) + ' Ännu ' + left + (left === 1 ? ' medalj' : ' medaljer') + '<span class="sr">. Låst. Du behöver ' + left + (left === 1 ? ' medalj' : ' medaljer') + ' till.</span></em>') + '</span></button>';
+      });
+      html += '</div></section>';
+      setView(html);
+      progress.seenU = openIds(); try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch (e) { }
+      app.querySelectorAll('.pick:not(.locked)').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-id');
+          if (b.getAttribute('data-kind') === 'theme') progress.theme = id === 'auto' ? 'auto' : id; else progress.char = id;
+          progress.prefTs = Date.now();
+          saveProgress();
+          applyTheme(null);
+          var keepY = window.scrollY;
+          viewHangar();
+          setTimeout(function () { window.scrollTo(0, keepY); }, 60);
+          setTimeout(function () {
+            var say = document.getElementById('hangsay'); if (say) say.textContent = 'Vald: ' + (id === 'auto' ? 'automatiska världar' : (byId(THEMES, id) || byId(CHARS, id) || {}).name);
+            var again = app.querySelector('.pick[data-kind="' + b.getAttribute('data-kind') + '"][data-id="' + id + '"]'); if (again) { try { again.focus({ preventScroll: true }); } catch (e) { } }
+          }, 120);
+        });
+      });
+    }).catch(showError);
+  }
   function viewDefault() {
     focusMode(false);
     loadAll().then(function (all) {
@@ -1377,7 +1503,7 @@
       chips = '<nav class="tasks" aria-label="Uppdrag i ' + esc(subj.name) + '">' + act.map(function (x) { return chip(x, false); }).join('') +
         (rest.length ? (act.length ? '<span class="tsep">Tidigare</span>' : '') + rest.map(function (x) { return chip(x, true); }).join('') : '') + '</nav>';
     }
-    return storageBanner() + '<section class="banner"><div class="brow"><h1>' + subjIco(subj.id, 26) + ' ' + esc(subj.name) + '</h1><div class="bcadet">' + cadetSVG(rankIdx(progress.xp || 0), medalCount(), 54) + xpBar() + '</div></div>' + chips + '</section>';
+    return storageBanner() + '<section class="banner"><div class="brow"><h1>' + subjIco(subj.id, 26) + ' ' + esc(subj.name) + '</h1><div class="bcadet">' + cadetSVG(rankIdx(progress.xp || 0), medalCount(), 54) + xpBar() + '</div></div><a class="hangbtn" href="#/hangar">' + ico('hangar', 18) + ' Hangaren' + (unseenIds().length ? ' · Nytt!' : '') + '</a>' + chips + '</section>';
   }
   function renderSubjectMap(all, aid) {
     var x = all.list.filter(function (y) { return y.a.id === aid; })[0];
@@ -1414,6 +1540,18 @@
     });
     drawRoute(aid, ci, currentIdx(aid, st, false));
   }
+  // railway track for the train route: sleepers (short dashes across the line) + two steel rails (a mask cuts the middle out of a wide stroke)
+  function trackSVG(done, rest, W, H) {
+    function one(d, id, faded) {
+      var m = '<mask id="' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><rect width="' + W + '" height="' + H + '" fill="#000"/>' +
+        '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="butt" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="#000" stroke-width="9" stroke-linecap="butt" stroke-linejoin="round"/></mask>';
+      var sl = '<path d="' + d + '" fill="none" stroke="' + (faded ? '#9A86B8' : '#A8734A') + '" stroke-opacity="' + (faded ? '.62' : '1') + '" stroke-width="24" stroke-dasharray="5 10" stroke-linecap="butt"/>';
+      var rl = '<path d="' + d + '" fill="none" stroke="' + (faded ? '#C7BEDD' : '#F1F3F9') + '" stroke-opacity="' + (faded ? '.78' : '1') + '" stroke-width="14" stroke-linejoin="round" mask="url(#' + id + ')"/>';
+      return { defs: m, body: sl + rl };
+    }
+    var a = rest ? one(rest, 'trRest', true) : { defs: '', body: '' }, b = one(done, 'trDone', false);
+    return '<defs>' + a.defs + b.defs + '</defs>' + a.body + b.body;
+  }
   var SWAY = [0.12, 0.6, 0.95, 0.45, 0.05, 0.7, 0.3, 0.85]; // how far each station sits from the left: one gently swaying dive line
   var lastShip = {};
   function drawRoute(aid, ci, base) {
@@ -1431,7 +1569,8 @@
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
       var done = 'M ' + p[0][0] + ' ' + p[0][1], rest = '';
       for (var i = 1; i < p.length; i++) { if (i <= ci) done += seg(p, i - 1, i); else rest += (rest ? '' : 'M ' + p[i - 1][0] + ' ' + p[i - 1][1]) + seg(p, i - 1, i); }
-      svg.innerHTML = (rest ? '<path d="' + rest + '" class="todo"/>' : '') + '<path d="' + done + '" class="did"/>';
+      if (document.body.getAttribute('data-theme') === 'rail') svg.innerHTML = trackSVG(done, rest, W, H);
+      else svg.innerHTML = (rest ? '<path d="' + rest + '" class="todo"/>' : '') + '<path d="' + done + '" class="did"/>';
       var to = p[Math.min(ci, p.length - 1)], from = lastShip[aid] != null ? p[Math.min(lastShip[aid], p.length - 1)] : to;
       var put = function (q) { ship.style.left = Math.max(2, Math.min(route.clientWidth - 98, q[0] - 48)) + 'px'; ship.style.top = (q[1] - 92) + 'px'; };
       if (animate && from !== to) { ship.classList.add('still'); put(from); void ship.offsetWidth; ship.classList.remove('still'); }
@@ -1549,8 +1688,18 @@
     try { history.replaceState(null, '', '#/a/' + s.a.id); } catch (e) { }
     var isM = s.a.kind === 'missions';
     // points: full only for a first run or a new best; retakes and practice give a little, so memorising doesn't pay
-    var prevBest = r.best, sec = s.second || 0;
-    var gained = isM ? n * (s.retry ? 5 : 10) : s.retry ? s.right * 3 + sec : (prevBest == null ? s.right * 10 : Math.max(0, s.right - prevBest) * 10 + s.right * 2) + sec * 2;
+    var prevBest = r.best, sec = s.second || 0, today = (function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })(new Date()), openBefore = openIds();
+    // the "extra" points for repeating something already done are paid once per day and test, so easy retakes can't be farmed for rank
+    var mDone = isM && r.mdone, core = isM ? (s.retry || mDone ? 0 : n * 10) : s.retry ? 0 : (prevBest == null ? s.right * 10 + sec * 2 : Math.max(0, s.right - prevBest) * 10);
+    var extra = isM ? (s.retry || mDone ? n * 5 : 0) : s.retry ? s.right * 3 + sec : (prevBest == null ? 0 : s.right * 2 + sec * 2);
+    // extra points: once per test and day, and at most 60 m of them per day in total
+    var xd = progress.extraToday && progress.extraToday.d === today ? progress.extraToday : { d: today, n: 0 };
+    var allowed = r.extraDay === today ? 0 : Math.max(0, Math.min(extra, 60 - xd.n));
+    var capped = extra > 0 && allowed < extra;
+    if (allowed > 0) { r.extraDay = today; xd.n += allowed; }
+    progress.extraToday = xd;
+    var gained = core + allowed;
+    if (isM) r.mdone = true;
     addXP(gained);
     var before = rankOf(progress.xp - gained)[1], after = rankOf(progress.xp)[1];
     var stars = null, ratio = s.right / n;
@@ -1560,6 +1709,7 @@
     r.updated = new Date().toISOString();
     saveProgress();
     var newMedal = allWon(stationsFor(s.a)) && awardMedal(s.a.id);
+    var unlocked = openIds().filter(function (i) { return openBefore.indexOf(i) < 0; });
     var big = s.right === n ? '🏆' : ratio >= 0.7 ? '🚀' : '💪';
     var msg = s.right === n ? 'Fullpott! Alla rätt!' : ratio >= 0.7 ? 'Riktigt bra jobbat!' : 'Bra kämpat! Varje försök gör hjärnan starkare.';
     var nextTip = '';
@@ -1571,21 +1721,27 @@
     var retryBtn = m ? '<button class="btn' + (ratio < 0.5 ? ' secondary' : '') + ' wide retry" type="button">' + retryLabel + '</button>' : '';
     var html = '<div class="card result pop"><div class="big">' + big + '</div><p class="score">' + s.right + ' av ' + n + ' rätt</p>' + (s.second ? '<p class="note">+ ' + s.second + ' rätt efter fler försök</p>' : '') +
       (stars != null ? '<p>' + starHTML(stars) + '</p>' : '') + '<p class="lead">' + msg + '</p>' +
-      '<p><span class="badge">+' + gained + ' m djupare</span></p>' +
+      '<p><span class="badge">' + (gained ? '+' + gained + ' m' : 'Bra övat!') + '</span></p>' +
+      (capped ? '<p class="note">Du har redan fått extrapoäng för det här testet i dag (eller nått dagens max på 60 m). Att öva mer hjälper ändå – och i morgon ger det poäng igen!</p>' : '') +
       (before !== after ? '<p class="lead">🎖️ Ny grad: <b>' + after + '</b>!</p>' : '') +
-      (before !== after || newMedal ? '<div class="levelup">' + cadetSVG(rankIdx(progress.xp), medalCount(), 96) + '</div>' : '') +
-      (newMedal ? '<p class="lead">🏅 Du klarade hela uppdraget och fick en medalj!</p>' : '') + '</div>' +
+      (before !== after || newMedal || unlocked.length ? '<div class="levelup">' + cadetSVG(rankIdx(progress.xp), medalCount(), 96) + '</div>' : '') +
+      (newMedal ? '<p class="lead">🏅 Du klarade hela uppdraget och fick en medalj!</p>' : '') +
+      '</div>' +
       (nextTip ? '<p class="note" style="text-align:center">' + nextTip + '</p>' : '') +
       '<div class="stack">' + (ratio < 0.5 ? learnBtn + retryBtn : retryBtn + learnBtn) +
-      '<a class="btn secondary wide" href="#/a/' + s.a.id + '">🗺️ Till kartan</a></div>';
+      '<a class="btn secondary wide" href="#/a/' + s.a.id + '">🗺️ Till kartan</a></div>' +
+      (unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
     if (isM) {
       var mm = s.missed.length;
       html = '<div class="card result pop"><div class="big">🎖️</div><p class="score">' + n + ' uppdrag klara!</p>' +
-        '<p class="lead">' + (s.right === n ? 'Alla helt själv – riktigt starkt! 🏅' : s.right > 0 ? s.right + ' av dem helt själv. Bra jobbat!' : 'Du tog hjälp av en ledtråd – det är så man lär sig. Bra jobbat!') + '</p>' +
-        '<p><span class="badge">+' + gained + ' m djupare</span></p>' + (before !== after ? '<p class="lead">🎖️ Ny grad: <b>' + after + '</b>!</p>' : '') + '</div>' +
+        (newMedal ? '<p class="lead">🏅 Du klarade hela uppdraget och fick en medalj!</p>' : '') + '<p class="lead">' + (s.right === n ? 'Alla helt själv – riktigt starkt! 🏅' : s.right > 0 ? s.right + ' av dem helt själv. Bra jobbat!' : 'Du tog hjälp av en ledtråd – det är så man lär sig. Bra jobbat!') + '</p>' +
+        '<p><span class="badge">' + (gained ? '+' + gained + ' m' : 'Bra övat!') + '</span></p>' +
+      (capped ? '<p class="note">Du har redan fått extrapoäng för det här testet i dag (eller nått dagens max på 60 m). Att öva mer hjälper ändå – och i morgon ger det poäng igen!</p>' : '') + (before !== after ? '<p class="lead">🎖️ Ny grad: <b>' + after + '</b>!</p>' : '') +
+        '</div>' +
         (!s.retry ? '<p class="note" style="text-align:center">🎖️ Bra jobbat! Ta en paus när du vill.</p>' : '') +
         '<div class="stack">' + (mm ? '<button class="btn wide retry" type="button">' + (mm === 1 ? 'Gör om uppdraget där du tog hjälp' : 'Gör om de ' + mm + ' där du tog hjälp') + '</button>' : '') +
-        '<a class="btn secondary wide" href="#/a/' + s.a.id + '">🗺️ Till kartan</a></div>';
+        '<a class="btn secondary wide" href="#/a/' + s.a.id + '">🗺️ Till kartan</a></div>' +
+        (unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
     }
     setView(html);
     var rb = app.querySelector('.retry');
@@ -1605,6 +1761,7 @@
   function route() {
     var h = location.hash.replace(/^#\/?/, '').split('/');
     if (h[0] === 'sync') { applyTheme(null); return viewSync(h[1]); }
+    if (h[0] === 'hangar') { applyTheme(null); return viewHangar(); }
     if (h[0] === 's' && h[1]) { applyTheme(h[1]); return viewSubject(h[1]); }
     if (h[0] === 'a' && h[1]) {
       if (h[2] === 'mixed') return startQuiz(h[1], 'mixed', h[3] === 'retry' ? 'missed' : undefined);
