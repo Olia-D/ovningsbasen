@@ -872,6 +872,8 @@
       return { id: id, exam: true, subject: sid, subjectName: sub ? sub.name : 'Alla ämnen', title: 'Årsprov: ' + (sub ? sub.name : 'alla ämnen'), topics: [], mixedTitle: 'Årsprov', mixed: picked.map(function (p) { return p.q; }) };
     });
   }
+  function yearName() { return ((manifest || {}).schoolYear || {}).name || 'Läsåret'; }
+  function yearEnds() { return ((manifest || {}).schoolYear || {}).ends || 'sommaren'; }
   function examHist(sid) { var h = (progress.exams || {})[sid]; return Array.isArray(h) ? h : []; }
   function pct(r, n) { return n ? Math.round(100 * r / n) : 0; }
   function examCard(all, sid) {
@@ -880,7 +882,7 @@
     var n = Math.min(examN(sid), pool.length);
     var h = '<section class="card exam" aria-labelledby="ex-' + sid + '"><h2 id="ex-' + sid + '" style="margin-top:0">' + ico('trophy', 24) + ' Årsprov: ' + esc(name) + (medal ? ' <span class="pill won">🏅 Årets mästare</span>' : '') + '</h2>';
     if (pool.length < 5) return h + '<p class="note">Årsprovet öppnas när det finns minst 5 frågor.</p></section>';
-    h += '<p>' + n + ' frågor från alla uppdrag i ' + esc(name) + ' under året. Du kan göra provet när du vill, hur många gånger du vill. Alla försök sparas. Klarar du minst ' + Math.round(EXAM_PASS * 100) + ' % får du en medalj.</p>';
+    h += '<p>' + n + ' frågor från alla uppdrag hittills i ' + esc(name) + '. Provet hör till slutet av ' + esc(yearName().toLowerCase()) + ' i ' + esc(yearEnds()) + ', och varje ny vecka läggs till av sig själv. Du kan öva på det redan nu, hur många gånger du vill. Alla försök sparas. Klarar du minst ' + Math.round(EXAM_PASS * 100) + ' % får du en medalj.</p>';
     if (hist.length) {
       var best = hist.reduce(function (m, x) { return Math.max(m, pct(x.r, x.n)); }, 0), last = hist[hist.length - 1];
       h += '<p class="note">' + hist.length + (hist.length === 1 ? ' försök' : ' försök') + ' · bäst ' + best + ' % · senast ' + esc(String(last.t).slice(0, 10)) + ': ' + last.r + ' av ' + last.n + '</p>';
@@ -900,11 +902,6 @@
     var st = stationsFor(x.d), got = 0, max = 0, done = st.filter(function (s) { return s.status === 'won'; }).length;
     if (x.d.kind !== 'missions') st.forEach(function (s) { max += 3; if (s.r.best != null) got += starsFor(s.r.best, s.len) || 0; });
     return { st: st, got: got, max: max, done: done };
-  }
-  function yearRow(x, i) {
-    var t = starTotals(x), medal = t.done === t.st.length && t.st.length > 0;
-    return '<li class="yrow' + (medal ? ' won' : t.done ? ' part' : '') + '"><a class="lrow" href="#/a/' + esc(x.a.id) + '"><span class="ynode" aria-hidden="true">' + (medal ? '🏅' : i + 1) + '</span>' + tile(x.a, x.d) +
-      '<span class="lt"><b>' + esc(x.a.title) + '</b><span class="lm"><span class="note">' + esc(x.a.week || '') + (x.a.dueDate ? ' · ' + esc(x.a.dueDate) : '') + '</span>' + (t.max ? '<span class="note">★ ' + t.got + ' av ' + t.max + '</span>' : '') + '</span></span>' + ring(t.done, t.st.length) + '</a></li>';
   }
   function backupCard() {
     return '<section class="card backup"><h2 style="margin-top:0">Spara och flytta framsteg</h2><p class="note">Framstegen sparas i webbläsaren (och i molnet om synk är på). Spara gärna en kopia ibland. Att läsa in en kopia lägger bara till – inget tas bort.</p>' +
@@ -940,24 +937,17 @@
     focusMode(false);
     loadAll().then(function (all) {
       var subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0], html;
-      if (sid !== 'all' && !subj) { location.replace('#/year/all'); return; }
-      applyTheme(sid === 'all' ? null : sid); renderSide(all, sid === 'all' ? 'year' : sid);
-      if (sid === 'all') {
+      applyTheme(null); renderSide(all, 'year');
+      {
         var tot = 0, won = 0, stars = 0, smax = 0;
         all.list.forEach(function (x) { var t = starTotals(x); tot++; if (t.done === t.st.length && t.st.length) won++; stars += t.got; smax += t.max; });
-        html = storageBanner() + '<section class="ahead yearhead"><h1>' + ico('cal', 28) + ' Hela läsåret</h1><p class="note">' + tot + ' uppdrag · ' + won + ' med medalj · ★ ' + stars + ' av ' + smax + '. Allt du gjort sparas.</p></section>' + examCard(all, 'all') +
+        html = storageBanner() + '<section class="ahead yearhead"><h1>' + ico('cal', 28) + ' ' + esc(yearName()) + ' vecka för vecka</h1><p class="note">' + tot + ' uppdrag hittills · ' + won + ' med medalj · ★ ' + stars + ' av ' + smax + '. Allt sparas, vecka efter vecka, fram till sommarlovet i ' + esc(yearEnds()) + '.</p></section>' + examCard(all, 'all') +
           '<h2>Ämnen</h2><ul class="later">' + all.m.subjects.filter(function (s) { return all.list.some(function (x) { return x.a.subject === s.id; }); }).map(function (s) {
             var mine = all.list.filter(function (x) { return x.a.subject === s.id; }), d = 0; mine.forEach(function (x) { var t = starTotals(x); if (t.done === t.st.length && t.st.length) d++; });
-            return '<li><a class="lrow" href="#/year/' + s.id + '"><span class="tile-ic t-' + s.id + '">' + subjIco(s.id) + '</span><span class="lt"><b>' + esc(s.name) + '</b><span class="lm note">' + mine.length + ' uppdrag</span></span>' + ring(d, mine.length) + '</a></li>';
+            return '<li><a class="lrow" href="#/s/' + s.id + '"><span class="tile-ic t-' + s.id + '">' + subjIco(s.id) + '</span><span class="lt"><b>' + esc(s.name) + '</b><span class="lm note">' + mine.length + ' uppdrag</span></span>' + ring(d, mine.length) + '</a></li>';
           }).join('') + '</ul>' + backupCard();
         setView(html); wireBackup(); return;
       }
-      var mine = yearOrder(all.list.filter(function (x) { return x.a.subject === sid; })), done = 0, stars = 0, smax = 0;
-      mine.forEach(function (x) { var t = starTotals(x); if (t.done === t.st.length && t.st.length) done++; stars += t.got; smax += t.max; });
-      html = banner(subj, [], null) + '<section class="ahead yearhead"><h2>' + ico('cal', 24) + ' Hela läsåret i ' + esc(subj.name) + '</h2><p class="note">' + mine.length + ' uppdrag · ' + done + ' med medalj · ★ ' + stars + ' av ' + smax + '</p></section>' + examCard(all, sid) +
-        '<ol class="yr" aria-label="Alla uppdrag i ' + esc(subj.name) + '">' + mine.map(yearRow).join('') + '</ol><p class="note yrnote">Gamla uppdrag finns kvar och går att öva på hur många gånger du vill.</p>' +
-        '<p><a class="more" href="#/year/all">' + ico('cal', 18) + ' Hela läsåret, alla ämnen</a></p>';
-      setView(html);
     }).catch(showError);
   }
 
@@ -1050,6 +1040,8 @@
     out.extraToday = (bx.d || '') > (ax.d || '') ? bx : (ax.d === bx.d && (bx.n || 0) > (ax.n || 0) ? bx : ax);
     var as = Array.isArray(a.seenU) ? a.seenU : [], bs = Array.isArray(b.seenU) ? b.seenU : [];
     out.seenU = as.concat(bs.filter(function (i) { return as.indexOf(i) < 0; }));
+    var aa = Array.isArray(a.seenA) ? a.seenA : [], ba = Array.isArray(b.seenA) ? b.seenA : [];
+    out.seenA = aa.concat(ba.filter(function (i) { return aa.indexOf(i) < 0; }));
     var ae = a.exams && typeof a.exams === 'object' ? a.exams : {}, be = b.exams && typeof b.exams === 'object' ? b.exams : {}, ex = {};
     Object.keys(ae).concat(Object.keys(be)).forEach(function (k) {
       if (ex[k]) return; var seen = {};
@@ -1507,13 +1499,13 @@
     var side = document.getElementById('side'); if (!side) return;
     var h = '';
     all.m.subjects.forEach(function (s) {
-      var open = all.list.filter(function (x) { return x.a.subject === s.id && !isPast(x.a) && !isDone(x); }).length;
+      var fresh = all.list.some(function (x) { return x.a.subject === s.id && isNewA(x); });
       var any = all.list.some(function (x) { return x.a.subject === s.id; });
       if (!any && active !== s.id) return; // subjects without any homework stay hidden
-      h += '<a class="navi' + (active === s.id ? ' on' : '') + (any ? '' : ' dim') + '" data-s="' + s.id + '" href="#/s/' + s.id + '"' + (active === s.id ? ' aria-current="page"' : '') + '><span class="ni">' + subjIco(s.id) + '</span><span class="nl">' + esc(s.name) + '</span>' + (open ? '<span class="nb" aria-label="' + open + ' att göra">' + open + '</span>' : '') + '</a>';
+      h += '<a class="navi' + (active === s.id ? ' on' : '') + (any ? '' : ' dim') + '" data-s="' + s.id + '" href="#/s/' + s.id + '"' + (active === s.id ? ' aria-current="page"' : '') + '><span class="ni">' + subjIco(s.id) + '</span><span class="nl">' + esc(s.name) + '</span>' + (fresh ? '<span class="nb">Nytt!</span>' : '') + '</a>';
     });
-    h += '<a class="navi' + (active === 'hangar' ? ' on' : '') + '" data-s="hangar" href="#/hangar"' + (active === 'hangar' ? ' aria-current="page"' : '') + '><span class="ni">' + ico('hangar') + '</span><span class="nl">Hangaren</span>' + (unseenIds().length ? '<span class="nb" aria-label="' + unseenIds().length + ' nytt">Nytt!</span>' : '') + '</a>';
-    h += '<a class="navi' + (active === 'year' ? ' on' : '') + '" data-s="year" href="#/year/all"' + (active === 'year' ? ' aria-current="page"' : '') + '><span class="ni">' + ico('cal') + '</span><span class="nl">Läsåret</span></a>';
+    h += '<a class="navi' + (active === 'hangar' ? ' on' : '') + '" data-s="hangar" href="#/hangar"' + (active === 'hangar' ? ' aria-current="page"' : '') + '><span class="ni">' + ico('hangar') + '</span><span class="nl">Hangaren</span></a>';
+    h += '<a class="navi' + (active === 'year' ? ' on' : '') + '" data-s="year" href="#/year/all"' + (active === 'year' ? ' aria-current="page"' : '') + '><span class="ni">' + ico('cal') + '</span><span class="nl">' + esc(yearName()) + '</span></a>';
     var sb = document.querySelector('.synk'); if (sb) { sb.hidden = !SYNC; sb.classList.toggle('on', !!(SYNC && syncCode())); }
     side.innerHTML = h;
     var on = side.querySelector('.on');
@@ -1573,7 +1565,7 @@
             return '<li><a class="lrow" href="#/a/' + x.a.id + '">' + tile(x.a, x.d) + '<span class="lt"><b>' + esc(x.a.title) + '</b><span class="lm note">' + esc(x.a.week || '') + (isDone(x) ? ' · medalj klar' : '') + '</span></span><span aria-hidden="true">›</span></a></li>';
           }).join('') + '</ul>' : '') + '</details>';
       }
-      html += '<p class="yrlink"><a class="more" href="#/year/all">' + ico('cal', 18) + ' Hela läsåret och årsprov</a></p>';
+      html += '<p class="yrlink"><a class="more" href="#/year/all">' + ico('cal', 18) + ' ' + esc(yearName()) + ' vecka för vecka och årsprov</a></p>';
       setView(html);
     }).catch(showError);
   }
@@ -1638,13 +1630,13 @@
       setView('<div class="card empty"><p><b>Inga uppdrag än.</b></p></div>');
     }).catch(showError);
   }
-  function viewSubject(sid) {
+  function viewSubject(sid, focus) {
     focusMode(false);
     loadAll().then(function (all) {
       var mine = all.list.filter(function (x) { return x.a.subject === sid; });
       var act = sortActive(mine);
-      var pick = act[0] || mine[0];
-      if (pick) return renderSubjectMap(all, pick.a.id);
+      var pick = act[0] || yearOrder(mine)[mine.length - 1];
+      if (pick) return renderSubjectMap(all, pick.a.id, focus);
       var subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0];
       if (!subj) { location.replace('#/'); return; }
       applyTheme(subj.id); renderSide(all, subj.id);
@@ -1655,53 +1647,92 @@
     focusMode(false);
     loadAll().then(function (all) { renderSubjectMap(all, aid); }).catch(showError);
   }
-  function banner(subj, mine, aid) {
-    var chips = '';
-    if (mine.length) {
-      var act = sortActive(mine), rest = mine.filter(function (x) { return act.indexOf(x) < 0; });
-      var chip = function (x, old) {
-        var st = stationsFor(x.d), done = st.filter(function (s) { return s.status === 'won'; }).length;
-        return '<a class="tchip' + (x.a.id === aid ? ' on' : '') + (old ? ' old' : '') + '" href="#/a/' + x.a.id + '"' + (x.a.id === aid ? ' aria-current="page"' : '') + '>' + tile(x.a, x.d, 20) + '<span><b>' + esc(x.a.title) + '</b><span class="tm">' + (isDone(x) ? 'Medalj klar' : (x.a.due ? esc(x.a.dueLabel || 'Läxa') + ' ' + esc(x.a.due) : esc(x.a.week || '')) + ' · ' + done + '/' + st.length) + '</span></span></a>';
-      };
-      chips = '<nav class="tasks" aria-label="Uppdrag i ' + esc(subj.name) + '">' + act.map(function (x) { return chip(x, false); }).join('') +
-        (rest.length ? (act.length ? '<span class="tsep">Tidigare</span>' : '') + rest.map(function (x) { return chip(x, true); }).join('') : '') + '</nav>';
-    }
-    return storageBanner() + '<section class="banner"><div class="brow"><h1>' + subjIco(subj.id, 26) + ' ' + esc(subj.name) + '</h1><div class="bcadet">' + cadetSVG(rankIdx(progress.xp || 0), medalCount(), 54) + xpBar() + '</div></div><a class="hangbtn" href="#/hangar">' + ico('hangar', 18) + ' Hangaren' + (unseenIds().length ? ' · Nytt!' : '') + '</a> <a class="hangbtn" href="#/year/' + subj.id + '">' + ico('cal', 18) + ' Hela läsåret</a>' + chips + '</section>';
+  function banner(subj) {
+    return storageBanner() + '<section class="banner"><div class="brow"><h1>' + subjIco(subj.id, 26) + ' ' + esc(subj.name) + '</h1><div class="bcadet">' + cadetSVG(rankIdx(progress.xp || 0), medalCount(), 54) + xpBar() + '</div></div><a class="hangbtn" href="#/hangar">' + ico('hangar', 18) + ' Hangaren</a> <a class="hangbtn" href="#/year/all">' + ico('cal', 18) + ' ' + esc(yearName()) + '</a></section>';
   }
-  function renderSubjectMap(all, aid) {
-    var x = all.list.filter(function (y) { return y.a.id === aid; })[0];
-    if (!x) throw new Error('Hittar inte uppdraget');
-    var d = x.d, a = x.a, subj = all.m.subjects.filter(function (s) { return s.id === a.subject; })[0] || { icon: '', name: '' };
-    applyTheme(a.subject); renderSide(all, subj.id);
-    var mine = all.list.filter(function (y) { return y.a.subject === a.subject; });
-    var st = stationsFor(d), ci = currentIdx(aid, st, true), done = st.filter(function (s) { return s.status === 'won'; }).length;
-    if (allWon(st)) awardMedal(aid);
-    var html = banner(subj, mine, aid);
-    html += '<section class="ahead"><h2>' + tile(a, d, 22) + ' ' + esc(a.title) + '</h2><p class="row" style="gap:8px">' + dueChip(a) + '<span class="note">' + done + ' av ' + st.length + ' klara</span></p>' +
-      (d.intro ? '<details class="intro"><summary>' + ico('speech', 18) + ' Vad handlar uppdraget om?</summary><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><p class="lead" style="margin:0;flex:1">' + fmt(d.intro) + '</p>' + speakBtn(d.intro) + '</div></details>' : '') + '</section>';
-    var TT = THEME_TXT[themeOf(a.subject)];
-    html += '<section class="route" aria-label="Karta"><svg class="path" aria-hidden="true"></svg><div class="ship" aria-hidden="true">' + marker(a.subject) + '</div><ol class="stns">';
-    st.forEach(function (s, i) {
-      var cur = i === ci, side = '', sway = SWAY[i % SWAY.length];
-      var node = cur && s.status !== 'won' ? ico('play', 30) : s.status === 'won' ? ico('check', 26) : s.status === 'lost' ? ico('repeat', 24) : s.status === 'learning' ? ico('book', 22) : s.kind === 'mixed' ? ico('trophy', 24) : s.n;
-      var label = s.kind === 'mixed' ? (d.kind === 'missions' ? 'Slutuppdrag' : 'Alla delar') : 'Del ' + s.n;
-      var ac = actions(d, s);
-      // the circle is the button: tapping it starts this station; the bubble only shows how it went
-      html += '<li class="stn' + side + ' ' + s.status + (cur ? ' cur' : '') + '" style="--f:' + sway + '" data-i="' + i + '">' +
-        '<a class="node" href="' + ac.main[1] + '" data-go="' + s.id + '" data-depth="' + (i + 1) * 10 + ' ' + TT.unit + '" aria-label="' + esc(label + ': ' + s.title + ' – ' + ac.main[0]) + '"' + (cur ? ' aria-current="step"' : '') + '>' + node + '</a>' +
-        '<div class="scard' + (cur ? ' open' : '') + '"><span class="sk">' + label + '</span><b class="stt">' + esc(s.title) + '</b><span class="sl">' + statusLine(d, s) + '</span>' +
-        (cur ? '<span class="tap">' + ico('play', 14) + ' ' + esc(ac.main[0]) + '</span>' : '') +
-        (cur && ac.more.length ? '<p class="morelinks">' + ac.more.map(function (m) { return '<a href="' + m[1] + '">' + esc(m[0]) + '</a>'; }).join('') + '</p>' : '') + '</div>';
-      html += '</li>';
+  // ---------- "Nytt!": an assignment that is still open and that Lev has not opened yet ----------
+  function isNewA(x) {
+    if (isPast(x.a) || isDone(x)) return false;
+    if ((Array.isArray(progress.seenA) ? progress.seenA : []).indexOf(x.a.id) >= 0) return false;
+    var pre = x.a.id + '/';
+    return !Object.keys(progress.items || {}).some(function (k) { return k.indexOf(pre) === 0; });
+  }
+  function markSeenA(id) {
+    progress.seenA = Array.isArray(progress.seenA) ? progress.seenA : [];
+    if (progress.seenA.indexOf(id) < 0) { progress.seenA.push(id); saveProgress(); }
+  }
+  function dueText(a) {
+    if (!a.due) return a.week || '';
+    var wk = a.week && /vecka/i.test(a.week) ? a.week + ' · ' : '';
+    var n = daysLeft(a), when = n == null || n < 0 ? '' : n === 0 ? ' · i dag!' : n === 1 ? ' · i morgon' : ' · om ' + n + ' dagar';
+    return wk + (a.dueLabel || 'Läxa') + ' ' + a.due + when;
+  }
+  // one map per subject for the whole year: every assignment in date order, each with its own destination; the open one shows its parts; the Årsprov is the last stop
+  function renderSubjectMap(all, aid, focus) {
+    var x0 = all.list.filter(function (y) { return y.a.id === aid; })[0];
+    if (!x0) throw new Error('Hittar inte uppdraget');
+    var sid = x0.a.subject, subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0] || { id: sid, name: '' };
+    applyTheme(sid);
+    var mine = yearOrder(all.list.filter(function (y) { return y.a.subject === sid; }));
+    var fresh = {}; mine.forEach(function (x) { fresh[x.a.id] = isNewA(x); });
+    markSeenA(aid); renderSide(all, subj.id);
+    var TT = THEME_TXT[themeOf(sid)], k = 0, gci = 0, gbase = 0, openSt = [];
+    var html = banner(subj) + '<section class="route year" aria-label="Karta över ' + esc(yearName().toLowerCase()) + ' i ' + esc(subj.name) + '"><svg class="path" aria-hidden="true"></svg><div class="ship" aria-hidden="true">' + marker(sid) + '</div><ol class="stns">';
+    mine.forEach(function (x) {
+      var a = x.a, d = x.d, st = stationsFor(d), won = allWon(st), open = a.id === aid, t = starTotals(x);
+      if (won) awardMedal(a.id);
+      var prog = t.done + ' av ' + st.length + ' klara' + (t.max ? ' · ★ ' + t.got + ' av ' + t.max : '');
+      var face = won ? '<span class="medal" aria-hidden="true">🏅</span>' : ico(asgIcoName(a, d), 30);
+      html += '<li class="stn asg' + (open ? ' open' : '') + (won ? ' won' : t.done ? ' half' : '') + '" style="--f:' + SWAY[k % SWAY.length] + '">' +
+        (open ? '<span class="node" aria-hidden="true">' + face + '</span>' : '<a class="node" href="#/a/' + esc(a.id) + '" aria-label="' + esc('Öppna ' + a.title + ' (' + prog + ')') + '">' + face + '</a>') +
+        '<div class="scard"><span class="sk">' + esc(dueText(a)) + (fresh[a.id] && !open ? ' <span class="newpill">Nytt!</span>' : '') + '</span>' +
+        (open ? '<h2 class="stt">' + esc(a.title) + '</h2>' : '<b class="stt">' + esc(a.title) + '</b>') + '<span class="sl note">' + prog + '</span>' +
+        (open && d.intro ? '<details class="intro"><summary>' + ico('speech', 16) + ' Vad handlar det om?</summary><div class="row between" style="flex-wrap:nowrap;align-items:flex-start;gap:6px"><p>' + fmt(d.intro) + '</p>' + speakBtn(d.intro) + '</div></details>' : '') +
+        (open ? '' : '<a class="tap" href="#/a/' + esc(a.id) + '">' + ico('map', 14) + ' ' + (won ? 'Öppna och öva igen' : 'Öppna') + '</a>') + '</div></li>';
+      k++;
+      var k0 = k, ci = open ? currentIdx(a.id, st, true) : -1;
+      if (open) {
+        gci = k0 + ci; gbase = k0 + currentIdx(a.id, st, false); openSt = st;
+        st.forEach(function (s, i) {
+          var cur = i === ci;
+          var node = cur && s.status !== 'won' ? ico('play', 30) : s.status === 'won' ? ico('check', 26) : s.status === 'lost' ? ico('repeat', 24) : s.status === 'learning' ? ico('book', 22) : s.kind === 'mixed' ? ico('trophy', 24) : s.n;
+          var label = s.kind === 'mixed' ? (d.kind === 'missions' ? 'Slutuppdrag' : 'Alla delar') : 'Del ' + s.n;
+          var ac = actions(d, s);
+          html += '<li class="stn sub ' + s.status + (cur ? ' cur' : '') + '" style="--f:' + SWAY[k % SWAY.length] + '" data-i="' + i + '">' +
+            '<a class="node" href="' + ac.main[1] + '" data-go="' + s.id + '" data-depth="' + (k + 1) * 10 + ' ' + TT.unit + '" aria-label="' + esc(label + ': ' + s.title + ' – ' + ac.main[0]) + '"' + (cur ? ' aria-current="step"' : '') + '>' + node + '</a>' +
+            '<div class="scard' + (cur ? ' open' : '') + '"><span class="sk">' + label + '</span><b class="stt">' + esc(s.title) + '</b><span class="sl">' + statusLine(d, s) + '</span>' +
+            (cur ? '<span class="tap">' + ico('play', 14) + ' ' + esc(ac.main[0]) + '</span>' : '') +
+            (cur && ac.more.length ? '<p class="morelinks">' + ac.more.map(function (m) { return '<a href="' + m[1] + '">' + esc(m[0]) + '</a>'; }).join('') + '</p>' : '') + '</div></li>';
+          k++;
+        });
+      }
+      // every assignment keeps its own destination
+      var here = open && ci === st.length;
+      html += '<li class="stn goal' + (won ? ' won' : '') + (here ? ' cur' : '') + (open ? '' : ' mini') + '"><span class="node chestnode" aria-hidden="true">' + goalSVG(sid, won) + '</span>' +
+        '<div class="scard' + (here ? ' open' : '') + '"><span class="sk">Mål' + (open ? ' · ' + esc(a.title) : '') + '</span><b class="stt">' + (open ? (won ? TT.won : TT.wait) : won ? 'Medalj klar' : 'Inte klart än') + '</b></div></li>';
+      k++;
     });
-    var won = allWon(st);
-    html += '<li class="stn goal' + (won ? ' won' : '') + (ci === st.length ? ' cur' : '') + '" data-i="' + st.length + '"><span class="node chestnode" aria-hidden="true">' + goalSVG(a.subject, won) + '</span><div class="scard' + (won ? ' open' : '') + '"><span class="sk">Mål · ' + (st.length + 1) * 10 + ' ' + TT.unit + '</span><b class="stt">' + (won ? TT.won : TT.wait) + '</b></div></li>';
-    html += '</ol><span class="seabed" aria-hidden="true"></span></section>';
+    var pool = examPool(all, sid), hist = examHist(sid), em = (progress.medals || []).indexOf('exam-' + sid) >= 0, canExam = pool.length >= 5;
+    var best = hist.reduce(function (m, h) { return Math.max(m, pct(h.r, h.n)); }, 0);
+    html += '<li class="stn ahead2" style="--f:' + SWAY[k % SWAY.length] + '"><span class="node" aria-hidden="true">…</span><div class="scard"><span class="sk">Vecka för vecka</span><b class="stt">Nya läxor och prov kommer här</b><span class="sl note">fram till sommarlovet i ' + esc(yearEnds()) + '</span></div></li>';
+    html += '<li class="stn goal examstop' + (em ? ' won' : '') + '">' + (canExam ? '<a class="node trophy" href="#/a/exam-' + sid + '/mixed" aria-label="Starta årsprovet i ' + esc(subj.name) + '">' : '<span class="node trophy" aria-hidden="true">') + ico('trophy', 34) + (canExam ? '</a>' : '</span>') +
+      '<div class="scard"><span class="sk">Slutet av ' + esc(yearName().toLowerCase()) + ' · ' + esc(yearEnds()) + '</span><b class="stt">Årsprov i ' + esc(subj.name) + '</b><span class="sl note">' + (em ? '🏅 Årets mästare · ' : '') + (hist.length ? 'bäst ' + best + ' % · ' + hist.length + ' försök' : canExam ? 'Du kan öva på det redan nu' : 'Öppnas när det finns minst 5 frågor') + '</span></div></li>';
+    html += '</ol><span class="seabed" aria-hidden="true"></span></section><div id="arsprov">' + examCard(all, sid) + '</div>' +
+      '<p class="yrlink"><a class="more" href="#/year/all">' + ico('cal', 18) + ' ' + esc(yearName()) + ', alla ämnen</a></p>';
     setView(html);
     app.querySelectorAll('[data-go]').forEach(function (b) {
-      b.addEventListener('click', function () { var sid = b.getAttribute('data-go'); selected[aid] = sid; st.forEach(function (x) { if (x.id === sid && x.status !== 'won') { progress.pos = progress.pos || {}; progress.pos[aid] = sid; saveProgress(); } }); });
+      b.addEventListener('click', function () { var tid = b.getAttribute('data-go'); selected[aid] = tid; openSt.forEach(function (x) { if (x.id === tid && x.status !== 'won') { progress.pos = progress.pos || {}; progress.pos[aid] = tid; saveProgress(); } }); });
     });
-    drawRoute(aid, ci, currentIdx(aid, st, false));
+    drawRoute('m:' + aid, gci, gbase);
+    // show the open assignment's own stop at the top when its current station still fits on the screen; otherwise centre the current station
+    try {
+      if (focus === 'exam') app.querySelector('#arsprov').scrollIntoView({ block: 'start' });
+      else {
+        var head = app.querySelector('.route .stn.asg.open'), cur = app.querySelector('.route .stn.cur') || head, hb = document.querySelector('header');
+        var off = (hb ? hb.getBoundingClientRect().height : 0) + 12, top = head.getBoundingClientRect().top + window.scrollY - off, cr = cur.getBoundingClientRect();
+        window.scrollTo(0, cr.bottom + window.scrollY - top + 24 <= window.innerHeight ? top : cr.top + window.scrollY + cr.height / 2 - window.innerHeight / 2);
+      }
+    } catch (e) { }
   }
   // railway track for the train route: sleepers (short dashes across the line) + two steel rails (a mask cuts the middle out of a wide stroke)
   function trackSVG(done, rest, W, H) {
@@ -1907,13 +1938,13 @@
     if (s.a.exam) {
       var sidX = s.a.id.slice(5), pass = ratio >= EXAM_PASS, hist = examHist(sidX);
       html = '<div class="card result pop"><div class="big">' + (pass ? '🏆' : '💪') + '</div><p class="score">' + s.right + ' av ' + n + ' rätt</p><p>' + starHTML(starsFor(s.right, n)) + '</p>' +
-        '<p class="lead">' + (pass ? (s.right === n ? 'Fullpott på årsprovet!' : 'Årsprovet klarat! Riktigt starkt jobbat.') : 'Bra kämpat! Det här provet har alla uppdrag från hela året. Varje försök gör dig starkare.') + '</p>' +
+        '<p class="lead">' + (pass ? (s.right === n ? 'Fullpott på årsprovet!' : 'Årsprovet klarat! Riktigt starkt jobbat.') : 'Bra kämpat! Det här provet har alla uppdrag hittills i ' + esc(yearName().toLowerCase()) + '. Varje försök gör dig starkare.') + '</p>' +
         '<p><span class="badge">' + (gained ? '+' + gained + ' m' : 'Bra övat!') + '</span></p>' +
         (capped ? '<p class="note">Du har redan fått extrapoäng för det här provet i dag (eller nått dagens max på 60 m). I morgon ger det poäng igen!</p>' : '') +
         (before !== after ? '<p class="lead">🎖️ Ny grad: <b>' + after + '</b>!</p>' : '') +
         (newMedal ? '<p class="lead">🏅 Du fick medaljen Årets mästare!</p><div class="levelup">' + cadetSVG(rankIdx(progress.xp), medalCount(), 96) + '</div>' : '') + '</div>' +
         (weakList.length ? '<div class="card"><h2 style="margin-top:0">Öva mer på</h2><ul class="later">' + weakList.map(function (w) { return '<li><a class="lrow" href="#/a/' + esc(w.id) + '/t/' + esc(w.tid) + '/learn/0"><span class="lt"><b>' + esc(w.n) + '</b></span><span aria-hidden="true">›</span></a></li>'; }).join('') + '</ul></div>' : '') +
-        '<div class="stack"><a class="btn wide" href="#/a/' + esc(s.a.id) + '/mixed">Nytt försök</a><a class="btn secondary wide" href="#/year/' + esc(sidX) + '">Till läsåret</a></div>' +
+        '<div class="stack"><a class="btn wide" href="#/a/' + esc(s.a.id) + '/mixed">Nytt försök</a><a class="btn secondary wide" href="#/year/' + esc(sidX) + '">' + (sidX === 'all' ? 'Till ' + esc(yearName()) : 'Till kartan') + '</a></div>' +
         (unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
       setView(html); return;
     }
@@ -1947,7 +1978,7 @@
   function route() {
     var h = location.hash.replace(/^#\/?/, '').split('/');
     if (h[0] === 'sync') { applyTheme(null); return viewSync(h[1]); }
-    if (h[0] === 'year') { return viewYear(h[1] || 'all'); }
+    if (h[0] === 'year') { if (h[1] && h[1] !== 'all') { applyTheme(h[1]); return viewSubject(h[1], 'exam'); } return viewYear('all'); }
     if (h[0] === 'hangar') { applyTheme(null); return viewHangar(); }
     if (h[0] === 's' && h[1]) { applyTheme(h[1]); return viewSubject(h[1]); }
     if (h[0] === 'a' && h[1]) {

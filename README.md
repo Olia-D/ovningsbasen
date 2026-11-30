@@ -7,9 +7,9 @@
 - `content/*.json`: ett uppdrag per fil
 - `tests/walkthrough.py`: automatisk genomgång (Playwright)
 
-## Hela läsåret och årsprov
+## Läsåret vecka för vecka och årsprov
 
-- `#/year/<ämne>` visar alla uppdrag i datumordning, med stjärnor och medaljer. `#/year/all` visar alla ämnen.
+- Varje ämne har en karta där uppdragen ligger vecka för vecka (äldst överst), var och en med sitt eget mål, fram till årsprovet i slutet av läsåret (sommarlovet). `#/year/all` visar alla ämnen. Läsårets namn och slut står i `schoolYear` i `content/manifest.json`.
 - Årsprov (per ämne och för alla ämnen) byggs automatiskt av alla provfrågor i alla uppdrag. Nya uppdrag blir med i provet av sig självt. Försöken sparas.
 - **Ta aldrig bort eller byt id på färdiga uppdrag** (varken i `content/manifest.json` eller i `content/*.json`). Framsteg och årsprov bygger på dem. Nya uppdrag läggs bara till. Sätt `dueDate` så hamnar de rätt i läsåret.
 - På sidan Läsåret finns "Spara kopia" och "Läs in kopia" för säkerhetskopia av framstegen (läggs ihop, tar inget bort).

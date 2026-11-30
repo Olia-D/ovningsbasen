@@ -136,5 +136,9 @@
    "file": "content/so-geografi-ht26.json",
    "dueDate": "2026-11-20"
   }
- ]
+ ],
+ "schoolYear": {
+  "name": "Åk 4",
+  "ends": "juni"
+ }
 }

@@ -531,3 +531,28 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 .backup .filebtn{display:flex;align-items:center;justify-content:center;cursor:pointer;text-align:center}
 .backup .stack:has(#bk-file:focus-visible) .filebtn{outline:3px solid var(--gold);outline-offset:2px}
 .hangbtn + .hangbtn{margin-left:14px}
+/* one map for the whole year: assignment stops, their destinations, the Årsprov at the end */
+.stn.asg .node{flex:0 0 72px;width:72px;height:72px;border-radius:22px;background:#fff;border:3px solid #fff;color:var(--acc);box-shadow:0 6px 16px rgba(8,42,77,.3);animation:none}
+.stn.asg.half .node{border-color:var(--gold2)}
+.stn.asg.won .node{background:var(--gold2);color:var(--deep)}
+.stn.asg.open .node{border:4px solid var(--gold)}
+.stn.asg .medal{font-size:34px;line-height:1}
+.stn.asg .scard{max-width:250px}
+.stn.asg.open .scard{max-width:300px;box-shadow:0 14px 34px rgba(4,24,48,.35)}
+.stn.asg h2.stt{font-size:17px;line-height:1.25;margin:0}
+.stn.asg .intro{margin-top:6px}
+.stn.asg .intro summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--acc);min-height:32px;display:flex;align-items:center;gap:6px}
+.stn.asg .intro p{font-size:14px;margin:6px 0;flex:1}
+.scard a.tap{text-decoration:none;min-height:32px}
+.newpill{display:inline-block;background:#C2410C;color:#fff;border-radius:999px;padding:0 8px;font-size:11.5px;font-weight:700;margin-left:4px;vertical-align:1px}
+.stn.goal.mini{margin:6px 0 44px}
+.stn.goal.mini .node.chestnode{flex-basis:60px;width:60px;height:48px}
+.stn.goal.mini .node.chestnode svg{width:60px;height:48px}
+.stn.goal.mini .scard{padding:3px 12px}
+.stn.goal.mini .stt{font-size:13.5px}
+.stn.goal.examstop{margin-top:30px}
+.stn.goal .node.trophy{flex:0 0 76px;width:76px;height:76px;border-radius:50%;background:var(--gold2);border:4px solid #fff;color:var(--deep);box-shadow:0 6px 16px rgba(8,42,77,.3)}
+.stn.goal.examstop:not(.won) .node.trophy{background:#fff;color:var(--acc)}
+#arsprov{scroll-margin-top:12px}
+.stn.ahead2 .node{background:transparent;border:3px dashed rgba(255,255,255,.8);color:#fff;font-size:26px;animation:none;box-shadow:none}
+.stn.ahead2 .scard{opacity:.92}
