@@ -79,6 +79,19 @@
    "dueDate": "2026-12-02"
   },
   {
+   "id": "matte-brak-procent-extra-v49",
+   "subject": "matte",
+   "title": "Extraprov: bråk och procent",
+   "icon": "📝",
+   "week": "Vecka 49",
+   "due": "onsdag 2/12",
+   "dueLabel": "Prov",
+   "summary": "Nya varianter av provets uppgifter: hälften och andelar, del av antal, pizzaproblem, jämföra bråk och procent.",
+   "parts": 4,
+   "file": "content/matte-brak-procent-extra-v49.json",
+   "dueDate": "2026-12-02"
+  },
+  {
    "id": "engelska-glosor-v48",
    "subject": "engelska",
    "title": "Glosor: kök och trädgård",

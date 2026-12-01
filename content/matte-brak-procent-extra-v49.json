@@ -1,0 +1,2300 @@
+{
+ "id": "matte-brak-procent-extra-v49",
+ "subject": "matte",
+ "subjectName": "Matte",
+ "title": "Extraprov: bråk och procent",
+ "icon": "📝",
+ "intro": "Hej, kadett! Det här är ett **extraprov** inför provet onsdag 2 december.\nSamma sorts uppgifter som på provet – men med **nya tal och nya saker**.\nGör en del i taget!",
+ "topics": [
+  {
+   "id": "andelar",
+   "title": "Hälften, andelar och tallinjen",
+   "learn": [
+    {
+     "title": "Hälften på många sätt",
+     "text": "**Hälften** kan skrivas på många sätt: 1/2, 2/4, 3/6, 50/100, 0,50 och 50 %.\nTäljaren är alltid hälften av nämnaren.",
+     "visual": {
+      "type": "bar",
+      "parts": 2,
+      "filled": 1,
+      "caption": "1 av 2 lika delar = hälften"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket visar **inte** hälften?",
+      "options": [
+       "2/1",
+       "1/2",
+       "50 %",
+       "4/8"
+      ],
+      "answer": 0,
+      "explain": "2/1 betyder två hela. Det är inte hälften.",
+      "wrongFeedback": {
+       "1": "1/2 är en halv.",
+       "2": "50 % är hälften av 100 %.",
+       "3": "4 är hälften av 8."
+      },
+      "nudge": "Hälften: täljaren är hälften av nämnaren."
+     }
+    },
+    {
+     "title": "Andel i en figur",
+     "text": "**Nämnaren** är alla lika stora delar. **Täljaren** är delarna som frågan gäller.\nHär är 2 av 6 delar blå: 2/6.",
+     "visual": {
+      "type": "bar",
+      "parts": 6,
+      "filled": 2,
+      "caption": "2 av 6 delar är blå"
+     },
+     "try": {
+      "type": "single",
+      "q": "Hur stor andel av figuren är **vit**?",
+      "options": [
+       "4/6",
+       "2/6",
+       "6/4",
+       "2/4"
+      ],
+      "answer": 0,
+      "explain": "6 delar, 4 är vita: 4/6.",
+      "wrongFeedback": {
+       "1": "Det är den blå andelen.",
+       "2": "Täljare och nämnare har bytt plats.",
+       "3": "Nämnaren ska vara alla delar."
+      },
+      "nudge": "Räkna först alla delar, sedan de vita.",
+      "visual": {
+       "type": "bar",
+       "parts": 6,
+       "filled": 2
+      }
+     }
+    },
+    {
+     "title": "Enklaste form",
+     "text": "Dela täljaren och nämnaren med **samma tal**.\n4/8: dela båda med 4 → 1/2.\n3/9: dela båda med 3 → 1/3.",
+     "visual": {
+      "type": "emoji",
+      "text": "4/8 → 1/2",
+      "caption": "dela båda med samma tal"
+     },
+     "try": {
+      "type": "single",
+      "q": "Skriv 6/8 i enklaste form.",
+      "options": [
+       "3/4",
+       "2/3",
+       "1/2",
+       "4/3"
+      ],
+      "answer": 0,
+      "explain": "Dela 6 och 8 med 2: 3/4.",
+      "wrongFeedback": {
+       "1": "Dela både 6 och 8 med samma tal.",
+       "2": "Dela både 6 och 8 med 2.",
+       "3": "Täljare och nämnare har bytt plats."
+      },
+      "nudge": "Vilket tal kan både 6 och 8 delas med?"
+     }
+    },
+    {
+     "title": "Bråk på tallinjen",
+     "text": "Räkna **mellanrummen** mellan 0 och 1. Det är nämnaren.\nRäkna **stegen** från 0 till pilen. Det är täljaren.",
+     "visual": {
+      "type": "numberLine",
+      "den": 5,
+      "arrow": 2,
+      "labels": "ends"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket bråk visar pilen?",
+      "options": [
+       "2/5",
+       "2/6",
+       "5/2",
+       "3/5"
+      ],
+      "answer": 0,
+      "explain": "5 mellanrum, pilen står 2 steg från 0: 2/5.",
+      "wrongFeedback": {
+       "1": "Du räknade strecken. Räkna mellanrummen.",
+       "2": "Täljare och nämnare har bytt plats.",
+       "3": "Räkna stegen från 0, inte från 1."
+      },
+      "nudge": "Räkna mellanrummen mellan 0 och 1.",
+      "visual": {
+       "type": "numberLine",
+       "den": 5,
+       "arrow": 2,
+       "labels": "ends"
+      }
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "multi",
+     "q": "Vilka två visar hälften? Välj 2.",
+     "options": [
+      "0,50",
+      "5/10",
+      "2/1",
+      "0,05"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "0,50 och 5/10 är hälften.",
+     "nudge": "Hälften betyder 1 av 2 lika delar. Tänk på 50 öre av en krona.",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två visar hälften? Välj 2.",
+      "options": [
+       "50 %",
+       "4/8",
+       "1/5",
+       "5 %"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explain": "50 % och 4/8 är hälften.",
+      "nudge": "Hälften betyder 1 av 2 lika delar. Hela är 100 %."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Hur stor andel är blå?",
+     "options": [
+      "1/6",
+      "1/5",
+      "6/1",
+      "5/6"
+     ],
+     "answer": 0,
+     "explain": "6 delar, 1 är blå: 1/6.",
+     "wrongFeedback": {
+      "1": "Nämnaren är alla delar – räkna dem igen.",
+      "2": "Täljare och nämnare har bytt plats.",
+      "3": "Det är den vita andelen."
+     },
+     "nudge": "Räkna alla delar först. Det är nämnaren.",
+     "visual": {
+      "type": "bar",
+      "parts": 6,
+      "filled": 1
+     },
+     "twin": {
+      "type": "single",
+      "q": "Hur stor andel är blå?",
+      "options": [
+       "1/8",
+       "1/7",
+       "8/1",
+       "7/8"
+      ],
+      "answer": 0,
+      "explain": "8 delar, 1 är blå: 1/8.",
+      "wrongFeedback": {
+       "1": "Nämnaren är alla delar – räkna dem igen.",
+       "2": "Täljare och nämnare har bytt plats.",
+       "3": "Det är den vita andelen."
+      },
+      "nudge": "Räkna alla delar först. Det är nämnaren.",
+      "visual": {
+       "type": "bar",
+       "parts": 8,
+       "filled": 1
+      }
+     }
+    },
+    {
+     "type": "text",
+     "q": "Hur stor andel av rutorna är gröna? Svara i enklaste form.",
+     "answer": [
+      "1/5"
+     ],
+     "explain": "2 av 10 rutor är gröna: 2/10. Dela båda med 2.",
+     "wrongFeedback": {
+      "2/10": "Rätt andel! Men förkorta: dela båda med samma tal.",
+      "2/8": "Nämnaren ska vara **alla** rutor."
+     },
+     "nudge": "Räkna alla rutor och de gröna. Förkorta sedan.",
+     "twin": {
+      "type": "text",
+      "q": "Hur stor andel av rutorna är röda? Svara i enklaste form.",
+      "answer": [
+       "1/4"
+      ],
+      "explain": "3 av 12 rutor är röda: 3/12. Dela båda med 3.",
+      "wrongFeedback": {
+       "3/12": "Rätt andel! Men förkorta: dela båda med samma tal.",
+       "3/9": "Nämnaren ska vara **alla** rutor."
+      },
+      "nudge": "Räkna alla rutor och de röda. Förkorta sedan.",
+      "input": "fraction",
+      "visual": {
+       "type": "set",
+       "items": [
+        "🟥",
+        "🟥",
+        "🟥",
+        "⬜",
+        "⬜",
+        "⬜",
+        "⬜",
+        "⬜",
+        "⬜",
+        "⬜",
+        "⬜",
+        "⬜"
+       ],
+       "label": "3 röda och 9 vita rutor"
+      }
+     },
+     "input": "fraction",
+     "visual": {
+      "type": "set",
+      "items": [
+       "🟩",
+       "🟩",
+       "⬜",
+       "⬜",
+       "⬜",
+       "⬜",
+       "⬜",
+       "⬜",
+       "⬜",
+       "⬜"
+      ],
+      "label": "2 gröna och 8 vita rutor"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket bråk pekar pilen på?",
+     "options": [
+      "5/6",
+      "5/7",
+      "6/5",
+      "1/6"
+     ],
+     "answer": 0,
+     "explain": "6 mellanrum, pilen står 5 steg från 0.",
+     "wrongFeedback": {
+      "1": "Du räknade strecken. Räkna mellanrummen.",
+      "2": "Täljare och nämnare har bytt plats.",
+      "3": "Räkna stegen från 0 till pilen."
+     },
+     "nudge": "Räkna mellanrummen mellan 0 och 1. Det är nämnaren.",
+     "visual": {
+      "type": "numberLine",
+      "den": 6,
+      "arrow": 5,
+      "labels": "ends"
+     },
+     "twin": {
+      "type": "single",
+      "q": "Vilket bråk pekar pilen på?",
+      "options": [
+       "3/4",
+       "3/5",
+       "4/3",
+       "2/4"
+      ],
+      "answer": 0,
+      "explain": "4 mellanrum, pilen står 3 steg från 0.",
+      "wrongFeedback": {
+       "1": "Du räknade strecken. Räkna mellanrummen.",
+       "2": "Täljare och nämnare har bytt plats.",
+       "3": "Räkna stegen från 0 till pilen."
+      },
+      "nudge": "Räkna mellanrummen mellan 0 och 1. Det är nämnaren.",
+      "visual": {
+       "type": "numberLine",
+       "den": 4,
+       "arrow": 3,
+       "labels": "ends"
+      }
+     }
+    },
+    {
+     "type": "single",
+     "q": "En flagga har 3 lika breda ränder. 2 ränder är blå. Hur stor andel av flaggan är blå?",
+     "options": [
+      "2/3",
+      "1/2",
+      "3/2",
+      "2/5"
+     ],
+     "answer": 0,
+     "explain": "3 ränder, 2 är blå.",
+     "wrongFeedback": {
+      "1": "Nämnaren är alla ränder.",
+      "2": "Täljare och nämnare har bytt plats.",
+      "3": "Nämnaren är alla ränder – räkna dem igen."
+     },
+     "nudge": "Räkna alla ränder och de blå.",
+     "visual": {
+      "type": "bar",
+      "parts": 3,
+      "filled": 2
+     },
+     "twin": {
+      "type": "single",
+      "q": "En flagga har 5 lika breda ränder. 3 ränder är blå. Hur stor andel av flaggan är blå?",
+      "options": [
+       "3/5",
+       "2/5",
+       "5/3",
+       "3/8"
+      ],
+      "answer": 0,
+      "explain": "5 ränder, 3 är blå.",
+      "wrongFeedback": {
+       "1": "Det är den vita andelen.",
+       "2": "Täljare och nämnare har bytt plats.",
+       "3": "Nämnaren är alla ränder."
+      },
+      "nudge": "Räkna alla ränder och de blå.",
+      "visual": {
+       "type": "bar",
+       "parts": 5,
+       "filled": 3
+      }
+     }
+    },
+    {
+     "type": "text",
+     "q": "En remsa har 12 rutor. En tredjedel av rutorna ska vara gula. Hur många rutor ska vara gula?",
+     "answer": [
+      "4"
+     ],
+     "explain": "12 delat i 3 lika grupper.",
+     "wrongFeedback": {
+      "3": "Du skrev nämnaren. Dela rutorna i 3 lika stora grupper.",
+      "9": "Det är rutorna som **inte** ska vara gula."
+     },
+     "nudge": "Dela alla rutor i 3 lika stora grupper.",
+     "twin": {
+      "type": "text",
+      "q": "En remsa har 20 rutor. En fjärdedel av rutorna ska vara röda. Hur många rutor ska vara röda?",
+      "answer": [
+       "5"
+      ],
+      "explain": "20 delat i 4 lika grupper.",
+      "wrongFeedback": {
+       "4": "Du skrev nämnaren. Dela rutorna i 4 lika stora grupper.",
+       "15": "Det är rutorna som **inte** ska vara röda."
+      },
+      "nudge": "Dela alla rutor i 4 lika stora grupper.",
+      "input": "number"
+     },
+     "input": "number"
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två bråk är lika mycket som en fjärdedel? Välj 2.",
+     "options": [
+      "2/8",
+      "3/12",
+      "4/1",
+      "1/8"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "2/8 och 3/12 kan båda förkortas till en fjärdedel.",
+     "nudge": "Förkorta varje bråk så långt det går.",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två bråk är lika mycket som en tredjedel? Välj 2.",
+      "options": [
+       "2/6",
+       "3/9",
+       "3/1",
+       "1/9"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explain": "2/6 och 3/9 kan båda förkortas till en tredjedel.",
+      "nudge": "Förkorta varje bråk så långt det går."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Hur stor andel av klossarna är röda?",
+     "options": [
+      "3/9",
+      "3/6",
+      "6/9",
+      "9/3"
+     ],
+     "answer": 0,
+     "explain": "9 klossar, 3 är röda.",
+     "wrongFeedback": {
+      "1": "Nämnaren ska vara **alla** klossar.",
+      "2": "Det är den blå andelen.",
+      "3": "Täljare och nämnare har bytt plats."
+     },
+     "nudge": "Nämnaren är alla klossar. Täljaren är de röda.",
+     "visual": {
+      "type": "set",
+      "items": [
+       "🟥",
+       "🟥",
+       "🟥",
+       "🟦",
+       "🟦",
+       "🟦",
+       "🟦",
+       "🟦",
+       "🟦"
+      ],
+      "label": "3 röda och 6 blå klossar"
+     },
+     "twin": {
+      "type": "single",
+      "q": "Hur stor andel av klossarna är röda?",
+      "options": [
+       "2/6",
+       "2/4",
+       "4/6",
+       "6/2"
+      ],
+      "answer": 0,
+      "explain": "6 klossar, 2 är röda.",
+      "wrongFeedback": {
+       "1": "Nämnaren ska vara **alla** klossar.",
+       "2": "Det är den blå andelen.",
+       "3": "Täljare och nämnare har bytt plats."
+      },
+      "nudge": "Nämnaren är alla klossar. Täljaren är de röda.",
+      "visual": {
+       "type": "set",
+       "items": [
+        "🟥",
+        "🟥",
+        "🟦",
+        "🟦",
+        "🟦",
+        "🟦"
+       ],
+       "label": "2 röda och 4 blå klossar"
+      }
+     }
+    },
+    {
+     "type": "single",
+     "q": "Hur stor andel av pizzan är blå? Svara i enklaste form.",
+     "options": [
+      "3/4",
+      "1/4",
+      "6/2",
+      "4/3"
+     ],
+     "answer": 0,
+     "explain": "6 av 8 bitar = 6/8. Dela båda med 2.",
+     "wrongFeedback": {
+      "1": "Det är den vita andelen.",
+      "2": "Nämnaren ska vara alla bitar.",
+      "3": "Täljare och nämnare har bytt plats."
+     },
+     "nudge": "Räkna bitarna. Förkorta sedan bråket.",
+     "visual": {
+      "type": "pie",
+      "parts": 8,
+      "filled": 6
+     },
+     "twin": {
+      "type": "single",
+      "q": "Hur stor andel av pizzan är blå? Svara i enklaste form.",
+      "options": [
+       "2/3",
+       "1/3",
+       "4/2",
+       "3/2"
+      ],
+      "answer": 0,
+      "explain": "4 av 6 bitar = 4/6. Dela båda med 2.",
+      "wrongFeedback": {
+       "1": "Det är den vita andelen.",
+       "2": "Nämnaren ska vara alla bitar.",
+       "3": "Täljare och nämnare har bytt plats."
+      },
+      "nudge": "Räkna bitarna. Förkorta sedan bråket.",
+      "visual": {
+       "type": "pie",
+       "parts": 6,
+       "filled": 4
+      }
+     }
+    },
+    {
+     "type": "text",
+     "q": "Hur stor del av 1 visar pilen?",
+     "answer": [
+      "7/10"
+     ],
+     "explain": "10 mellanrum, pilen står 7 steg från 0.",
+     "wrongFeedback": {
+      "7/11": "Räkna mellanrummen, inte strecken.",
+      "3/10": "Räkna stegen från 0, inte från 1."
+     },
+     "nudge": "Räkna mellanrummen mellan 0 och 1, och stegen från 0 till pilen.",
+     "twin": {
+      "type": "text",
+      "q": "Hur stor del av 1 visar pilen?",
+      "answer": [
+       "5/8"
+      ],
+      "explain": "8 mellanrum, pilen står 5 steg från 0.",
+      "wrongFeedback": {
+       "5/9": "Räkna mellanrummen, inte strecken.",
+       "3/8": "Räkna stegen från 0, inte från 1."
+      },
+      "nudge": "Räkna mellanrummen mellan 0 och 1, och stegen från 0 till pilen.",
+      "input": "fraction",
+      "visual": {
+       "type": "numberLine",
+       "den": 8,
+       "arrow": 5,
+       "labels": "ends"
+      }
+     },
+     "input": "fraction",
+     "visual": {
+      "type": "numberLine",
+      "den": 10,
+      "arrow": 7,
+      "labels": "ends"
+     }
+    }
+   ]
+  },
+  {
+   "id": "antal",
+   "title": "Del av antal och frukter",
+   "learn": [
+    {
+     "title": "Del av antal",
+     "text": "**En fjärdedel av 12**: dela 12 i 4 lika stora grupper. En grupp är svaret.",
+     "visual": {
+      "type": "groups",
+      "total": 12,
+      "groups": 4,
+      "highlight": 1,
+      "icon": "🍎",
+      "caption": "12 äpplen i 4 lika grupper – en grupp är 1/4"
+     },
+     "try": {
+      "type": "single",
+      "q": "Hur mycket är 1/3 av 9?",
+      "options": [
+       "3",
+       "6",
+       "9",
+       "27"
+      ],
+      "answer": 0,
+      "explain": "9 i 3 lika grupper: 3 i varje.",
+      "wrongFeedback": {
+       "1": "Det är två tredjedelar.",
+       "2": "Det är allt.",
+       "3": "Du räknade gånger. Dela i stället."
+      },
+      "nudge": "Dela i lika stora grupper – lika många grupper som nämnaren."
+     }
+    },
+    {
+     "title": "Hälften och resten",
+     "text": "Om **hälften** är päron och **resten** apelsiner, finns det lika många av båda.",
+     "visual": {
+      "type": "set",
+      "items": [
+       "🍐",
+       "🍐",
+       "🍐",
+       "🍊",
+       "🍊",
+       "🍊"
+      ],
+      "label": "3 päron och 3 apelsiner"
+     },
+     "try": {
+      "type": "single",
+      "q": "Hälften är päron och resten är apelsiner. Det finns 4 päron. Hur många apelsiner finns det?",
+      "options": [
+       "4",
+       "2",
+       "8",
+       "6"
+      ],
+      "answer": 0,
+      "explain": "Hälften och resten är lika många.",
+      "wrongFeedback": {
+       "1": "Hälften och resten är lika stora.",
+       "2": "Det är alla frukterna.",
+       "3": "Räkna igen: hälften och resten är lika stora."
+      },
+      "nudge": "Om hälften är päron, hur stor är resten?"
+     }
+    },
+    {
+     "title": "Hitta det hela",
+     "text": "Om **en tredjedel** är 5 bananer, är det hela 3 sådana delar: 5 + 5 + 5.",
+     "visual": {
+      "type": "bar",
+      "parts": 3,
+      "filled": 1,
+      "caption": "en del = 5 → tre delar = 5 + 5 + 5"
+     },
+     "try": {
+      "type": "single",
+      "q": "En fjärdedel av fåglarna är 2 måsar. Hur många fåglar finns det?",
+      "options": [
+       "8",
+       "6",
+       "4",
+       "2"
+      ],
+      "answer": 0,
+      "explain": "Fyra delar med 2 i varje: 2 + 2 + 2 + 2.",
+      "wrongFeedback": {
+       "1": "Du la ihop 2 + 4. Det hela är fyra lika delar.",
+       "2": "Det hela är fyra delar med 2 i varje.",
+       "3": "Det är bara måsarna."
+      },
+      "nudge": "Hur många fjärdedelar är det hela?"
+     }
+    },
+    {
+     "title": "När en sak försvinner",
+     "text": "Om någon äter upp en burk blir det **färre burkar**. Då ändras nämnaren också!\n5 burkar, 2 päron. Någon äter en päronburk → 1 päron av 4 burkar.",
+     "visual": {
+      "type": "set",
+      "items": [
+       "🍐",
+       "🍐",
+       "🍍",
+       "🍑",
+       "🍑"
+      ],
+      "label": "2 päron, 1 ananas och 2 persikor"
+     },
+     "try": {
+      "type": "single",
+      "q": "Det finns 4 burkar: 1 päron och 3 ananas. Någon äter upp en ananasburk. Hur stor andel är nu ananas?",
+      "options": [
+       "2/3",
+       "2/4",
+       "3/4",
+       "1/3"
+      ],
+      "answer": 0,
+      "explain": "3 burkar kvar, 2 är ananas.",
+      "wrongFeedback": {
+       "1": "Nämnaren blir mindre när en burk är uppäten.",
+       "2": "Det var andelen innan.",
+       "3": "Det är andelen päron."
+      },
+      "nudge": "Räkna burkarna som är kvar."
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "text",
+     "q": "Hur mycket är 1/4 av 16?",
+     "answer": [
+      "4"
+     ],
+     "explain": "16 delat i fyra lika grupper.",
+     "wrongFeedback": {
+      "12": "Det är tre fjärdedelar. Du ska bara ha en fjärdedel.",
+      "64": "Du räknade gånger. Dela i stället."
+     },
+     "nudge": "Dela 16 i lika stora grupper – lika många grupper som nämnaren.",
+     "twin": {
+      "type": "text",
+      "q": "Hur mycket är 1/5 av 15?",
+      "answer": [
+       "3"
+      ],
+      "explain": "15 i 5 lika grupper.",
+      "wrongFeedback": {
+       "12": "Det är fyra femtedelar. Dela i 5 lika stora grupper.",
+       "75": "Du räknade gånger. Dela i stället."
+      },
+      "nudge": "Dela 15 i 5 lika stora grupper.",
+      "input": "number"
+     },
+     "input": "number"
+    },
+    {
+     "type": "text",
+     "q": "Hälften av frukterna är päron och resten är apelsiner. Det finns 7 päron. Hur många apelsiner finns det?",
+     "answer": [
+      "7"
+     ],
+     "explain": "Hälften och resten är lika många.",
+     "wrongFeedback": {
+      "14": "Det är alla frukter. Frågan gäller apelsinerna."
+     },
+     "nudge": "Om hälften är päron, hur stor är resten?",
+     "twin": {
+      "type": "text",
+      "q": "Hälften av bilarna är röda och resten är svarta. Det finns 8 röda bilar. Hur många bilar finns det totalt?",
+      "answer": [
+       "16"
+      ],
+      "explain": "Hälften och resten är lika många: 8 + 8.",
+      "wrongFeedback": {
+       "8": "Det är bara de röda. Frågan gäller **alla** bilar."
+      },
+      "nudge": "Om hälften är röda, hur stor är resten?",
+      "input": "number"
+     },
+     "input": "number"
+    },
+    {
+     "type": "text",
+     "q": "Hälften av frukterna är apelsiner, en fjärdedel är äpplen och resten är päron. Det finns 6 apelsiner. Hur många päron finns det?",
+     "answer": [
+      "3"
+     ],
+     "explain": "6 apelsiner är hälften, alltså 12 frukter. En fjärdedel av 12 är päron.",
+     "wrongFeedback": {
+      "6": "Det är apelsinerna. Päronen är en fjärdedel – hälften av hälften.",
+      "12": "Det är alla frukter. Frågan gäller päronen."
+     },
+     "nudge": "Börja med hur många frukter det finns totalt.",
+     "twin": {
+      "type": "text",
+      "q": "Hälften av frukterna är apelsiner, en tredjedel är äpplen och resten är päron. Det finns 2 päron. Hur många äpplen finns det?",
+      "answer": [
+       "4"
+      ],
+      "explain": "Päronen är en sjättedel. 2 päron → 12 frukter. En tredjedel av 12 är äpplen.",
+      "wrongFeedback": {
+       "6": "Det är apelsinerna. Frågan gäller äpplena.",
+       "12": "Det är alla frukter. Frågan gäller äpplena."
+      },
+      "nudge": "Hur stor del är päronen? Hitta sedan alla frukter.",
+      "input": "number"
+     },
+     "input": "number"
+    },
+    {
+     "type": "single",
+     "q": "En tredjedel av frukterna på fatet är apelsiner. Resten är 8 bananer. Hur många frukter ligger på fatet?",
+     "options": [
+      "12",
+      "11",
+      "24",
+      "16"
+     ],
+     "answer": 0,
+     "explain": "Bananerna är två tredjedelar: 8. En tredjedel är 4. Alla: 4 + 8.",
+     "wrongFeedback": {
+      "1": "Du la ihop 8 + 3. Bananerna är två tredjedelar.",
+      "2": "Bananerna är två tredjedelar, inte en tredjedel.",
+      "3": "Bananerna är två av tre lika delar – hur stor är en del?"
+     },
+     "nudge": "Om en tredjedel är apelsiner, hur stor del är bananerna?",
+     "twin": {
+      "type": "single",
+      "q": "En fjärdedel av fåglarna är måsar. Resten är 6 duvor. Hur många fåglar finns det?",
+      "options": [
+       "8",
+       "10",
+       "24",
+       "9"
+      ],
+      "answer": 0,
+      "explain": "Duvorna är tre fjärdedelar: 6. En fjärdedel är 2. Alla: 2 + 6.",
+      "wrongFeedback": {
+       "1": "Du la ihop 6 + 4. Duvorna är tre fjärdedelar.",
+       "2": "Duvorna är tre fjärdedelar, inte en fjärdedel.",
+       "3": "Duvorna är tre av fyra lika delar – hur stor är en del?"
+      },
+      "nudge": "Om en fjärdedel är måsar, hur stor del är duvorna?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Det finns 6 burkar: 2 päron, 3 ananas och 1 persika. Hur stor andel av burkarna är päron? Svara i enklaste form.",
+     "options": [
+      "1/3",
+      "1/2",
+      "2/3",
+      "1/6"
+     ],
+     "answer": 0,
+     "explain": "2 av 6 burkar = 2/6. Dela båda med 2.",
+     "wrongFeedback": {
+      "1": "Det är andelen ananas.",
+      "2": "Räkna päronburkarna igen.",
+      "3": "Det är andelen persika."
+     },
+     "nudge": "Päronburkar av alla burkar. Förkorta sedan.",
+     "visual": {
+      "type": "set",
+      "items": [
+       "🍐",
+       "🍐",
+       "🍍",
+       "🍍",
+       "🍍",
+       "🍑"
+      ],
+      "label": "2 päron, 3 ananas, 1 persika"
+     },
+     "twin": {
+      "type": "single",
+      "q": "Det finns 6 burkar: 2 päron, 3 ananas och 1 persika. Hur stor andel av burkarna är ananas? Svara i enklaste form.",
+      "options": [
+       "1/2",
+       "1/3",
+       "3/5",
+       "1/6"
+      ],
+      "answer": 0,
+      "explain": "3 av 6 burkar = 3/6. Dela båda med 3.",
+      "wrongFeedback": {
+       "1": "Det är andelen päron.",
+       "2": "Nämnaren är alla 6 burkar.",
+       "3": "Det är andelen persika."
+      },
+      "nudge": "Ananasburkar av alla burkar. Förkorta sedan.",
+      "visual": {
+       "type": "set",
+       "items": [
+        "🍐",
+        "🍐",
+        "🍍",
+        "🍍",
+        "🍍",
+        "🍑"
+       ],
+       "label": "2 päron, 3 ananas, 1 persika"
+      }
+     }
+    },
+    {
+     "type": "single",
+     "q": "Det finns 6 burkar: 2 päron, 3 ananas och 1 persika. Någon äter upp en burk ananas. Hur stor andel av burkarna är nu ananas?",
+     "options": [
+      "2/5",
+      "2/6",
+      "3/5",
+      "1/2"
+     ],
+     "answer": 0,
+     "explain": "5 burkar kvar, 2 är ananas.",
+     "wrongFeedback": {
+      "1": "Nämnaren blir mindre när en burk är uppäten.",
+      "2": "En ananasburk är uppäten – räkna dem som är kvar.",
+      "3": "Räkna burkarna som är kvar."
+     },
+     "nudge": "Räkna burkarna som är kvar, och ananasburkarna som är kvar.",
+     "twin": {
+      "type": "single",
+      "q": "Det finns 6 burkar: 2 päron, 3 ananas och 1 persika. Någon äter upp en burk päron. Hur stor andel av burkarna är nu päron?",
+      "options": [
+       "1/5",
+       "1/6",
+       "2/5",
+       "1/4"
+      ],
+      "answer": 0,
+      "explain": "5 burkar kvar, 1 är päron.",
+      "wrongFeedback": {
+       "1": "Nämnaren blir mindre när en burk är uppäten.",
+       "2": "En päronburk är uppäten – räkna dem som är kvar.",
+       "3": "Räkna alla burkar som är kvar."
+      },
+      "nudge": "Räkna burkarna som är kvar, och päronburkarna som är kvar."
+     }
+    },
+    {
+     "type": "text",
+     "q": "Vera och tre kompisar delar lika på två chokladkakor. Varje kaka har tio rutor. Hur många rutor får var och en?",
+     "answer": [
+      "5"
+     ],
+     "explain": "Två kakor med tio rutor var. Fyra barn delar lika.",
+     "wrongFeedback": {
+      "20": "Det är alla rutor. Dela dem lika mellan barnen.",
+      "10": "Det är en hel kaka. Kom ihåg att de är fyra barn."
+     },
+     "nudge": "Räkna alla rutor först. Hur många barn är det?",
+     "twin": {
+      "type": "text",
+      "q": "Leo och två kompisar delar lika på två chokladkakor. Varje kaka har tolv rutor. Hur många rutor får var och en?",
+      "answer": [
+       "8"
+      ],
+      "explain": "Två kakor med tolv rutor var. Tre barn delar lika.",
+      "wrongFeedback": {
+       "24": "Det är alla rutor. Dela dem lika mellan barnen.",
+       "12": "Det är en hel kaka. Kom ihåg att de är tre barn.",
+       "6": "De är tre barn, inte fyra."
+      },
+      "nudge": "Räkna alla rutor först. Hur många barn är det?",
+      "input": "number"
+     },
+     "input": "number"
+    },
+    {
+     "type": "text",
+     "q": "En femtedel av båtarna i hamnen är ubåtar. Det finns 2 ubåtar. Hur många båtar finns det?",
+     "answer": [
+      "10"
+     ],
+     "explain": "Fem delar med 2 i varje.",
+     "wrongFeedback": {
+      "7": "Du la ihop 2 + 5. Det hela är fem lika stora delar.",
+      "2": "Det är bara ubåtarna."
+     },
+     "nudge": "Hur många femtedelar är det hela?",
+     "twin": {
+      "type": "text",
+      "q": "En sjättedel av tågen på stationen är godståg. Det finns 3 godståg. Hur många tåg finns det?",
+      "answer": [
+       "18"
+      ],
+      "explain": "Sex delar med 3 i varje.",
+      "wrongFeedback": {
+       "9": "Du la ihop 3 + 6. Det hela är sex lika stora delar.",
+       "3": "Det är bara godstågen."
+      },
+      "nudge": "Hur många sjättedelar är det hela?",
+      "input": "number"
+     },
+     "input": "number"
+    },
+    {
+     "type": "single",
+     "q": "Hur stor andel av legobitarna är svarta? Svara i enklaste form.",
+     "options": [
+      "1/4",
+      "3/9",
+      "1/3",
+      "4/1"
+     ],
+     "answer": 0,
+     "explain": "3 av 12 bitar = 3/12. Dela båda med 3.",
+     "wrongFeedback": {
+      "1": "Nämnaren ska vara **alla** bitar.",
+      "2": "Räkna alla bitar igen.",
+      "3": "Täljare och nämnare har bytt plats."
+     },
+     "nudge": "Räkna alla bitar och de svarta. Förkorta sedan.",
+     "visual": {
+      "type": "set",
+      "items": [
+       "⬛",
+       "⬛",
+       "⬛",
+       "⬜",
+       "⬜",
+       "⬜",
+       "⬜",
+       "⬜",
+       "⬜",
+       "⬜",
+       "⬜",
+       "⬜"
+      ],
+      "label": "3 svarta och 9 vita legobitar"
+     },
+     "twin": {
+      "type": "single",
+      "q": "Hur stor andel av legobitarna är svarta? Svara i enklaste form.",
+      "options": [
+       "2/5",
+       "4/6",
+       "1/4",
+       "5/2"
+      ],
+      "answer": 0,
+      "explain": "4 av 10 bitar = 4/10. Dela båda med 2.",
+      "wrongFeedback": {
+       "1": "Nämnaren ska vara **alla** bitar.",
+       "2": "Räkna alla bitar igen.",
+       "3": "Täljare och nämnare har bytt plats."
+      },
+      "nudge": "Räkna alla bitar och de svarta. Förkorta sedan.",
+      "visual": {
+       "type": "set",
+       "items": [
+        "⬛",
+        "⬛",
+        "⬛",
+        "⬛",
+        "⬜",
+        "⬜",
+        "⬜",
+        "⬜",
+        "⬜",
+        "⬜"
+       ],
+       "label": "4 svarta och 6 vita legobitar"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pizza",
+   "title": "Pizzaproblem och flera färger",
+   "learn": [
+    {
+     "title": "Hur många räcker pizzorna till?",
+     "text": "Varje barn får **en fjärdedels pizza**. Då blir varje pizza 4 bitar.\n3 pizzor → 4 + 4 + 4 bitar → 12 barn.",
+     "visual": {
+      "type": "pie",
+      "parts": 4,
+      "filled": 0,
+      "count": 2,
+      "label": "2 pizzor i 4 bitar var"
+     },
+     "try": {
+      "type": "single",
+      "q": "Två pizzor. Varje barn får en femtedels pizza. Hur många barn räcker pizzorna till?",
+      "options": [
+       "10",
+       "7",
+       "5",
+       "2"
+      ],
+      "answer": 0,
+      "explain": "Varje pizza blir 5 bitar: 5 + 5.",
+      "wrongFeedback": {
+       "1": "Du la ihop 2 + 5. Varje pizza blir 5 bitar.",
+       "2": "Det räcker bara för en pizza.",
+       "3": "Det är antalet pizzor."
+      },
+      "nudge": "Rita! Hur många bitar blir varje pizza?"
+     }
+    },
+    {
+     "title": "Hälften av det som är kvar",
+     "text": "Elliot äter **en tredjedel** av pizzan. Då är två tredjedelar kvar.\nFrans äter **hälften av det som är kvar** – en av de två bitarna. Kvar: en tredjedel.",
+     "visual": {
+      "type": "pie",
+      "parts": 3,
+      "filled": 1,
+      "filled2": 1,
+      "label": "En bit Elliot, en bit Frans, en bit kvar"
+     },
+     "try": {
+      "type": "single",
+      "q": "En pizza har 4 bitar. Lisa äter 2 bitar. Sam äter hälften av det som är kvar. Hur stor del av pizzan är kvar?",
+      "options": [
+       "1/4",
+       "1/2",
+       "0",
+       "3/4"
+      ],
+      "answer": 0,
+      "explain": "2 bitar kvar, Sam äter 1. 1 av 4 bitar är kvar.",
+      "wrongFeedback": {
+       "1": "Det var kvar efter Lisa. Sedan äter Sam.",
+       "2": "Sam äter bara hälften av det som är kvar.",
+       "3": "Lisa har ätit 2 bitar."
+      },
+      "nudge": "Rita pizzan och stryk bitarna en i taget."
+     }
+    },
+    {
+     "title": "Flera färger i en hel",
+     "text": "**Hälften blå** och **en fjärdedel röd**. Gör om hälften till fjärdedelar: 2/4.\n2/4 + 1/4 = 3/4 är målat.",
+     "visual": {
+      "type": "bar",
+      "parts": 4,
+      "filled": 2,
+      "filled2": 1,
+      "caption": "2 blå + 1 gul fjärdedel = 3/4"
+     },
+     "try": {
+      "type": "single",
+      "q": "Hälften är blå och en sjättedel är gul. Hur stor andel är målad?",
+      "options": [
+       "2/3",
+       "2/8",
+       "1/3",
+       "1/6"
+      ],
+      "answer": 0,
+      "explain": "Hälften = 3/6. 3/6 + 1/6 = 4/6 = 2/3.",
+      "wrongFeedback": {
+       "1": "Du la ihop täljarna och nämnarna. Gör samma nämnare först.",
+       "2": "Det är den vita delen.",
+       "3": "Det är bara den gula delen."
+      },
+      "nudge": "Gör om hälften till sjättedelar.",
+      "visual": {
+       "type": "bar",
+       "parts": 6,
+       "filled": 3,
+       "filled2": 1
+      }
+     }
+    },
+    {
+     "title": "Tolftedelar hjälper",
+     "text": "**En tredjedel**, **en fjärdedel** och **en sjättedel** kan alla skrivas i tolftedelar:\n1/3 = 4/12, 1/4 = 3/12, 1/6 = 2/12.",
+     "visual": {
+      "type": "bar",
+      "parts": 12,
+      "filled": 4,
+      "filled2": 3,
+      "caption": "4 + 3 tolftedelar"
+     },
+     "try": {
+      "type": "single",
+      "q": "Hur många tolftedelar är en fjärdedel?",
+      "options": [
+       "3",
+       "4",
+       "12",
+       "6"
+      ],
+      "answer": 0,
+      "explain": "12 i 4 lika delar: 3 i varje.",
+      "wrongFeedback": {
+       "1": "Det är en tredjedel.",
+       "2": "Det är det hela.",
+       "3": "Det är hälften."
+      },
+      "nudge": "Dela 12 i 4 lika stora delar."
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "text",
+     "q": "Tre pizzor. Varje barn får en fjärdedels pizza. Hur många barn räcker pizzorna till?",
+     "answer": [
+      "12"
+     ],
+     "explain": "Varje pizza blir 4 bitar. Tre pizzor.",
+     "wrongFeedback": {
+      "7": "Du la ihop 3 + 4. Varje pizza blir 4 bitar."
+     },
+     "nudge": "Rita! Hur många bitar blir varje pizza?",
+     "twin": {
+      "type": "text",
+      "q": "Två pizzor. Varje barn får en åttondels pizza. Hur många barn räcker pizzorna till?",
+      "answer": [
+       "16"
+      ],
+      "explain": "Varje pizza blir 8 bitar. Två pizzor.",
+      "wrongFeedback": {
+       "10": "Du la ihop 2 + 8. Varje pizza blir 8 bitar."
+      },
+      "nudge": "Rita! Hur många bitar blir varje pizza?",
+      "input": "number",
+      "visual": {
+       "type": "pie",
+       "parts": 1,
+       "filled": 0,
+       "count": 2,
+       "label": "2 hela pizzor"
+      }
+     },
+     "input": "number",
+     "visual": {
+      "type": "pie",
+      "parts": 1,
+      "filled": 0,
+      "count": 3,
+      "label": "3 hela pizzor"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Pizzorna räckte till 10 barn. Varje barn fick en halv pizza. Hur många pizzor fanns det?",
+     "answer": [
+      "5"
+     ],
+     "explain": "Två barn delar på varje pizza.",
+     "wrongFeedback": {
+      "20": "Du räknade gånger. Två halvor blir en hel pizza.",
+      "10": "Det är antalet barn."
+     },
+     "nudge": "Två halvor är en hel pizza. Hur många hela blir det?",
+     "twin": {
+      "type": "text",
+      "q": "Pizzorna räckte till 9 barn. Varje barn fick en tredjedels pizza. Hur många pizzor fanns det?",
+      "answer": [
+       "3"
+      ],
+      "explain": "Tre barn delar på varje pizza.",
+      "wrongFeedback": {
+       "27": "Du räknade gånger. Tre tredjedelar blir en hel pizza.",
+       "9": "Det är antalet barn."
+      },
+      "nudge": "Tre tredjedelar är en hel pizza. Hur många hela blir det?",
+      "input": "number"
+     },
+     "input": "number"
+    },
+    {
+     "type": "text",
+     "q": "Ali äter hälften av en pizza. Bea äter hälften av det som är kvar. Hur stor del av hela pizzan är kvar?",
+     "answer": [
+      "1/4",
+      "2/8"
+     ],
+     "explain": "Ali äter 2 av 4 bitar. Bea äter 1 av de 2 som är kvar.",
+     "wrongFeedback": {
+      "1/2": "Det var kvar efter Ali. Sedan äter Bea hälften av det.",
+      "0/2": "Bea äter bara hälften av det som är kvar."
+     },
+     "nudge": "Rita en pizza i 4 bitar. Ta bort det Ali äter, sedan hälften av resten.",
+     "twin": {
+      "type": "text",
+      "q": "Tim äter en tredjedel av en pizza. Sara äter hälften av det som är kvar. Hur stor del av hela pizzan är kvar?",
+      "answer": [
+       "1/3",
+       "2/6"
+      ],
+      "explain": "Tim äter 1 av 3 bitar. Sara äter 1 av de 2 som är kvar.",
+      "wrongFeedback": {
+       "2/3": "Det var kvar efter Tim. Sedan äter Sara hälften av det.",
+       "1/6": "Sara äter hälften av det som är **kvar**, inte av hela pizzan."
+      },
+      "nudge": "Rita en pizza i 3 bitar. Ta bort det Tim äter, sedan hälften av resten.",
+      "input": "fraction",
+      "visual": {
+       "type": "pie",
+       "parts": 3,
+       "filled": 0
+      }
+     },
+     "input": "fraction",
+     "visual": {
+      "type": "pie",
+      "parts": 4,
+      "filled": 0
+     }
+    },
+    {
+     "type": "single",
+     "q": "Hälften av rutan är blå och en fjärdedel är gul. Hur stor andel är målad?",
+     "options": [
+      "3/4",
+      "2/6",
+      "1/4",
+      "2/4"
+     ],
+     "answer": 0,
+     "explain": "Hälften = 2/4. 2/4 + 1/4.",
+     "wrongFeedback": {
+      "1": "Du la ihop täljarna och nämnarna. Gör samma nämnare först.",
+      "2": "Det är den vita delen.",
+      "3": "Det är bara den blå delen."
+     },
+     "nudge": "Gör om hälften till fjärdedelar.",
+     "visual": {
+      "type": "bar",
+      "parts": 4,
+      "filled": 2,
+      "filled2": 1
+     },
+     "twin": {
+      "type": "single",
+      "q": "En tredjedel av rutan är blå och en sjättedel är gul. Hur stor andel är målad?",
+      "options": [
+       "1/2",
+       "2/9",
+       "1/6",
+       "2/3"
+      ],
+      "answer": 0,
+      "explain": "En tredjedel = 2/6. 2/6 + 1/6 = 3/6.",
+      "wrongFeedback": {
+       "1": "Du la ihop täljarna och nämnarna. Gör samma nämnare först.",
+       "2": "Det är bara den gula delen.",
+       "3": "Räkna sjättedelarna igen."
+      },
+      "nudge": "Gör om tredjedelen till sjättedelar.",
+      "visual": {
+       "type": "bar",
+       "parts": 6,
+       "filled": 2,
+       "filled2": 1
+      }
+     }
+    },
+    {
+     "type": "single",
+     "q": "En fjärdedel av rutan är blå, en sjättedel är röd och en tolftedel är grön. Hur stor andel är målad?",
+     "options": [
+      "1/2",
+      "3/22",
+      "1/4",
+      "2/3"
+     ],
+     "answer": 0,
+     "explain": "3/12 + 2/12 + 1/12 = 6/12.",
+     "wrongFeedback": {
+      "1": "Du la ihop täljarna och nämnarna. Gör om till tolftedelar först.",
+      "2": "Det är bara den blå delen.",
+      "3": "Räkna tolftedelarna igen."
+     },
+     "nudge": "Hur många tolftedelar är en fjärdedel? En sjättedel?",
+     "twin": {
+      "type": "single",
+      "q": "Hälften av rutan är blå och en tredjedel är röd. Hur stor andel är målad?",
+      "options": [
+       "5/6",
+       "2/5",
+       "1/6",
+       "4/6"
+      ],
+      "answer": 0,
+      "explain": "3/6 + 2/6.",
+      "wrongFeedback": {
+       "1": "Du la ihop täljarna och nämnarna. Gör om till sjättedelar först.",
+       "2": "Det är den vita delen.",
+       "3": "Räkna sjättedelarna igen."
+      },
+      "nudge": "Hur många sjättedelar är hälften? En tredjedel?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "En platta har 12 rutor. Hälften är blå och en tredjedel är röd. Resten är vita. Hur många rutor är vita?",
+     "answer": [
+      "2"
+     ],
+     "explain": "Räkna de blå och de röda rutorna. Resten av rutorna är vita.",
+     "wrongFeedback": {
+      "10": "Det är de målade rutorna. Frågan gäller de vita."
+     },
+     "nudge": "Räkna ut de blå och de röda rutorna först.",
+     "twin": {
+      "type": "text",
+      "q": "En platta har 20 rutor. En fjärdedel är blå och en femtedel är röd. Resten är vita. Hur många rutor är vita?",
+      "answer": [
+       "11"
+      ],
+      "explain": "5 blå och 4 röda är målade. Resten av 20 är vita.",
+      "wrongFeedback": {
+       "9": "Det är de målade rutorna. Frågan gäller de vita."
+      },
+      "nudge": "Räkna ut de blå och de röda rutorna först.",
+      "input": "number"
+     },
+     "input": "number"
+    },
+    {
+     "type": "single",
+     "q": "Ella äter en femtedel av en pizza. Maria äter hälften av det som är kvar. Hur stor del av hela pizzan är kvar?",
+     "options": [
+      "2/5",
+      "1/2",
+      "3/5",
+      "4/5"
+     ],
+     "answer": 0,
+     "explain": "Efter Ella: 4 av 5 bitar. Maria äter hälften av dem.",
+     "wrongFeedback": {
+      "1": "Maria äter hälften av det som är **kvar**, inte av hela.",
+      "2": "Räkna igen: hur många bitar äter Maria?",
+      "3": "Det var kvar efter Ella."
+     },
+     "nudge": "Rita en pizza i 5 bitar och stryk bitarna.",
+     "visual": {
+      "type": "pie",
+      "parts": 5,
+      "filled": 0
+     },
+     "twin": {
+      "type": "single",
+      "q": "Ella äter en fjärdedel av en pizza. Maria äter hälften av hela pizzan. Hur stor del av pizzan är kvar?",
+      "options": [
+       "1/4",
+       "3/4",
+       "1/2",
+       "1/8"
+      ],
+      "answer": 0,
+      "explain": "Hälften = 2/4. 1/4 + 2/4 är uppätet.",
+      "wrongFeedback": {
+       "1": "Det var kvar efter Ella.",
+       "2": "Det är bara det Maria åt.",
+       "3": "Räkna fjärdedelarna igen."
+      },
+      "nudge": "Rita en pizza i 4 bitar och stryk bitarna.",
+      "visual": {
+       "type": "pie",
+       "parts": 4,
+       "filled": 0
+      }
+     }
+    },
+    {
+     "type": "text",
+     "q": "Hur många tolftedelar är en tredjedel?",
+     "answer": [
+      "4"
+     ],
+     "explain": "12 i 3 lika delar.",
+     "wrongFeedback": {
+      "3": "Det är en fjärdedel. Dela 12 i 3 lika delar.",
+      "36": "Du räknade gånger. Dela i stället."
+     },
+     "nudge": "Dela 12 i 3 lika stora delar.",
+     "twin": {
+      "type": "text",
+      "q": "Hur många tiondelar är en femtedel?",
+      "answer": [
+       "2"
+      ],
+      "explain": "10 i 5 lika delar.",
+      "wrongFeedback": {
+       "5": "Det är hälften. Dela 10 i 5 lika delar.",
+       "50": "Du räknade gånger. Dela i stället."
+      },
+      "nudge": "Dela 10 i 5 lika stora delar.",
+      "input": "number"
+     },
+     "input": "number"
+    }
+   ]
+  },
+  {
+   "id": "procent",
+   "title": "Jämför bråk och procent",
+   "learn": [
+    {
+     "title": "Samma täljare",
+     "text": "Om täljarna är lika: **större nämnare = mindre bitar**.\n2/7 är mindre än 2/5, för sjundedelar är mindre än femtedelar.",
+     "visual": {
+      "type": "emoji",
+      "text": "2/5 > 2/7",
+      "caption": "femtedelar är större bitar än sjundedelar"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket bråk är störst: 3/4 eller 3/7?",
+      "options": [
+       "3/4",
+       "3/7",
+       "Lika stora",
+       "Det går inte att veta"
+      ],
+      "answer": 0,
+      "explain": "Fjärdedelar är större bitar än sjundedelar.",
+      "wrongFeedback": {
+       "1": "Sjundedelar är mindre bitar än fjärdedelar.",
+       "2": "Nämnarna är olika, så bitarna är olika stora.",
+       "3": "Jo! Jämför bitarnas storlek."
+      },
+      "nudge": "Samma täljare: vilka bitar är störst?",
+      "keepOrder": true
+     }
+    },
+    {
+     "title": "Jämför med en halv",
+     "text": "Är täljaren **mer än hälften** av nämnaren är bråket större än 1/2.\n4/5: hälften av 5 är 2,5. 4 är mer → 4/5 är större än 1/2.",
+     "visual": {
+      "type": "bar",
+      "parts": 5,
+      "filled": 4,
+      "caption": "4/5 är mer än hälften"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket bråk är större än 1/2?",
+      "options": [
+       "4/6",
+       "2/6",
+       "1/6",
+       "3/6"
+      ],
+      "answer": 0,
+      "explain": "Hälften av 6 är 3. 4 är mer.",
+      "wrongFeedback": {
+       "1": "2 är mindre än hälften av 6.",
+       "2": "1 är mindre än hälften av 6.",
+       "3": "3/6 är precis hälften."
+      },
+      "nudge": "Hur mycket är hälften av 6?"
+     }
+    },
+    {
+     "title": "Procent",
+     "text": "**100 %** är allt. **50 %** är hälften. **25 %** är en fjärdedel. **75 %** är tre fjärdedelar.",
+     "visual": {
+      "type": "bar",
+      "parts": 4,
+      "filled": 3,
+      "caption": "3 av 4 delar = 75 %"
+     },
+     "try": {
+      "type": "single",
+      "q": "Hur många procent är en fjärdedel?",
+      "options": [
+       "25 %",
+       "4 %",
+       "50 %",
+       "75 %"
+      ],
+      "answer": 0,
+      "explain": "100 % i 4 delar: 25 % i varje.",
+      "wrongFeedback": {
+       "1": "4 är nämnaren, inte procenten.",
+       "2": "50 % är hälften.",
+       "3": "75 % är tre fjärdedelar."
+      },
+      "nudge": "Dela 100 % i 4 lika delar."
+     }
+    },
+    {
+     "title": "Procent av ett antal",
+     "text": "**25 % av 8** är samma som en fjärdedel av 8: dela 8 i 4 grupper.\n**75 %** är tre sådana grupper.",
+     "visual": {
+      "type": "groups",
+      "total": 8,
+      "groups": 4,
+      "highlight": 1,
+      "icon": "🔵",
+      "caption": "8 kulor i 4 lika grupper – en grupp = 25 %"
+     },
+     "try": {
+      "type": "single",
+      "q": "Hur mycket är 50 % av 10?",
+      "options": [
+       "5",
+       "2",
+       "10",
+       "50"
+      ],
+      "answer": 0,
+      "explain": "50 % är hälften. Hälften av 10.",
+      "wrongFeedback": {
+       "1": "Det är en femtedel.",
+       "2": "Det är allt (100 %).",
+       "3": "50 % är hälften, inte 50 stycken."
+      },
+      "nudge": "50 % är hälften."
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Vilket bråk är störst: 2/7 eller 2/3?",
+     "options": [
+      "2/3",
+      "2/7",
+      "Lika stora",
+      "Det går inte att veta"
+     ],
+     "answer": 0,
+     "explain": "Tredjedelar är större bitar än sjundedelar.",
+     "wrongFeedback": {
+      "1": "Samma täljare – sjundedelar är mindre bitar.",
+      "2": "Nämnarna är olika, så bitarna är olika stora.",
+      "3": "Jo! Jämför bitarnas storlek."
+     },
+     "nudge": "Samma täljare. Vilka bitar är störst?",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Vilket bråk är störst: 3/8 eller 3/5?",
+      "options": [
+       "3/5",
+       "3/8",
+       "Lika stora",
+       "Det går inte att veta"
+      ],
+      "answer": 0,
+      "explain": "Femtedelar är större bitar än åttondelar.",
+      "wrongFeedback": {
+       "1": "Samma täljare – åttondelar är mindre bitar.",
+       "2": "Nämnarna är olika, så bitarna är olika stora.",
+       "3": "Jo! Jämför bitarnas storlek."
+      },
+      "nudge": "Samma täljare. Vilka bitar är störst?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket bråk är störst: 3/5 eller 1/2?",
+     "options": [
+      "3/5",
+      "1/2",
+      "Lika stora",
+      "Det går inte att veta"
+     ],
+     "answer": 0,
+     "explain": "Hälften av 5 är 2,5. 3 är mer.",
+     "wrongFeedback": {
+      "1": "Jämför täljaren med hälften av nämnaren.",
+      "2": "De är inte lika stora – jämför med en halv.",
+      "3": "Jo! Jämför med en halv."
+     },
+     "nudge": "Är 3 mer eller mindre än hälften av 5?",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Vilket bråk är störst: 2/6 eller 1/2?",
+      "options": [
+       "1/2",
+       "2/6",
+       "Lika stora",
+       "Det går inte att veta"
+      ],
+      "answer": 0,
+      "explain": "Hälften av 6 är 3. 2 är mindre än 3.",
+      "wrongFeedback": {
+       "1": "Jämför täljaren med hälften av nämnaren.",
+       "2": "De är inte lika stora – jämför med en halv.",
+       "3": "Jo! Jämför med en halv."
+      },
+      "nudge": "Är 2 mer eller mindre än hälften av 6?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "text",
+     "q": "Vilket bråk är minst: 5/6, 1/6 eller 3/6? Skriv det minsta bråket.",
+     "answer": [
+      "1/6"
+     ],
+     "explain": "Samma nämnare – minst täljare är minst.",
+     "wrongFeedback": {
+      "5/6": "Det är det största.",
+      "3/6": "Det är hälften. Finns det något mindre?"
+     },
+     "nudge": "Samma nämnare: jämför täljarna.",
+     "twin": {
+      "type": "text",
+      "q": "Vilket bråk är störst: 1/10, 9/10 eller 6/10? Skriv det största bråket.",
+      "answer": [
+       "9/10"
+      ],
+      "explain": "Samma nämnare – störst täljare är störst.",
+      "wrongFeedback": {
+       "1/10": "Det är det minsta.",
+       "6/10": "Det finns ett som är större."
+      },
+      "nudge": "Samma nämnare: jämför täljarna.",
+      "input": "fraction"
+     },
+     "input": "fraction"
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två bråk är större än 1/2? Välj 2.",
+     "options": [
+      "4/5",
+      "3/4",
+      "2/5",
+      "1/6"
+     ],
+     "answer": [
+      0,
+      1
+     ],
+     "explain": "4/5 och 3/4 är mer än hälften.",
+     "nudge": "Jämför täljaren med hälften av nämnaren.",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två bråk är större än 1/2? Välj 2.",
+      "options": [
+       "5/8",
+       "2/3",
+       "3/8",
+       "1/4"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explain": "5/8 och 2/3 är mer än hälften.",
+      "nudge": "Jämför täljaren med hälften av nämnaren."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Hur många procent av figuren är lila?",
+     "options": [
+      "75 %",
+      "25 %",
+      "3 %",
+      "50 %"
+     ],
+     "answer": 0,
+     "explain": "3 av 4 delar. Varje del är 25 %.",
+     "wrongFeedback": {
+      "1": "Det är den vita delen.",
+      "2": "Hela är 100 %. Varje del är en fjärdedel av 100 %.",
+      "3": "Hälften är två delar."
+     },
+     "nudge": "Hela figuren är 100 %. Hur många procent är en del?",
+     "visual": {
+      "type": "bar",
+      "parts": 4,
+      "filled": 3,
+      "color": "#8E44AD",
+      "label": "3 av 4 delar är lila"
+     },
+     "twin": {
+      "type": "single",
+      "q": "Hur många procent av figuren är lila?",
+      "options": [
+       "50 %",
+       "25 %",
+       "2 %",
+       "100 %"
+      ],
+      "answer": 0,
+      "explain": "1 av 2 delar är hälften.",
+      "wrongFeedback": {
+       "1": "Det är en fjärdedel.",
+       "2": "Hela är 100 %. Hur mycket är en av två delar?",
+       "3": "Bara en del är lila."
+      },
+      "nudge": "Hela figuren är 100 %. Hur många procent är en del?",
+      "visual": {
+       "type": "bar",
+       "parts": 2,
+       "filled": 1,
+       "color": "#8E44AD",
+       "label": "1 av 2 delar är lila"
+      }
+     }
+    },
+    {
+     "type": "text",
+     "q": "50 % av kulorna är blå och 25 % är röda. Resten är gröna. Hur många procent är gröna?",
+     "answer": [
+      "25"
+     ],
+     "explain": "Blå + röd = 75 %. Resten upp till 100 % är grönt.",
+     "wrongFeedback": {
+      "75": "Det är de blå och röda tillsammans. Frågan gäller de gröna.",
+      "100": "Det är alla kulor."
+     },
+     "nudge": "Alla kulor är 100 %.",
+     "twin": {
+      "type": "text",
+      "q": "25 % av kulorna är blå och 25 % är röda. Resten är gula. Hur många procent är gula?",
+      "answer": [
+       "50"
+      ],
+      "explain": "Blå + röd. Resten upp till 100 % är gult.",
+      "wrongFeedback": {
+       "25": "Det är bara de blå.",
+       "100": "Det är alla kulor."
+      },
+      "nudge": "Alla kulor är 100 %.",
+      "input": "number"
+     },
+     "input": "number"
+    },
+    {
+     "type": "text",
+     "q": "Det ligger 8 äpplen och 4 apelsiner. Hassan äter 75 % av äpplena. Hur många frukter är kvar?",
+     "answer": [
+      "6"
+     ],
+     "explain": "75 % av 8 äpplen äts upp. Kvar: några äpplen och alla apelsiner.",
+     "wrongFeedback": {
+      "2": "Det är äpplena som är kvar. Glöm inte apelsinerna.",
+      "10": "Du räknade som om han åt 25 %. Han åt 75 %."
+     },
+     "nudge": "Hur många äpplen är 75 % av 8? Räkna sedan alla frukter som är kvar.",
+     "twin": {
+      "type": "text",
+      "q": "Det ligger 10 apelsiner och 3 päron. Cajsa äter 50 % av apelsinerna. Hur många frukter är kvar?",
+      "answer": [
+       "8"
+      ],
+      "explain": "Hälften av apelsinerna äts upp. Kvar: några apelsiner och alla päron.",
+      "wrongFeedback": {
+       "5": "Det är apelsinerna som är kvar. Glöm inte päronen.",
+       "13": "Det var alla frukter innan Cajsa åt."
+      },
+      "nudge": "Hur många apelsiner är 50 % av 10? Räkna sedan alla frukter som är kvar.",
+      "input": "number"
+     },
+     "input": "number"
+    },
+    {
+     "type": "text",
+     "q": "Skriv talet som fattas: 1/2 = ?/6",
+     "answer": [
+      "3"
+     ],
+     "explain": "Nämnaren gick från 2 till 6. Täljaren ändras lika mycket.",
+     "wrongFeedback": {
+      "2": "Täljaren ska bli större precis som nämnaren.",
+      "6": "Det är nämnaren."
+     },
+     "nudge": "Hur många gånger större är nämnaren nu? Gör samma sak med täljaren.",
+     "twin": {
+      "type": "text",
+      "q": "Skriv talet som fattas: 3/4 = ?/8",
+      "answer": [
+       "6"
+      ],
+      "explain": "Nämnaren gick från 4 till 8. Täljaren ändras lika mycket.",
+      "wrongFeedback": {
+       "3": "Täljaren ska bli större precis som nämnaren.",
+       "8": "Det är nämnaren."
+      },
+      "nudge": "Hur många gånger större är nämnaren nu? Gör samma sak med täljaren.",
+      "input": "number"
+     },
+     "input": "number"
+    },
+    {
+     "type": "text",
+     "q": "Skriv talet som fattas: 4/4 = ? %",
+     "answer": [
+      "100"
+     ],
+     "explain": "4/4 är en hel.",
+     "wrongFeedback": {
+      "4": "Skriv i procent. Hur mycket är allt?",
+      "1": "Skriv i procent. Hur mycket är allt?"
+     },
+     "nudge": "4/4 är allt. Hur många procent är allt?",
+     "twin": {
+      "type": "text",
+      "q": "Skriv talet som fattas: 2/8 = ? %",
+      "answer": [
+       "25"
+      ],
+      "explain": "2/8 kan förkortas.",
+      "wrongFeedback": {
+       "2": "Skriv i procent. Förkorta först.",
+       "28": "Skriv i procent. Förkorta först."
+      },
+      "nudge": "Förkorta 2/8 först. Hur många procent är det?",
+      "input": "number"
+     },
+     "input": "number"
+    },
+    {
+     "type": "single",
+     "q": "Hur många procent visar pilen?",
+     "options": [
+      "25 %",
+      "75 %",
+      "4 %",
+      "50 %"
+     ],
+     "answer": 0,
+     "explain": "En av fyra delar från 0.",
+     "wrongFeedback": {
+      "1": "Räkna stegen från 0, inte från 1.",
+      "2": "4 är antalet delar. Hela är 100 %.",
+      "3": "50 % är mitt emellan 0 och 1."
+     },
+     "nudge": "Hela tallinjen är 100 %. Hur mycket är ett steg?",
+     "visual": {
+      "type": "numberLine",
+      "den": 4,
+      "arrow": 1,
+      "labels": "ends"
+     },
+     "twin": {
+      "type": "single",
+      "q": "Hur många procent visar pilen?",
+      "options": [
+       "50 %",
+       "25 %",
+       "2 %",
+       "75 %"
+      ],
+      "answer": 0,
+      "explain": "Två av fyra delar från 0 – mitt på linjen.",
+      "wrongFeedback": {
+       "1": "Räkna stegen från 0 igen.",
+       "2": "Hela är 100 %. Hur mycket är ett steg?",
+       "3": "Räkna stegen från 0, inte från 1."
+      },
+      "nudge": "Hela tallinjen är 100 %. Hur mycket är ett steg?",
+      "visual": {
+       "type": "numberLine",
+       "den": 4,
+       "arrow": 2,
+       "labels": "ends"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "mixed": [
+  {
+   "type": "single",
+   "q": "Hur stor andel är blå? Svara i enklaste form.",
+   "options": [
+    "1/2",
+    "5/5",
+    "10/5",
+    "1/5"
+   ],
+   "answer": 0,
+   "explain": "5 av 10 delar = 5/10.",
+   "wrongFeedback": {
+    "1": "Nämnaren ska vara alla delar.",
+    "2": "Täljare och nämnare har bytt plats.",
+    "3": "Räkna de blå delarna igen."
+   },
+   "nudge": "Räkna alla delar och de blå. Förkorta sedan.",
+   "visual": {
+    "type": "bar",
+    "parts": 10,
+    "filled": 5
+   },
+   "twin": {
+    "type": "single",
+    "q": "Hur stor andel är blå? Svara i enklaste form.",
+    "options": [
+     "1/3",
+     "3/3",
+     "9/3",
+     "1/6"
+    ],
+    "answer": 0,
+    "explain": "3 av 9 delar = 3/9.",
+    "wrongFeedback": {
+     "1": "Nämnaren ska vara alla delar.",
+     "2": "Täljare och nämnare har bytt plats.",
+     "3": "Räkna alla delar igen."
+    },
+    "nudge": "Räkna alla delar och de blå. Förkorta sedan.",
+    "visual": {
+     "type": "bar",
+     "parts": 9,
+     "filled": 3
+    }
+   }
+  },
+  {
+   "type": "text",
+   "q": "Skriv 6/9 i enklaste form.",
+   "answer": [
+    "2/3"
+   ],
+   "explain": "Dela båda med 3.",
+   "wrongFeedback": {
+    "6/9": "Förkorta: dela båda med samma tal.",
+    "3/4": "Dela både täljaren och nämnaren med samma tal."
+   },
+   "nudge": "Vilket tal kan både 6 och 9 delas med?",
+   "twin": {
+    "type": "text",
+    "q": "Skriv 4/10 i enklaste form.",
+    "answer": [
+     "2/5"
+    ],
+    "explain": "Dela båda med 2.",
+    "wrongFeedback": {
+     "4/10": "Förkorta: dela båda med samma tal.",
+     "1/5": "Dela både täljaren och nämnaren med samma tal."
+    },
+    "nudge": "Vilket tal kan både 4 och 10 delas med?",
+    "input": "fraction"
+   },
+   "input": "fraction"
+  },
+  {
+   "type": "text",
+   "q": "Hur mycket är 1/3 av 21?",
+   "answer": [
+    "7"
+   ],
+   "explain": "21 i 3 lika grupper.",
+   "wrongFeedback": {
+    "18": "Du räknade bort en tredjedel. Dela i 3 lika grupper.",
+    "63": "Du räknade gånger. Dela i stället."
+   },
+   "nudge": "Dela 21 i 3 lika stora grupper.",
+   "twin": {
+    "type": "text",
+    "q": "Hur mycket är 1/6 av 18?",
+    "answer": [
+     "3"
+    ],
+    "explain": "18 i 6 lika grupper.",
+    "wrongFeedback": {
+     "12": "Dela i 6 lika grupper.",
+     "108": "Du räknade gånger. Dela i stället."
+    },
+    "nudge": "Dela 18 i 6 lika stora grupper.",
+    "input": "number"
+   },
+   "input": "number"
+  },
+  {
+   "type": "single",
+   "q": "Vilket bråk är störst: 4/9 eller 4/7?",
+   "options": [
+    "4/7",
+    "4/9",
+    "Lika stora",
+    "Det går inte att veta"
+   ],
+   "answer": 0,
+   "explain": "Sjundedelar är större bitar än niondelar.",
+   "wrongFeedback": {
+    "1": "Samma täljare – niondelar är mindre bitar.",
+    "2": "Nämnarna är olika, så bitarna är olika stora.",
+    "3": "Jo! Jämför bitarnas storlek."
+   },
+   "nudge": "Samma täljare. Vilka bitar är störst?",
+   "keepOrder": true,
+   "twin": {
+    "type": "single",
+    "q": "Vilket bråk är störst: 5/6 eller 5/8?",
+    "options": [
+     "5/6",
+     "5/8",
+     "Lika stora",
+     "Det går inte att veta"
+    ],
+    "answer": 0,
+    "explain": "Sjättedelar är större bitar än åttondelar.",
+    "wrongFeedback": {
+     "1": "Samma täljare – åttondelar är mindre bitar.",
+     "2": "Nämnarna är olika, så bitarna är olika stora.",
+     "3": "Jo! Jämför bitarnas storlek."
+    },
+    "nudge": "Samma täljare. Vilka bitar är störst?",
+    "keepOrder": true
+   }
+  },
+  {
+   "type": "text",
+   "q": "Fyra pizzor. Varje barn får en tredjedels pizza. Hur många barn räcker pizzorna till?",
+   "answer": [
+    "12"
+   ],
+   "explain": "Varje pizza blir 3 bitar. Fyra pizzor.",
+   "wrongFeedback": {
+    "7": "Du la ihop 4 + 3. Varje pizza blir 3 bitar."
+   },
+   "nudge": "Rita! Hur många bitar blir varje pizza?",
+   "twin": {
+    "type": "text",
+    "q": "Tre pizzor. Varje barn får en femtedels pizza. Hur många barn räcker pizzorna till?",
+    "answer": [
+     "15"
+    ],
+    "explain": "Varje pizza blir 5 bitar. Tre pizzor.",
+    "wrongFeedback": {
+     "8": "Du la ihop 3 + 5. Varje pizza blir 5 bitar."
+    },
+    "nudge": "Rita! Hur många bitar blir varje pizza?",
+    "input": "number",
+    "visual": {
+     "type": "pie",
+     "parts": 1,
+     "filled": 0,
+     "count": 3,
+     "label": "3 hela pizzor"
+    }
+   },
+   "input": "number",
+   "visual": {
+    "type": "pie",
+    "parts": 1,
+    "filled": 0,
+    "count": 4,
+    "label": "4 hela pizzor"
+   }
+  },
+  {
+   "type": "single",
+   "q": "En femtedel av bilarna är röda. Resten är 8 blå bilar. Hur många bilar finns det?",
+   "options": [
+    "10",
+    "13",
+    "40",
+    "9"
+   ],
+   "answer": 0,
+   "explain": "De blå är fyra femtedelar: 8. En femtedel är 2.",
+   "wrongFeedback": {
+    "1": "Du la ihop 8 + 5. De blå är fyra femtedelar.",
+    "2": "De blå är fyra femtedelar, inte en femtedel.",
+    "3": "De blå är fyra av fem lika delar – hur stor är en del?"
+   },
+   "nudge": "Om en femtedel är röd, hur stor del är blå?",
+   "twin": {
+    "type": "single",
+    "q": "En tredjedel av hundarna är svarta. Resten är 6 vita hundar. Hur många hundar finns det?",
+    "options": [
+     "9",
+     "8",
+     "18",
+     "12"
+    ],
+    "answer": 0,
+    "explain": "De vita är två tredjedelar: 6. En tredjedel är 3.",
+    "wrongFeedback": {
+     "1": "Du la ihop 6 + 2. De vita är två tredjedelar.",
+     "2": "De vita är två tredjedelar, inte en tredjedel.",
+     "3": "De vita är två av tre lika delar – hur stor är en del?"
+    },
+    "nudge": "Om en tredjedel är svart, hur stor del är vit?"
+   }
+  },
+  {
+   "type": "text",
+   "q": "Hur mycket är 75 % av 12?",
+   "answer": [
+    "9"
+   ],
+   "explain": "En fjärdedel av 12, tre gånger.",
+   "wrongFeedback": {
+    "3": "Det är 25 %. 75 % är tre fjärdedelar.",
+    "6": "Det är 50 %. 75 % är tre fjärdedelar."
+   },
+   "nudge": "75 % är tre fjärdedelar. Dela 12 i 4 grupper först.",
+   "twin": {
+    "type": "text",
+    "q": "Hur mycket är 25 % av 20?",
+    "answer": [
+     "5"
+    ],
+    "explain": "20 i 4 lika grupper.",
+    "wrongFeedback": {
+     "15": "Det är 75 %. 25 % är en fjärdedel.",
+     "10": "Det är 50 %. 25 % är en fjärdedel."
+    },
+    "nudge": "25 % är en fjärdedel. Dela 20 i 4 grupper.",
+    "input": "number"
+   },
+   "input": "number"
+  },
+  {
+   "type": "single",
+   "q": "Kim äter hälften av en pizza. Jo äter en fjärdedel av hela pizzan. Hur stor del är kvar?",
+   "options": [
+    "1/4",
+    "1/2",
+    "3/4",
+    "1/8"
+   ],
+   "answer": 0,
+   "explain": "Hälften = 2/4. 2/4 + 1/4 är uppätet.",
+   "wrongFeedback": {
+    "1": "Det var kvar efter Kim.",
+    "2": "Det är det som är uppätet.",
+    "3": "Jo äter en fjärdedel av **hela** pizzan."
+   },
+   "nudge": "Rita en pizza i 4 bitar och stryk bitarna.",
+   "visual": {
+    "type": "pie",
+    "parts": 4,
+    "filled": 0
+   },
+   "twin": {
+    "type": "single",
+    "q": "Kim äter en tredjedel av en pizza. Jo äter hälften av det som är kvar. Hur stor del är kvar?",
+    "options": [
+     "1/3",
+     "1/6",
+     "2/3",
+     "1/2"
+    ],
+    "answer": 0,
+    "explain": "Efter Kim: 2 av 3 bitar. Jo äter 1 av dem.",
+    "wrongFeedback": {
+     "1": "Jo äter hälften av det som är **kvar**, inte av hela.",
+     "2": "Det var kvar efter Kim.",
+     "3": "Räkna bitarna igen."
+    },
+    "nudge": "Rita en pizza i 3 bitar och stryk bitarna.",
+    "visual": {
+     "type": "pie",
+     "parts": 3,
+     "filled": 0
+    }
+   }
+  },
+  {
+   "type": "multi",
+   "q": "Vilka två är lika mycket som 50 %? Välj 2.",
+   "options": [
+    "1/2",
+    "5/10",
+    "1/5",
+    "5 %"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "1/2 och 5/10 är hälften.",
+   "nudge": "50 % är hälften.",
+   "twin": {
+    "type": "multi",
+    "q": "Vilka två är lika mycket som 25 %? Välj 2.",
+    "options": [
+     "1/4",
+     "2/8",
+     "1/25",
+     "4/1"
+    ],
+    "answer": [
+     0,
+     1
+    ],
+    "explain": "1/4 och 2/8 är en fjärdedel.",
+    "nudge": "25 % är en fjärdedel."
+   }
+  },
+  {
+   "type": "text",
+   "q": "Skriv talet som fattas: 1/3 = ?/9",
+   "answer": [
+    "3"
+   ],
+   "explain": "Nämnaren gick från 3 till 9.",
+   "wrongFeedback": {
+    "1": "Täljaren ska bli större precis som nämnaren.",
+    "9": "Det är nämnaren."
+   },
+   "nudge": "Hur många gånger större är nämnaren nu? Gör samma sak med täljaren.",
+   "twin": {
+    "type": "text",
+    "q": "Skriv talet som fattas: 3/5 = ?/10",
+    "answer": [
+     "6"
+    ],
+    "explain": "Nämnaren gick från 5 till 10.",
+    "wrongFeedback": {
+     "3": "Täljaren ska bli större precis som nämnaren.",
+     "10": "Det är nämnaren."
+    },
+    "nudge": "Hur många gånger större är nämnaren nu? Gör samma sak med täljaren.",
+    "input": "number"
+   },
+   "input": "number"
+  }
+ ],
+ "mixedTitle": "Miniprov"
+}

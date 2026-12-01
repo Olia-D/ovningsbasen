@@ -895,7 +895,7 @@
   function yearOrder(list) {
     return list.slice().sort(function (p, q) {
       var a = p.a.dueDate || '9999', b = q.a.dueDate || '9999';
-      return a < b ? -1 : a > b ? 1 : p.a.id < q.a.id ? -1 : 1;
+      return a < b ? -1 : a > b ? 1 : 0; // same day: keep the manifest order (Array.sort is stable)
     });
   }
   function starTotals(x) {
