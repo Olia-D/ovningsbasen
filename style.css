@@ -556,3 +556,13 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 #arsprov{scroll-margin-top:12px}
 .stn.ahead2 .node{background:transparent;border:3px dashed rgba(255,255,255,.8);color:#fff;font-size:26px;animation:none;box-shadow:none}
 .stn.ahead2 .scard{opacity:.92}
+
+/* test mode: one try, result at the end */
+.testnote{margin:0 0 6px}
+.opt.chosen{border-color:var(--navy);background:#EEF1F6;box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.chosen .mark{color:var(--navy)}
+.fb.saved{background:#eef1f6;color:#1b2333}
+.review .revlist{margin:8px 0 0;padding-left:22px;display:grid;gap:14px}
+.review .rq{font-weight:600}
+.review .ry{margin:4px 0 0;color:#9A3412;font-weight:600}
+.review .vis{margin:6px 0}

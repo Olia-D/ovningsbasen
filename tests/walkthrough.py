@@ -75,6 +75,22 @@ def _fill(box, q, correct, tried):
         box.locator(".txt").fill(val)
     return correct
 
+def answer_test(page, q, box, correct=True):
+    """Test mode: one try, no right/wrong shown until the end."""
+    tried = []
+    _fill(box, q, correct, tried)
+    btn = box.locator(".check")
+    if btn.is_disabled():
+        problems.append(f"answer button disabled after answering: {q['q'][:60]}"); return None
+    btn.click()
+    fb = box.locator(".fb").last
+    cls = fb.get_attribute("class") or ""
+    if " saved" not in cls: problems.append(f"test mode shows right/wrong during the test: {q['q'][:60]} [{cls}]")
+    if box.locator(".opt.right, .opt.tried").count(): problems.append(f"test mode marks options right/wrong: {q['q'][:60]}")
+    if box.locator(".check").count(): problems.append(f"second try possible in test mode: {q['q'][:60]}")
+    if not correct and reveals_answer(q, fb.inner_text()): problems.append(f"HACK: answer revealed in test mode: {q['q'][:60]}")
+    return correct
+
 def answer(page, q, box, correct=True):
     """correct=True: right on the first try. correct=False: one wrong try (checks the nudge never reveals
     the answer and the question stays locked), then the right answer."""
@@ -133,7 +149,7 @@ with sync_playwright() as p:
                     for k in range(len(t["test"])):
                         box = page.locator(".qbox")
                         q = shown(box, t["test"][int(box.get_attribute("data-idx"))])
-                        answer(page, q, box, correct=not (mode == "first-wrong" and k == 0))
+                        answer_test(page, q, box, correct=not (mode == "first-wrong" and k == 0))
                         sw = page.evaluate("document.documentElement.scrollWidth"); cw = page.evaluate("document.documentElement.clientWidth")
                         if sw > cw + 2: problems.append(f"horizontal overflow {vp['width']}px on test {t['id']} q{k+1}")
                         page.locator(".nextq").click()
@@ -142,16 +158,18 @@ with sync_playwright() as p:
                     exp = len(t["test"]) - (1 if mode == "first-wrong" else 0)
                     if not score.startswith(f"{exp} av"): problems.append(f"score {score} expected {exp} ({t['id']},{mode})")
                     if mode == "first-wrong":
+                        if page.locator(".review li").count() != 1: problems.append(f"review list should show 1 mistake ({t['id']})")
+                        if page.locator(".review .opt.right").count(): problems.append(f"review shows the right option ({t['id']})")
                         page.locator(".retry").click(); page.wait_for_selector(".qbox")
                         rbox = page.locator(".qbox"); rq = shown(rbox, t["test"][int(rbox.get_attribute("data-idx"))])
-                        answer(page, rq, rbox, True); page.locator(".nextq").click()
+                        answer(page, rq, rbox, False); page.locator(".nextq").click()
                         page.wait_for_selector(".result")
             if data.get("mixed"):
                 page.goto(f"{BASE}/#/s/{a['subject']}"); page.wait_for_selector(".navi")
                 page.goto(f"{BASE}/#/a/{a['id']}/mixed"); page.wait_for_selector(".qbox")
                 for _ in data["mixed"]:
                     q = shown(page.locator(".qbox"), data["mixed"][int(page.locator(".qbox").get_attribute("data-idx"))])
-                    answer(page, q, page.locator(".qbox"), True); page.locator(".nextq").click()
+                    answer_test(page, q, page.locator(".qbox"), True); page.locator(".nextq").click()
                 page.wait_for_selector(".result")
             page.goto(f"{BASE}/#/s/{a['subject']}"); page.wait_for_selector(".navi"); page.goto(f"{BASE}/#/a/{a['id']}"); page.wait_for_selector(".stars")
         # typo logic

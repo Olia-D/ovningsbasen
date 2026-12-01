@@ -313,7 +313,7 @@
     var need = q.type === 'multi' ? q.answer.length : 1;
     var html = '<div class="qrow"><div class="q">' + fmt(q.q) + '</div></div>' + visual(q.visual);
     if (q.type === 'multi') html += '<p class="hint-count" aria-live="polite">Välj ' + need + ' svar.</p>';
-    var btnHtml = '<button class="btn check" type="button" disabled>Kolla</button>';
+    var btnHtml = '<button class="btn check" type="button" disabled>' + (opts.exam ? 'Svara' : 'Kolla') + '</button>';
     if (order) {
       html += '<div class="opts' + (q.options.length === 4 && q.options.every(function (o) { return String(o).length < 22; }) ? ' two' : '') + '" role="' + (q.type === 'multi' ? 'group' : 'radiogroup') + '" aria-label="Svarsalternativ">';
       order.forEach(function (oi) {
@@ -379,6 +379,20 @@
       else if (q.type === 'multi') res = { status: sameSet(c, q.answer) ? 'ok' : 'no', key: c.slice().sort().join(',') };
       else res = checkText(q, c);
       if (res.status === 'digits') { fbw.innerHTML = '<div class="fb near pop"><span class="head">Skriv svaret med siffror</span>Till exempel: ' + digitsEx(q) + '</div>'; return; }
+      if (opts.exam) {
+        // test mode: one try, nothing tells whether it was right – the result comes at the end
+        answered = true; if (countEl) countEl.remove();
+        Array.prototype.forEach.call(box.querySelectorAll('input'), function (i) { i.disabled = true; });
+        if (order) Array.prototype.forEach.call(box.querySelectorAll('.opt'), function (l) {
+          l.classList.remove('sel'); if (l.querySelector('input').checked) { l.classList.add('chosen'); l.querySelector('.mark').textContent = 'Ditt svar'; }
+        });
+        var hd = box.querySelector('.hint'); if (hd) hd.remove();
+        fbw.innerHTML = '<div class="fb saved pop"><span class="head">📝 Svaret är sparat</span>Rätt och fel ser du när testet är klart.</div>';
+        checkBtn.remove();
+        var given = q.type === 'single' ? q.options[c[0]] : q.type === 'multi' ? c.map(function (i) { return q.options[i]; }).join(' och ') : String(c).trim();
+        onDone(res.status === 'ok' || res.status === 'near', fbw, undefined, false, given);
+        return;
+      }
       var valKey = Array.isArray(c) ? c.slice().sort().join(',') : norm(c);
       if (res.status === 'no' && lastVal != null && valKey === lastVal) {
         if (!fbw.querySelector('.samenote')) fbw.insertAdjacentHTML('beforeend', '<p class="note samenote pop" style="margin:6px 0 0">Ändra ditt svar först 🙂</p>');
@@ -1818,7 +1832,7 @@
   // quiz session survives reloads (iPad Safari reloads background tabs)
   var SKEY = 'ovb-session-v1';
   function saveSession() {
-    try { sessionStorage.setItem(SKEY, JSON.stringify({ aid: session.a.id, tid: session.tid, idxs: session.idxs, pos: session.pos, right: session.right, second: session.second, missed: session.missed, retry: session.retry, twinRun: session.twinRun, att: session.att || null })); } catch (e) { }
+    try { sessionStorage.setItem(SKEY, JSON.stringify({ aid: session.a.id, tid: session.tid, idxs: session.idxs, pos: session.pos, right: session.right, second: session.second, missed: session.missed, retry: session.retry, twinRun: session.twinRun, att: session.att || null, given: session.given || {} })); } catch (e) { }
   }
   function clearSession() { try { sessionStorage.removeItem(SKEY); sessionStorage.removeItem(EKEY); } catch (e) { } }
   function readSession(aid, tid, wantRetry) {
@@ -1839,7 +1853,7 @@
       // every new session uses the other variant (original or twin) than the one shown last time
       var twinRun = a.kind !== 'missions' && peek(a.id + '/' + tid).shown === 0;
       session = { t: t, a: a, tid: tid, title: tid === 'mixed' ? (a.mixedTitle || 'Blandat test') : t.title, all: all, idxs: idxs, pos: 0, right: 0, second: 0, missed: [], retry: !!onlyIdx, twinRun: twinRun };
-      if (saved && saved.idxs.every(function (i) { return i < all.length; })) { session.idxs = saved.idxs; session.pos = saved.pos; session.right = saved.right; session.missed = saved.missed; session.retry = saved.retry; session.second = saved.second || 0; session.twinRun = !!saved.twinRun; session.att = saved.att || null; }
+      if (saved && saved.idxs.every(function (i) { return i < all.length; })) { session.idxs = saved.idxs; session.pos = saved.pos; session.right = saved.right; session.missed = saved.missed; session.retry = saved.retry; session.second = saved.second || 0; session.twinRun = !!saved.twinRun; session.att = saved.att || null; session.given = saved.given || {}; }
       else if (a.kind !== 'missions') { rec(a.id + '/' + tid).shown = twinRun ? 1 : 0; saveProgress(); } // a restart (Avbryt) gets the other variant
       renderQuizStep();
     }).catch(showError);
@@ -1858,9 +1872,12 @@
     setView(html);
     app.querySelector('.qbox').setAttribute('data-idx', s.idxs[s.pos]);
     if (useTwin) app.querySelector('.qbox').setAttribute('data-twin', '1');
+    var testMode = !s.retry && s.a.kind !== 'missions';
+    if (testMode) app.querySelector('.qbox').insertAdjacentHTML('beforebegin', '<p class="note testnote">🔒 Ett försök per fråga. Rätt och fel ser du i slutet.</p>');
     var resume = s.att && s.att.pos === s.pos ? s.att : null;
     var bkey = s.a.id + '/' + s.tid, curIdx = s.idxs[s.pos], burnedQ = (peek(bkey).burned || []).indexOf(curIdx) >= 0;
-    renderQuestion(q, app.querySelector('.qbox'), function (ok, fbw, ms, second) {
+    renderQuestion(q, app.querySelector('.qbox'), function (ok, fbw, ms, second, given) {
+      if (!ok && given != null) { s.given = s.given || {}; s.given[s.idxs[s.pos]] = given; }
       if (burnedQ) { var br = rec(bkey); br.burned = (br.burned || []).filter(function (i) { return i !== curIdx; }); saveProgress(); }
       if (ok) s.right++; else s.missed.push(s.idxs[s.pos]);
       if (second) s.second = (s.second || 0) + 1;
@@ -1874,9 +1891,20 @@
       nb.addEventListener('click', function () { if (used) return; used = true; renderQuizStep(); });
       try { nb.focus({ preventScroll: true }); } catch (e) { }
       try { b.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { }
-    }, { resume: resume, burned: burnedQ, cardLink: s.a.exam ? (base._src ? '#/a/' + base._src.aid + '/t/' + base._src.tid + '/learn/0' : '#/year/' + s.a.id.slice(5)) : s.tid === 'mixed' ? '#/a/' + s.a.id : '#/a/' + s.a.id + '/t/' + s.tid + '/learn/0', onMiss: function (st) { st.pos = s.pos; s.att = st; saveSession(); } });
+    }, { exam: testMode, resume: testMode ? null : resume, burned: testMode ? false : burnedQ, cardLink: s.a.exam ? (base._src ? '#/a/' + base._src.aid + '/t/' + base._src.tid + '/learn/0' : '#/year/' + s.a.id.slice(5)) : s.tid === 'mixed' ? '#/a/' + s.a.id : '#/a/' + s.a.id + '/t/' + s.tid + '/learn/0', onMiss: function (st) { st.pos = s.pos; s.att = st; saveSession(); } });
   }
 
+  // after a test: the questions that went wrong, with Lev's own answer – never the right one
+  function reviewHTML(s) {
+    if (s.retry || s.a.kind === 'missions' || !s.missed.length) return '';
+    return '<section class="card review" aria-labelledby="rvh"><h2 id="rvh" style="margin-top:0">Det här blev fel (' + s.missed.length + ')</h2><p class="note">Rätt svar visas inte. Öva på frågorna, så hittar du det själv!</p><ol class="revlist">' +
+      s.missed.map(function (i) {
+        var base = s.all[i]; if (!base) return '';
+        var q = s.twinRun && base.twin ? base.twin : base, g = s.given && s.given[i];
+        if (s.a.exam) answerLang = base._lang || null;
+        return '<li><div class="rq">' + fmt(q.q) + '</div>' + (q.visual ? visual(q.visual) : '') + (g != null && g !== '' ? '<p class="ry">✗ Ditt svar: ' + fmt(String(g)) + '</p>' : '') + '</li>';
+      }).join('') + '</ol></section>';
+  }
   function renderQuizEnd() {
     var s = session, n = s.idxs.length, key = s.a.id + '/' + s.tid, r = rec(key);
     clearSession();
@@ -1920,9 +1948,9 @@
     if (!s.retry && ratio >= 0.7) nextTip = s.tid === 'mixed' ? '🎖️ Blandat test klart! Ta en välförtjänt paus.' : '🎖️ Bra jobbat! Ta en paus när du vill.';
     if (!s.retry && ratio < 0.5 && s.t) nextTip = '📘 Tips: titta på Lär dig en gång till och gör sedan testet igen.';
     var m = s.missed.length;
-    var retryLabel = m === 1 ? 'Öva igen på frågan' : 'Öva igen på ' + m + ' frågor';
-    var learnBtn = (m && s.t) ? '<a class="btn' + (ratio < 0.5 ? '' : ' secondary') + ' wide" href="#/a/' + s.a.id + '/t/' + s.t.id + '/learn/0">📘 Repetera Lär dig</a>' : '';
-    var retryBtn = m ? '<button class="btn' + (ratio < 0.5 ? ' secondary' : '') + ' wide retry" type="button">' + retryLabel + '</button>' : '';
+    var retryLabel = s.retry ? (m === 1 ? 'Öva igen på frågan' : 'Öva igen på ' + m + ' frågor') : (m === 1 ? 'Öva på misstaget' : 'Öva på de ' + m + ' misstagen');
+    var learnBtn = (m && s.t) ? '<a class="btn secondary wide" href="#/a/' + s.a.id + '/t/' + s.t.id + '/learn/0">📘 Repetera Lär dig</a>' : '';
+    var retryBtn = m ? '<button class="btn wide retry" type="button">' + retryLabel + '</button>' : '';
     var html = '<div class="card result pop"><div class="big">' + big + '</div><p class="score">' + s.right + ' av ' + n + ' rätt</p>' + (s.second ? '<p class="note">+ ' + s.second + ' rätt efter fler försök</p>' : '') +
       (stars != null ? '<p>' + starHTML(stars) + '</p>' : '') + '<p class="lead">' + msg + '</p>' +
       '<p><span class="badge">' + (gained ? '+' + gained + ' m' : 'Bra övat!') + '</span></p>' +
@@ -1932,8 +1960,8 @@
       (newMedal ? '<p class="lead">🏅 Du klarade hela uppdraget och fick en medalj!</p>' : '') +
       '</div>' +
       (nextTip ? '<p class="note" style="text-align:center">' + nextTip + '</p>' : '') +
-      '<div class="stack">' + (ratio < 0.5 ? learnBtn + retryBtn : retryBtn + learnBtn) +
-      '<a class="btn secondary wide" href="#/a/' + s.a.id + '">🗺️ Till kartan</a></div>' +
+      '<div class="stack">' + retryBtn + learnBtn +
+      '<a class="btn secondary wide" href="#/a/' + s.a.id + '">🗺️ Till kartan</a></div>' + reviewHTML(s) +
       (unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
     if (s.a.exam) {
       var sidX = s.a.id.slice(5), pass = ratio >= EXAM_PASS, hist = examHist(sidX);
@@ -1944,7 +1972,7 @@
         (before !== after ? '<p class="lead">🎖️ Ny grad: <b>' + after + '</b>!</p>' : '') +
         (newMedal ? '<p class="lead">🏅 Du fick medaljen Årets mästare!</p><div class="levelup">' + cadetSVG(rankIdx(progress.xp), medalCount(), 96) + '</div>' : '') + '</div>' +
         (weakList.length ? '<div class="card"><h2 style="margin-top:0">Öva mer på</h2><ul class="later">' + weakList.map(function (w) { return '<li><a class="lrow" href="#/a/' + esc(w.id) + '/t/' + esc(w.tid) + '/learn/0"><span class="lt"><b>' + esc(w.n) + '</b></span><span aria-hidden="true">›</span></a></li>'; }).join('') + '</ul></div>' : '') +
-        '<div class="stack"><a class="btn wide" href="#/a/' + esc(s.a.id) + '/mixed">Nytt försök</a><a class="btn secondary wide" href="#/year/' + esc(sidX) + '">' + (sidX === 'all' ? 'Till ' + esc(yearName()) : 'Till kartan') + '</a></div>' +
+        reviewHTML(s) + '<div class="stack"><a class="btn wide" href="#/a/' + esc(s.a.id) + '/mixed">Nytt försök</a><a class="btn secondary wide" href="#/year/' + esc(sidX) + '">' + (sidX === 'all' ? 'Till ' + esc(yearName()) : 'Till kartan') + '</a></div>' +
         (unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
       setView(html); return;
     }
