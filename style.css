@@ -624,3 +624,15 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 .stn.wk .stt{font-size:15.5px}
 .stn.wk .wkstars i{color:rgba(12,44,92,.42);text-shadow:0 0 2px rgba(255,255,255,.7)}
 .stn.wk .wkstars i.on{color:#FFC21A;text-shadow:0 0 2px rgba(8,30,60,.75),0 1px 2px rgba(8,30,60,.4)}
+/* weeks map v5: the topic name above each circle, fractional stars below, no dates */
+.stn.wk,.stn.wk.r{flex-direction:column;align-items:center;gap:6px;width:170px;margin-left:calc((100% - 170px) * var(--f, 0));margin-bottom:22px}
+.stn.wk.cur{margin-top:60px}
+.stn.wk .wklabel{max-width:170px;text-align:center;font-size:14px;font-weight:700;line-height:1.2;color:#1b2333;background:rgba(255,255,255,.93);border-radius:12px;padding:3px 10px 4px;box-shadow:0 2px 6px rgba(4,24,48,.16);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stn.wk .node,.stn.wk .node.chestnode{margin:0}
+.stn.wk .wkstars{position:static;transform:none;display:flex;gap:1px;justify-content:center;font-size:15px;line-height:1;letter-spacing:0}
+.stn.wk .wkstars i{font-style:normal;background:linear-gradient(90deg,#FFC21A calc(var(--p) * 100%),rgba(12,44,92,.4) calc(var(--p) * 100%));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.75))}
+.stn.wk .wkmore{font-size:12.5px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(8,30,60,.5)}
+.stn.wk a.tap{display:inline-flex;align-items:center;gap:5px;margin-top:2px;padding:4px 12px;border-radius:999px;background:#fff;color:var(--acc);font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 2px 8px rgba(4,24,48,.25)}
+.stn.wk .newpill{margin-left:2px}
+.stn.wk.ahead2 .wklabel,.stn.wk.examstop .wklabel{background:rgba(255,255,255,.8);font-weight:600}
+.stn.wk.cur .wklabel{margin-bottom:62px}

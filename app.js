@@ -1694,16 +1694,10 @@
   var WSEQ = [[0.0, 0], [0.9, 1], [0.15, 1], [0.75, 0], [0.1, 0], [0.55, 1], [0.8, 0], [0.0, 1], [1, 1], [0.35, 0], [0.9, 0], [0.05, 1]];
   // map label: the subject already says what it is, so "Glosor: på restaurangen" becomes "På restaurangen"
   function mapTitle(t) { t = String(t || '').replace(/^glosor:\s*/i, ''); return t.charAt(0).toUpperCase() + t.slice(1); }
-  function mapStars(done, total) { var h = ''; for (var i = 0; i < total; i++) h += '<i class="' + (i < done ? 'on' : '') + '">★</i>'; return h; }
-  function wkNum(a) { var m = /vecka\s*(\d+)/i.exec(a.week || ''); return m ? +m[1] : null; }
-  function wkLine(a) {
-    var n = wkNum(a), dd = a.due ? String(a.due).replace(/^(\S{3})\S*/, '$1') : '';
-    return (n ? 'v. ' + n : (a.week || '')) + (dd ? ' · ' + (a.dueLabel && a.dueLabel !== 'Läxa' ? a.dueLabel + ' ' : '') + dd : '');
-  }
-  function whenChip(a) {
-    var n = daysLeft(a); if (n == null || n < 0) return '';
-    return ' <span class="whenchip' + (n <= 1 ? ' soon' : '') + '">' + (n === 0 ? 'i dag!' : n === 1 ? 'i morgon' : 'om ' + n + ' dagar') + '</span>';
-  }
+  // progress of a week, 0..1: stars earned in its parts (missions: parts done)
+  function weekProgress(x, st, t) { return t.max ? Math.min(1, t.got / t.max) : (st.length ? t.done / st.length : 0); }
+  // three stars, filled by fraction (1.5 of 3 = one and a half stars)
+  function mapStars(r) { var h = ''; for (var i = 0; i < 3; i++) h += '<i style="--p:' + Math.max(0, Math.min(1, r * 3 - i)).toFixed(2) + '">★</i>'; return h; }
   function renderWeeksMap(all, sid, keepY) {
     var subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0] || { id: sid, name: '' };
     applyTheme(sid);
@@ -1717,24 +1711,24 @@
     function sway() { var w = WSEQ[n % WSEQ.length]; n++; return w; }
     function stopCls(w) { return 'stn wk' + (w[1] ? ' r' : ''); }
     if (nfold) {
-      var wn = mine.slice(0, nfold).map(function (x) { return wkNum(x.a); }).filter(Boolean), w0 = sway(), f0 = w0[0];
-      var rng = wn.length ? 'v. ' + Math.min.apply(null, wn) + '–' + Math.max.apply(null, wn) : '';
-      html += '<li class="' + stopCls(w0) + ' month won" style="--f:' + f0 + '"><button class="node monthnode" type="button" data-m="1" aria-expanded="' + foldOpen + '" aria-label="Klara veckor: ' + nfold + ' av ' + nfold + '. ' + (foldOpen ? 'Dölj' : 'Visa') + '">' + ico('check', 28) + '</button>' +
-        '<button class="scard" type="button" data-m="1" tabindex="-1"><b class="stt">Klara veckor</b><span class="wkline">' + esc(rng) + (rng ? ' · ' : '') + (foldOpen ? 'dölj ▴' : 'visa ▾') + '</span></button></li>';
+      var w0 = sway(), f0 = w0[0];
+      html += '<li class="' + stopCls(w0) + ' month won" style="--f:' + f0 + '"><span class="wklabel">Klara veckor</span><button class="node monthnode" type="button" data-m="1" aria-expanded="' + foldOpen + '" aria-label="Klara veckor: ' + nfold + ' av ' + nfold + '. ' + (foldOpen ? 'Dölj' : 'Visa') + '">' + ico('check', 28) + '</button>' +
+        '<span class="wkmore">' + (foldOpen ? 'dölj ▴' : 'visa ▾') + '</span></li>';
     }
     mine.forEach(function (x, i) {
       if (i < nfold && !foldOpen) return;
       var st = stationsFor(x.d), t = starTotals(x), isCur = x.a.id === cur, w = sway(), f = w[0], fresh = isNewA(x);
       if (isCur) ci = n - 1;
       html += '<li class="' + stopCls(w) + (x.won ? ' won' : '') + (isCur ? ' cur' : '') + '" style="--f:' + f + '">' +
-        '<a class="node chestnode" href="#/a/' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + t.done + ' av ' + st.length + ' delar klara') + '"' + (isCur ? ' aria-current="step"' : '') + '>' + (x.a.icon ? '<span class="topic" aria-hidden="true">' + x.a.icon + '</span>' : goalSVG(sid, x.won)) + '<span class="wkstars" aria-hidden="true">' + mapStars(t.done, st.length) + '</span></a>' +
-        '<a class="scard' + (isCur ? ' open' : '') + '" href="#/a/' + esc(x.a.id) + '" tabindex="-1"><b class="stt">' + esc(mapTitle(x.a.title)) + (fresh ? ' <span class="newpill">Nytt!</span>' : '') + '</b><span class="wkline">' + esc(wkLine(x.a)) + (x.won ? '' : whenChip(x.a)) + '</span>' +
-        (isCur ? '<span class="tap">' + ico('play', 14) + ' ' + (t.done ? 'Fortsätt' : 'Börja') + '</span>' : '') + '</a></li>';
+        '<span class="wklabel">' + esc(mapTitle(x.a.title)) + (fresh ? ' <span class="newpill">Nytt!</span>' : '') + '</span>' +
+        '<a class="node chestnode" href="#/a/' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + t.done + ' av ' + st.length + ' delar klara') + '"' + (isCur ? ' aria-current="step"' : '') + '>' + (x.a.icon ? '<span class="topic" aria-hidden="true">' + x.a.icon + '</span>' : goalSVG(sid, x.won)) + '</a>' +
+        '<span class="wkstars" aria-hidden="true">' + mapStars(weekProgress(x, st, t)) + '</span>' +
+        (isCur ? '<a class="tap" href="#/a/' + esc(x.a.id) + '" tabindex="-1">' + ico('play', 14) + ' ' + (t.done ? 'Fortsätt' : 'Börja') + '</a>' : '') + '</li>';
     });
     if (ci < 0) ci = n;
     var w1 = sway(), w2 = sway(), f1 = w1[0], f2 = w2[0];
-    html += '<li class="' + stopCls(w1) + ' ahead2" style="--f:' + f1 + '"><span class="node" aria-hidden="true">…</span><div class="scard"><b class="stt">Nya läxor kommer</b><span class="wkline">vecka för vecka</span></div></li>';
-    html += '<li class="' + stopCls(w2) + ' examstop locked" style="--f:' + f2 + '"><span class="node" aria-hidden="true">' + ico('lock', 28) + '</span><div class="scard"><b class="stt">Årsprov</b><span class="wkline">öppnas i ' + esc(yearEnds()) + '</span></div></li>';
+    html += '<li class="' + stopCls(w1) + ' ahead2" style="--f:' + f1 + '"><span class="wklabel">Nya läxor kommer</span><span class="node" aria-hidden="true">…</span></li>';
+    html += '<li class="' + stopCls(w2) + ' examstop locked" style="--f:' + f2 + '"><span class="wklabel">Årsprov</span><span class="node" aria-hidden="true">' + ico('lock', 28) + '</span></li>';
     html += '</ol><span class="seabed" aria-hidden="true"></span></section>';
     setView(html);
     lastShip['w:' + sid] = ci;
