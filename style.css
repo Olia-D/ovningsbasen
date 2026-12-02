@@ -614,3 +614,13 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 
 .ic.flag{display:inline-block;vertical-align:middle;border-radius:4px}
 .tile-ic .ic.flag{width:auto}
+/* weeks map v4: quieter callouts, stars under each circle instead of n/n */
+.stn.wk{margin-bottom:46px}
+.stn.wk .wkstars{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;font-size:13px;line-height:1;letter-spacing:1px;pointer-events:none}
+.stn.wk .wkstars i{font-style:normal;color:rgba(255,255,255,.6);text-shadow:0 1px 2px rgba(8,30,60,.35)}
+.stn.wk .wkstars i.on{color:#FFD45C}
+.stn.wk .scard{box-shadow:0 2px 8px rgba(4,24,48,.14);padding:7px 11px 8px}
+.stn.wk .scard.open{box-shadow:0 8px 22px rgba(4,24,48,.28)}
+.stn.wk .stt{font-size:15.5px}
+.stn.wk .wkstars i{color:rgba(12,44,92,.42);text-shadow:0 0 2px rgba(255,255,255,.7)}
+.stn.wk .wkstars i.on{color:#FFC21A;text-shadow:0 0 2px rgba(8,30,60,.75),0 1px 2px rgba(8,30,60,.4)}

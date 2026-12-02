@@ -1692,6 +1692,9 @@
   var openMonths = {};
   // [how far across, label on the right-hand side?]: nodes wander over the whole width; two in a row on one side always differ enough to make a curve, never a straight line
   var WSEQ = [[0.0, 0], [0.9, 1], [0.15, 1], [0.75, 0], [0.1, 0], [0.55, 1], [0.8, 0], [0.0, 1], [1, 1], [0.35, 0], [0.9, 0], [0.05, 1]];
+  // map label: the subject already says what it is, so "Glosor: på restaurangen" becomes "På restaurangen"
+  function mapTitle(t) { t = String(t || '').replace(/^glosor:\s*/i, ''); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function mapStars(done, total) { var h = ''; for (var i = 0; i < total; i++) h += '<i class="' + (i < done ? 'on' : '') + '">★</i>'; return h; }
   function wkNum(a) { var m = /vecka\s*(\d+)/i.exec(a.week || ''); return m ? +m[1] : null; }
   function wkLine(a) {
     var n = wkNum(a), dd = a.due ? String(a.due).replace(/^(\S{3})\S*/, '$1') : '';
@@ -1717,16 +1720,15 @@
       var wn = mine.slice(0, nfold).map(function (x) { return wkNum(x.a); }).filter(Boolean), w0 = sway(), f0 = w0[0];
       var rng = wn.length ? 'v. ' + Math.min.apply(null, wn) + '–' + Math.max.apply(null, wn) : '';
       html += '<li class="' + stopCls(w0) + ' month won" style="--f:' + f0 + '"><button class="node monthnode" type="button" data-m="1" aria-expanded="' + foldOpen + '" aria-label="Klara veckor: ' + nfold + ' av ' + nfold + '. ' + (foldOpen ? 'Dölj' : 'Visa') + '">' + ico('check', 28) + '</button>' +
-        '<button class="scard" type="button" data-m="1" tabindex="-1"><b class="stt">Klara veckor</b><span class="wkline">' + esc(rng) + (rng ? ' · ' : '') + (foldOpen ? 'dölj ▴' : 'visa ▾') + '</span><span class="wkprog full">🏅 ' + nfold + '/' + nfold + '</span></button></li>';
+        '<button class="scard" type="button" data-m="1" tabindex="-1"><b class="stt">Klara veckor</b><span class="wkline">' + esc(rng) + (rng ? ' · ' : '') + (foldOpen ? 'dölj ▴' : 'visa ▾') + '</span></button></li>';
     }
     mine.forEach(function (x, i) {
       if (i < nfold && !foldOpen) return;
       var st = stationsFor(x.d), t = starTotals(x), isCur = x.a.id === cur, w = sway(), f = w[0], fresh = isNewA(x);
       if (isCur) ci = n - 1;
-      var prog = '🏅 ' + t.done + '/' + st.length;
       html += '<li class="' + stopCls(w) + (x.won ? ' won' : '') + (isCur ? ' cur' : '') + '" style="--f:' + f + '">' +
-        '<a class="node chestnode" href="#/a/' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + t.done + ' av ' + st.length + ' delar klara') + '"' + (isCur ? ' aria-current="step"' : '') + '>' + (x.a.icon ? '<span class="topic" aria-hidden="true">' + x.a.icon + '</span>' + (x.won ? '<span class="okbadge">' + ico('check', 12) + '</span>' : '') : goalSVG(sid, x.won)) + '</a>' +
-        '<a class="scard' + (isCur ? ' open' : '') + '" href="#/a/' + esc(x.a.id) + '" tabindex="-1"><b class="stt">' + esc(x.a.title) + (fresh ? ' <span class="newpill">Nytt!</span>' : '') + '</b><span class="wkline">' + esc(wkLine(x.a)) + (x.won ? '' : whenChip(x.a)) + '</span><span class="wkprog' + (x.won ? ' full' : t.done ? '' : ' zero') + '">' + prog + '</span>' +
+        '<a class="node chestnode" href="#/a/' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + t.done + ' av ' + st.length + ' delar klara') + '"' + (isCur ? ' aria-current="step"' : '') + '>' + (x.a.icon ? '<span class="topic" aria-hidden="true">' + x.a.icon + '</span>' : goalSVG(sid, x.won)) + '<span class="wkstars" aria-hidden="true">' + mapStars(t.done, st.length) + '</span></a>' +
+        '<a class="scard' + (isCur ? ' open' : '') + '" href="#/a/' + esc(x.a.id) + '" tabindex="-1"><b class="stt">' + esc(mapTitle(x.a.title)) + (fresh ? ' <span class="newpill">Nytt!</span>' : '') + '</b><span class="wkline">' + esc(wkLine(x.a)) + (x.won ? '' : whenChip(x.a)) + '</span>' +
         (isCur ? '<span class="tap">' + ico('play', 14) + ' ' + (t.done ? 'Fortsätt' : 'Börja') + '</span>' : '') + '</a></li>';
     });
     if (ci < 0) ci = n;
