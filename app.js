@@ -1217,6 +1217,9 @@
   // ---------- art: one flat, rounded style (icons, captain, submarine) ----------
   var ICONS = {
     pie: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>',
+    mathsym: '<path d="M7 3.8v6.4M3.8 7h6.4M14 7h6.4M4.6 14.6l5 5M9.6 14.6l-5 5M14 17h6.4"/><circle cx="17.2" cy="14" r=".9" fill="currentColor"/><circle cx="17.2" cy="20" r=".9" fill="currentColor"/>',
+    atom: '<ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.1 5.5-5.5 2.1 2.1-5.5z"/>',
     hangar: '<path d="M3 20V10l9-6 9 6v10"/><path d="M8 20v-6h8v6"/>',
     lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     speech: '<path d="M4 5h16v11H10l-6 4z"/>',
@@ -1243,15 +1246,25 @@
   function ico(name, size, cls) {
     return '<svg class="ic' + (cls ? ' ' + cls : '') + '" width="' + (size || 22) + '" height="' + (size || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
   }
-  var SUBJ = { matte: 'pie', engelska: 'speech', svenska: 'book', no: 'flask', so: 'globe' };
-  // the British flag for English (drawn, so it looks the same on every device)
-  function flagUK(size) {
-    var h = size || 22, w = Math.round(h * 1.5);
-    return '<svg class="ic flag" width="' + w + '" height="' + h + '" viewBox="0 0 60 40" aria-hidden="true"><defs><clipPath id="ukc"><rect width="60" height="40" rx="5"/></clipPath></defs><g clip-path="url(#ukc)"><rect width="60" height="40" fill="#1F3A8A"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#D2263A" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#D2263A" stroke-width="7.5"/></g><rect x=".75" y=".75" width="58.5" height="38.5" rx="4.5" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/></svg>';
+  var SUBJ = { matte: 'mathsym', engelska: 'speech', svenska: 'book', no: 'atom', so: 'compass' };
+  // the flags of Sweden and Britain for the language subjects (drawn, so they look the same on every device)
+  var flagN = 0;
+  function flagSVG(size, body) {
+    var h = size || 22, w = Math.round(h * 1.5), id = 'flg' + (++flagN);
+    return '<svg class="ic flag" width="' + w + '" height="' + h + '" viewBox="0 0 60 40" aria-hidden="true"><defs><clipPath id="' + id + '"><rect width="60" height="40" rx="5"/></clipPath></defs><g clip-path="url(#' + id + ')">' + body + '</g><rect x=".75" y=".75" width="58.5" height="38.5" rx="4.5" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/></svg>';
   }
-  function subjIco(id, size) { return id === 'engelska' ? flagUK(size ? Math.round(size * 0.8) : 18) : ico(SUBJ[id] || 'book', size); }
+  function flagUK(size) {
+    return flagSVG(size, '<rect width="60" height="40" fill="#1F3A8A"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#D2263A" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#D2263A" stroke-width="7.5"/>');
+  }
+  function flagSE(size) {
+    return flagSVG(size, '<rect width="60" height="40" fill="#006AA7"/><rect x="18" width="8.5" height="40" fill="#FECC02"/><rect y="15.75" width="60" height="8.5" fill="#FECC02"/>');
+  }
+  function subjIco(id, size) {
+    var h = size ? Math.round(size * 0.8) : 18;
+    return id === 'engelska' ? flagUK(h) : id === 'svenska' ? flagSE(h) : ico(SUBJ[id] || 'book', size || 25);
+  }
   function asgIcoName(a, d) { if (d && d.kind === 'missions') return 'blocks'; if (/^glosor/i.test(a.title || '')) return 'cards'; return SUBJ[a.subject] || 'book'; }
-  function tile(a, d, size) { return '<span class="tile-ic t-' + esc(a.subject || 'x') + '">' + ico(asgIcoName(a, d), size || 22) + '</span>'; }
+  function tile(a, d, size) { var n = asgIcoName(a, d); return '<span class="tile-ic t-' + esc(a.subject || 'x') + '">' + (n === SUBJ[a.subject] ? subjIco(a.subject, size || 22) : ico(n, size || 22)) + '</span>'; }
   function ring(done, total) {
     var r = 16, c = 2 * Math.PI * r, f = total ? done / total : 0;
     return '<svg class="ring" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="' + done + ' av ' + total + ' klara"><circle cx="20" cy="20" r="' + r + '" fill="none" stroke="#E3EAF2" stroke-width="4"/>' +
