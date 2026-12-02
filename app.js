@@ -1694,8 +1694,8 @@
   var WSEQ = [[0.0, 0], [0.9, 1], [0.15, 1], [0.75, 0], [0.1, 0], [0.55, 1], [0.8, 0], [0.0, 1], [1, 1], [0.35, 0], [0.9, 0], [0.05, 1]];
   // map label: the subject already says what it is, so "Glosor: på restaurangen" becomes "På restaurangen"
   function mapTitle(t) { t = String(t || '').replace(/^glosor:\s*/i, ''); return t.charAt(0).toUpperCase() + t.slice(1); }
-  // progress of a week, 0..1: stars earned in its parts (missions: parts done)
-  function weekProgress(x, st, t) { return t.max ? Math.min(1, t.got / t.max) : (st.length ? t.done / st.length : 0); }
+  // progress of a week, 0..1: a finished week shows all three stars, otherwise the stars earned so far (missions: parts done)
+  function weekProgress(x, st, t) { if (x.won) return 1; return t.max ? Math.min(1, t.got / t.max) : (st.length ? t.done / st.length : 0); }
   // three stars, filled by fraction (1.5 of 3 = one and a half stars)
   function mapStars(r) { var h = ''; for (var i = 0; i < 3; i++) h += '<i style="--p:' + Math.max(0, Math.min(1, r * 3 - i)).toFixed(2) + '">★</i>'; return h; }
   function renderWeeksMap(all, sid, keepY) {
