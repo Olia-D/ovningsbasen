@@ -6,6 +6,8 @@
   var app = document.getElementById('app');
   var rankEl = document.getElementById('rank');
   var manifest = null;
+  var SHOW_HANGAR = false; // Hangaren (characters and worlds) is hidden for now: set to true to bring it back
+
   var cache = {};
   var progress = loadProgress();
   var session = null; // current quiz state
@@ -1538,7 +1540,7 @@
       if (!any && active !== s.id) return; // subjects without any homework stay hidden
       h += '<a class="navi' + (active === s.id ? ' on' : '') + (any ? '' : ' dim') + '" data-s="' + s.id + '" href="#/s/' + s.id + '"' + (active === s.id ? ' aria-current="page"' : '') + '><span class="ni">' + subjIco(s.id) + '</span><span class="nl">' + esc(s.name) + '</span>' + (fresh ? '<span class="nb">Nytt!</span>' : '') + '</a>';
     });
-    h += '<a class="navi' + (active === 'hangar' ? ' on' : '') + '" data-s="hangar" href="#/hangar"' + (active === 'hangar' ? ' aria-current="page"' : '') + '><span class="ni">' + ico('hangar') + '</span><span class="nl">Hangaren</span></a>';
+    if (SHOW_HANGAR) h += '<a class="navi' + (active === 'hangar' ? ' on' : '') + '" data-s="hangar" href="#/hangar"' + (active === 'hangar' ? ' aria-current="page"' : '') + '><span class="ni">' + ico('hangar') + '</span><span class="nl">Hangaren</span></a>';
     h += '<a class="navi' + (active === 'year' ? ' on' : '') + '" data-s="year" href="#/year/all"' + (active === 'year' ? ' aria-current="page"' : '') + '><span class="ni">' + ico('cal') + '</span><span class="nl">' + esc(yearName()) + '</span></a>';
     var sb = document.querySelector('.synk'); if (sb) { sb.hidden = !SYNC; sb.classList.toggle('on', !!(SYNC && syncCode())); }
     side.innerHTML = h;
@@ -1682,7 +1684,7 @@
     loadAll().then(function (all) { renderAssignmentMap(all, aid); }).catch(showError);
   }
   function banner(subj) {
-    return storageBanner() + '<section class="banner"><div class="brow"><h1>' + subjIco(subj.id, 26) + ' ' + esc(subj.name) + '</h1><div class="bcadet">' + cadetSVG(rankIdx(progress.xp || 0), medalCount(), 54) + xpBar() + '</div></div><a class="hangbtn" href="#/hangar">' + ico('hangar', 18) + ' Hangaren</a> <a class="hangbtn" href="#/year/all">' + ico('cal', 18) + ' ' + esc(yearName()) + '</a></section>';
+    return storageBanner() + '<section class="banner"><div class="brow"><h1>' + subjIco(subj.id, 26) + ' ' + esc(subj.name) + '</h1><div class="bcadet">' + cadetSVG(rankIdx(progress.xp || 0), medalCount(), 54) + xpBar() + '</div></div>' + (SHOW_HANGAR ? '<a class="hangbtn" href="#/hangar">' + ico('hangar', 18) + ' Hangaren</a> ' : '') + '<a class="hangbtn" href="#/year/all">' + ico('cal', 18) + ' ' + esc(yearName()) + '</a></section>';
   }
   // ---------- "Nytt!": an assignment that is still open and that Lev has not opened yet ----------
   function isNewA(x) {
@@ -2022,7 +2024,7 @@
       (nextTip ? '<p class="note" style="text-align:center">' + nextTip + '</p>' : '') +
       '<div class="stack">' + retryBtn + learnBtn +
       '<a class="btn secondary wide" href="#/s/' + esc(s.a.subject) + '">🗺️ Till kartan</a></div>' + reviewHTML(s) +
-      (unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
+      (SHOW_HANGAR && unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
     if (s.a.exam) {
       var sidX = s.a.id.slice(5), pass = ratio >= EXAM_PASS, hist = examHist(sidX);
       html = '<div class="card result pop"><div class="big">' + (pass ? '🏆' : '💪') + '</div><p class="score">' + s.right + ' av ' + n + ' rätt</p><p>' + starHTML(starsFor(s.right, n)) + '</p>' +
@@ -2033,7 +2035,7 @@
         (newMedal ? '<p class="lead">🏅 Du fick medaljen Årets mästare!</p><div class="levelup">' + cadetSVG(rankIdx(progress.xp), medalCount(), 96) + '</div>' : '') + '</div>' +
         (weakList.length ? '<div class="card"><h2 style="margin-top:0">Öva mer på</h2><ul class="later">' + weakList.map(function (w) { return '<li><a class="lrow" href="#/a/' + esc(w.id) + '/t/' + esc(w.tid) + '/learn/0"><span class="lt"><b>' + esc(w.n) + '</b></span><span aria-hidden="true">›</span></a></li>'; }).join('') + '</ul></div>' : '') +
         reviewHTML(s) + '<div class="stack"><a class="btn wide" href="#/a/' + esc(s.a.id) + '/mixed">Nytt försök</a><a class="btn secondary wide" href="#/year/' + esc(sidX) + '">' + (sidX === 'all' ? 'Till ' + esc(yearName()) : 'Till kartan') + '</a></div>' +
-        (unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
+        (SHOW_HANGAR && unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
       setView(html); return;
     }
     if (isM) {
@@ -2046,7 +2048,7 @@
         (!s.retry ? '<p class="note" style="text-align:center">🎖️ Bra jobbat! Ta en paus när du vill.</p>' : '') +
         '<div class="stack">' + (mm ? '<button class="btn wide retry" type="button">' + (mm === 1 ? 'Gör om uppdraget där du tog hjälp' : 'Gör om de ' + mm + ' där du tog hjälp') + '</button>' : '') +
         '<a class="btn secondary wide" href="#/s/' + esc(s.a.subject) + '">🗺️ Till kartan</a></div>' +
-        (unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
+        (SHOW_HANGAR && unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
     }
     setView(html);
     var rb = app.querySelector('.retry');
@@ -2067,7 +2069,7 @@
     var h = location.hash.replace(/^#\/?/, '').split('/');
     if (h[0] === 'sync') { applyTheme(null); return viewSync(h[1]); }
     if (h[0] === 'year') { if (h[1] && h[1] !== 'all') { applyTheme(h[1]); return viewSubject(h[1], 'exam'); } return viewYear('all'); }
-    if (h[0] === 'hangar') { applyTheme(null); return viewHangar(); }
+    if (h[0] === 'hangar') { if (!SHOW_HANGAR) { location.replace('#/'); return; } applyTheme(null); return viewHangar(); }
     if (h[0] === 's' && h[1]) { applyTheme(h[1]); return viewSubject(h[1]); }
     if (h[0] === 'a' && h[1]) {
       if (h[1].indexOf('exam-') === 0 && !examOpen()) { location.replace(h[1] === 'exam-all' ? '#/year/all' : '#/s/' + h[1].slice(5)); return; }
