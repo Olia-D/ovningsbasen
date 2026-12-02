@@ -1722,17 +1722,19 @@
       html += '<li class="' + stopCls(w) + (x.won ? ' won' : '') + (isCur ? ' cur' : '') + '" style="--f:' + f + '">' +
         '<span class="wklabel">' + esc(mapTitle(x.a.title)) + (fresh ? ' <span class="newpill">Nytt!</span>' : '') + '</span>' +
         '<a class="node chestnode" href="#/a/' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + t.done + ' av ' + st.length + ' delar klara') + '"' + (isCur ? ' aria-current="step"' : '') + '>' + (x.a.icon ? '<span class="topic" aria-hidden="true">' + x.a.icon + '</span>' : goalSVG(sid, x.won)) + '</a>' +
-        '<span class="wkstars" aria-hidden="true">' + mapStars(weekProgress(x, st, t)) + '</span>' +
-        (isCur ? '<a class="tap" href="#/a/' + esc(x.a.id) + '" tabindex="-1">' + ico('play', 14) + ' ' + (t.done ? 'Fortsätt' : 'Börja') + '</a>' : '') + '</li>';
+        '<span class="wkstars" aria-hidden="true">' + mapStars(weekProgress(x, st, t)) + '</span></li>';
     });
     if (ci < 0) ci = n;
     var w1 = sway(), w2 = sway(), f1 = w1[0], f2 = w2[0];
-    html += '<li class="' + stopCls(w1) + ' ahead2" style="--f:' + f1 + '"><span class="wklabel">Nya läxor kommer</span><span class="node" aria-hidden="true">…</span></li>';
-    html += '<li class="' + stopCls(w2) + ' examstop locked" style="--f:' + f2 + '"><span class="wklabel">Årsprov</span><span class="node" aria-hidden="true">' + ico('lock', 28) + '</span></li>';
+    html += '<li class="' + stopCls(w1) + ' ahead2" style="--f:' + f1 + '"><span class="wklabel">Nya läxor kommer</span><button class="node" type="button" data-tip="Här dyker nästa vecka upp när skolan ger nya läxor." aria-label="Nya läxor kommer: tryck för mer">…</button><span class="wktip" role="status"></span></li>';
+    html += '<li class="' + stopCls(w2) + ' examstop locked" style="--f:' + f2 + '"><span class="wklabel">Årsprov</span><button class="node" type="button" data-tip="Årsprovet öppnas i ' + esc(yearEnds()) + '. Då samlas allt du har övat på." aria-label="Årsprov: låst, tryck för mer">' + ico('lock', 28) + '</button><span class="wktip" role="status"></span></li>';
     html += '</ol><span class="seabed" aria-hidden="true"></span></section>';
     setView(html);
     lastShip['w:' + sid] = ci;
     drawRoute('w:' + sid, ci, ci);
+    app.querySelectorAll('[data-tip]').forEach(function (b) {
+      b.addEventListener('click', function () { var t = b.parentNode.querySelector('.wktip'); t.textContent = t.textContent ? '' : b.getAttribute('data-tip'); });
+    });
     app.querySelectorAll('[data-m]').forEach(function (b) {
       b.addEventListener('click', function () { openMonths[sid] = !openMonths[sid]; renderWeeksMap(all, sid, window.scrollY); });
     });
