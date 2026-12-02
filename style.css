@@ -575,3 +575,32 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 .backweeks{margin:10px 0 0}
 .stn.goal.examstop.locked .node.trophy{background:rgba(255,255,255,.85);color:#5B6475;border:3px dashed rgba(255,255,255,.9)}
 .exam.locked{border-style:dashed}
+/* weeks map v2: all stops round, title first, wavy */
+.stn.wk{width:300px;max-width:100%;margin-bottom:34px;margin-left:calc((100% - 300px) * var(--f, 0));gap:12px}
+.stn.wk.r{flex-direction:row-reverse}
+.stn.wk .node,.stn.wk .node.chestnode{flex:0 0 60px;width:60px;height:60px;margin:0 9px;border-radius:50%;padding:0;overflow:hidden;background:#fff;border:3px solid #fff;box-shadow:0 5px 14px rgba(8,42,77,.3);animation:none}
+.stn.wk .node.chestnode svg{width:46px;height:auto;margin-top:5px}
+.stn.wk.won .node.chestnode{background:var(--gold2)}
+.stn.wk.cur{margin-top:64px}
+.stn.wk.cur:first-child{margin-top:30px}
+.stn.wk.cur .node,.stn.wk.cur .node.chestnode{flex:0 0 78px;width:78px;height:78px;margin:0;border:5px solid var(--coral);animation:pulse 2.4s ease-in-out infinite}
+.stn.wk.cur .node.chestnode svg{width:58px;margin-top:8px}
+.stn.wk .scard{flex:1 1 auto;width:auto;max-width:none;padding:8px 12px 9px}
+.stn.wk.r .scard::before{left:auto;right:-6px}
+.stn.wk .stt{font-size:16px;line-height:1.25;display:block}
+.stn.wk .wkline{display:block;font-size:12.5px;font-weight:500;color:#6B7482;text-transform:none;letter-spacing:0;margin-top:2px}
+.stn.wk .wkprog{display:block;font-size:14px;font-weight:700;margin-top:3px;color:#1b2333}
+.stn.wk .wkprog.zero{color:#6B7482;font-weight:600}
+.stn.wk .wkprog.zero{filter:grayscale(1);}
+.stn.wk .wkprog.full{color:#8A5A00}
+.whenchip{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;background:#E5F1FB;color:#0F5E95;font-size:12px;font-weight:700}
+.whenchip.soon{background:#FFE9E0;color:#9A3412}
+.stn.wk .tap{margin-top:5px}
+.stn.wk button.node.monthnode{background:#fff;color:var(--acc);cursor:pointer}
+.stn.wk.month.won button.node.monthnode{background:var(--gold2);color:var(--deep)}
+.stn.wk button.scard{text-align:left;font:inherit;border:0;cursor:pointer}
+.stn.wk.ahead2 .node{background:transparent;border:3px dashed rgba(255,255,255,.85);color:#fff;font-size:26px;box-shadow:none}
+.stn.wk.examstop.locked .node{background:rgba(255,255,255,.85);color:#5B6475;border:3px dashed rgba(255,255,255,.9);box-shadow:none}
+.stn.wk.examstop.locked .scard{background:rgba(255,255,255,.85)}
+.stn.wk.cur .node,.stn.wk.cur .node.chestnode{border-radius:50%;background:#fff;overflow:hidden}
+.stn.wk.cur.won .node.chestnode{background:var(--gold2)}
