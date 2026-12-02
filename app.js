@@ -1242,7 +1242,12 @@
     return '<svg class="ic' + (cls ? ' ' + cls : '') + '" width="' + (size || 22) + '" height="' + (size || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
   }
   var SUBJ = { matte: 'pie', engelska: 'speech', svenska: 'book', no: 'flask', so: 'globe' };
-  function subjIco(id, size) { return ico(SUBJ[id] || 'book', size); }
+  // the British flag for English (drawn, so it looks the same on every device)
+  function flagUK(size) {
+    var h = size || 22, w = Math.round(h * 1.5);
+    return '<svg class="ic flag" width="' + w + '" height="' + h + '" viewBox="0 0 60 40" aria-hidden="true"><defs><clipPath id="ukc"><rect width="60" height="40" rx="5"/></clipPath></defs><g clip-path="url(#ukc)"><rect width="60" height="40" fill="#1F3A8A"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#D2263A" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#D2263A" stroke-width="7.5"/></g><rect x=".75" y=".75" width="58.5" height="38.5" rx="4.5" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/></svg>';
+  }
+  function subjIco(id, size) { return id === 'engelska' ? flagUK(size ? Math.round(size * 0.8) : 18) : ico(SUBJ[id] || 'book', size); }
   function asgIcoName(a, d) { if (d && d.kind === 'missions') return 'blocks'; if (/^glosor/i.test(a.title || '')) return 'cards'; return SUBJ[a.subject] || 'book'; }
   function tile(a, d, size) { return '<span class="tile-ic t-' + esc(a.subject || 'x') + '">' + ico(asgIcoName(a, d), size || 22) + '</span>'; }
   function ring(done, total) {
@@ -1378,7 +1383,7 @@
 
   // ---------- subject themes: each subject gets its own vehicle, scenery and colours ----------
   var THEME_OF = { matte: 'sea', engelska: 'sky', svenska: 'rail', no: 'space', so: 'ship' };
-  var THEME_BAR = { sea: '#0B2E55', sky: '#8A2F0F', rail: '#3B1F6B', space: '#0F2D2A', ship: '#5A3A0A' };
+  var THEME_BAR = { sea: '#0B2E55', sky: '#2B2F6B', rail: '#3B1F6B', space: '#0F2D2A', ship: '#5A3A0A' };
   var THEME_TXT = {
     sea: { unit: 'm', vehicle: 'Ubåten', won: 'Skattkistan är öppen – du fick en medalj!', wait: 'Skattkistan öppnas när alla stationer är klara' },
     sky: { unit: 'km', vehicle: 'Flygplanet', won: 'Du har landat – du fick en medalj!', wait: 'Planet landar när alla stationer är klara' },
@@ -1700,39 +1705,29 @@
     var subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0] || { id: sid, name: '' };
     applyTheme(sid);
     var mine = yearOrder(all.list.filter(function (y) { return y.a.subject === sid; })), act = sortActive(mine), cur = act[0] ? act[0].a.id : null;
-    var now = today(), nowKey = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
-    var curX = cur ? mine.filter(function (x) { return x.a.id === cur; })[0] : null;
-    var curKey = curX && curX.a.dueDate ? curX.a.dueDate.slice(0, 7) : nowKey;
     mine.forEach(function (x) { x.won = allWon(stationsFor(x.d)); if (x.won) awardMedal(x.a.id); });
-    var groups = [];
-    mine.forEach(function (x) {
-      var k = x.a.dueDate ? x.a.dueDate.slice(0, 7) : 'x', g = groups[groups.length - 1];
-      if (!g || g.key !== k) { g = { key: k, items: [] }; groups.push(g); }
-      g.items.push(x);
-    });
+    // the finished weeks at the start fold into one stop (the last two finished weeks stay in view)
+    var lead = 0; while (lead < mine.length && mine[lead].won && mine[lead].a.id !== cur) lead++;
+    var nfold = lead - 2 >= 3 ? lead - 2 : 0, foldOpen = !!openMonths[sid];
     renderSide(all, sid);
     var n = 0, ci = -1, html = banner(subj) + '<section class="route year weeks" aria-label="' + esc(subj.name) + ' vecka för vecka"><svg class="path" aria-hidden="true"></svg><div class="ship" aria-hidden="true">' + marker(sid) + '</div><ol class="stns">';
     function sway() { var w = WSEQ[n % WSEQ.length]; n++; return w; }
     function stopCls(w) { return 'stn wk' + (w[1] ? ' r' : ''); }
-    groups.forEach(function (g) {
-      var past = g.key !== 'x' && g.key < curKey, won = g.items.filter(function (x) { return x.won; }).length, allDone = won === g.items.length;
-      var isOpen = !past || !allDone || openMonths[sid + g.key];
-      if (past) {
-        var wn = g.items.map(function (x) { return wkNum(x.a); }).filter(Boolean), rng = wn.length ? 'v. ' + Math.min.apply(null, wn) + (Math.max.apply(null, wn) !== Math.min.apply(null, wn) ? '–' + Math.max.apply(null, wn) : '') : '';
-        var mname = MONTHS[+g.key.slice(5, 7) - 1], w = sway(), f = w[0];
-        html += '<li class="' + stopCls(w) + ' month' + (allDone ? ' won' : '') + '" style="--f:' + f + '"><button class="node monthnode" type="button" data-m="' + g.key + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-label="' + esc(mname + ': ' + won + ' av ' + g.items.length + ' klara. ' + (isOpen ? 'Dölj veckorna' : 'Visa veckorna')) + '">' + (allDone ? ico('check', 28) : ico('cal', 26)) + '</button>' +
-          '<button class="scard" type="button" data-m="' + g.key + '" tabindex="-1"><b class="stt">' + esc(mname.charAt(0).toUpperCase() + mname.slice(1)) + '</b><span class="wkline">' + esc(rng) + (rng ? ' · ' : '') + g.items.length + (g.items.length === 1 ? ' vecka' : ' veckor') + ' · ' + (isOpen ? 'dölj ▴' : 'visa ▾') + '</span><span class="wkprog' + (allDone ? ' full' : '') + '">🏅 ' + won + '/' + g.items.length + '</span></button></li>';
-      }
-      if (!isOpen) return;
-      g.items.forEach(function (x) {
-        var st = stationsFor(x.d), t = starTotals(x), isCur = x.a.id === cur, w = sway(), f = w[0], fresh = isNewA(x);
-        if (isCur) ci = n - 1;
-        var prog = '🏅 ' + t.done + '/' + st.length;
-        html += '<li class="' + stopCls(w) + (x.won ? ' won' : '') + (isCur ? ' cur' : '') + '" style="--f:' + f + '">' +
-          '<a class="node chestnode" href="#/a/' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + t.done + ' av ' + st.length + ' delar klara') + '"' + (isCur ? ' aria-current="step"' : '') + '>' + (x.a.icon ? '<span class="topic" aria-hidden="true">' + x.a.icon + '</span>' + (x.won ? '<span class="okbadge">' + ico('check', 12) + '</span>' : '') : goalSVG(sid, x.won)) + '</a>' +
-          '<a class="scard' + (isCur ? ' open' : '') + '" href="#/a/' + esc(x.a.id) + '" tabindex="-1"><b class="stt">' + esc(x.a.title) + (fresh ? ' <span class="newpill">Nytt!</span>' : '') + '</b><span class="wkline">' + esc(wkLine(x.a)) + (x.won ? '' : whenChip(x.a)) + '</span><span class="wkprog' + (x.won ? ' full' : t.done ? '' : ' zero') + '">' + prog + '</span>' +
-          (isCur ? '<span class="tap">' + ico('play', 14) + ' ' + (t.done ? 'Fortsätt' : 'Börja') + '</span>' : '') + '</a></li>';
-      });
+    if (nfold) {
+      var wn = mine.slice(0, nfold).map(function (x) { return wkNum(x.a); }).filter(Boolean), w0 = sway(), f0 = w0[0];
+      var rng = wn.length ? 'v. ' + Math.min.apply(null, wn) + '–' + Math.max.apply(null, wn) : '';
+      html += '<li class="' + stopCls(w0) + ' month won" style="--f:' + f0 + '"><button class="node monthnode" type="button" data-m="1" aria-expanded="' + foldOpen + '" aria-label="Klara veckor: ' + nfold + ' av ' + nfold + '. ' + (foldOpen ? 'Dölj' : 'Visa') + '">' + ico('check', 28) + '</button>' +
+        '<button class="scard" type="button" data-m="1" tabindex="-1"><b class="stt">Klara veckor</b><span class="wkline">' + esc(rng) + (rng ? ' · ' : '') + (foldOpen ? 'dölj ▴' : 'visa ▾') + '</span><span class="wkprog full">🏅 ' + nfold + '/' + nfold + '</span></button></li>';
+    }
+    mine.forEach(function (x, i) {
+      if (i < nfold && !foldOpen) return;
+      var st = stationsFor(x.d), t = starTotals(x), isCur = x.a.id === cur, w = sway(), f = w[0], fresh = isNewA(x);
+      if (isCur) ci = n - 1;
+      var prog = '🏅 ' + t.done + '/' + st.length;
+      html += '<li class="' + stopCls(w) + (x.won ? ' won' : '') + (isCur ? ' cur' : '') + '" style="--f:' + f + '">' +
+        '<a class="node chestnode" href="#/a/' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + t.done + ' av ' + st.length + ' delar klara') + '"' + (isCur ? ' aria-current="step"' : '') + '>' + (x.a.icon ? '<span class="topic" aria-hidden="true">' + x.a.icon + '</span>' + (x.won ? '<span class="okbadge">' + ico('check', 12) + '</span>' : '') : goalSVG(sid, x.won)) + '</a>' +
+        '<a class="scard' + (isCur ? ' open' : '') + '" href="#/a/' + esc(x.a.id) + '" tabindex="-1"><b class="stt">' + esc(x.a.title) + (fresh ? ' <span class="newpill">Nytt!</span>' : '') + '</b><span class="wkline">' + esc(wkLine(x.a)) + (x.won ? '' : whenChip(x.a)) + '</span><span class="wkprog' + (x.won ? ' full' : t.done ? '' : ' zero') + '">' + prog + '</span>' +
+        (isCur ? '<span class="tap">' + ico('play', 14) + ' ' + (t.done ? 'Fortsätt' : 'Börja') + '</span>' : '') + '</a></li>';
     });
     if (ci < 0) ci = n;
     var w1 = sway(), w2 = sway(), f1 = w1[0], f2 = w2[0];
@@ -1743,7 +1738,7 @@
     lastShip['w:' + sid] = ci;
     drawRoute('w:' + sid, ci, ci);
     app.querySelectorAll('[data-m]').forEach(function (b) {
-      b.addEventListener('click', function () { var k = sid + b.getAttribute('data-m'); openMonths[k] = !openMonths[k]; renderWeeksMap(all, sid, window.scrollY); });
+      b.addEventListener('click', function () { openMonths[sid] = !openMonths[sid]; renderWeeksMap(all, sid, window.scrollY); });
     });
     try {
       if (keepY != null) { window.scrollTo(0, keepY); return; }

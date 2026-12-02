@@ -301,7 +301,7 @@ body:not(.focus) .rank{visibility:hidden}
 .top{background:var(--deep)}
 .brand-sub{width:46px;height:26px}
 .tile-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:#E5F1FB;color:#0F5E95;vertical-align:middle}
-.t-matte{background:#E7EEFF;color:#2A55B5}.t-engelska{background:#FFEDE6;color:#C2410C}.t-svenska{background:#F3E8FF;color:#7E3BB5}.t-no{background:#E3F6EC;color:#1E7F4C}.t-so{background:#FFF4D6;color:#8A5A00}
+.t-matte{background:#E7EEFF;color:#2A55B5}.t-engelska{background:#E8EAF8;color:#2B2F6B}.t-svenska{background:#F3E8FF;color:#7E3BB5}.t-no{background:#E3F6EC;color:#1E7F4C}.t-so{background:#FFF4D6;color:#8A5A00}
 /* nav */
 .navi{border-color:#dbe5ef}
 .navi .ni{display:inline-flex;color:#0F5E95}
@@ -435,8 +435,8 @@ body.focus main{padding-bottom:55vh}
 
 /* ---------- subject themes: one scene, vehicle and colour set per subject ---------- */
 :root{--acc:#0F5E95;--deep2:#145B8E}
-.navi:not(.on)[data-s="matte"] .ni{color:#2A55B5}.navi:not(.on)[data-s="engelska"] .ni{color:#C2410C}.navi:not(.on)[data-s="svenska"] .ni{color:#7E3BB5}.navi:not(.on)[data-s="no"] .ni{color:#1E7F4C}.navi:not(.on)[data-s="so"] .ni{color:#8A5A00}
-.navi.on[data-s="matte"]{background:#0B2E55;border-color:#0B2E55}.navi.on[data-s="engelska"]{background:#8A2F0F;border-color:#8A2F0F}.navi.on[data-s="svenska"]{background:#3B1F6B;border-color:#3B1F6B}.navi.on[data-s="no"]{background:#0F2D2A;border-color:#0F2D2A}.navi.on[data-s="so"]{background:#5A3A0A;border-color:#5A3A0A}
+.navi:not(.on)[data-s="matte"] .ni{color:#2A55B5}.navi:not(.on)[data-s="engelska"] .ni{color:#2B2F6B}.navi:not(.on)[data-s="svenska"] .ni{color:#7E3BB5}.navi:not(.on)[data-s="no"] .ni{color:#1E7F4C}.navi:not(.on)[data-s="so"] .ni{color:#8A5A00}
+.navi.on[data-s="matte"]{background:#0B2E55;border-color:#0B2E55}.navi.on[data-s="engelska"]{background:#2B2F6B;border-color:#2B2F6B}.navi.on[data-s="svenska"]{background:#3B1F6B;border-color:#3B1F6B}.navi.on[data-s="no"]{background:#0F2D2A;border-color:#0F2D2A}.navi.on[data-s="so"]{background:#5A3A0A;border-color:#5A3A0A}
 .navi:focus-visible,.txt:focus,.fracin input:focus{outline-color:var(--acc)}
 .navi .ni{color:var(--acc)}
 .rep summary .ic,.scard .tap{color:var(--acc)}
@@ -446,8 +446,8 @@ body.focus main{padding-bottom:55vh}
 .progress>i{background:linear-gradient(90deg,var(--sea),var(--acc2,var(--sea)))}
 body{background:var(--bg)}
 /* Engelska: a plane through the sky */
-body[data-theme="sky"]{--deep:#8A2F0F;--deep2:#C2410C;--sea:#C2410C;--acc:#C2410C;--acc2:#F2663C;--sky:#FFEDE6;--bg:#fdf6f2}
-body[data-theme="sky"] .route{background-color:#4FA0E6;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22240%22%3E%3Cg fill=%22%23fff%22 fill-opacity=%220.85%22 transform=%22translate(10 20) scale(1.1)%22%3E%3Cellipse cx=%2240%22 cy=%2230%22 rx=%2238%22 ry=%2212%22/%3E%3Ccircle cx=%2226%22 cy=%2222%22 r=%2214%22/%3E%3Ccircle cx=%2246%22 cy=%2216%22 r=%2218%22/%3E%3Ccircle cx=%2264%22 cy=%2224%22 r=%2212%22/%3E%3C/g%3E%3Cg fill=%22%23fff%22 fill-opacity=%220.7%22 transform=%22translate(170 90) scale(0.8)%22%3E%3Cellipse cx=%2240%22 cy=%2230%22 rx=%2238%22 ry=%2212%22/%3E%3Ccircle cx=%2226%22 cy=%2222%22 r=%2214%22/%3E%3Ccircle cx=%2246%22 cy=%2216%22 r=%2218%22/%3E%3Ccircle cx=%2264%22 cy=%2224%22 r=%2212%22/%3E%3C/g%3E%3Cg fill=%22%23fff%22 fill-opacity=%220.8%22 transform=%22translate(60 150) scale(1.3)%22%3E%3Cellipse cx=%2240%22 cy=%2230%22 rx=%2238%22 ry=%2212%22/%3E%3Ccircle cx=%2226%22 cy=%2222%22 r=%2214%22/%3E%3Ccircle cx=%2246%22 cy=%2216%22 r=%2218%22/%3E%3Ccircle cx=%2264%22 cy=%2224%22 r=%2212%22/%3E%3C/g%3E%3Cg fill=%22%23fff%22 fill-opacity=%220.65%22 transform=%22translate(220 190) scale(0.6)%22%3E%3Cellipse cx=%2240%22 cy=%2230%22 rx=%2238%22 ry=%2212%22/%3E%3Ccircle cx=%2226%22 cy=%2222%22 r=%2214%22/%3E%3Ccircle cx=%2246%22 cy=%2216%22 r=%2218%22/%3E%3Ccircle cx=%2264%22 cy=%2224%22 r=%2212%22/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#2A74C6 0%,#4FA0E6 38%,#86C6F1 72%,#BDE3F8 100%)}
+body[data-theme="sky"]{--deep:#262A5E;--deep2:#3A4290;--sea:#3A4290;--acc:#3A4290;--acc2:#5B66C4;--sky:#E8EAF8;--bg:#f5f6fc}
+body[data-theme="sky"] .route{background-color:#4FA0E6;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%221100%22%3E%3Cg fill=%22%23fff%22 fill-opacity=%220.55%22 transform=%22translate(250 160) scale(0.9)%22%3E%3Cellipse cx=%2240%22 cy=%2230%22 rx=%2238%22 ry=%2212%22/%3E%3Ccircle cx=%2226%22 cy=%2222%22 r=%2214%22/%3E%3Ccircle cx=%2246%22 cy=%2216%22 r=%2218%22/%3E%3Ccircle cx=%2264%22 cy=%2224%22 r=%2212%22/%3E%3C/g%3E%3Cg fill=%22%23fff%22 fill-opacity=%220.5%22 transform=%22translate(20 560) scale(1.1)%22%3E%3Cellipse cx=%2240%22 cy=%2230%22 rx=%2238%22 ry=%2212%22/%3E%3Ccircle cx=%2226%22 cy=%2222%22 r=%2214%22/%3E%3Ccircle cx=%2246%22 cy=%2216%22 r=%2218%22/%3E%3Ccircle cx=%2264%22 cy=%2224%22 r=%2212%22/%3E%3C/g%3E%3Cg fill=%22%23fff%22 fill-opacity=%220.5%22 transform=%22translate(230 900) scale(0.8)%22%3E%3Cellipse cx=%2240%22 cy=%2230%22 rx=%2238%22 ry=%2212%22/%3E%3Ccircle cx=%2226%22 cy=%2222%22 r=%2214%22/%3E%3Ccircle cx=%2246%22 cy=%2216%22 r=%2218%22/%3E%3Ccircle cx=%2264%22 cy=%2224%22 r=%2212%22/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#2A74C6 0%,#4FA0E6 38%,#86C6F1 72%,#BDE3F8 100%);background-size:400px 1100px,100% 100%;background-repeat:repeat-y,no-repeat}
 body[data-theme="sky"] .seabed{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 390 80%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M0 36 Q20 14 46 28 Q64 6 96 24 Q122 8 150 26 Q180 4 212 24 Q244 8 270 26 Q300 6 330 24 Q360 12 390 28 V80 H0Z%22 fill=%22%23fff%22 fill-opacity=%22.92%22/%3E%3Cpath d=%22M0 56 Q40 40 86 52 T180 50 T280 52 T390 48 V80 H0Z%22 fill=%22%23DCEEFB%22/%3E%3C/svg%3E") center/100% 100% no-repeat}
 body[data-theme="sky"] .node{background:rgba(19,41,75,.5)}
 /* Svenska: a train through a purple dusk */
@@ -468,7 +468,7 @@ body[data-theme="ship"] .seabed{background:url("data:image/svg+xml,%3Csvg xmlns=
 body[data-theme="ship"] .node{background:rgba(8,55,75,.45)}
 body[data-theme="sky"] .route .path .did,body[data-theme="ship"] .route .path .did{filter:drop-shadow(0 1px 1.5px rgba(10,30,60,.45))}
 /* theme a11y fixes: enough contrast in every theme, and "selected" never looks like right (green), wrong (orange) or almost (yellow) */
-body[data-theme="sky"]{--deep2:#9A3412}
+body[data-theme="sky"]{--deep2:#34408A}
 body[data-theme="space"]{--sky:#EDF8F2}
 body[data-theme="space"] .node{background:rgba(7,11,36,.55)}
 .opt.sel:not(.right):not(.wrong),.dirbtn.sel:not(.right):not(.wrong),.chip.sel:not(.right):not(.wrong){border-color:var(--navy);background:#EEF1F6;box-shadow:inset 0 0 0 1px var(--navy)}
@@ -611,3 +611,6 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 .stn.wk.cur .topic{font-size:40px}
 .stn.wk .okbadge{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:#1e7f3c;color:#fff;border:2px solid #fff;display:flex;align-items:center;justify-content:center}
 .stn.wk .scard{padding:8px 11px 9px}
+
+.ic.flag{display:inline-block;vertical-align:middle;border-radius:4px}
+.tile-ic .ic.flag{width:auto}
