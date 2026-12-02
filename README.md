@@ -10,6 +10,7 @@
 ## Läsåret vecka för vecka och årsprov
 
 - Varje ämne har en karta där uppdragen ligger vecka för vecka (äldst överst), var och en med sitt eget mål, fram till årsprovet i slutet av läsåret (sommarlovet). `#/year/all` visar alla ämnen. Läsårets namn och slut står i `schoolYear` i `content/manifest.json`.
+- Kartan: en rund hållplats per vecka med ett ikonbild för ämnet (fältet `icon` i `manifest.json` – sätt en passande emoji för varje nytt uppdrag). Färdiga månader viks ihop till en hållplats (tryck för att veckorna ska visas), den pågående månaden är öppen. Årsprovet ligger sist på kartan men är låst (`examOpen()` i `app.js` styr när det öppnas).
 - Årsprov (per ämne och för alla ämnen) byggs automatiskt av alla provfrågor i alla uppdrag. Nya uppdrag blir med i provet av sig självt. Försöken sparas.
 - **Ta aldrig bort eller byt id på färdiga uppdrag** (varken i `content/manifest.json` eller i `content/*.json`). Framsteg och årsprov bygger på dem. Nya uppdrag läggs bara till. Sätt `dueDate` så hamnar de rätt i läsåret.
 - På sidan Läsåret finns "Spara kopia" och "Läs in kopia" för säkerhetskopia av framstegen (läggs ihop, tar inget bort).
