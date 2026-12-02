@@ -1,3 +1,4 @@
+import os
 """Automated walkthrough: answers every question correctly (and some wrongly), checks for JS errors.
 Usage: python3 -I tests/walkthrough.py http://localhost:8765  (run from repo root, server on that port)"""
 import json, sys, pathlib
@@ -131,6 +132,7 @@ with sync_playwright() as p:
         page.on("console", lambda m: errors.append(f"console {m.type}: {m.text}") if m.type == "error" and "TUNNEL" not in m.text else None)
         page.goto(BASE + "/#/"); page.wait_for_selector(".navi")
         for a in manifest["assignments"]:
+            if os.environ.get("ONLY") and a["id"] not in os.environ["ONLY"].split(","): continue
             data = json.loads((ROOT / a["file"]).read_text())
             if data.get("kind") == "missions": continue
             page.goto(f"{BASE}/#/a/{a['id']}"); page.wait_for_selector("h1")

@@ -55,6 +55,19 @@
    "dueDate": "2026-12-03"
   },
   {
+   "id": "svenska-substantiv-bladet-v49",
+   "subject": "svenska",
+   "title": "Läxbladet: substantiv",
+   "icon": "🔺",
+   "week": "Vecka 49",
+   "due": "torsdag 3/12",
+   "dueLabel": "Läxförhör",
+   "summary": "Läxbladet från Pyramiden: ringa in substantiv, ringa in pluralord och fyll i tabellen med fyra former. Sist ett slutprov.",
+   "parts": 4,
+   "file": "content/svenska-substantiv-bladet-v49.json",
+   "dueDate": "2026-12-03"
+  },
+  {
    "id": "engelska-glosor-v50",
    "subject": "engelska",
    "title": "Glosor: beställa mat",
