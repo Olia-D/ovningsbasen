@@ -1685,7 +1685,6 @@
   function examOpen() { return false; }
   var MONTHS = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
   var openMonths = {};
-  var WSWAY = [0, 1, 0.4, 0.9, 0.1, 0.65, 1, 0.25]; // wavy: nodes swing from edge to edge; the label sits on the inner side
   function wkNum(a) { var m = /vecka\s*(\d+)/i.exec(a.week || ''); return m ? +m[1] : null; }
   function wkLine(a) {
     var n = wkNum(a), dd = a.due ? String(a.due).replace(/^(\S{3})\S*/, '$1') : '';
@@ -1711,7 +1710,7 @@
     });
     renderSide(all, sid);
     var n = 0, ci = -1, html = banner(subj) + '<section class="route year weeks" aria-label="' + esc(subj.name) + ' vecka för vecka"><svg class="path" aria-hidden="true"></svg><div class="ship" aria-hidden="true">' + marker(sid) + '</div><ol class="stns">';
-    function sway() { var f = WSWAY[n % WSWAY.length]; n++; return f; }
+    function sway() { var f = Math.max(0, Math.min(1, 0.5 + 0.38 * Math.sin(n * 0.7) + 0.2 * Math.sin(n * 0.29 + 1.3))); n++; return f; }
     function stopCls(f) { return 'stn wk' + (f > 0.5 ? ' r' : ''); }
     groups.forEach(function (g) {
       var past = g.key !== 'x' && g.key < curKey, won = g.items.filter(function (x) { return x.won; }).length, allDone = won === g.items.length;
