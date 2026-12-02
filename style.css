@@ -635,4 +635,3 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 .stn.wk a.tap{display:inline-flex;align-items:center;gap:5px;margin-top:2px;padding:4px 12px;border-radius:999px;background:#fff;color:var(--acc);font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 2px 8px rgba(4,24,48,.25)}
 .stn.wk .newpill{margin-left:2px}
 .stn.wk.ahead2 .wklabel,.stn.wk.examstop .wklabel{background:rgba(255,255,255,.8);font-weight:600}
-.stn.wk.cur .wklabel{margin-bottom:62px}

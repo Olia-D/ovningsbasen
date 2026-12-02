@@ -1810,7 +1810,13 @@
       if (document.body.getAttribute('data-theme') === 'rail') svg.innerHTML = trackSVG(done, rest, W, H);
       else svg.innerHTML = (rest ? '<path d="' + rest + '" class="todo"/>' : '') + '<path d="' + done + '" class="did"/>';
       var to = p[Math.min(ci, p.length - 1)], from = lastShip[aid] != null ? p[Math.min(lastShip[aid], p.length - 1)] : to;
-      var put = function (q) { ship.style.left = Math.max(2, Math.min(route.clientWidth - 98, q[0] - 48)) + 'px'; ship.style.top = (q[1] - 92) + 'px'; };
+      var put = function (q) {
+        if (route.classList.contains('weeks')) { // weeks map: the vehicle sits beside the circle (on the side with room), never over a name
+          var W = route.clientWidth, right = q[0] < W / 2;
+          ship.style.left = Math.max(2, Math.min(W - 98, right ? q[0] + 42 : q[0] - 140)) + 'px'; ship.style.top = (q[1] - 34) + 'px'; return;
+        }
+        ship.style.left = Math.max(2, Math.min(route.clientWidth - 98, q[0] - 48)) + 'px'; ship.style.top = (q[1] - 92) + 'px';
+      };
       if (animate && from !== to) { ship.classList.add('still'); put(from); void ship.offsetWidth; ship.classList.remove('still'); }
       else ship.classList.add('still');
       put(to); if (!animate) setTimeout(function () { ship.classList.remove('still'); }, 50);
