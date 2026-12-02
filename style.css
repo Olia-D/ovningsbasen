@@ -566,3 +566,12 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 .review .rq{font-weight:600}
 .review .ry{margin:4px 0 0;color:#9A3412;font-weight:600}
 .review .vis{margin:6px 0}
+/* weeks map: every stop is that week's destination */
+.stn.wk .node.chestnode,.stn.wk.cur .node.chestnode{flex:0 0 84px;width:84px;height:67px;border:0;background:none;box-shadow:none;border-radius:0;animation:none;padding:0}
+.stn.wk .node.chestnode svg{width:84px;height:67px}
+.stn.wk a.scard{text-decoration:none;color:inherit}
+.stn.wk.cur{margin-top:110px}
+.stn.wk .scard .tap{color:var(--acc)}
+.backweeks{margin:10px 0 0}
+.stn.goal.examstop.locked .node.trophy{background:rgba(255,255,255,.85);color:#5B6475;border:3px dashed rgba(255,255,255,.9)}
+.exam.locked{border-style:dashed}

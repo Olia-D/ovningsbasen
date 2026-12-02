@@ -955,7 +955,7 @@
       {
         var tot = 0, won = 0, stars = 0, smax = 0;
         all.list.forEach(function (x) { var t = starTotals(x); tot++; if (t.done === t.st.length && t.st.length) won++; stars += t.got; smax += t.max; });
-        html = storageBanner() + '<section class="ahead yearhead"><h1>' + ico('cal', 28) + ' ' + esc(yearName()) + ' vecka för vecka</h1><p class="note">' + tot + ' uppdrag hittills · ' + won + ' med medalj · ★ ' + stars + ' av ' + smax + '. Allt sparas, vecka efter vecka, fram till sommarlovet i ' + esc(yearEnds()) + '.</p></section>' + examCard(all, 'all') +
+        html = storageBanner() + '<section class="ahead yearhead"><h1>' + ico('cal', 28) + ' ' + esc(yearName()) + ' vecka för vecka</h1><p class="note">' + tot + ' uppdrag hittills · ' + won + ' med medalj · ★ ' + stars + ' av ' + smax + '. Allt sparas, vecka efter vecka, fram till sommarlovet i ' + esc(yearEnds()) + '.</p></section>' + '<section class="card exam locked"><h2 style="margin-top:0">' + ico('lock', 22) + ' Årsprov</h2><p class="note">Årsproven öppnas i slutet av ' + esc(yearName().toLowerCase()) + ', i ' + esc(yearEnds()) + '. Fram till dess samlas veckorna här.</p></section>' +
           '<h2>Ämnen</h2><ul class="later">' + all.m.subjects.filter(function (s) { return all.list.some(function (x) { return x.a.subject === s.id; }); }).map(function (s) {
             var mine = all.list.filter(function (x) { return x.a.subject === s.id; }), d = 0; mine.forEach(function (x) { var t = starTotals(x); if (t.done === t.st.length && t.st.length) d++; });
             return '<li><a class="lrow" href="#/s/' + s.id + '"><span class="tile-ic t-' + s.id + '">' + subjIco(s.id) + '</span><span class="lt"><b>' + esc(s.name) + '</b><span class="lm note">' + mine.length + ' uppdrag</span></span>' + ring(d, mine.length) + '</a></li>';
@@ -1650,7 +1650,7 @@
       var mine = all.list.filter(function (x) { return x.a.subject === sid; });
       var act = sortActive(mine);
       var pick = act[0] || yearOrder(mine)[mine.length - 1];
-      if (pick) return renderSubjectMap(all, pick.a.id, focus);
+      if (pick) return renderWeeksMap(all, sid);
       var subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0];
       if (!subj) { location.replace('#/'); return; }
       applyTheme(subj.id); renderSide(all, subj.id);
@@ -1659,7 +1659,7 @@
   }
   function viewAssignment(aid) {
     focusMode(false);
-    loadAll().then(function (all) { renderSubjectMap(all, aid); }).catch(showError);
+    loadAll().then(function (all) { renderAssignmentMap(all, aid); }).catch(showError);
   }
   function banner(subj) {
     return storageBanner() + '<section class="banner"><div class="brow"><h1>' + subjIco(subj.id, 26) + ' ' + esc(subj.name) + '</h1><div class="bcadet">' + cadetSVG(rankIdx(progress.xp || 0), medalCount(), 54) + xpBar() + '</div></div><a class="hangbtn" href="#/hangar">' + ico('hangar', 18) + ' Hangaren</a> <a class="hangbtn" href="#/year/all">' + ico('cal', 18) + ' ' + esc(yearName()) + '</a></section>';
@@ -1681,72 +1681,68 @@
     var n = daysLeft(a), when = n == null || n < 0 ? '' : n === 0 ? ' · i dag!' : n === 1 ? ' · i morgon' : ' · om ' + n + ' dagar';
     return wk + (a.dueLabel || 'Läxa') + ' ' + a.due + when;
   }
-  // one map per subject for the whole year: every assignment in date order, each with its own destination; the open one shows its parts; the Årsprov is the last stop
-  function renderSubjectMap(all, aid, focus) {
-    var x0 = all.list.filter(function (y) { return y.a.id === aid; })[0];
-    if (!x0) throw new Error('Hittar inte uppdraget');
-    var sid = x0.a.subject, subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0] || { id: sid, name: '' };
+  // the subject: one destination per week, in date order, then the Årsprov (locked until the end of the year)
+  function examOpen() { return false; }
+  function renderWeeksMap(all, sid) {
+    var subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0] || { id: sid, name: '' };
     applyTheme(sid);
-    var mine = yearOrder(all.list.filter(function (y) { return y.a.subject === sid; }));
+    var mine = yearOrder(all.list.filter(function (y) { return y.a.subject === sid; })), act = sortActive(mine), cur = act[0] ? act[0].a.id : null;
     var fresh = {}; mine.forEach(function (x) { fresh[x.a.id] = isNewA(x); });
-    markSeenA(aid); renderSide(all, subj.id);
-    var TT = THEME_TXT[themeOf(sid)], k = 0, gci = 0, gbase = 0, openSt = [];
-    var html = banner(subj) + '<section class="route year" aria-label="Karta över ' + esc(yearName().toLowerCase()) + ' i ' + esc(subj.name) + '"><svg class="path" aria-hidden="true"></svg><div class="ship" aria-hidden="true">' + marker(sid) + '</div><ol class="stns">';
-    mine.forEach(function (x) {
-      var a = x.a, d = x.d, st = stationsFor(d), won = allWon(st), open = a.id === aid, t = starTotals(x);
-      if (won) awardMedal(a.id);
-      var prog = t.done + ' av ' + st.length + ' klara' + (t.max ? ' · ★ ' + t.got + ' av ' + t.max : '');
-      var face = won ? '<span class="medal" aria-hidden="true">🏅</span>' : ico(asgIcoName(a, d), 30);
-      html += '<li class="stn asg' + (open ? ' open' : '') + (won ? ' won' : t.done ? ' half' : '') + '" style="--f:' + SWAY[k % SWAY.length] + '">' +
-        (open ? '<span class="node" aria-hidden="true">' + face + '</span>' : '<a class="node" href="#/a/' + esc(a.id) + '" aria-label="' + esc('Öppna ' + a.title + ' (' + prog + ')') + '">' + face + '</a>') +
-        '<div class="scard"><span class="sk">' + esc(dueText(a)) + (fresh[a.id] && !open ? ' <span class="newpill">Nytt!</span>' : '') + '</span>' +
-        (open ? '<h2 class="stt">' + esc(a.title) + '</h2>' : '<b class="stt">' + esc(a.title) + '</b>') + '<span class="sl note">' + prog + '</span>' +
-        (open && d.intro ? '<details class="intro"><summary>' + ico('speech', 16) + ' Vad handlar det om?</summary><div class="row between" style="flex-wrap:nowrap;align-items:flex-start;gap:6px"><p>' + fmt(d.intro) + '</p>' + speakBtn(d.intro) + '</div></details>' : '') +
-        (open ? '' : '<a class="tap" href="#/a/' + esc(a.id) + '">' + ico('map', 14) + ' ' + (won ? 'Öppna och öva igen' : 'Öppna') + '</a>') + '</div></li>';
-      k++;
-      var k0 = k, ci = open ? currentIdx(a.id, st, true) : -1;
-      if (open) {
-        gci = k0 + ci; gbase = k0 + currentIdx(a.id, st, false); openSt = st;
-        st.forEach(function (s, i) {
-          var cur = i === ci;
-          var node = cur && s.status !== 'won' ? ico('play', 30) : s.status === 'won' ? ico('check', 26) : s.status === 'lost' ? ico('repeat', 24) : s.status === 'learning' ? ico('book', 22) : s.kind === 'mixed' ? ico('trophy', 24) : s.n;
-          var label = s.kind === 'mixed' ? (d.kind === 'missions' ? 'Slutuppdrag' : 'Alla delar') : 'Del ' + s.n;
-          var ac = actions(d, s);
-          html += '<li class="stn sub ' + s.status + (cur ? ' cur' : '') + '" style="--f:' + SWAY[k % SWAY.length] + '" data-i="' + i + '">' +
-            '<a class="node" href="' + ac.main[1] + '" data-go="' + s.id + '" data-depth="' + (k + 1) * 10 + ' ' + TT.unit + '" aria-label="' + esc(label + ': ' + s.title + ' – ' + ac.main[0]) + '"' + (cur ? ' aria-current="step"' : '') + '>' + node + '</a>' +
-            '<div class="scard' + (cur ? ' open' : '') + '"><span class="sk">' + label + '</span><b class="stt">' + esc(s.title) + '</b><span class="sl">' + statusLine(d, s) + '</span>' +
-            (cur ? '<span class="tap">' + ico('play', 14) + ' ' + esc(ac.main[0]) + '</span>' : '') +
-            (cur && ac.more.length ? '<p class="morelinks">' + ac.more.map(function (m) { return '<a href="' + m[1] + '">' + esc(m[0]) + '</a>'; }).join('') + '</p>' : '') + '</div></li>';
-          k++;
-        });
-      }
-      // every assignment keeps its own destination
-      var here = open && ci === st.length;
-      html += '<li class="stn goal' + (won ? ' won' : '') + (here ? ' cur' : '') + (open ? '' : ' mini') + '"><span class="node chestnode" aria-hidden="true">' + goalSVG(sid, won) + '</span>' +
-        '<div class="scard' + (here ? ' open' : '') + '"><span class="sk">Mål' + (open ? ' · ' + esc(a.title) : '') + '</span><b class="stt">' + (open ? (won ? TT.won : TT.wait) : won ? 'Medalj klar' : 'Inte klart än') + '</b></div></li>';
-      k++;
+    renderSide(all, sid);
+    var ci = -1; mine.forEach(function (x, i) { if (x.a.id === cur) ci = i; }); if (ci < 0) ci = mine.length;
+    var html = banner(subj) + '<section class="route year weeks" aria-label="' + esc(subj.name) + ' vecka för vecka"><svg class="path" aria-hidden="true"></svg><div class="ship" aria-hidden="true">' + marker(sid) + '</div><ol class="stns">';
+    mine.forEach(function (x, i) {
+      var st = stationsFor(x.d), won = allWon(st), t = starTotals(x), isCur = x.a.id === cur;
+      if (won) awardMedal(x.a.id);
+      var prog = (won ? '🏅 Medalj' : t.done + ' av ' + st.length + ' delar klara') + (t.max && t.got ? ' · ★ ' + t.got + '/' + t.max : '');
+      html += '<li class="stn wk' + (won ? ' won' : '') + (isCur ? ' cur' : '') + '" style="--f:' + SWAY[i % SWAY.length] + '">' +
+        '<a class="node chestnode" href="#/a/' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + prog) + '"' + (isCur ? ' aria-current="step"' : '') + '>' + goalSVG(sid, won) + '</a>' +
+        '<a class="scard' + (isCur ? ' open' : '') + '" href="#/a/' + esc(x.a.id) + '" tabindex="-1"><span class="sk">' + esc(dueText(x.a)) + (fresh[x.a.id] ? ' <span class="newpill">Nytt!</span>' : '') + '</span><b class="stt">' + esc(x.a.title) + '</b><span class="sl note">' + prog + '</span>' +
+        (isCur ? '<span class="tap">' + ico('play', 14) + ' ' + (t.done ? 'Fortsätt' : 'Börja') + '</span>' : '') + '</a></li>';
     });
-    var pool = examPool(all, sid), hist = examHist(sid), em = (progress.medals || []).indexOf('exam-' + sid) >= 0, canExam = pool.length >= 5;
-    var best = hist.reduce(function (m, h) { return Math.max(m, pct(h.r, h.n)); }, 0);
-    html += '<li class="stn ahead2" style="--f:' + SWAY[k % SWAY.length] + '"><span class="node" aria-hidden="true">…</span><div class="scard"><span class="sk">Vecka för vecka</span><b class="stt">Nya läxor och prov kommer här</b><span class="sl note">fram till sommarlovet i ' + esc(yearEnds()) + '</span></div></li>';
-    html += '<li class="stn goal examstop' + (em ? ' won' : '') + '">' + (canExam ? '<a class="node trophy" href="#/a/exam-' + sid + '/mixed" aria-label="Starta årsprovet i ' + esc(subj.name) + '">' : '<span class="node trophy" aria-hidden="true">') + ico('trophy', 34) + (canExam ? '</a>' : '</span>') +
-      '<div class="scard"><span class="sk">Slutet av ' + esc(yearName().toLowerCase()) + ' · ' + esc(yearEnds()) + '</span><b class="stt">Årsprov i ' + esc(subj.name) + '</b><span class="sl note">' + (em ? '🏅 Årets mästare · ' : '') + (hist.length ? 'bäst ' + best + ' % · ' + hist.length + ' försök' : canExam ? 'Du kan öva på det redan nu' : 'Öppnas när det finns minst 5 frågor') + '</span></div></li>';
-    html += '</ol><span class="seabed" aria-hidden="true"></span></section><div id="arsprov">' + examCard(all, sid) + '</div>' +
-      '<p class="yrlink"><a class="more" href="#/year/all">' + ico('cal', 18) + ' ' + esc(yearName()) + ', alla ämnen</a></p>';
+    html += '<li class="stn ahead2" style="--f:' + SWAY[mine.length % SWAY.length] + '"><span class="node" aria-hidden="true">…</span><div class="scard"><span class="sk">Vecka för vecka</span><b class="stt">Nya läxor och prov kommer här</b><span class="sl note">fram till sommarlovet i ' + esc(yearEnds()) + '</span></div></li>';
+    html += '<li class="stn goal examstop locked"><span class="node trophy" aria-hidden="true">' + ico('lock', 30) + '</span><div class="scard"><span class="sk">Slutet av ' + esc(yearName().toLowerCase()) + ' · ' + esc(yearEnds()) + '</span><b class="stt">Årsprov i ' + esc(subj.name) + '</b><span class="sl note">Öppnas i slutet av läsåret</span></div></li>';
+    html += '</ol><span class="seabed" aria-hidden="true"></span></section>';
+    setView(html);
+    drawRoute('w:' + sid, ci, ci);
+    try { var c = app.querySelector('.route .stn.cur') || app.querySelector('.route .stn.ahead2'); var r = c.getBoundingClientRect(); window.scrollTo(0, r.top + window.scrollY + r.height / 2 - window.innerHeight / 2); } catch (e) { }
+  }
+  // one assignment: its parts (Del 1, Del 2, Alla delar) and its destination
+  function renderAssignmentMap(all, aid) {
+    var x = all.list.filter(function (y) { return y.a.id === aid; })[0];
+    if (!x) throw new Error('Hittar inte uppdraget');
+    var d = x.d, a = x.a, subj = all.m.subjects.filter(function (s) { return s.id === a.subject; })[0] || { icon: '', name: '' };
+    applyTheme(a.subject); renderSide(all, subj.id);
+    var mine = all.list.filter(function (y) { return y.a.subject === a.subject; });
+    var st = stationsFor(d), ci = currentIdx(aid, st, true), done = st.filter(function (s) { return s.status === 'won'; }).length;
+    if (allWon(st)) awardMedal(aid);
+    markSeenA(aid);
+    var html = banner(subj) + '<p class="backweeks"><a class="crumb" href="#/s/' + subj.id + '">← Alla veckor i ' + esc(subj.name) + '</a></p>';
+    html += '<section class="ahead"><h2>' + tile(a, d, 22) + ' ' + esc(a.title) + '</h2><p class="row" style="gap:8px">' + dueChip(a) + '<span class="note">' + done + ' av ' + st.length + ' klara</span></p>' +
+      (d.intro ? '<details class="intro"><summary>' + ico('speech', 18) + ' Vad handlar uppdraget om?</summary><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><p class="lead" style="margin:0;flex:1">' + fmt(d.intro) + '</p>' + speakBtn(d.intro) + '</div></details>' : '') + '</section>';
+    var TT = THEME_TXT[themeOf(a.subject)];
+    html += '<section class="route" aria-label="Karta"><svg class="path" aria-hidden="true"></svg><div class="ship" aria-hidden="true">' + marker(a.subject) + '</div><ol class="stns">';
+    st.forEach(function (s, i) {
+      var cur = i === ci, side = '', sway = SWAY[i % SWAY.length];
+      var node = cur && s.status !== 'won' ? ico('play', 30) : s.status === 'won' ? ico('check', 26) : s.status === 'lost' ? ico('repeat', 24) : s.status === 'learning' ? ico('book', 22) : s.kind === 'mixed' ? ico('trophy', 24) : s.n;
+      var label = s.kind === 'mixed' ? (d.kind === 'missions' ? 'Slutuppdrag' : 'Alla delar') : 'Del ' + s.n;
+      var ac = actions(d, s);
+      // the circle is the button: tapping it starts this station; the bubble only shows how it went
+      html += '<li class="stn' + side + ' ' + s.status + (cur ? ' cur' : '') + '" style="--f:' + sway + '" data-i="' + i + '">' +
+        '<a class="node" href="' + ac.main[1] + '" data-go="' + s.id + '" data-depth="' + (i + 1) * 10 + ' ' + TT.unit + '" aria-label="' + esc(label + ': ' + s.title + ' – ' + ac.main[0]) + '"' + (cur ? ' aria-current="step"' : '') + '>' + node + '</a>' +
+        '<div class="scard' + (cur ? ' open' : '') + '"><span class="sk">' + label + '</span><b class="stt">' + esc(s.title) + '</b><span class="sl">' + statusLine(d, s) + '</span>' +
+        (cur ? '<span class="tap">' + ico('play', 14) + ' ' + esc(ac.main[0]) + '</span>' : '') +
+        (cur && ac.more.length ? '<p class="morelinks">' + ac.more.map(function (m) { return '<a href="' + m[1] + '">' + esc(m[0]) + '</a>'; }).join('') + '</p>' : '') + '</div>';
+      html += '</li>';
+    });
+    var won = allWon(st);
+    html += '<li class="stn goal' + (won ? ' won' : '') + (ci === st.length ? ' cur' : '') + '" data-i="' + st.length + '"><span class="node chestnode" aria-hidden="true">' + goalSVG(a.subject, won) + '</span><div class="scard' + (won ? ' open' : '') + '"><span class="sk">Mål · ' + (st.length + 1) * 10 + ' ' + TT.unit + '</span><b class="stt">' + (won ? TT.won : TT.wait) + '</b></div></li>';
+    html += '</ol><span class="seabed" aria-hidden="true"></span></section>';
     setView(html);
     app.querySelectorAll('[data-go]').forEach(function (b) {
-      b.addEventListener('click', function () { var tid = b.getAttribute('data-go'); selected[aid] = tid; openSt.forEach(function (x) { if (x.id === tid && x.status !== 'won') { progress.pos = progress.pos || {}; progress.pos[aid] = tid; saveProgress(); } }); });
+      b.addEventListener('click', function () { var sid = b.getAttribute('data-go'); selected[aid] = sid; st.forEach(function (x) { if (x.id === sid && x.status !== 'won') { progress.pos = progress.pos || {}; progress.pos[aid] = sid; saveProgress(); } }); });
     });
-    drawRoute('m:' + aid, gci, gbase);
-    // show the open assignment's own stop at the top when its current station still fits on the screen; otherwise centre the current station
-    try {
-      if (focus === 'exam') app.querySelector('#arsprov').scrollIntoView({ block: 'start' });
-      else {
-        var head = app.querySelector('.route .stn.asg.open'), cur = app.querySelector('.route .stn.cur') || head, hb = document.querySelector('header');
-        var off = (hb ? hb.getBoundingClientRect().height : 0) + 12, top = head.getBoundingClientRect().top + window.scrollY - off, cr = cur.getBoundingClientRect();
-        window.scrollTo(0, cr.bottom + window.scrollY - top + 24 <= window.innerHeight ? top : cr.top + window.scrollY + cr.height / 2 - window.innerHeight / 2);
-      }
-    } catch (e) { }
+    drawRoute(aid, ci, currentIdx(aid, st, false));
   }
   // railway track for the train route: sleepers (short dashes across the line) + two steel rails (a mask cuts the middle out of a wide stroke)
   function trackSVG(done, rest, W, H) {
@@ -2010,6 +2006,7 @@
     if (h[0] === 'hangar') { applyTheme(null); return viewHangar(); }
     if (h[0] === 's' && h[1]) { applyTheme(h[1]); return viewSubject(h[1]); }
     if (h[0] === 'a' && h[1]) {
+      if (h[1].indexOf('exam-') === 0 && !examOpen()) { location.replace(h[1] === 'exam-all' ? '#/year/all' : '#/s/' + h[1].slice(5)); return; }
       if (h[1].indexOf('exam-') === 0 && h[2] !== 'mixed') { location.replace('#/year/' + h[1].slice(5)); return; }
       if (h[1].indexOf('exam-') === 0 && h[3] === 'retry') { location.replace('#/year/' + h[1].slice(5)); return; }
       if (h[2] === 'mixed') return startQuiz(h[1], 'mixed', h[3] === 'retry' ? 'missed' : undefined);
