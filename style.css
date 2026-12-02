@@ -646,3 +646,13 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 .stn.wk .wkstars{background:rgba(255,255,255,.94);border-radius:999px;padding:3px 9px 3px;box-shadow:0 2px 6px rgba(4,24,48,.18);gap:2px;font-size:16px}
 .stn.wk .wkstars i{background:linear-gradient(90deg,#F2A100 calc(var(--p) * 100%),#C9D3E2 calc(var(--p) * 100%));-webkit-background-clip:text;background-clip:text;filter:none}
 .stn.wk .wklabel{-webkit-line-clamp:3}
+/* weeks map v6: topic icon and stars live inside the circle */
+.stn.wk .node,.stn.wk .node.chestnode{flex:0 0 76px;width:76px;height:76px;overflow:visible}
+.stn.wk .node.chestnode{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff}
+.stn.wk .node.chestnode .topic{font-size:30px;line-height:1}
+.stn.wk.won .node.chestnode{background:#FFF6D8;border:4px solid #F2A100}
+.stn.wk .node.chestnode .wkstars{background:none;box-shadow:none;border-radius:0;padding:0;gap:1px;font-size:13px;line-height:1;margin:0}
+.stn.wk.cur .node,.stn.wk.cur .node.chestnode{flex:0 0 96px;width:96px;height:96px;border:5px solid var(--coral)}
+.stn.wk.cur .node.chestnode .topic{font-size:40px}
+.stn.wk.cur .node.chestnode .wkstars{font-size:16px}
+.stn.wk.cur.won .node.chestnode{background:#FFF6D8}

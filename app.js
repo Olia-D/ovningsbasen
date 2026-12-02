@@ -1173,15 +1173,17 @@
   }
 
   // ---------- stations: one per Del, then the mixed test ----------
+  // an assignment marked "done": true in manifest.json was finished before the app existed: it counts as completed with full stars
+  function isPreDone(id) { return !!((manifest || {}).assignments || []).filter(function (a) { return a.id === id && a.done; }).length; }
   function stationsFor(d) {
-    var miss = d.kind === 'missions', list = d.topics.map(function (t, i) {
-      var r = peek(d.id + '/' + t.id), len = t.test.length, tested = r.best != null;
+    var pre = isPreDone(d.id), miss = d.kind === 'missions', list = d.topics.map(function (t, i) {
+      var r = peek(d.id + '/' + t.id), len = t.test.length; if (pre) r = { best: len, learned: true, shown: true }; var tested = r.best != null;
       var won = tested && (miss || r.best / len >= 0.7 || !!r.practiced);
       return { id: t.id, n: i + 1, title: t.title, len: len, learnLen: t.learn.length, r: r, kind: 'topic',
         status: won ? 'won' : tested ? 'lost' : r.learned ? 'learning' : 'new' };
     });
     if (d.mixed && d.mixed.length) {
-      var r = peek(d.id + '/mixed'), len = d.mixed.length, tested = r.best != null, won = tested && (miss || r.best / len >= 0.7 || !!r.practiced);
+      var r = peek(d.id + '/mixed'), len = d.mixed.length; if (pre) r = { best: len, learned: true, shown: true }; var tested = r.best != null, won = tested && (miss || r.best / len >= 0.7 || !!r.practiced);
       list.push({ id: 'mixed', title: miss ? (d.mixedTitle || 'Välj verktyg själv') : 'Blandat test', len: len, r: r, kind: 'mixed', status: won ? 'won' : tested ? 'lost' : 'new' });
     }
     return list;
@@ -1707,7 +1709,7 @@
     var subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0] || { id: sid, name: '' };
     applyTheme(sid);
     var mine = yearOrder(all.list.filter(function (y) { return y.a.subject === sid; })), act = sortActive(mine), cur = act[0] ? act[0].a.id : null;
-    mine.forEach(function (x) { x.won = allWon(stationsFor(x.d)); if (x.won) awardMedal(x.a.id); });
+    mine.forEach(function (x) { x.won = allWon(stationsFor(x.d)); if (x.won && !isPreDone(x.a.id)) awardMedal(x.a.id); });
     // the finished weeks at the start fold into one stop (the last two finished weeks stay in view)
     var lead = 0; while (lead < mine.length && mine[lead].won && mine[lead].a.id !== cur) lead++;
     var nfold = lead - 2 >= 3 ? lead - 2 : 0, foldOpen = !!openMonths[sid];
@@ -1726,8 +1728,7 @@
       if (isCur) ci = n - 1;
       html += '<li class="' + stopCls(w) + (x.won ? ' won' : '') + (isCur ? ' cur' : '') + '" style="--f:' + f + '">' +
         '<span class="wklabel">' + esc(mapTitle(x.a.title)) + (fresh ? ' <span class="newpill">Nytt!</span>' : '') + '</span>' +
-        '<a class="node chestnode" href="' + esc(trainHref(x, st)) + '" data-a="' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + t.done + ' av ' + st.length + ' delar klara') + '"' + (isCur ? ' aria-current="step"' : '') + '>' + (x.a.icon ? '<span class="topic" aria-hidden="true">' + x.a.icon + '</span>' : goalSVG(sid, x.won)) + '</a>' +
-        '<span class="wkstars" aria-hidden="true">' + mapStars(weekProgress(x, st, t)) + '</span></li>';
+        '<a class="node chestnode" href="' + esc(trainHref(x, st)) + '" data-a="' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + t.done + ' av ' + st.length + ' delar klara') + '"' + (isCur ? ' aria-current="step"' : '') + '>' + (x.a.icon ? '<span class="topic" aria-hidden="true">' + x.a.icon + '</span>' : goalSVG(sid, x.won)) + '<span class="wkstars" aria-hidden="true">' + mapStars(weekProgress(x, st, t)) + '</span></a></li>';
     });
     if (ci < 0) ci = n;
     var w1 = sway(), w2 = sway(), f1 = w1[0], f2 = w2[0];
@@ -1759,7 +1760,7 @@
     applyTheme(a.subject); renderSide(all, subj.id);
     var mine = all.list.filter(function (y) { return y.a.subject === a.subject; });
     var st = stationsFor(d), ci = currentIdx(aid, st, true), done = st.filter(function (s) { return s.status === 'won'; }).length;
-    if (allWon(st)) awardMedal(aid);
+    if (allWon(st) && !isPreDone(aid)) awardMedal(aid);
     markSeenA(aid);
     var html = banner(subj) + '<p class="backweeks"><a class="crumb" href="#/s/' + subj.id + '">← Alla veckor i ' + esc(subj.name) + '</a></p>';
     html += '<section class="ahead"><h2>' + tile(a, d, 22) + ' ' + esc(a.title) + '</h2><p class="row" style="gap:8px">' + dueChip(a) + '<span class="note">' + done + ' av ' + st.length + ' klara</span></p>' +

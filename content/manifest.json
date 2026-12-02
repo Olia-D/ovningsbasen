@@ -30,6 +30,7 @@
  "assignments": [
   {
    "id": "engelska-glosor-v49",
+   "done": true,
    "subject": "engelska",
    "title": "Glosor: på restaurangen",
    "icon": "🍽️",
@@ -93,6 +94,7 @@
   },
   {
    "id": "engelska-glosor-v48",
+   "done": true,
    "subject": "engelska",
    "title": "Glosor: kök och trädgård",
    "icon": "🌻",
@@ -116,6 +118,7 @@
   },
   {
    "id": "engelska-glosor-v47",
+   "done": true,
    "subject": "engelska",
    "title": "Glosor: smak och mat",
    "icon": "🍓",
@@ -128,6 +131,7 @@
   },
   {
    "id": "engelska-glosor-v43",
+   "done": true,
    "subject": "engelska",
    "title": "Glosor: lunch i köket",
    "icon": "🥗",
@@ -140,6 +144,7 @@
   },
   {
    "id": "engelska-glosor-v42",
+   "done": true,
    "subject": "engelska",
    "title": "Glosor: frukost",
    "icon": "🥞",
@@ -152,6 +157,7 @@
   },
   {
    "id": "engelska-glosor-v41",
+   "done": true,
    "subject": "engelska",
    "title": "Glosor: äventyr i skogen",
    "icon": "🌲",
@@ -164,6 +170,7 @@
   },
   {
    "id": "engelska-glosor-v40",
+   "done": true,
    "subject": "engelska",
    "title": "Glosor: böcker och hemligheter",
    "icon": "📚",
@@ -176,6 +183,7 @@
   },
   {
    "id": "engelska-glosor-v39",
+   "done": true,
    "subject": "engelska",
    "title": "Glosor: i skolan",
    "icon": "🏫",
@@ -188,6 +196,7 @@
   },
   {
    "id": "engelska-glosor-v38",
+   "done": true,
    "subject": "engelska",
    "title": "Glosor: morgon och tid",
    "icon": "⏰",
@@ -200,6 +209,7 @@
   },
   {
    "id": "engelska-glosor-v37",
+   "done": true,
    "subject": "engelska",
    "title": "Glosor: skola och fritid",
    "icon": "⚽",
@@ -212,6 +222,7 @@
   },
   {
    "id": "engelska-glosor-v36",
+   "done": true,
    "subject": "engelska",
    "title": "Glosor: människor och hem",
    "icon": "🏠",
