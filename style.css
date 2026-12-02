@@ -604,3 +604,10 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 .stn.wk.examstop.locked .scard{background:rgba(255,255,255,.85)}
 .stn.wk.cur .node,.stn.wk.cur .node.chestnode{border-radius:50%;background:#fff;overflow:hidden}
 .stn.wk.cur.won .node.chestnode{background:var(--gold2)}
+/* weeks map v3: topic icon in each circle, nodes wander over the full width */
+.stn.wk{width:270px;margin-left:calc((100% - 270px) * var(--f, 0))}
+.stn.wk .node.chestnode,.stn.wk.cur .node.chestnode{overflow:visible;position:relative}
+.stn.wk .topic{font-size:30px;line-height:1;display:block}
+.stn.wk.cur .topic{font-size:40px}
+.stn.wk .okbadge{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:#1e7f3c;color:#fff;border:2px solid #fff;display:flex;align-items:center;justify-content:center}
+.stn.wk .scard{padding:8px 11px 9px}

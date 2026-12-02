@@ -1685,6 +1685,8 @@
   function examOpen() { return false; }
   var MONTHS = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
   var openMonths = {};
+  // [how far across, label on the right-hand side?]: nodes wander over the whole width; two in a row on one side always differ enough to make a curve, never a straight line
+  var WSEQ = [[0.0, 0], [0.9, 1], [0.15, 1], [0.75, 0], [0.1, 0], [0.55, 1], [0.8, 0], [0.0, 1], [1, 1], [0.35, 0], [0.9, 0], [0.05, 1]];
   function wkNum(a) { var m = /vecka\s*(\d+)/i.exec(a.week || ''); return m ? +m[1] : null; }
   function wkLine(a) {
     var n = wkNum(a), dd = a.due ? String(a.due).replace(/^(\S{3})\S*/, '$1') : '';
@@ -1710,32 +1712,32 @@
     });
     renderSide(all, sid);
     var n = 0, ci = -1, html = banner(subj) + '<section class="route year weeks" aria-label="' + esc(subj.name) + ' vecka för vecka"><svg class="path" aria-hidden="true"></svg><div class="ship" aria-hidden="true">' + marker(sid) + '</div><ol class="stns">';
-    function sway() { var f = Math.max(0, Math.min(1, 0.5 + 0.38 * Math.sin(n * 0.7) + 0.2 * Math.sin(n * 0.29 + 1.3))); n++; return f; }
-    function stopCls(f) { return 'stn wk' + (f > 0.5 ? ' r' : ''); }
+    function sway() { var w = WSEQ[n % WSEQ.length]; n++; return w; }
+    function stopCls(w) { return 'stn wk' + (w[1] ? ' r' : ''); }
     groups.forEach(function (g) {
       var past = g.key !== 'x' && g.key < curKey, won = g.items.filter(function (x) { return x.won; }).length, allDone = won === g.items.length;
       var isOpen = !past || !allDone || openMonths[sid + g.key];
       if (past) {
         var wn = g.items.map(function (x) { return wkNum(x.a); }).filter(Boolean), rng = wn.length ? 'v. ' + Math.min.apply(null, wn) + (Math.max.apply(null, wn) !== Math.min.apply(null, wn) ? '–' + Math.max.apply(null, wn) : '') : '';
-        var mname = MONTHS[+g.key.slice(5, 7) - 1], f = sway();
-        html += '<li class="' + stopCls(f) + ' month' + (allDone ? ' won' : '') + '" style="--f:' + f + '"><button class="node monthnode" type="button" data-m="' + g.key + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-label="' + esc(mname + ': ' + won + ' av ' + g.items.length + ' klara. ' + (isOpen ? 'Dölj veckorna' : 'Visa veckorna')) + '">' + (allDone ? ico('check', 28) : ico('cal', 26)) + '</button>' +
+        var mname = MONTHS[+g.key.slice(5, 7) - 1], w = sway(), f = w[0];
+        html += '<li class="' + stopCls(w) + ' month' + (allDone ? ' won' : '') + '" style="--f:' + f + '"><button class="node monthnode" type="button" data-m="' + g.key + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-label="' + esc(mname + ': ' + won + ' av ' + g.items.length + ' klara. ' + (isOpen ? 'Dölj veckorna' : 'Visa veckorna')) + '">' + (allDone ? ico('check', 28) : ico('cal', 26)) + '</button>' +
           '<button class="scard" type="button" data-m="' + g.key + '" tabindex="-1"><b class="stt">' + esc(mname.charAt(0).toUpperCase() + mname.slice(1)) + '</b><span class="wkline">' + esc(rng) + (rng ? ' · ' : '') + g.items.length + (g.items.length === 1 ? ' vecka' : ' veckor') + ' · ' + (isOpen ? 'dölj ▴' : 'visa ▾') + '</span><span class="wkprog' + (allDone ? ' full' : '') + '">🏅 ' + won + '/' + g.items.length + '</span></button></li>';
       }
       if (!isOpen) return;
       g.items.forEach(function (x) {
-        var st = stationsFor(x.d), t = starTotals(x), isCur = x.a.id === cur, f = sway(), fresh = isNewA(x);
+        var st = stationsFor(x.d), t = starTotals(x), isCur = x.a.id === cur, w = sway(), f = w[0], fresh = isNewA(x);
         if (isCur) ci = n - 1;
         var prog = '🏅 ' + t.done + '/' + st.length;
-        html += '<li class="' + stopCls(f) + (x.won ? ' won' : '') + (isCur ? ' cur' : '') + '" style="--f:' + f + '">' +
-          '<a class="node chestnode" href="#/a/' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + t.done + ' av ' + st.length + ' delar klara') + '"' + (isCur ? ' aria-current="step"' : '') + '>' + goalSVG(sid, x.won) + '</a>' +
+        html += '<li class="' + stopCls(w) + (x.won ? ' won' : '') + (isCur ? ' cur' : '') + '" style="--f:' + f + '">' +
+          '<a class="node chestnode" href="#/a/' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + t.done + ' av ' + st.length + ' delar klara') + '"' + (isCur ? ' aria-current="step"' : '') + '>' + (x.a.icon ? '<span class="topic" aria-hidden="true">' + x.a.icon + '</span>' + (x.won ? '<span class="okbadge">' + ico('check', 12) + '</span>' : '') : goalSVG(sid, x.won)) + '</a>' +
           '<a class="scard' + (isCur ? ' open' : '') + '" href="#/a/' + esc(x.a.id) + '" tabindex="-1"><b class="stt">' + esc(x.a.title) + (fresh ? ' <span class="newpill">Nytt!</span>' : '') + '</b><span class="wkline">' + esc(wkLine(x.a)) + (x.won ? '' : whenChip(x.a)) + '</span><span class="wkprog' + (x.won ? ' full' : t.done ? '' : ' zero') + '">' + prog + '</span>' +
           (isCur ? '<span class="tap">' + ico('play', 14) + ' ' + (t.done ? 'Fortsätt' : 'Börja') + '</span>' : '') + '</a></li>';
       });
     });
     if (ci < 0) ci = n;
-    var f1 = sway(), f2 = sway();
-    html += '<li class="' + stopCls(f1) + ' ahead2" style="--f:' + f1 + '"><span class="node" aria-hidden="true">…</span><div class="scard"><b class="stt">Nya läxor kommer</b><span class="wkline">vecka för vecka</span></div></li>';
-    html += '<li class="' + stopCls(f2) + ' examstop locked" style="--f:' + f2 + '"><span class="node" aria-hidden="true">' + ico('lock', 28) + '</span><div class="scard"><b class="stt">Årsprov</b><span class="wkline">öppnas i ' + esc(yearEnds()) + '</span></div></li>';
+    var w1 = sway(), w2 = sway(), f1 = w1[0], f2 = w2[0];
+    html += '<li class="' + stopCls(w1) + ' ahead2" style="--f:' + f1 + '"><span class="node" aria-hidden="true">…</span><div class="scard"><b class="stt">Nya läxor kommer</b><span class="wkline">vecka för vecka</span></div></li>';
+    html += '<li class="' + stopCls(w2) + ' examstop locked" style="--f:' + f2 + '"><span class="node" aria-hidden="true">' + ico('lock', 28) + '</span><div class="scard"><b class="stt">Årsprov</b><span class="wkline">öppnas i ' + esc(yearEnds()) + '</span></div></li>';
     html += '</ol><span class="seabed" aria-hidden="true"></span></section>';
     setView(html);
     lastShip['w:' + sid] = ci;
