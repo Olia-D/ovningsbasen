@@ -1698,6 +1698,11 @@
   function weekProgress(x, st, t) { if (x.won) return 1; return t.max ? Math.min(1, t.got / t.max) : (st.length ? t.done / st.length : 0); }
   // three stars, filled by fraction (1.5 of 3 = one and a half stars)
   function mapStars(r) { var h = ''; for (var i = 0; i < 3; i++) h += '<i style="--p:' + Math.max(0, Math.min(1, r * 3 - i)).toFixed(2) + '">★</i>'; return h; }
+  // where a week's circle leads: straight into the training of its current part (all parts done: the mixed test again)
+  function trainHref(x, st) {
+    var ci = currentIdx(x.a.id, st, false), s = st[Math.min(ci, st.length - 1)];
+    return s ? actions(x.d, s).main[1] : '#/a/' + x.a.id;
+  }
   function renderWeeksMap(all, sid, keepY) {
     var subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0] || { id: sid, name: '' };
     applyTheme(sid);
@@ -1721,7 +1726,7 @@
       if (isCur) ci = n - 1;
       html += '<li class="' + stopCls(w) + (x.won ? ' won' : '') + (isCur ? ' cur' : '') + '" style="--f:' + f + '">' +
         '<span class="wklabel">' + esc(mapTitle(x.a.title)) + (fresh ? ' <span class="newpill">Nytt!</span>' : '') + '</span>' +
-        '<a class="node chestnode" href="#/a/' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + t.done + ' av ' + st.length + ' delar klara') + '"' + (isCur ? ' aria-current="step"' : '') + '>' + (x.a.icon ? '<span class="topic" aria-hidden="true">' + x.a.icon + '</span>' : goalSVG(sid, x.won)) + '</a>' +
+        '<a class="node chestnode" href="' + esc(trainHref(x, st)) + '" data-a="' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + t.done + ' av ' + st.length + ' delar klara') + '"' + (isCur ? ' aria-current="step"' : '') + '>' + (x.a.icon ? '<span class="topic" aria-hidden="true">' + x.a.icon + '</span>' : goalSVG(sid, x.won)) + '</a>' +
         '<span class="wkstars" aria-hidden="true">' + mapStars(weekProgress(x, st, t)) + '</span></li>';
     });
     if (ci < 0) ci = n;
@@ -1732,6 +1737,9 @@
     setView(html);
     lastShip['w:' + sid] = ci;
     drawRoute('w:' + sid, ci, ci);
+    app.querySelectorAll('a.node[data-a]').forEach(function (a) {
+      a.addEventListener('click', function () { markSeenA(a.getAttribute('data-a')); });
+    });
     app.querySelectorAll('[data-tip]').forEach(function (b) {
       b.addEventListener('click', function () { var t = b.parentNode.querySelector('.wktip'); t.textContent = t.textContent ? '' : b.getAttribute('data-tip'); });
     });
@@ -1839,7 +1847,7 @@
       idx = Math.max(0, Math.min(idx, t.learn.length - 1));
       var c = t.learn[idx], last = idx === t.learn.length - 1;
       var dots = '<div class="dots" aria-label="Kort ' + (idx + 1) + ' av ' + t.learn.length + '">' + t.learn.map(function (_, i) { return '<i class="' + (i <= idx ? 'on' : '') + '"></i>'; }).join('') + '</div>';
-      var html = '<a class="crumb" href="#/a/' + a.id + '">← Till kartan</a>' +
+      var html = '<a class="crumb" href="#/s/' + esc(a.subject) + '">← Till kartan</a>' +
         '<p class="note" style="margin:0">📘 ' + esc(t.title) + ' · kort ' + (idx + 1) + ' av ' + t.learn.length + '</p>' + dots +
         '<div class="card pop"><div class="row between" style="flex-wrap:nowrap"><h2 style="margin:0;flex:1">' + fmt(c.title) + '</h2>' + speakBtn(c.title + '. ' + c.text + (c.visual && c.visual.caption ? '. ' + c.visual.caption : '')) + '</div>' +
         '<p class="lead">' + fmt(c.text) + '</p>' + visual(c.visual) +
@@ -1999,7 +2007,7 @@
       '</div>' +
       (nextTip ? '<p class="note" style="text-align:center">' + nextTip + '</p>' : '') +
       '<div class="stack">' + retryBtn + learnBtn +
-      '<a class="btn secondary wide" href="#/a/' + s.a.id + '">🗺️ Till kartan</a></div>' + reviewHTML(s) +
+      '<a class="btn secondary wide" href="#/s/' + esc(s.a.subject) + '">🗺️ Till kartan</a></div>' + reviewHTML(s) +
       (unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
     if (s.a.exam) {
       var sidX = s.a.id.slice(5), pass = ratio >= EXAM_PASS, hist = examHist(sidX);
@@ -2023,7 +2031,7 @@
         '</div>' +
         (!s.retry ? '<p class="note" style="text-align:center">🎖️ Bra jobbat! Ta en paus när du vill.</p>' : '') +
         '<div class="stack">' + (mm ? '<button class="btn wide retry" type="button">' + (mm === 1 ? 'Gör om uppdraget där du tog hjälp' : 'Gör om de ' + mm + ' där du tog hjälp') + '</button>' : '') +
-        '<a class="btn secondary wide" href="#/a/' + s.a.id + '">🗺️ Till kartan</a></div>' +
+        '<a class="btn secondary wide" href="#/s/' + esc(s.a.subject) + '">🗺️ Till kartan</a></div>' +
         (unlocked.length ? '<p class="note unlocknote">🔓 Nytt i <a href="#/hangar">Hangaren</a>: ' + unlocked.map(unlockName).join(' och ') + '! Titta på det när du övat klart.</p>' : '');
     }
     setView(html);
