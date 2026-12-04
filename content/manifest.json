@@ -29,6 +29,19 @@
  ],
  "assignments": [
   {
+   "id": "svenska-verb-v50",
+   "subject": "svenska",
+   "title": "Läxförhör: verb",
+   "icon": "🏃",
+   "week": "Vecka 50",
+   "due": "torsdag 10/12",
+   "dueLabel": "Läxförhör",
+   "summary": "Inför läxförhöret: hitta verbet i en mening, infinitiv, presens och preteritum, och imperativ. Med läxbladets egna meningar och ett slutprov.",
+   "parts": 5,
+   "file": "content/svenska-verb-v50.json",
+   "dueDate": "2026-12-10"
+  },
+  {
    "id": "engelska-glosor-v49",
    "done": true,
    "subject": "engelska",
