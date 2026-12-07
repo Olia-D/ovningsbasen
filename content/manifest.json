@@ -42,6 +42,19 @@
    "dueDate": "2026-12-10"
   },
   {
+   "id": "svenska-verb-bladet-v50",
+   "subject": "svenska",
+   "title": "Läxbladet: verb",
+   "icon": "✏️",
+   "week": "Vecka 50",
+   "due": "torsdag 10/12",
+   "dueLabel": "Läxförhör",
+   "summary": "Läxbladet om verb, övning för övning: hitta verbet, presens eller preteritum, infinitiv och imperativ. Sist ett slutprov.",
+   "parts": 5,
+   "file": "content/svenska-verb-bladet-v50.json",
+   "dueDate": "2026-12-10"
+  },
+  {
    "id": "engelska-glosor-v49",
    "done": true,
    "subject": "engelska",
@@ -75,7 +88,7 @@
    "week": "Vecka 49",
    "due": "torsdag 3/12",
    "dueLabel": "Läxförhör",
-   "summary": "Läxbladet från Pyramiden: ringa in substantiv, ringa in pluralord och fyll i tabellen med fyra former. Sist ett slutprov.",
+   "summary": "Läxbladet: ringa in substantiv, ringa in pluralord och fyll i tabellen med fyra former. Sist ett slutprov.",
    "parts": 4,
    "file": "content/svenska-substantiv-bladet-v49.json",
    "dueDate": "2026-12-03"

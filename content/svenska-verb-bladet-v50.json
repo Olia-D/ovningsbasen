@@ -1,0 +1,2403 @@
+{
+ "id": "svenska-verb-bladet-v50",
+ "subject": "svenska",
+ "subjectName": "Svenska",
+ "title": "Läxbladet: verb",
+ "icon": "✏️",
+ "intro": "Hej, kadett! Torsdag 10 december är det **läxförhör om verb**.\nHär övar du på **läxbladet**: hitta verbet, presens eller preteritum, infinitiv och imperativ – i samma ordning som på bladet. Sist kommer slutprovet.\nVälj en del när du har tid – en sak i taget!",
+ "topics": [
+  {
+   "id": "hitta-verbet",
+   "title": "Övning 1: Hitta verbet",
+   "learn": [
+    {
+     "title": "Verb = vad någon gör eller vad som händer",
+     "text": "**Verb** är ordklassen som talar om **vad någon gör** eller **vad som händer**.\nHan **sover**. 😴 Bilarna **krockar**. 💥\nKaptenen **styr**. Det **snöar**. 🚢❄️",
+     "visual": {
+      "type": "set",
+      "items": [
+       "😴",
+       "💥",
+       "🚢",
+       "❄️"
+      ],
+      "label": "sover, krockar, styr, snöar",
+      "caption": "sover · krockar · styr · snöar"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket ord talar om vad någon **gör**?",
+      "options": [
+       "hoppar",
+       "studsmatta",
+       "hög",
+       "över"
+      ],
+      "answer": 0,
+      "explain": "**Hoppar** är något man gör: jag hoppar. 🤸",
+      "wrongFeedback": {
+       "1": "Studsmatta är en sak – ett substantiv.",
+       "2": "Hög beskriver hur något är.",
+       "3": "Över säger var något är."
+      },
+      "nudge": "Vilket ord kan du **göra**? Testa att säga *jag …* framför."
+     }
+    },
+    {
+     "title": "Testa med att eller jag",
+     "text": "Man kan sätta **att** framför alla verb: att sova, att krocka. ✅\natt stol ❌ att grön ❌ – det låter fel. De är inte verb.\nI en mening testar du med **jag**: jag flyger ✅ jag moln ❌",
+     "visual": {
+      "type": "emoji",
+      "text": "✅ ❌",
+      "caption": "att sova ✅ · att stol ❌"
+     },
+     "try": {
+      "type": "multi",
+      "q": "Vilka två ord är verb? Testa med **att** framför. Välj 2.",
+      "options": [
+       "simma",
+       "fönster",
+       "flyga",
+       "glad"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "Att simma ✅ och att flyga ✅ – de är verb. 🏊✈️",
+      "nudge": "Sätt **att** framför varje ord. Låter det rätt? Då är det ett verb."
+     }
+    },
+    {
+     "title": "Så stryker du under verbet",
+     "text": "Övning 1 på läxbladet: **hitta verbet och stryk under det**.\n1️⃣ Läs hela meningen.\n2️⃣ Fråga: **Vad gör någon?** eller **Vad händer?**\n3️⃣ Testa ordet med **jag** framför.\n4️⃣ Stryk under det!\n*Tåget **stannar** vid perrongen.* 🚆",
+     "visual": {
+      "type": "emoji",
+      "text": "📖 ❓ ✅ ✏️",
+      "caption": "läs · fråga · testa · stryk under"
+     },
+     "try": {
+      "type": "single",
+      "q": "Tryck på verbet. *Det stora planet landar på banan.* ✈️",
+      "options": [
+       "Det",
+       "stora",
+       "planet",
+       "landar",
+       "på",
+       "banan"
+      ],
+      "answer": 3,
+      "explain": "Vad gör planet? Det **landar**. Landar är verbet! 🛬",
+      "wrongFeedback": {
+       "0": "Det är ett litet hjälpord. Vad gör planet?",
+       "1": "Stora beskriver hur planet är. Vad gör planet?",
+       "2": "Planet är en sak – ett substantiv. Vad gör planet?",
+       "4": "På säger var. Vad gör planet?",
+       "5": "Banan är en plats – ett substantiv. Vad gör planet?"
+      },
+      "nudge": "Fråga dig: vad **gör** planet?",
+      "keepOrder": true
+     }
+    },
+    {
+     "title": "Verb i dåtid är också verb",
+     "text": "Verbet kan berätta om något som hände **förut**. Det är fortfarande ett verb!\nIgår **byggde** vi en koja. 🛖\nOrd som **igår** och **ikväll** säger *när* – de är inte verb.",
+     "visual": {
+      "type": "emoji",
+      "text": "📅 🛖",
+      "caption": "igår · byggde"
+     },
+     "try": {
+      "type": "text",
+      "q": "Skriv verbet i meningen: *Skeppet seglade hela natten.* ⛵",
+      "answer": [
+       "seglade"
+      ],
+      "explain": "Vad gjorde skeppet? Det **seglade**. ⛵",
+      "strict": true,
+      "wrongFeedback": {
+       "skeppet": "Skeppet är en sak – ett substantiv. Vad gjorde skeppet?",
+       "natten": "Natten säger när. Vad gjorde skeppet?",
+       "hela": "Hela säger hur länge. Vad gjorde skeppet?",
+       "segla": "Skriv ordet precis som det står i meningen.",
+       "att segla": "Skriv ordet precis som det står i meningen.",
+       "seglar": "Skriv ordet precis som det står i meningen."
+      },
+      "nudge": "Fråga dig: vad **gjorde** skeppet?"
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Läxbladet 1: tryck på verbet. *Katten klättrar upp i trädet.* 🐈🌳",
+     "options": [
+      "Katten",
+      "klättrar",
+      "upp",
+      "i",
+      "trädet"
+     ],
+     "answer": 1,
+     "explain": "Vad gör katten? Den **klättrar**. 🐈",
+     "wrongFeedback": {
+      "0": "Katten är ett djur – ett substantiv. Vad gör katten?",
+      "2": "Upp säger vart. Vad gör katten?",
+      "3": "I säger var. Vad gör katten?",
+      "4": "Trädet är en växt – ett substantiv. Vad gör katten?"
+     },
+     "nudge": "Fråga dig: vad **gör** någon – eller vad **händer**? Testa med **jag** framför ordet.",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Tryck på verbet. *Uppe i granen springer ekorren.* 🐿️🌲",
+      "options": [
+       "Uppe",
+       "i",
+       "granen",
+       "springer",
+       "ekorren"
+      ],
+      "answer": 3,
+      "explain": "Vad gör ekorren? Den **springer**. 🐿️",
+      "wrongFeedback": {
+       "0": "Uppe säger var. Vad gör ekorren?",
+       "1": "I säger var. Vad gör ekorren?",
+       "2": "Granen är en växt – ett substantiv. Vad gör ekorren?",
+       "4": "Ekorren är ett djur – ett substantiv. Vad gör ekorren?"
+      },
+      "nudge": "Fråga dig: vad **gör** någon – eller vad **händer**? Testa med **jag** framför ordet.",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Läxbladet 1: tryck på verbet. *Vi spelar fotboll på rasten.* ⚽",
+     "options": [
+      "Vi",
+      "spelar",
+      "fotboll",
+      "på",
+      "rasten"
+     ],
+     "answer": 1,
+     "explain": "Vad gör vi? Vi **spelar**. ⚽",
+     "wrongFeedback": {
+      "0": "Vi är de som gör något. Vad gör vi?",
+      "2": "Fotboll är en sak – ett substantiv. Vad gör vi?",
+      "3": "På säger var. Vad gör vi?",
+      "4": "Rasten är en tid – ett substantiv. Vad gör vi?"
+     },
+     "nudge": "Fråga dig: vad **gör** någon – eller vad **händer**? Testa med **jag** framför ordet.",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Tryck på verbet. *På rasten åker vi pulka.* 🛷",
+      "options": [
+       "På",
+       "rasten",
+       "åker",
+       "vi",
+       "pulka"
+      ],
+      "answer": 2,
+      "explain": "Vad gör vi? Vi **åker** pulka. 🛷",
+      "wrongFeedback": {
+       "0": "På säger var. Vad gör vi?",
+       "1": "Rasten är en tid – ett substantiv. Vad gör vi?",
+       "3": "Vi är de som gör något. Vad gör vi?",
+       "4": "Pulka är en sak – ett substantiv. Vad gör vi?"
+      },
+      "nudge": "Fråga dig: vad **gör** någon – eller vad **händer**? Testa med **jag** framför ordet.",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet 1: skriv verbet. *Mormor bakade bullar igår.* 🥐",
+     "answer": [
+      "bakade"
+     ],
+     "explain": "Vad gjorde mormor? Hon **bakade**. 🥐",
+     "strict": true,
+     "wrongFeedback": {
+      "mormor": "Mormor är en person – ett substantiv. Vad gjorde mormor?",
+      "bullar": "Bullar är saker – ett substantiv. Vad gjorde mormor?",
+      "igår": "Igår säger när. Vad gjorde mormor?",
+      "baka": "Skriv ordet precis som det står i meningen.",
+      "att baka": "Skriv ordet precis som det står i meningen.",
+      "bakar": "Skriv ordet precis som det står i meningen."
+     },
+     "nudge": "Fråga dig: vad **gjorde** mormor?",
+     "twin": {
+      "type": "text",
+      "q": "Skriv verbet. *Farfar grillade korv igår.* 🌭",
+      "answer": [
+       "grillade"
+      ],
+      "explain": "Vad gjorde farfar? Han **grillade**. 🌭",
+      "strict": true,
+      "wrongFeedback": {
+       "farfar": "Farfar är en person – ett substantiv. Vad gjorde farfar?",
+       "korv": "Korv är en sak – ett substantiv. Vad gjorde farfar?",
+       "igår": "Igår säger när. Vad gjorde farfar?",
+       "grilla": "Skriv ordet precis som det står i meningen.",
+       "att grilla": "Skriv ordet precis som det står i meningen.",
+       "grillar": "Skriv ordet precis som det står i meningen."
+      },
+      "nudge": "Fråga dig: vad **gjorde** farfar?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Läxbladet 1: tryck på verbet. *Hon läser en spännande bok.* 📖",
+     "options": [
+      "Hon",
+      "läser",
+      "en",
+      "spännande",
+      "bok"
+     ],
+     "answer": 1,
+     "explain": "Vad gör hon? Hon **läser**. 📖",
+     "wrongFeedback": {
+      "0": "Hon är den som gör något. Vad gör hon?",
+      "2": "En står framför ett substantiv. Vad gör hon?",
+      "3": "Spännande beskriver hur boken är. Vad gör hon?",
+      "4": "Bok är en sak – ett substantiv. Vad gör hon?"
+     },
+     "nudge": "Fråga dig: vad **gör** någon – eller vad **händer**? Testa med **jag** framför ordet.",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Tryck på verbet. *I skolan ritar han en ubåt.* 🖍️",
+      "options": [
+       "I",
+       "skolan",
+       "ritar",
+       "han",
+       "en",
+       "ubåt"
+      ],
+      "answer": 2,
+      "explain": "Vad gör han? Han **ritar**. 🖍️",
+      "wrongFeedback": {
+       "0": "I säger var. Vad gör han?",
+       "1": "Skolan är en plats – ett substantiv. Vad gör han?",
+       "3": "Han är den som gör något. Vad gör han?",
+       "4": "En står framför ett substantiv. Vad gör han?",
+       "5": "Ubåt är en sak – ett substantiv. Vad gör han?"
+      },
+      "nudge": "Fråga dig: vad **gör** någon – eller vad **händer**? Testa med **jag** framför ordet.",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet 1: skriv verbet. *Fåglarna sjunger vackert.* 🐦🎶",
+     "answer": [
+      "sjunger"
+     ],
+     "explain": "Vad gör fåglarna? De **sjunger**. 🎶",
+     "strict": true,
+     "wrongFeedback": {
+      "fåglarna": "Fåglarna är djur – ett substantiv. Vad gör fåglarna?",
+      "vackert": "Vackert beskriver hur. Vad gör fåglarna?",
+      "sjunga": "Skriv ordet precis som det står i meningen.",
+      "att sjunga": "Skriv ordet precis som det står i meningen.",
+      "sjöng": "Skriv ordet precis som det står i meningen."
+     },
+     "nudge": "Fråga dig: vad **gör** fåglarna?",
+     "twin": {
+      "type": "text",
+      "q": "Skriv verbet. *Vargarna ylar högt.* 🐺🌕",
+      "answer": [
+       "ylar"
+      ],
+      "explain": "Vad gör vargarna? De **ylar**. 🐺",
+      "strict": true,
+      "wrongFeedback": {
+       "vargarna": "Vargarna är djur – ett substantiv. Vad gör vargarna?",
+       "högt": "Högt beskriver hur. Vad gör vargarna?",
+       "yla": "Skriv ordet precis som det står i meningen.",
+       "att yla": "Skriv ordet precis som det står i meningen."
+      },
+      "nudge": "Fråga dig: vad **gör** vargarna?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet 1: skriv verbet. *Pappa lagade middag.* 🍲",
+     "answer": [
+      "lagade"
+     ],
+     "explain": "Vad gjorde pappa? Han **lagade** middag. 🍲",
+     "strict": true,
+     "wrongFeedback": {
+      "pappa": "Pappa är en person – ett substantiv. Vad gjorde pappa?",
+      "middag": "Middag är en måltid – ett substantiv. Vad gjorde pappa?",
+      "laga": "Skriv ordet precis som det står i meningen.",
+      "att laga": "Skriv ordet precis som det står i meningen.",
+      "lagar": "Skriv ordet precis som det står i meningen."
+     },
+     "nudge": "Fråga dig: vad **gjorde** pappa?",
+     "twin": {
+      "type": "text",
+      "q": "Skriv verbet. *Mamma tvättade bilen.* 🚗🧽",
+      "answer": [
+       "tvättade"
+      ],
+      "explain": "Vad gjorde mamma? Hon **tvättade** bilen. 🧽",
+      "strict": true,
+      "wrongFeedback": {
+       "mamma": "Mamma är en person – ett substantiv. Vad gjorde mamma?",
+       "bilen": "Bilen är en sak – ett substantiv. Vad gjorde mamma?",
+       "tvätta": "Skriv ordet precis som det står i meningen.",
+       "att tvätta": "Skriv ordet precis som det står i meningen.",
+       "tvättar": "Skriv ordet precis som det står i meningen."
+      },
+      "nudge": "Fråga dig: vad **gjorde** mamma?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet 1: skriv verbet. *Barnen skrattar högt.* 😂",
+     "answer": [
+      "skrattar"
+     ],
+     "explain": "Vad gör barnen? De **skrattar**. 😂",
+     "strict": true,
+     "wrongFeedback": {
+      "barnen": "Barnen är personer – ett substantiv. Vad gör barnen?",
+      "högt": "Högt beskriver hur. Vad gör barnen?",
+      "skratta": "Skriv ordet precis som det står i meningen.",
+      "att skratta": "Skriv ordet precis som det står i meningen.",
+      "skrattade": "Skriv ordet precis som det står i meningen."
+     },
+     "nudge": "Fråga dig: vad **gör** barnen?",
+     "twin": {
+      "type": "text",
+      "q": "Skriv verbet. *Hundarna skäller argt.* 🐕",
+      "answer": [
+       "skäller"
+      ],
+      "explain": "Vad gör hundarna? De **skäller**. 🐕",
+      "strict": true,
+      "wrongFeedback": {
+       "hundarna": "Hundarna är djur – ett substantiv. Vad gör hundarna?",
+       "argt": "Argt beskriver hur. Vad gör hundarna?",
+       "skälla": "Skriv ordet precis som det står i meningen.",
+       "att skälla": "Skriv ordet precis som det står i meningen.",
+       "skällde": "Skriv ordet precis som det står i meningen."
+      },
+      "nudge": "Fråga dig: vad **gör** hundarna?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Läxbladet 1: tryck på verbet. *Det regnade hela dagen.* 🌧️",
+     "options": [
+      "Det",
+      "regnade",
+      "hela",
+      "dagen"
+     ],
+     "answer": 1,
+     "explain": "Vad hände? Det **regnade**. Verbet kan berätta vad som händer! 🌧️",
+     "wrongFeedback": {
+      "0": "Det är ett litet hjälpord. Vad hände?",
+      "2": "Hela säger hur länge. Vad hände?",
+      "3": "Dagen är en tid – ett substantiv. Vad hände?"
+     },
+     "nudge": "Fråga dig: vad **hände** hela dagen?",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Tryck på verbet. *Hela kvällen åskade det.* ⛈️",
+      "options": [
+       "Hela",
+       "kvällen",
+       "åskade",
+       "det"
+      ],
+      "answer": 2,
+      "explain": "Vad hände? Det **åskade**. ⛈️",
+      "wrongFeedback": {
+       "0": "Hela säger hur länge. Vad hände?",
+       "1": "Kvällen är en tid – ett substantiv. Vad hände?",
+       "3": "Det är ett litet hjälpord. Vad hände?"
+      },
+      "nudge": "Fråga dig: vad **hände** hela kvällen?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Två verb i samma mening! Tryck på båda. Välj 2. *Kaptenen ropar och matroserna springer.* ⚓",
+     "options": [
+      "Kaptenen",
+      "ropar",
+      "och",
+      "matroserna",
+      "springer"
+     ],
+     "answer": [
+      1,
+      4
+     ],
+     "explain": "Kaptenen **ropar** och matroserna **springer**. Två saker händer – två verb! ⚓",
+     "nudge": "Fråga dig två gånger: vad gör kaptenen? Vad gör matroserna?",
+     "keepOrder": true,
+     "twin": {
+      "type": "multi",
+      "q": "Två verb i samma mening! Tryck på båda. Välj 2. *När raketen mullrar vinkar astronauterna.* 🚀",
+      "options": [
+       "När",
+       "raketen",
+       "mullrar",
+       "vinkar",
+       "astronauterna"
+      ],
+      "answer": [
+       2,
+       3
+      ],
+      "explain": "Raketen **mullrar** och astronauterna **vinkar**. Två verb! 🚀",
+      "nudge": "Fråga dig två gånger: vad gör raketen? Vad gör astronauterna?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "text",
+     "q": "Klurig! Skriv verbet. *Igår åkte vi tåg till mormor.* 🚆",
+     "answer": [
+      "åkte"
+     ],
+     "explain": "Vad gjorde vi? Vi **åkte** tåg. 🚆",
+     "strict": true,
+     "wrongFeedback": {
+      "igår": "Igår säger när. Vad gjorde vi?",
+      "tåg": "Tåg är en sak – ett substantiv. Vad gjorde vi?",
+      "vi": "Vi är de som gör något. Vad gjorde vi?",
+      "mormor": "Mormor är en person – ett substantiv. Vad gjorde vi?",
+      "åka": "Skriv ordet precis som det står i meningen.",
+      "att åka": "Skriv ordet precis som det står i meningen.",
+      "åker": "Skriv ordet precis som det står i meningen."
+     },
+     "nudge": "Fråga dig: vad **gjorde** vi igår?",
+     "twin": {
+      "type": "text",
+      "q": "Klurig! Skriv verbet. *På kvällen tände vi en brasa.* 🔥",
+      "answer": [
+       "tände"
+      ],
+      "explain": "Vad gjorde vi? Vi **tände** en brasa. Verbet står inte alltid först i meningen! 🔥",
+      "strict": true,
+      "wrongFeedback": {
+       "kvällen": "Kvällen säger när. Vad gjorde vi?",
+       "brasa": "Brasa är en sak – ett substantiv. Vad gjorde vi?",
+       "vi": "Vi är de som gör något. Vad gjorde vi?",
+       "tända": "Skriv ordet precis som det står i meningen.",
+       "att tända": "Skriv ordet precis som det står i meningen.",
+       "tänder": "Skriv ordet precis som det står i meningen."
+      },
+      "nudge": "Fråga dig: vad **gjorde** vi på kvällen?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "presens-preteritum",
+   "title": "Övning 2: Presens eller preteritum?",
+   "learn": [
+    {
+     "title": "Tempus = tidsform",
+     "text": "Verb kan böjas i olika **tidsformer**. Det kallas **tempus**.\n**Presens** berättar vad som händer **nu**: ritar, tänker. ⏰\n**Preteritum** berättar vad som hände **då**: ritade, tänkte. 📅",
+     "visual": {
+      "type": "table",
+      "cols": [
+       {
+        "name": "Presens (nu)"
+       },
+       {
+        "name": "Preteritum (då)"
+       }
+      ],
+      "rows": [
+       "✏️",
+       "🤔"
+      ],
+      "answer": [
+       [
+        "ritar",
+        "ritade"
+       ],
+       [
+        "tänker",
+        "tänkte"
+       ]
+      ]
+     },
+     "try": {
+      "type": "single",
+      "q": "Vad heter tidsformen som berättar vad som händer **nu**?",
+      "options": [
+       "presens",
+       "preteritum",
+       "infinitiv",
+       "imperativ"
+      ],
+      "answer": 0,
+      "explain": "**Presens** = nu. Idag ritar jag. ⏰",
+      "wrongFeedback": {
+       "1": "Preteritum berättar om något som hände då.",
+       "2": "Infinitiv är grundformen med **att** framför.",
+       "3": "Imperativ är en uppmaning, som *Stanna!*"
+      },
+      "nudge": "Titta i tabellen: vilken tidsform hör ihop med **nu**?",
+      "keepOrder": true
+     }
+    },
+    {
+     "title": "Kom ihåg: idag eller igår?",
+     "text": "**Presens** = nutid (**idag**) · **Preteritum** = dåtid (**igår**)\nKnep: sätt **igår** sist i meningen.\nPassar det → preteritum. Låter det konstigt → presens.\n*Tåget tutade igår* ✅ → preteritum 🚂",
+     "visual": {
+      "type": "emoji",
+      "text": "📅 ✅ ❌",
+      "caption": "igår passar = preteritum"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilken mening berättar om något som hände **igår**?",
+      "options": [
+       "Ubåten dök.",
+       "Ubåten dyker.",
+       "Ubåten dyker nu.",
+       "Dyk, ubåt!"
+      ],
+      "answer": 0,
+      "explain": "*Ubåten dök igår* ✅ – **preteritum**. 🌊",
+      "wrongFeedback": {
+       "1": "Sätt igår sist: *Ubåten dyker igår.* Passar det?",
+       "2": "Ordet *nu* säger att det händer just nu.",
+       "3": "Det där är en uppmaning."
+      },
+      "nudge": "Sätt **igår** sist i varje mening. Vilken passar?"
+     }
+    },
+    {
+     "title": "Preteritum slutar ofta på ‑de eller ‑te",
+     "text": "Många verb får **‑de** eller **‑te** i preteritum:\nbakar → baka**de** 🥐 · tänker → tänk**te** 🤔\nMen en del verb **byter vokal** i stället:\nsjunger → **sjöng** 🎶 · äter → **åt** 🍽️",
+     "visual": {
+      "type": "table",
+      "cols": [
+       {
+        "name": "Presens (nu)"
+       },
+       {
+        "name": "Preteritum (då)"
+       }
+      ],
+      "rows": [
+       "🥐",
+       "🤔",
+       "🎶",
+       "🍽️"
+      ],
+      "answer": [
+       [
+        "bakar",
+        "bakade"
+       ],
+       [
+        "tänker",
+        "tänkte"
+       ],
+       [
+        "sjunger",
+        "sjöng"
+       ],
+       [
+        "äter",
+        "åt"
+       ]
+      ]
+     },
+     "try": {
+      "type": "text",
+      "q": "Skriv i preteritum: Idag **tvättar** jag bilen. Igår ___ jag bilen. 🚗",
+      "answer": [
+       "tvättade"
+      ],
+      "explain": "Idag tvättar jag → igår **tvättade** jag. 🧽",
+      "strict": true,
+      "wrongFeedback": {
+       "tvättar": "Det där är presens – nutid. Hur låter det om det hände igår?",
+       "tvätta": "Det där är grundformen. Hur låter det om det hände igår?",
+       "tvättde": "Nästan! Säg ordet långsamt och lyssna på mitten."
+      },
+      "nudge": "Säg meningen med **igår** sist och lyssna på slutet av verbet."
+     }
+    },
+    {
+     "title": "Så kryssar du rätt ruta",
+     "text": "Övning 2 på läxbladet: **står verbet i presens eller preteritum?**\n1️⃣ Hitta verbet.\n2️⃣ Sätt **igår** sist i meningen.\n3️⃣ Passar det → kryssa **preteritum**. Konstigt → kryssa **presens**.\n*Flygplanet lyfter igår* ❌ → presens ✈️",
+     "visual": {
+      "type": "emoji",
+      "text": "🔍 📅 ☑️",
+      "caption": "hitta · testa igår · kryssa"
+     },
+     "try": {
+      "type": "multi",
+      "q": "Vilka två meningar står i presens? Välj 2.",
+      "options": [
+       "Flygplanet landar.",
+       "Flygplanet landade.",
+       "Tåget bromsar.",
+       "Tåget bromsade."
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "Flygplanet **landar** och tåget **bromsar** händer nu – **presens**. ✈️🚆",
+      "nudge": "Sätt **igår** sist i varje mening. Låter det konstigt? Då är det presens.",
+      "keepOrder": true
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Läxbladet 2: presens eller preteritum? *Han cyklar till skolan.* 🚲",
+     "options": [
+      "presens",
+      "preteritum",
+      "infinitiv",
+      "imperativ"
+     ],
+     "answer": 0,
+     "explain": "*Han **cyklar**.* Det händer nu – **presens**.",
+     "wrongFeedback": {
+      "1": "Sätt **igår** sist och läs meningen högt. Passar det eller låter det konstigt?",
+      "2": "Infinitiv har **att** framför verbet. Står det så här?",
+      "3": "Imperativ är en uppmaning, som *Stanna!* Säger meningen åt någon att göra något?"
+     },
+     "nudge": "Sätt **igår** sist i meningen. Passar det – eller låter det konstigt?",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Presens eller preteritum? *Hon simmade i sjön.* 🏊",
+      "options": [
+       "presens",
+       "preteritum",
+       "infinitiv",
+       "imperativ"
+      ],
+      "answer": 1,
+      "explain": "*Hon **simmade**.* Det hände då – **preteritum**.",
+      "wrongFeedback": {
+       "0": "Sätt **igår** sist och läs meningen högt. Passar det eller låter det konstigt?",
+       "2": "Infinitiv har **att** framför verbet. Står det så här?",
+       "3": "Imperativ är en uppmaning, som *Stanna!* Säger meningen åt någon att göra något?"
+      },
+      "nudge": "Sätt **igår** sist i meningen. Passar det – eller låter det konstigt?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Läxbladet 2: presens eller preteritum? *Vi tittade på film igår.* 📺",
+     "options": [
+      "presens",
+      "preteritum",
+      "infinitiv",
+      "imperativ"
+     ],
+     "answer": 1,
+     "explain": "*Vi **tittade**.* Det hände igår – **preteritum**.",
+     "wrongFeedback": {
+      "0": "Titta på ordet **igår** i meningen. Vad säger det om tiden?",
+      "2": "Infinitiv har **att** framför verbet. Står det så här?",
+      "3": "Imperativ är en uppmaning, som *Stanna!* Säger meningen åt någon att göra något?"
+     },
+     "nudge": "Titta på ordet **igår** i meningen. Vad säger det om tiden?",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Presens eller preteritum? *Vi tittar på stjärnorna.* 🔭",
+      "options": [
+       "presens",
+       "preteritum",
+       "infinitiv",
+       "imperativ"
+      ],
+      "answer": 0,
+      "explain": "*Vi **tittar**.* Det händer nu – **presens**.",
+      "wrongFeedback": {
+       "1": "Sätt **igår** sist och läs meningen högt. Passar det eller låter det konstigt?",
+       "2": "Infinitiv har **att** framför verbet. Står det så här?",
+       "3": "Imperativ är en uppmaning, som *Stanna!* Säger meningen åt någon att göra något?"
+      },
+      "nudge": "Sätt **igår** sist i meningen. Passar det – eller låter det konstigt?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Läxbladet 2: presens eller preteritum? *Läraren skriver på tavlan.* 🧑‍🏫",
+     "options": [
+      "presens",
+      "preteritum",
+      "infinitiv",
+      "imperativ"
+     ],
+     "answer": 0,
+     "explain": "*Läraren **skriver**.* Det händer nu – **presens**.",
+     "wrongFeedback": {
+      "1": "Sätt **igår** sist och läs meningen högt. Passar det eller låter det konstigt?",
+      "2": "Infinitiv har **att** framför verbet. Står det så här?",
+      "3": "Imperativ är en uppmaning, som *Stanna!* Säger meningen åt någon att göra något?"
+     },
+     "nudge": "Sätt **igår** sist i meningen. Passar det – eller låter det konstigt?",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Presens eller preteritum? *Kocken stekte pannkakor.* 🥞",
+      "options": [
+       "presens",
+       "preteritum",
+       "infinitiv",
+       "imperativ"
+      ],
+      "answer": 1,
+      "explain": "*Kocken **stekte**.* Det hände då – **preteritum**.",
+      "wrongFeedback": {
+       "0": "Sätt **igår** sist och läs meningen högt. Passar det eller låter det konstigt?",
+       "2": "Infinitiv har **att** framför verbet. Står det så här?",
+       "3": "Imperativ är en uppmaning, som *Stanna!* Säger meningen åt någon att göra något?"
+      },
+      "nudge": "Sätt **igår** sist i meningen. Passar det – eller låter det konstigt?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Läxbladet 2: presens eller preteritum? *Hunden skällde hela natten.* 🐕",
+     "options": [
+      "presens",
+      "preteritum",
+      "infinitiv",
+      "imperativ"
+     ],
+     "answer": 1,
+     "explain": "*Hunden **skällde**.* Det hände då – **preteritum**.",
+     "wrongFeedback": {
+      "0": "Sätt **igår** sist och läs meningen högt. Passar det eller låter det konstigt?",
+      "2": "Infinitiv har **att** framför verbet. Står det så här?",
+      "3": "Imperativ är en uppmaning, som *Stanna!* Säger meningen åt någon att göra något?"
+     },
+     "nudge": "Sätt **igår** sist i meningen. Passar det – eller låter det konstigt?",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Presens eller preteritum? *Katten jamar vid dörren.* 🐈",
+      "options": [
+       "presens",
+       "preteritum",
+       "infinitiv",
+       "imperativ"
+      ],
+      "answer": 0,
+      "explain": "*Katten **jamar**.* Det händer nu – **presens**.",
+      "wrongFeedback": {
+       "1": "Sätt **igår** sist och läs meningen högt. Passar det eller låter det konstigt?",
+       "2": "Infinitiv har **att** framför verbet. Står det så här?",
+       "3": "Imperativ är en uppmaning, som *Stanna!* Säger meningen åt någon att göra något?"
+      },
+      "nudge": "Sätt **igår** sist i meningen. Passar det – eller låter det konstigt?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Läxbladet 2: presens eller preteritum? *Jag äter frukost.* 🥣",
+     "options": [
+      "presens",
+      "preteritum",
+      "infinitiv",
+      "imperativ"
+     ],
+     "answer": 0,
+     "explain": "*Jag **äter**.* Det händer nu – **presens**.",
+     "wrongFeedback": {
+      "1": "Sätt **igår** sist och läs meningen högt. Passar det eller låter det konstigt?",
+      "2": "Infinitiv har **att** framför verbet. Står det så här?",
+      "3": "Imperativ är en uppmaning, som *Stanna!* Säger meningen åt någon att göra något?"
+     },
+     "nudge": "Sätt **igår** sist i meningen. Passar det – eller låter det konstigt?",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Presens eller preteritum? *Jag drack varm choklad.* ☕",
+      "options": [
+       "presens",
+       "preteritum",
+       "infinitiv",
+       "imperativ"
+      ],
+      "answer": 1,
+      "explain": "*Jag **drack**.* Det hände då – **preteritum**. Dricker → drack: vokalen ändras!",
+      "wrongFeedback": {
+       "0": "Sätt **igår** sist och läs meningen högt. Passar det eller låter det konstigt?",
+       "2": "Infinitiv har **att** framför verbet. Står det så här?",
+       "3": "Imperativ är en uppmaning, som *Stanna!* Säger meningen åt någon att göra något?"
+      },
+      "nudge": "Sätt **igår** sist i meningen. Passar det – eller låter det konstigt?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Läxbladet 2: presens eller preteritum? *Hon målade en tavla.* 🎨",
+     "options": [
+      "presens",
+      "preteritum",
+      "infinitiv",
+      "imperativ"
+     ],
+     "answer": 1,
+     "explain": "*Hon **målade**.* Det hände då – **preteritum**.",
+     "wrongFeedback": {
+      "0": "Sätt **igår** sist och läs meningen högt. Passar det eller låter det konstigt?",
+      "2": "Infinitiv har **att** framför verbet. Står det så här?",
+      "3": "Imperativ är en uppmaning, som *Stanna!* Säger meningen åt någon att göra något?"
+     },
+     "nudge": "Sätt **igår** sist i meningen. Passar det – eller låter det konstigt?",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Presens eller preteritum? *Han bygger ett flygplan av klossar.* 🧱✈️",
+      "options": [
+       "presens",
+       "preteritum",
+       "infinitiv",
+       "imperativ"
+      ],
+      "answer": 0,
+      "explain": "*Han **bygger**.* Det händer nu – **presens**.",
+      "wrongFeedback": {
+       "1": "Sätt **igår** sist och läs meningen högt. Passar det eller låter det konstigt?",
+       "2": "Infinitiv har **att** framför verbet. Står det så här?",
+       "3": "Imperativ är en uppmaning, som *Stanna!* Säger meningen åt någon att göra något?"
+      },
+      "nudge": "Sätt **igår** sist i meningen. Passar det – eller låter det konstigt?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Presens och preteritum är två olika **tempus**. Vad betyder tempus?",
+     "options": [
+      "tidsform",
+      "grundform",
+      "uppmaning",
+      "ordklass"
+     ],
+     "answer": 0,
+     "explain": "**Tempus** = tidsform. Presens (nu) och preteritum (då) är två tempus. ⏰📅",
+     "wrongFeedback": {
+      "1": "Grundformen heter infinitiv.",
+      "2": "Uppmaning heter imperativ.",
+      "3": "Verb är en ordklass – men tempus är något annat."
+     },
+     "nudge": "Presens och preteritum är två sorters tempus. Vad skiljer dem åt – idag och igår?",
+     "twin": {
+      "type": "single",
+      "q": "Vad heter **tidsform** med ett grammatiskt ord?",
+      "options": [
+       "tempus",
+       "infinitiv",
+       "imperativ",
+       "ordklass"
+      ],
+      "answer": 0,
+      "explain": "**Tempus** = tidsform. Presens och preteritum är två tempus. ⏰📅",
+      "wrongFeedback": {
+       "1": "Infinitiv är grundformen med **att**.",
+       "2": "Imperativ är en uppmaning.",
+       "3": "Verb är en ordklass – men det är något annat."
+      },
+      "nudge": "Presens och preteritum är två exempel på det. Titta på första kortet i Lär dig."
+     }
+    },
+    {
+     "type": "text",
+     "q": "Skriv i preteritum: Idag **städar** vi rummet. Igår ___ vi rummet. 🧹",
+     "answer": [
+      "städade"
+     ],
+     "explain": "Idag städar vi → igår **städade** vi. 🧹",
+     "strict": true,
+     "wrongFeedback": {
+      "städar": "Det där är presens – nutid. Hur låter det om det hände igår?",
+      "städa": "Det där är grundformen. Hur låter det om det hände igår?"
+     },
+     "nudge": "Säg meningen med **igår** sist och lyssna på slutet av verbet.",
+     "twin": {
+      "type": "text",
+      "q": "Skriv i preteritum: Idag **spelar** vi kort. Igår ___ vi kort. 🃏",
+      "answer": [
+       "spelade"
+      ],
+      "explain": "Idag spelar vi → igår **spelade** vi. 🃏",
+      "strict": true,
+      "wrongFeedback": {
+       "spelar": "Det där är presens – nutid. Hur låter det om det hände igår?",
+       "spela": "Det där är grundformen. Hur låter det om det hände igår?"
+      },
+      "nudge": "Säg meningen med **igår** sist och lyssna på slutet av verbet."
+     }
+    },
+    {
+     "type": "text",
+     "q": "Skriv i presens: Igår **sov** katten länge. Idag ___ katten länge. 😴",
+     "answer": [
+      "sover"
+     ],
+     "explain": "Igår sov katten → idag **sover** katten. 😴",
+     "strict": true,
+     "wrongFeedback": {
+      "sova": "Det där är grundformen. Hur låter det när det händer idag?",
+      "sov": "Det där är dåtid. Hur låter det när det händer idag?",
+      "sovar": "Säg *Idag …* högt. Låter det rätt?"
+     },
+     "nudge": "Säg *Idag …* högt. Hur låter verbet när det händer nu?",
+     "twin": {
+      "type": "text",
+      "q": "Skriv i presens: Igår **sjöng** vi i kören. Idag ___ vi i kören. 🎶",
+      "answer": [
+       "sjunger"
+      ],
+      "explain": "Igår sjöng vi → idag **sjunger** vi. 🎶",
+      "strict": true,
+      "wrongFeedback": {
+       "sjunga": "Det där är grundformen. Hur låter det när det händer idag?",
+       "sjöng": "Det där är dåtid. Hur låter det när det händer idag?",
+       "sjungar": "Säg *Idag …* högt. Låter det rätt?"
+      },
+      "nudge": "Säg *Idag …* högt. Hur låter verbet när det händer nu?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket ord står i **preteritum**?",
+     "options": [
+      "sprang",
+      "springer",
+      "springa",
+      "spring"
+     ],
+     "answer": 0,
+     "explain": "**Sprang** = dåtid. Jag sprang igår. 🏃",
+     "wrongFeedback": {
+      "1": "Springer är nutid – presens.",
+      "2": "Springa är grundformen – infinitiv.",
+      "3": "Spring! är en uppmaning – imperativ."
+     },
+     "nudge": "Prova varje ord i *Jag … igår.* Vilket passar?",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord står i **presens**?",
+      "options": [
+       "flyger",
+       "flög",
+       "flyga",
+       "flyg"
+      ],
+      "answer": 0,
+      "explain": "**Flyger** = nutid. Planet flyger idag. ✈️",
+      "wrongFeedback": {
+       "1": "Flög är dåtid – preteritum.",
+       "2": "Flyga är grundformen – infinitiv.",
+       "3": "Flyg! är en uppmaning – imperativ."
+      },
+      "nudge": "Prova varje ord i *Planet … idag.* Vilket passar?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "infinitiv",
+   "title": "Övning 3: Infinitiv",
+   "learn": [
+    {
+     "title": "Infinitiv = grundformen (att)",
+     "text": "Man kan sätta **att** framför alla verb: att sova, att krocka.\nVerbet står då i sin **grundform**. Den kallas **infinitiv**.\natt sova 😴 · att krocka 💥 · att flyga ✈️",
+     "visual": {
+      "type": "emoji",
+      "text": "😴 💥 ✈️",
+      "caption": "att sova · att krocka · att flyga"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket står i infinitiv – grundformen?",
+      "options": [
+       "att segla",
+       "seglar",
+       "seglade",
+       "Segla!"
+      ],
+      "answer": 0,
+      "explain": "**Att segla** är grundformen – infinitiv. ⛵",
+      "wrongFeedback": {
+       "1": "Seglar är nutid – presens.",
+       "2": "Seglade är dåtid – preteritum.",
+       "3": "Med utropstecken är det en uppmaning."
+      },
+      "nudge": "Grundformen är varken nu, då eller en uppmaning. Vilken blir kvar?"
+     }
+    },
+    {
+     "title": "Knepet: Jag vill …",
+     "text": "Övning 3 på läxbladet: **skriv verbets infinitiv**.\n1️⃣ Hitta verbet i meningen.\n2️⃣ Säg *Jag vill …* och fortsätt.\n*Tåget **rullar**.* → Jag vill **rulla** → att **rulla** 🚆",
+     "visual": {
+      "type": "emoji",
+      "text": "🔍 🗣️ ✍️",
+      "caption": "hitta · säg Jag vill … · skriv"
+     },
+     "try": {
+      "type": "text",
+      "q": "Skriv verbets infinitiv: *Bussen **stannar**.* 🚌 → att ___",
+      "answer": [
+       "stanna",
+       "att stanna"
+      ],
+      "explain": "Bussen stannar → att **stanna**. 🚌",
+      "strict": true,
+      "wrongFeedback": {
+       "stannar": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+       "stannade": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt."
+      },
+      "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?"
+     }
+    },
+    {
+     "title": "Verb som ändrar sig mycket",
+     "text": "En del verb ser helt annorlunda ut i dåtid. Då hjälper *Jag vill …*!\n*Hon **tog** bussen.* → Jag vill **ta** → att ta 🚌\n*Vi **gick** hem.* → Jag vill **gå** → att gå 🚶",
+     "visual": {
+      "type": "table",
+      "cols": [
+       {
+        "name": "Dåtid"
+       },
+       {
+        "name": "Infinitiv"
+       }
+      ],
+      "rows": [
+       "🚌",
+       "🚶"
+      ],
+      "answer": [
+       [
+        "tog",
+        "att ta"
+       ],
+       [
+        "gick",
+        "att gå"
+       ]
+      ]
+     },
+     "try": {
+      "type": "text",
+      "q": "Skriv verbets infinitiv: *Hon **skrek** i berg-och-dal-banan.* 🎢 → att ___",
+      "answer": [
+       "skrika",
+       "att skrika"
+      ],
+      "explain": "Hon skrek → att **skrika**. 🎢",
+      "strict": true,
+      "wrongFeedback": {
+       "skriker": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+       "skrek": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+       "skrik": "Det där är en uppmaning – imperativ. Säg *Jag vill …* och fortsätt."
+      },
+      "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?"
+     }
+    },
+    {
+     "title": "Infinitiv slutar oftast på ‑a",
+     "text": "De flesta verb i infinitiv slutar på **‑a**: att kryp**a**, att bad**a**, att flyg**a**.\nNågra korta verb gör inte det: att gå, att se, att bo, att ta. 🚶👀🏠",
+     "visual": {
+      "type": "emoji",
+      "text": "🐛 🏊 ✈️",
+      "caption": "att krypa · att bada · att flyga"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilken grundform är rätt? *Han **ser** en val.* 🐋 → att ___",
+      "options": [
+       "se",
+       "sea",
+       "ser",
+       "såg"
+      ],
+      "answer": 0,
+      "explain": "Han ser → att **se**. Ett kort verb utan ‑a! 👀",
+      "wrongFeedback": {
+       "1": "Säg det högt efter *Jag vill …* – låter det rätt?",
+       "2": "Det där är nutid.",
+       "3": "Såg är dåtid – preteritum."
+      },
+      "nudge": "Säg *Jag vill … en val* högt. Vilket ord passar?"
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "text",
+     "q": "Läxbladet 3: skriv verbets infinitiv. *Hon springer fort.* 🏃 → att ___",
+     "answer": [
+      "springa",
+      "att springa"
+     ],
+     "explain": "Hon springer → att **springa**. 🏃",
+     "strict": true,
+     "wrongFeedback": {
+      "springer": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+      "sprang": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+      "spring": "Det där är en uppmaning – imperativ. Säg *Jag vill …* och fortsätt.",
+      "fort": "Fort säger hur. Hitta verbet först!",
+      "hon": "Hon är den som gör något. Hitta verbet först!"
+     },
+     "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?",
+     "twin": {
+      "type": "text",
+      "q": "Skriv verbets infinitiv. *Lokföraren kör tåget.* 🚂 → att ___",
+      "answer": [
+       "köra",
+       "att köra"
+      ],
+      "explain": "Lokföraren kör → att **köra**. 🚂",
+      "strict": true,
+      "wrongFeedback": {
+       "körde": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+       "kör": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+       "lokföraren": "Lokföraren är en person. Hitta verbet först!",
+       "tåget": "Tåget är en sak. Hitta verbet först!"
+      },
+      "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet 3: skriv verbets infinitiv. *Vi åt pizza.* 🍕 → att ___",
+     "answer": [
+      "äta",
+      "att äta"
+     ],
+     "explain": "Vi åt → att **äta**. Vokalen ändras: å blir ä! 🍕",
+     "strict": true,
+     "wrongFeedback": {
+      "äter": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+      "åt": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+      "ät": "Det där är en uppmaning – imperativ. Säg *Jag vill …* och fortsätt.",
+      "pizza": "Pizza är en sak. Hitta verbet först!",
+      "åta": "Säg *Jag vill …* högt. Vilken vokal hör du först?"
+     },
+     "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?",
+     "twin": {
+      "type": "text",
+      "q": "Skriv verbets infinitiv. *Vi drack saft.* 🧃 → att ___",
+      "answer": [
+       "dricka",
+       "att dricka"
+      ],
+      "explain": "Vi drack → att **dricka**. Vokalen ändras: a blir i! 🧃",
+      "strict": true,
+      "wrongFeedback": {
+       "dricker": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+       "drack": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+       "drick": "Det där är en uppmaning – imperativ. Säg *Jag vill …* och fortsätt.",
+       "saft": "Saft är en sak. Hitta verbet först!",
+       "dracka": "Säg *Jag vill …* högt. Vilken vokal hör du?"
+      },
+      "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet 3: skriv verbets infinitiv. *Han skriver ett brev.* ✉️ → att ___",
+     "answer": [
+      "skriva",
+      "att skriva"
+     ],
+     "explain": "Han skriver → att **skriva**. ✉️",
+     "strict": true,
+     "wrongFeedback": {
+      "skriver": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+      "skrev": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+      "skriv": "Det där är en uppmaning – imperativ. Säg *Jag vill …* och fortsätt.",
+      "brev": "Brev är en sak. Hitta verbet först!"
+     },
+     "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?",
+     "twin": {
+      "type": "text",
+      "q": "Skriv verbets infinitiv. *Han målar ett skepp.* 🎨⛵ → att ___",
+      "answer": [
+       "måla",
+       "att måla"
+      ],
+      "explain": "Han målar → att **måla**. 🎨",
+      "strict": true,
+      "wrongFeedback": {
+       "målar": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+       "målade": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+       "skepp": "Skepp är en sak. Hitta verbet först!"
+      },
+      "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet 3: skriv verbets infinitiv. *Hunden sov länge.* 🐕 → att ___",
+     "answer": [
+      "sova",
+      "att sova"
+     ],
+     "explain": "Hunden sov → att **sova**. 😴",
+     "strict": true,
+     "wrongFeedback": {
+      "sover": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+      "sov": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+      "länge": "Länge säger hur länge. Hitta verbet först!",
+      "hunden": "Hunden är ett djur. Hitta verbet först!"
+     },
+     "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?",
+     "twin": {
+      "type": "text",
+      "q": "Skriv verbets infinitiv. *Hunden låg i soffan.* 🛋️ → att ___",
+      "answer": [
+       "ligga",
+       "att ligga"
+      ],
+      "explain": "Hunden låg → att **ligga**. Vokalen ändras: å blir i! 🛋️",
+      "strict": true,
+      "wrongFeedback": {
+       "ligger": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+       "låg": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+       "ligg": "Det där är en uppmaning – imperativ. Säg *Jag vill …* och fortsätt.",
+       "soffan": "Soffan är en sak. Hitta verbet först!",
+       "låga": "Säg *Jag vill …* högt och lyssna."
+      },
+      "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vad kallas verbets grundform?",
+     "options": [
+      "presens",
+      "preteritum",
+      "infinitiv",
+      "imperativ"
+     ],
+     "answer": 2,
+     "explain": "**Infinitiv** = grundformen. Att sova, att krocka. ✅",
+     "wrongFeedback": {
+      "0": "Presens berättar vad som händer nu.",
+      "1": "Preteritum berättar vad som hände då.",
+      "3": "Imperativ är en uppmaning."
+     },
+     "nudge": "Vilket grammatiskt ord hör ihop med **att**?",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Vilken form står verbet i? *Jag vill **flyga**.* ✈️",
+      "options": [
+       "presens",
+       "preteritum",
+       "infinitiv",
+       "imperativ"
+      ],
+      "answer": 2,
+      "explain": "Efter *Jag vill …* står verbet i grundformen – **infinitiv**. ✈️",
+      "wrongFeedback": {
+       "0": "Presens berättar vad som händer nu, som *flyger*. Står det så?",
+       "1": "Preteritum berättar vad som hände då, som *flög*. Står det så?",
+       "3": "Imperativ är en uppmaning. Är det en uppmaning?"
+      },
+      "nudge": "Kom ihåg knepet *Jag vill …*. Vilken form kommer efter *vill*?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "text",
+     "q": "Skriv verbets infinitiv: *Flygplanet **flög** över molnen.* ✈️☁️ → att ___",
+     "answer": [
+      "flyga",
+      "att flyga"
+     ],
+     "explain": "Flygplanet flög → att **flyga**. Vokalen ändras: ö blir y! ✈️",
+     "strict": true,
+     "wrongFeedback": {
+      "flyger": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+      "flög": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+      "flyg": "Det där är en uppmaning – imperativ. Säg *Jag vill …* och fortsätt.",
+      "flöga": "Säg *Jag vill …* högt. Vilken vokal hör du?"
+     },
+     "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?",
+     "twin": {
+      "type": "text",
+      "q": "Skriv verbets infinitiv: *Vi **höll** i räcket.* 🎢 → att ___",
+      "answer": [
+       "hålla",
+       "att hålla"
+      ],
+      "explain": "Vi höll → att **hålla**. Vokalen ändras: ö blir å! 🎢",
+      "strict": true,
+      "wrongFeedback": {
+       "håller": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+       "höll": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+       "håll": "Det där är en uppmaning – imperativ. Säg *Jag vill …* och fortsätt.",
+       "hölla": "Säg *Jag vill …* högt. Vilken vokal hör du?"
+      },
+      "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?"
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två ord kan stå efter **att**? Välj 2.",
+     "options": [
+      "simma",
+      "simmar",
+      "dyka",
+      "dök"
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "Att **simma** och att **dyka** – grundformer! 🏊🌊",
+     "nudge": "Sätt **att** framför varje ord. Vilka låter rätt?",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två ord kan stå efter **att**? Välj 2.",
+      "options": [
+       "landa",
+       "landade",
+       "bromsa",
+       "bromsar"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "Att **landa** och att **bromsa** – grundformer! 🛬🚆",
+      "nudge": "Sätt **att** framför varje ord. Vilka låter rätt?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Skriv verbets infinitiv: *Barnen **byggde** ett torn av klossar.* 🧱 → att ___",
+     "answer": [
+      "bygga",
+      "att bygga"
+     ],
+     "explain": "Barnen byggde → att **bygga**. 🧱",
+     "strict": true,
+     "wrongFeedback": {
+      "bygger": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+      "byggde": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+      "bygg": "Det där är en uppmaning – imperativ. Säg *Jag vill …* och fortsätt."
+     },
+     "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?",
+     "twin": {
+      "type": "text",
+      "q": "Skriv verbets infinitiv: *Mamma **köpte** glass.* 🍦 → att ___",
+      "answer": [
+       "köpa",
+       "att köpa"
+      ],
+      "explain": "Mamma köpte → att **köpa**. 🍦",
+      "strict": true,
+      "wrongFeedback": {
+       "köper": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+       "köpte": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+       "köp": "Det där är en uppmaning – imperativ. Säg *Jag vill …* och fortsätt."
+      },
+      "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilken grundform är rätt? *Hon **såg** en komet.* ☄️ → att ___",
+     "options": [
+      "se",
+      "såga",
+      "ser",
+      "säga"
+     ],
+     "answer": 0,
+     "explain": "Hon såg → att **se**. ☄️",
+     "wrongFeedback": {
+      "1": "Att såga gör man med en såg i trä. Är det det hon gör med kometen?",
+      "2": "Det där är nutid.",
+      "3": "Säga gör man med munnen. Är det det hon gör?"
+     },
+     "nudge": "Säg *Jag vill … en komet* högt. Vilket ord passar?",
+     "twin": {
+      "type": "single",
+      "q": "Vilken grundform är rätt? *Han **gav** bort sin keps.* 🧢 → att ___",
+      "options": [
+       "ge",
+       "gava",
+       "ger",
+       "gåva"
+      ],
+      "answer": 0,
+      "explain": "Han gav → att **ge**. 🧢",
+      "wrongFeedback": {
+       "1": "Säg det högt efter *Jag vill …* – låter det rätt?",
+       "2": "Det där är nutid.",
+       "3": "Gåva är en sak – ett substantiv."
+      },
+      "nudge": "Säg *Jag vill … bort min keps* högt. Vilket ord passar?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Klurig! Hitta verbet och skriv det i infinitiv: *Igår skrattade alla på bussen.* 🚌 → att ___",
+     "answer": [
+      "skratta",
+      "att skratta"
+     ],
+     "explain": "Skrattade → att **skratta**. 😂",
+     "strict": true,
+     "wrongFeedback": {
+      "skrattar": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+      "skrattade": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+      "igår": "Igår säger när. Hitta verbet först!",
+      "bussen": "Bussen är en sak. Hitta verbet först!",
+      "alla": "Alla säger vilka. Hitta verbet först!"
+     },
+     "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?",
+     "twin": {
+      "type": "text",
+      "q": "Klurig! Hitta verbet och skriv det i infinitiv: *Imorse cyklade vi till badhuset.* 🚲 → att ___",
+      "answer": [
+       "cykla",
+       "att cykla"
+      ],
+      "explain": "Cyklade → att **cykla**. 🚲",
+      "strict": true,
+      "wrongFeedback": {
+       "cyklar": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+       "cyklade": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+       "imorse": "Imorse säger när. Hitta verbet först!",
+       "badhuset": "Badhuset är en plats. Hitta verbet först!"
+      },
+      "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "imperativ",
+   "title": "Övning 4: Imperativ",
+   "learn": [
+    {
+     "title": "Imperativ = uppmaning",
+     "text": "**Imperativ** är en verbform som används vid **uppmaningar** – när du säger åt någon att göra något.\nStanna! 🛑 Håll i dig! 🎢\nIbland står det ett **utropstecken** (!) efter.",
+     "visual": {
+      "type": "emoji",
+      "text": "🛑 🎢 📣",
+      "caption": "Stanna! · Håll i dig!"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilken mening är en uppmaning?",
+      "options": [
+       "Stanna vid skylten!",
+       "Bilen stannade.",
+       "Vilken fin bil!",
+       "Bilen ska stanna."
+      ],
+      "answer": 0,
+      "explain": "*Stanna vid skylten!* – du säger åt någon vad den ska göra. 🛑",
+      "wrongFeedback": {
+       "1": "Den berättar vad som hände – dåtid.",
+       "2": "Den säger hur fin bilen är – men inte åt någon att göra något.",
+       "3": "Den berättar vad som ska hända."
+      },
+      "nudge": "Vilken mening säger åt någon att **göra** något?"
+     }
+    },
+    {
+     "title": "Oftast: ta bort ‑a",
+     "text": "Oftast tar du grundformen och tar bort **‑a** på slutet:\natt kör**a** → **Kör!** 🚂\natt sitt**a** → **Sitt!** 🐕",
+     "visual": {
+      "type": "table",
+      "cols": [
+       {
+        "name": "Presens"
+       },
+       {
+        "name": "Infinitiv"
+       },
+       {
+        "name": "Imperativ"
+       }
+      ],
+      "rows": [
+       "🚂",
+       "🐕"
+      ],
+      "answer": [
+       [
+        "kör",
+        "att köra",
+        "Kör!"
+       ],
+       [
+        "sitter",
+        "att sitta",
+        "Sitt!"
+       ]
+      ]
+     },
+     "try": {
+      "type": "text",
+      "q": "Gör en uppmaning: att **släppa** → ___! 🪁",
+      "answer": [
+       "släpp"
+      ],
+      "explain": "att släppa → **Släpp!** (ta bort ‑a) 🪁",
+      "strict": true,
+      "wrongFeedback": {
+       "släppa": "Det där är grundformen. Ta bort ‑a på slutet och ropa det som en order.",
+       "att släppa": "Med **att** framför är det grundformen. En uppmaning har inget **att**.",
+       "släpper": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+       "släppte": "Det där är dåtid. Hur låter det när du ropar en order?"
+      },
+      "nudge": "Ta bort ‑a på slutet och ropa det som en order."
+     }
+    },
+    {
+     "title": "Men: ‑ar-verb behåller ‑a",
+     "text": "Slutar presens på **‑ar**? Då låter imperativ precis som grundformen.\ntittar → **Titta!** 👀 · landar → **Landa!** 🛬\nSäg det högt: *Titt!* låter konstigt – *Titta!* låter rätt.",
+     "visual": {
+      "type": "table",
+      "cols": [
+       {
+        "name": "Presens"
+       },
+       {
+        "name": "Infinitiv"
+       },
+       {
+        "name": "Imperativ"
+       }
+      ],
+      "rows": [
+       "👀",
+       "🛬"
+      ],
+      "answer": [
+       [
+        "tittar",
+        "att titta",
+        "Titta!"
+       ],
+       [
+        "landar",
+        "att landa",
+        "Landa!"
+       ]
+      ]
+     },
+     "try": {
+      "type": "text",
+      "q": "Gör en uppmaning: att **vinka** (presens: vinkar) → ___! 👋",
+      "answer": [
+       "vinka"
+      ],
+      "explain": "Vinkar slutar på ‑ar → **Vinka!** 👋",
+      "strict": true,
+      "wrongFeedback": {
+       "vinkar": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+       "vinkade": "Det där är dåtid. Hur låter det när du ropar en order?",
+       "vink": "Ropa det högt som en order. Kolla: slutar presens på **‑ar**?"
+      },
+      "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?"
+     }
+    },
+    {
+     "title": "Så gör du på läxbladet",
+     "text": "Övning 4: **Imperativ – hur låter verbet då?**\n1️⃣ Säg presens: *Idag …*\n2️⃣ Slutar det på **‑ar**? Behåll grundformen.\n3️⃣ Annars: ta bort **‑a**.\n4️⃣ Ropa det som en order. Låter det rätt?",
+     "visual": {
+      "type": "emoji",
+      "text": "🗣️ ✂️ 📣",
+      "caption": "säg presens · ta bort ‑a? · ropa"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilken uppmaning är rätt? att **flyga** → ___! ✈️",
+      "options": [
+       "Flyg!",
+       "Flyga!",
+       "Flyger!",
+       "Flög!"
+      ],
+      "answer": 0,
+      "explain": "Flyger slutar inte på ‑ar → ta bort ‑a → **Flyg!** ✈️",
+      "wrongFeedback": {
+       "1": "Säg nutid högt: *Idag …*. Slutar verbet på ‑ar?",
+       "2": "Det där är nutid – presens.",
+       "3": "Flög är dåtid."
+      },
+      "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?"
+     }
+    },
+    {
+     "title": "Kom ihåg-rutan: fyra former",
+     "text": "**Infinitiv** = grundformen (att)\n**Presens** = nutid (idag)\n**Preteritum** = dåtid (igår)\n**Imperativ** = uppmaning, till exempel *Håll!*",
+     "visual": {
+      "type": "table",
+      "cols": [
+       {
+        "name": "Exempel"
+       },
+       {
+        "name": "Tänk"
+       }
+      ],
+      "rows": [
+       "infinitiv",
+       "presens",
+       "preteritum",
+       "imperativ"
+      ],
+      "answer": [
+       [
+        "att hålla",
+        "att"
+       ],
+       [
+        "håller",
+        "idag"
+       ],
+       [
+        "höll",
+        "igår"
+       ],
+       [
+        "Håll!",
+        "!"
+       ]
+      ]
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilken form är verbet i? *Ta på dig hjälmen!* ⛑️",
+      "options": [
+       "presens",
+       "preteritum",
+       "infinitiv",
+       "imperativ"
+      ],
+      "answer": 3,
+      "explain": "*Ta på dig hjälmen!* är en uppmaning – **imperativ**. ⛑️",
+      "wrongFeedback": {
+       "0": "Läs meningen högt. Berättar den vad som händer nu – eller låter den annorlunda?",
+       "1": "Det hände inte igår. Läs meningen högt igen.",
+       "2": "Infinitiv har **att** framför verbet. Står det så här?"
+      },
+      "nudge": "Berättar meningen något – eller säger den åt dig att göra något?",
+      "keepOrder": true
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Vilken mening är en uppmaning?",
+     "options": [
+      "Håll i ratten!",
+      "Han höll i ratten.",
+      "Vad roligt att köra!",
+      "Vi ska hålla i ratten."
+     ],
+     "answer": 0,
+     "explain": "*Håll i ratten!* säger åt någon vad den ska göra – **imperativ**. 🚗",
+     "wrongFeedback": {
+      "1": "Den berättar vad som hände – dåtid.",
+      "2": "Den säger hur roligt det är – men inte åt någon att göra något.",
+      "3": "Den berättar vad som ska hända."
+     },
+     "nudge": "Vilken mening säger åt någon att **göra** något?",
+     "twin": {
+      "type": "single",
+      "q": "Vilken mening är en uppmaning?",
+      "options": [
+       "Stäng fönstret!",
+       "Han stängde fönstret.",
+       "Vad kallt det är!",
+       "Vi ska stänga fönstret."
+      ],
+      "answer": 0,
+      "explain": "*Stäng fönstret!* säger åt någon vad den ska göra – **imperativ**. 🪟",
+      "wrongFeedback": {
+       "1": "Den berättar vad som hände – dåtid.",
+       "2": "Den säger hur kallt det är – men inte åt någon att göra något.",
+       "3": "Den berättar vad som ska hända."
+      },
+      "nudge": "Vilken mening säger åt någon att **göra** något?"
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två meningar är uppmaningar? Välj 2.",
+     "options": [
+      "Spring till bussen!",
+      "Vilken fart planet har!",
+      "Sitt still i bilen!",
+      "Tåget kom sent."
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "*Spring till bussen!* och *Sitt still i bilen!* – två uppmaningar. 📣",
+     "nudge": "Vilka meningar säger åt någon att **göra** något?",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två meningar är uppmaningar? Välj 2.",
+      "options": [
+       "Ta på dig flytvästen!",
+       "Vad stort fartyget är!",
+       "Släck lampan!",
+       "Vi badade i sjön."
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "*Ta på dig flytvästen!* och *Släck lampan!* – två uppmaningar. 📣",
+      "nudge": "Vilka meningar säger åt någon att **göra** något?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet 4: imperativ – hur låter verbet då? att **läsa** → ___! 📖",
+     "answer": [
+      "läs"
+     ],
+     "explain": "Läser slutar inte på ‑ar → ta bort ‑a → **Läs!** 📖",
+     "strict": true,
+     "wrongFeedback": {
+      "läsa": "Det där är grundformen. Kolla: slutar presens på **‑ar** eller inte?",
+      "att läsa": "Med **att** framför är det grundformen. En uppmaning har inget **att**.",
+      "läser": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+      "läste": "Det där är dåtid. Hur låter det när du ropar en order?"
+     },
+     "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?",
+     "twin": {
+      "type": "text",
+      "q": "Imperativ – hur låter verbet då? att **köra** → ___! 🚜",
+      "answer": [
+       "kör"
+      ],
+      "explain": "Presens *kör* slutar inte på ‑ar → ta bort ‑a → **Kör!** 🚜",
+      "strict": true,
+      "wrongFeedback": {
+       "köra": "Det där är grundformen. Kolla: slutar presens på **‑ar** eller inte?",
+       "att köra": "Med **att** framför är det grundformen. En uppmaning har inget **att**.",
+       "körde": "Det där är dåtid. Hur låter det när du ropar en order?",
+       "körer": "Säg *Idag …* högt. Låter det rätt?"
+      },
+      "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet 4: imperativ – hur låter verbet då? att **skriva** → ___! ✏️",
+     "answer": [
+      "skriv"
+     ],
+     "explain": "Skriver slutar inte på ‑ar → ta bort ‑a → **Skriv!** ✏️",
+     "strict": true,
+     "wrongFeedback": {
+      "skriva": "Det där är grundformen. Kolla: slutar presens på **‑ar** eller inte?",
+      "att skriva": "Med **att** framför är det grundformen. En uppmaning har inget **att**.",
+      "skriver": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+      "skrev": "Det där är dåtid. Hur låter det när du ropar en order?"
+     },
+     "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?",
+     "twin": {
+      "type": "text",
+      "q": "Imperativ – hur låter verbet då? att **kliva** → ___! 🪜",
+      "answer": [
+       "kliv"
+      ],
+      "explain": "Kliver slutar inte på ‑ar → ta bort ‑a → **Kliv!** 🪜",
+      "strict": true,
+      "wrongFeedback": {
+       "kliva": "Det där är grundformen. Kolla: slutar presens på **‑ar** eller inte?",
+       "att kliva": "Med **att** framför är det grundformen. En uppmaning har inget **att**.",
+       "kliver": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+       "klev": "Det där är dåtid. Hur låter det när du ropar en order?"
+      },
+      "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet 4: imperativ – hur låter verbet då? att **hoppa** → ___! 🦘",
+     "answer": [
+      "hoppa"
+     ],
+     "explain": "Hoppar slutar på ‑ar → **Hoppa!** 🦘",
+     "strict": true,
+     "wrongFeedback": {
+      "hoppar": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+      "hoppade": "Det där är dåtid. Hur låter det när du ropar en order?",
+      "hopp": "Ropa det högt som en order. Kolla: slutar presens på **‑ar**?"
+     },
+     "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?",
+     "twin": {
+      "type": "text",
+      "q": "Imperativ – hur låter verbet då? att **hämta** → ___! 🎾",
+      "answer": [
+       "hämta"
+      ],
+      "explain": "Hämtar slutar på ‑ar → **Hämta!** 🎾",
+      "strict": true,
+      "wrongFeedback": {
+       "hämtar": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+       "hämtade": "Det där är dåtid. Hur låter det när du ropar en order?",
+       "hämt": "Ropa det högt som en order. Kolla: slutar presens på **‑ar**?"
+      },
+      "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet 4: imperativ – hur låter verbet då? att **lyssna** → ___! 👂",
+     "answer": [
+      "lyssna"
+     ],
+     "explain": "Lyssnar slutar på ‑ar → **Lyssna!** 👂",
+     "strict": true,
+     "wrongFeedback": {
+      "lyssnar": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+      "lyssnade": "Det där är dåtid. Hur låter det när du ropar en order?",
+      "lyssn": "Ropa det högt som en order. Kolla: slutar presens på **‑ar**?"
+     },
+     "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?",
+     "twin": {
+      "type": "text",
+      "q": "Imperativ – hur låter verbet då? att **städa** → ___! 🧹",
+      "answer": [
+       "städa"
+      ],
+      "explain": "Städar slutar på ‑ar → **Städa!** 🧹",
+      "strict": true,
+      "wrongFeedback": {
+       "städar": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+       "städade": "Det där är dåtid. Hur låter det när du ropar en order?",
+       "städ": "Ropa det högt som en order. Kolla: slutar presens på **‑ar**?"
+      },
+      "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet 4: imperativ – hur låter verbet då? att **äta** → ___! 🍽️",
+     "answer": [
+      "ät"
+     ],
+     "explain": "Äter slutar inte på ‑ar → ta bort ‑a → **Ät!** 🍽️",
+     "strict": true,
+     "wrongFeedback": {
+      "äta": "Det där är grundformen. Kolla: slutar presens på **‑ar** eller inte?",
+      "att äta": "Med **att** framför är det grundformen. En uppmaning har inget **att**.",
+      "äter": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+      "åt": "Det där är dåtid. Hur låter det när du ropar en order?"
+     },
+     "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?",
+     "twin": {
+      "type": "text",
+      "q": "Imperativ – hur låter verbet då? att **byta** → ___! 🔄",
+      "answer": [
+       "byt"
+      ],
+      "explain": "Byter slutar inte på ‑ar → ta bort ‑a → **Byt!** 🔄",
+      "strict": true,
+      "wrongFeedback": {
+       "byta": "Det där är grundformen. Kolla: slutar presens på **‑ar** eller inte?",
+       "att byta": "Med **att** framför är det grundformen. En uppmaning har inget **att**.",
+       "byter": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+       "bytte": "Det där är dåtid. Hur låter det när du ropar en order?"
+      },
+      "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Piloten vill att alla ska **sitta** still. Vad säger hon? ___ still! ✈️",
+     "answer": [
+      "sitt",
+      "sitt still"
+     ],
+     "explain": "Sitter slutar inte på ‑ar → **Sitt** still! ✈️",
+     "strict": true,
+     "wrongFeedback": {
+      "sitta": "Det där är grundformen. Kolla: slutar presens på **‑ar** eller inte?",
+      "att sitta": "Med **att** framför är det grundformen. En uppmaning har inget **att**.",
+      "sitter": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+      "satt": "Det där är dåtid. Hur låter det när du ropar en order?"
+     },
+     "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?",
+     "twin": {
+      "type": "text",
+      "q": "Tränaren vill att laget ska **springa**. Vad ropar han? ___! 🏃",
+      "answer": [
+       "spring"
+      ],
+      "explain": "Springer slutar inte på ‑ar → **Spring!** 🏃",
+      "strict": true,
+      "wrongFeedback": {
+       "springa": "Det där är grundformen. Kolla: slutar presens på **‑ar** eller inte?",
+       "att springa": "Med **att** framför är det grundformen. En uppmaning har inget **att**.",
+       "springer": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+       "sprang": "Det där är dåtid. Hur låter det när du ropar en order?"
+      },
+      "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilken form är verbet i? *Titta på stjärnorna!* 🔭",
+     "options": [
+      "presens",
+      "preteritum",
+      "infinitiv",
+      "imperativ"
+     ],
+     "answer": 3,
+     "explain": "*Titta på stjärnorna!* är en uppmaning – **imperativ**. 🔭",
+     "wrongFeedback": {
+      "0": "Läs meningen högt. Berättar den vad som händer nu – eller låter den annorlunda?",
+      "1": "Det hände inte igår. Läs meningen högt igen.",
+      "2": "Infinitiv har **att** framför verbet. Står det så här?"
+     },
+     "nudge": "Berättar meningen något – eller säger den åt dig att göra något?",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Vilken form är verbet i? *Packa väskan nu!* 🧳",
+      "options": [
+       "presens",
+       "preteritum",
+       "infinitiv",
+       "imperativ"
+      ],
+      "answer": 3,
+      "explain": "*Packa väskan nu!* är en uppmaning – **imperativ**. 🧳",
+      "wrongFeedback": {
+       "0": "Läs meningen högt. Berättar den vad som händer nu – eller låter den annorlunda?",
+       "1": "Det hände inte igår. Läs meningen högt igen.",
+       "2": "Infinitiv har **att** framför verbet. Står det så här?"
+      },
+      "nudge": "Berättar meningen något – eller säger den åt dig att göra något?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Kom ihåg-rutan: vilket par hör ihop?",
+     "options": [
+      "imperativ – uppmaning",
+      "presens – dåtid",
+      "preteritum – nutid",
+      "infinitiv – igår"
+     ],
+     "answer": 0,
+     "explain": "**Imperativ** = uppmaning, till exempel *Håll!* ✅",
+     "wrongFeedback": {
+      "1": "Presens berättar vad som händer idag.",
+      "2": "Preteritum berättar vad som hände igår.",
+      "3": "Infinitiv är grundformen med **att**."
+     },
+     "nudge": "Tänk på orden i rutan: *idag*, *igår*, *att* och utropstecknet.",
+     "twin": {
+      "type": "single",
+      "q": "Kom ihåg-rutan: vilket par hör ihop?",
+      "options": [
+       "preteritum – dåtid",
+       "presens – grundform",
+       "imperativ – nutid",
+       "infinitiv – uppmaning"
+      ],
+      "answer": 0,
+      "explain": "**Preteritum** = dåtid (igår). ✅",
+      "wrongFeedback": {
+       "1": "Presens berättar vad som händer idag.",
+       "2": "Imperativ är en uppmaning.",
+       "3": "Infinitiv är grundformen med **att**."
+      },
+      "nudge": "Tänk på orden i rutan: *idag*, *igår*, *att* och utropstecknet."
+     }
+    }
+   ]
+  }
+ ],
+ "mixedTitle": "Slutprov: läxbladet verb",
+ "mixed": [
+  {
+   "type": "single",
+   "q": "Tryck på verbet. *Det snabba tåget susar genom tunneln.* 🚄",
+   "options": [
+    "Det",
+    "snabba",
+    "tåget",
+    "susar",
+    "genom",
+    "tunneln"
+   ],
+   "answer": 3,
+   "explain": "Vad gör tåget? Det **susar**. 🚄",
+   "wrongFeedback": {
+    "0": "Det är ett litet hjälpord. Vad gör tåget?",
+    "1": "Snabba beskriver hur tåget är. Vad gör tåget?",
+    "2": "Tåget är en sak – ett substantiv. Vad gör tåget?",
+    "4": "Genom säger var. Vad gör tåget?",
+    "5": "Tunneln är en plats – ett substantiv. Vad gör tåget?"
+   },
+   "nudge": "Fråga dig: vad **gör** någon – eller vad **händer**? Testa med **jag** framför ordet.",
+   "keepOrder": true,
+   "twin": {
+    "type": "single",
+    "q": "Tryck på verbet. *På vågorna guppar skeppet.* 🚢",
+    "options": [
+     "På",
+     "vågorna",
+     "guppar",
+     "skeppet"
+    ],
+    "answer": 2,
+    "explain": "Vad gör skeppet? Det **guppar**. 🚢",
+    "wrongFeedback": {
+     "0": "På säger var. Vad gör skeppet?",
+     "1": "Vågorna är saker – ett substantiv. Vad gör skeppet?",
+     "3": "Skeppet är en sak – ett substantiv. Vad gör skeppet?"
+    },
+    "nudge": "Fråga dig: vad **gör** någon – eller vad **händer**? Testa med **jag** framför ordet.",
+    "keepOrder": true
+   }
+  },
+  {
+   "type": "text",
+   "q": "Skriv verbet. *Brandbilen tutade länge.* 🚒",
+   "answer": [
+    "tutade"
+   ],
+   "explain": "Vad gjorde brandbilen? Den **tutade**. 🚒",
+   "strict": true,
+   "wrongFeedback": {
+    "brandbilen": "Brandbilen är en sak – ett substantiv. Vad gjorde den?",
+    "länge": "Länge säger hur länge. Vad gjorde brandbilen?",
+    "tuta": "Skriv ordet precis som det står i meningen.",
+    "att tuta": "Skriv ordet precis som det står i meningen.",
+    "tutar": "Skriv ordet precis som det står i meningen."
+   },
+   "nudge": "Fråga dig: vad **gjorde** brandbilen?",
+   "twin": {
+    "type": "text",
+    "q": "Skriv verbet. *Pingvinen gled på isen.* 🐧",
+    "answer": [
+     "gled"
+    ],
+    "explain": "Vad gjorde pingvinen? Den **gled**. 🐧",
+    "strict": true,
+    "wrongFeedback": {
+     "pingvinen": "Pingvinen är ett djur – ett substantiv. Vad gjorde den?",
+     "isen": "Isen är ett substantiv. Vad gjorde pingvinen?",
+     "glida": "Skriv ordet precis som det står i meningen.",
+     "att glida": "Skriv ordet precis som det står i meningen.",
+     "glider": "Skriv ordet precis som det står i meningen."
+    },
+    "nudge": "Fråga dig: vad **gjorde** pingvinen?"
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vilken form har verbet? *Vi lekte i snön.* ❄️",
+   "options": [
+    "presens",
+    "preteritum",
+    "infinitiv",
+    "imperativ"
+   ],
+   "answer": 1,
+   "explain": "*Vi **lekte**.* Det hände då – **preteritum**.",
+   "wrongFeedback": {
+    "0": "Sätt **igår** sist och läs meningen högt. Passar det eller låter det konstigt?",
+    "2": "Infinitiv har **att** framför verbet. Står det så här?",
+    "3": "Imperativ är en uppmaning, som *Stanna!* Säger meningen åt någon att göra något?"
+   },
+   "nudge": "Sätt **igår** sist i meningen. Passar det – eller låter det konstigt?",
+   "keepOrder": true,
+   "twin": {
+    "type": "single",
+    "q": "Vilken form har verbet? *Vi leker i snön.* ❄️",
+    "options": [
+     "presens",
+     "preteritum",
+     "infinitiv",
+     "imperativ"
+    ],
+    "answer": 0,
+    "explain": "*Vi **leker**.* Det händer nu – **presens**.",
+    "wrongFeedback": {
+     "1": "Sätt **igår** sist och läs meningen högt. Passar det eller låter det konstigt?",
+     "2": "Infinitiv har **att** framför verbet. Står det så här?",
+     "3": "Imperativ är en uppmaning, som *Stanna!* Säger meningen åt någon att göra något?"
+    },
+    "nudge": "Sätt **igår** sist i meningen. Passar det – eller låter det konstigt?",
+    "keepOrder": true
+   }
+  },
+  {
+   "type": "text",
+   "q": "Skriv i preteritum: Idag **fiskar** vi. Igår ___ vi. 🎣",
+   "answer": [
+    "fiskade"
+   ],
+   "explain": "Idag fiskar vi → igår **fiskade** vi. 🎣",
+   "strict": true,
+   "wrongFeedback": {
+    "fiskar": "Det där är presens – nutid. Hur låter det om det hände igår?",
+    "fiska": "Det där är grundformen. Hur låter det om det hände igår?"
+   },
+   "nudge": "Säg meningen med **igår** sist och lyssna på slutet av verbet.",
+   "twin": {
+    "type": "text",
+    "q": "Skriv i preteritum: Idag **målar** vi staketet. Igår ___ vi staketet. 🖌️",
+    "answer": [
+     "målade"
+    ],
+    "explain": "Idag målar vi → igår **målade** vi. 🖌️",
+    "strict": true,
+    "wrongFeedback": {
+     "målar": "Det där är presens – nutid. Hur låter det om det hände igår?",
+     "måla": "Det där är grundformen. Hur låter det om det hände igår?"
+    },
+    "nudge": "Säg meningen med **igår** sist och lyssna på slutet av verbet."
+   }
+  },
+  {
+   "type": "text",
+   "q": "Skriv verbets infinitiv: *Hon **vann** matchen.* 🏆 → att ___",
+   "answer": [
+    "vinna",
+    "att vinna"
+   ],
+   "explain": "Hon vann → att **vinna**. 🏆",
+   "strict": true,
+   "wrongFeedback": {
+    "vinner": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+    "vann": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+    "vinn": "Det där är en uppmaning – imperativ. Säg *Jag vill …* och fortsätt.",
+    "vanna": "Säg *Jag vill …* högt. Vilken vokal hör du?"
+   },
+   "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?",
+   "twin": {
+    "type": "text",
+    "q": "Skriv verbets infinitiv: *Han **bar** ryggsäcken.* 🎒 → att ___",
+    "answer": [
+     "bära",
+     "att bära"
+    ],
+    "explain": "Han bar → att **bära**. 🎒",
+    "strict": true,
+    "wrongFeedback": {
+     "bär": "Det där är presens – nutid. Säg *Jag vill …* och fortsätt.",
+     "bar": "Det där är preteritum – dåtid. Säg *Jag vill …* och fortsätt.",
+     "bara": "Säg *Jag vill …* högt. Vilken vokal hör du?"
+    },
+    "nudge": "Hitta verbet. Säg *Jag vill …* och fortsätt meningen. Hur låter verbet då?"
+   }
+  },
+  {
+   "type": "text",
+   "q": "Gör en uppmaning: att **släcka** → ___! 💡",
+   "answer": [
+    "släck"
+   ],
+   "explain": "Släcker slutar inte på ‑ar → **Släck!** 💡",
+   "strict": true,
+   "wrongFeedback": {
+    "släcka": "Det där är grundformen. Kolla: slutar presens på **‑ar** eller inte?",
+    "att släcka": "Med **att** framför är det grundformen. En uppmaning har inget **att**.",
+    "släcker": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+    "släckte": "Det där är dåtid. Hur låter det när du ropar en order?"
+   },
+   "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?",
+   "twin": {
+    "type": "text",
+    "q": "Gör en uppmaning: att **tänka** → ___! 🤔",
+    "answer": [
+     "tänk"
+    ],
+    "explain": "Tänker slutar inte på ‑ar → **Tänk!** 🤔",
+    "strict": true,
+    "wrongFeedback": {
+     "tänka": "Det där är grundformen. Kolla: slutar presens på **‑ar** eller inte?",
+     "att tänka": "Med **att** framför är det grundformen. En uppmaning har inget **att**.",
+     "tänker": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+     "tänkte": "Det där är dåtid. Hur låter det när du ropar en order?"
+    },
+    "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?"
+   }
+  },
+  {
+   "type": "text",
+   "q": "Gör en uppmaning: att **tvätta** → ___! 🧼",
+   "answer": [
+    "tvätta"
+   ],
+   "explain": "Tvättar slutar på ‑ar → **Tvätta!** 🧼",
+   "strict": true,
+   "wrongFeedback": {
+    "tvättar": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+    "tvättade": "Det där är dåtid. Hur låter det när du ropar en order?",
+    "tvätt": "Ropa det högt som en order. Kolla: slutar presens på **‑ar**?"
+   },
+   "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?",
+   "twin": {
+    "type": "text",
+    "q": "Gör en uppmaning: att **rita** → ___! 🖍️",
+    "answer": [
+     "rita"
+    ],
+    "explain": "Ritar slutar på ‑ar → **Rita!** 🖍️",
+    "strict": true,
+    "wrongFeedback": {
+     "ritar": "Det där är presens – nutid. Hur låter det när du ropar en order?",
+     "ritade": "Det där är dåtid. Hur låter det när du ropar en order?",
+     "rit": "Ropa det högt som en order. Kolla: slutar presens på **‑ar**?"
+    },
+    "nudge": "Ropa det som en order. Kolla: slutar presens på **‑ar**?"
+   }
+  },
+  {
+   "type": "multi",
+   "q": "Vilka två ord är verb? Välj 2.",
+   "options": [
+    "seglar",
+    "segelbåt",
+    "blåser",
+    "blåsig"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "**Seglar** och **blåser** är verb: båten seglar, det blåser. ⛵🌬️",
+   "nudge": "Testa med **jag** eller **det** framför varje ord. Låter det rätt? Då är det ett verb.",
+   "twin": {
+    "type": "multi",
+    "q": "Vilka två ord är verb? Välj 2.",
+    "options": [
+     "klättrade",
+     "klätterställning",
+     "hoppade",
+     "hopprep"
+    ],
+    "answer": [
+     0,
+     2
+    ],
+    "explain": "**Klättrade** och **hoppade** är verb. 🧗",
+    "nudge": "Testa med **jag** framför varje ord. Låter det rätt? Då är det ett verb."
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vilken form saknas? *att hålla – håller – höll – ___* 🎢",
+   "options": [
+    "Håll!",
+    "Hålla!",
+    "Höll!",
+    "Hålde!"
+   ],
+   "answer": 0,
+   "explain": "att hålla (infinitiv) – håller (presens) – höll (preteritum) – **Håll!** (imperativ). 🎢",
+   "wrongFeedback": {
+    "1": "Säg nutid högt: *Idag …*. Slutar verbet på ‑ar?",
+    "2": "Höll är dåtid – den finns redan i raden.",
+    "3": "Säg det högt. Finns det ordet?"
+   },
+   "nudge": "Raden är: infinitiv – presens – preteritum – … Vilken form saknas? Hur låter den?",
+   "twin": {
+    "type": "single",
+    "q": "Vilken form saknas? *___ – sover – sov – Sov!* 😴",
+    "options": [
+     "att sova",
+     "att sove",
+     "att sovna",
+     "att sovit"
+    ],
+    "answer": 0,
+    "explain": "**att sova** (infinitiv) – sover – sov – Sov! 😴",
+    "wrongFeedback": {
+     "1": "Säg *Jag vill …* högt. Låter det rätt?",
+     "2": "Det är ett annat verb: när man somnar.",
+     "3": "Säg *Jag vill …* högt. Låter det rätt?"
+    },
+    "nudge": "Raden är: … – presens – preteritum – imperativ. Vilken form saknas?"
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vad betyder **preteritum**?",
+   "options": [
+    "dåtid",
+    "nutid",
+    "grundform",
+    "uppmaning"
+   ],
+   "answer": 0,
+   "explain": "**Preteritum** = dåtid (igår). 📅",
+   "wrongFeedback": {
+    "1": "Nutid heter presens.",
+    "2": "Grundformen heter infinitiv.",
+    "3": "Uppmaning heter imperativ."
+   },
+   "nudge": "Kom ihåg-rutan: vilket ord hör ihop med *igår*?",
+   "twin": {
+    "type": "single",
+    "q": "Vad betyder **presens**?",
+    "options": [
+     "nutid",
+     "dåtid",
+     "grundform",
+     "uppmaning"
+    ],
+    "answer": 0,
+    "explain": "**Presens** = nutid (idag). ⏰",
+    "wrongFeedback": {
+     "1": "Dåtid heter preteritum.",
+     "2": "Grundformen heter infinitiv.",
+     "3": "Uppmaning heter imperativ."
+    },
+    "nudge": "Kom ihåg-rutan: vilket ord hör ihop med *idag*?"
+   }
+  }
+ ]
+}
