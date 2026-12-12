@@ -1,0 +1,1917 @@
+{
+ "id": "svenska-adjektiv-v51",
+ "subject": "svenska",
+ "subjectName": "Svenska",
+ "title": "Läxförhör: adjektiv",
+ "icon": "🎨",
+ "intro": "Hej, kadett! Torsdag 17 december är det **läxförhör om adjektiv** – du gör det på datorn.\nHär tränar du på det som står i läxan: vad ett adjektiv är, hur du hittar adjektiven i en mening, och hur du **komparerar**: glad – gladare – gladast. Meningar från läxbladets julberättelse finns med.\nVälj en del när du har tid – en sak i taget!",
+ "topics": [
+  {
+   "id": "vad-ar-adjektiv",
+   "title": "Vad är ett adjektiv?",
+   "learn": [
+    {
+     "title": "Adjektiv beskriver",
+     "text": "**Adjektiv** är ord som talar om **hur någon eller något är** eller **ser ut**.\nTåget är **snabbt**. Snön är **kall**. Ubåten är **gul**. 🚆❄️🟡",
+     "visual": {
+      "type": "emoji",
+      "text": "🚆 ❄️ 🟡",
+      "caption": "snabbt · kall · gul"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket ord är ett adjektiv – ett ord som beskriver?",
+      "options": [
+       "hal",
+       "skridsko",
+       "åka",
+       "på"
+      ],
+      "answer": 0,
+      "explain": "*Isen är **hal**.* Hal beskriver hur isen är – ett adjektiv! ⛸️",
+      "wrongFeedback": {
+       "1": "Skridsko är en sak – ett substantiv.",
+       "2": "Åka är något man gör – ett verb.",
+       "3": "På säger var något är."
+      },
+      "nudge": "Vilket ord passar i meningen *Isen är …*?"
+     }
+    },
+    {
+     "title": "Adjektiv beskriver substantiv",
+     "text": "Ett adjektiv står ofta **framför** ett substantiv och berättar hur det är:\nett **gammalt** hus · en **blå** dörr · en **kall** kväll 🏠🚪🌙\nFråga: **Hur** är huset? Gammalt!\nAdjektivet kan få en ändelse: ett gammal**t** hus · kall**a** kvällar.",
+     "visual": {
+      "type": "emoji",
+      "text": "🏠 🚪 🌙",
+      "caption": "ett gammalt hus · en blå dörr · en kall kväll"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket ord beskriver flygplanet? *ett stort flygplan* ✈️",
+      "options": [
+       "ett",
+       "stort",
+       "flygplan",
+       "landar"
+      ],
+      "answer": 1,
+      "explain": "Hur är flygplanet? **Stort**! Stort är adjektivet. ✈️",
+      "wrongFeedback": {
+       "0": "Ett är ett litet ord framför substantivet.",
+       "2": "Flygplan är en sak – ett substantiv. **Hur** är det?",
+       "3": "Landar är något man gör – ett verb."
+      },
+      "nudge": "Fråga: **hur** är flygplanet?"
+     }
+    },
+    {
+     "title": "Testa med Den är mycket …",
+     "text": "Säg **Den är mycket …** och sedan ordet. Låter det rätt? Då är det ett adjektiv!\n✅ Den är mycket röd. Den är mycket mjuk.\n❌ Den är mycket bord. Den är mycket springa.\n💡 Har ordet en ändelse? Ta bort den först: *arga* → arg · *stort* → stor.",
+     "visual": {
+      "type": "emoji",
+      "text": "🔴 🧸",
+      "caption": "mycket röd · mycket mjuk"
+     },
+     "try": {
+      "type": "multi",
+      "q": "Vilka två ord är adjektiv? Testa med *Den är mycket …*. Välj 2.",
+      "options": [
+       "mjuk",
+       "kudde",
+       "lång",
+       "sova"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "Den är mycket mjuk. Den är mycket lång. Båda är adjektiv! 🛏️",
+      "nudge": "Säg *Den är mycket …* framför varje ord. Vilka två låter rätt?"
+     }
+    },
+    {
+     "title": "Färg, storlek och känsla",
+     "text": "Adjektiv kan berätta om många saker:\n🎨 **färg**: röd, grön, vit\n📏 **storlek och form**: stor, liten, lång, rund\n😊 **känsla**: glad, arg, rädd\n🌡️ **hur det känns**: kall, varm, mjuk",
+     "visual": {
+      "type": "emoji",
+      "text": "🎨 📏 😊 🌡️",
+      "caption": "färg · storlek · känsla · hur det känns"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket ord berättar hur någon **känner sig**?",
+      "options": [
+       "ledsen",
+       "tårta",
+       "gråta",
+       "bakom"
+      ],
+      "answer": 0,
+      "explain": "*Jag är **ledsen**.* Ledsen är ett adjektiv som berättar om en känsla. 💙",
+      "wrongFeedback": {
+       "1": "Tårta är en sak – ett substantiv.",
+       "2": "Gråta är något man gör – ett verb.",
+       "3": "Bakom säger var något är."
+      },
+      "nudge": "Vilket ord passar i *Jag är …*?"
+     }
+    },
+    {
+     "title": "Ord som luras – det här är INTE adjektiv",
+     "text": "🏷️ Saker och namn (substantiv): snö, gran, Stockholm\n🏃 Ord för det man gör (verb): springa, åka\n📍 Ord som säger **var**: under, bakom\nTesta med **Den är mycket …**!",
+     "visual": {
+      "type": "emoji",
+      "text": "🏷️ 🏃 📍",
+      "caption": "sak · gör · var"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket av de här orden är **inte** ett adjektiv?",
+      "options": [
+       "varm",
+       "mörk",
+       "släde",
+       "snabb"
+      ],
+      "answer": 2,
+      "explain": "**Släde** är en sak – ett substantiv. Varm, mörk och snabb är adjektiv. 🛷",
+      "wrongFeedback": {
+       "0": "Den är mycket varm – det fungerar! Varm är ett adjektiv.",
+       "1": "Den är mycket mörk – det fungerar! Mörk är ett adjektiv.",
+       "3": "Den är mycket snabb – det fungerar! Snabb är ett adjektiv."
+      },
+      "nudge": "Säg *Den är mycket …* framför varje ord. Ordet som låter fel är svaret."
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "single",
+     "q": "Vilket ord är ett adjektiv?",
+     "options": [
+      "mörk",
+      "natt",
+      "stjärna",
+      "lysa"
+     ],
+     "answer": 0,
+     "explain": "**Mörk** beskriver hur något är: natten är mörk. 🌌",
+     "wrongFeedback": {
+      "1": "Natt är en tid – ett substantiv.",
+      "2": "Stjärna är en sak – ett substantiv.",
+      "3": "Lysa är något man gör – ett verb."
+     },
+     "nudge": "Vilket ord passar i *Den är mycket …*?",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord är ett adjektiv?",
+      "options": [
+       "vagn",
+       "grön",
+       "tunnel",
+       "köra"
+      ],
+      "answer": 1,
+      "explain": "**Grön** beskriver hur något är: vagnen är grön. 🚃",
+      "wrongFeedback": {
+       "0": "Vagn är en sak – ett substantiv.",
+       "2": "Tunnel är en plats – ett substantiv.",
+       "3": "Köra är något man gör – ett verb."
+      },
+      "nudge": "Vilket ord passar i *Den är mycket …*?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Skriv adjektivet i meningen: *Ubåten är tyst.* 🌊",
+     "answer": [
+      "tyst"
+     ],
+     "explain": "Hur är ubåten? Den är **tyst**. 🤫",
+     "wrongFeedback": {
+      "ubåten": "Ubåten är en sak – ett substantiv. **Hur** är den?",
+      "är": "Är är ett litet verb. Vilket ord beskriver ubåten?"
+     },
+     "nudge": "Fråga dig: **hur** är ubåten?",
+     "strict": true,
+     "twin": {
+      "type": "text",
+      "q": "Skriv adjektivet i meningen: *Kakan är söt.* 🍪",
+      "answer": [
+       "söt"
+      ],
+      "explain": "Hur är kakan? Den är **söt**. 🍪",
+      "wrongFeedback": {
+       "kakan": "Kakan är en sak – ett substantiv. **Hur** är den?",
+       "är": "Är är ett litet verb. Vilket ord beskriver kakan?"
+      },
+      "nudge": "Fråga dig: **hur** är kakan?",
+      "strict": true
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två ord är adjektiv? Välj 2.",
+     "options": [
+      "randig",
+      "mössa",
+      "mjuk",
+      "sticka"
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "**Randig** och **mjuk** är adjektiv – de beskriver. 🧶",
+     "nudge": "Säg *Den är mycket …* framför varje ord. Vilka två låter rätt?",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två ord är adjektiv? Välj 2.",
+      "options": [
+       "snabb",
+       "stark",
+       "rymdskepp",
+       "flyga"
+      ],
+      "answer": [
+       0,
+       1
+      ],
+      "explain": "**Snabb** och **stark** är adjektiv – de beskriver. 🚀",
+      "nudge": "Säg *Den är mycket …* framför varje ord. Vilka två låter rätt?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vad gör ett adjektiv?",
+     "options": [
+      "Det berättar vad någon gör.",
+      "Det berättar hur någon eller något är.",
+      "Det är namnet på en sak.",
+      "Det säger var något är."
+     ],
+     "answer": 1,
+     "explain": "Rätt! Ett adjektiv **beskriver** – hur någon eller något är eller ser ut.",
+     "wrongFeedback": {
+      "0": "Det som berättar vad någon gör är ett verb.",
+      "2": "Namn på saker är substantiv.",
+      "3": "Ord som under och bakom säger var."
+     },
+     "nudge": "Tänk på kortet *Adjektiv beskriver*.",
+     "twin": {
+      "type": "single",
+      "q": "Adjektiv är ord som talar om ___ någon eller något är.",
+      "options": [
+       "hur",
+       "var",
+       "när",
+       "vem"
+      ],
+      "answer": 0,
+      "explain": "Rätt! Adjektiv talar om **hur** någon eller något är: kall, blå, glad.",
+      "wrongFeedback": {
+       "1": "Ord som säger var är till exempel under och bakom.",
+       "2": "Ord som säger när är till exempel snart och igår.",
+       "3": "Vem någon är – det är ofta ett namn, ett substantiv."
+      },
+      "nudge": "Tänk på kortet *Adjektiv beskriver*.",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket ord är **inte** ett adjektiv?",
+     "options": [
+      "kall",
+      "vit",
+      "snögubbe",
+      "rund"
+     ],
+     "answer": 2,
+     "explain": "**Snögubbe** är en sak – ett substantiv. Kall, vit och rund är adjektiv. ⛄",
+     "wrongFeedback": {
+      "0": "Den är mycket kall – det fungerar! Kall är ett adjektiv.",
+      "1": "Den är mycket vit – det fungerar! Vit är ett adjektiv.",
+      "3": "Den är mycket rund – det fungerar! Rund är ett adjektiv."
+     },
+     "nudge": "Säg *Den är mycket …* framför varje ord. Ordet som låter fel är svaret.",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord är **inte** ett adjektiv?",
+      "options": [
+       "tung",
+       "lok",
+       "lång",
+       "röd"
+      ],
+      "answer": 1,
+      "explain": "**Lok** är en sak – ett substantiv. Tung, lång och röd är adjektiv. 🚂",
+      "wrongFeedback": {
+       "0": "Den är mycket tung – det fungerar! Tung är ett adjektiv.",
+       "2": "Den är mycket lång – det fungerar! Lång är ett adjektiv.",
+       "3": "Den är mycket röd – det fungerar! Röd är ett adjektiv."
+      },
+      "nudge": "Säg *Den är mycket …* framför varje ord. Ordet som låter fel är svaret."
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket ord beskriver draken? *Den arga draken sprutade eld.* 🐉",
+     "options": [
+      "arga",
+      "draken",
+      "sprutade",
+      "eld"
+     ],
+     "answer": 0,
+     "explain": "Hur är draken? **Arg**! *Arga* är adjektivet. 🔥",
+     "wrongFeedback": {
+      "1": "Draken är ett djur – ett substantiv. **Hur** är den?",
+      "2": "Sprutade är något draken gör – ett verb.",
+      "3": "Eld är en sak – ett substantiv."
+     },
+     "nudge": "Fråga: **hur** är draken?",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord beskriver kaninen? *Den rädda kaninen gömde sig.* 🐰",
+      "options": [
+       "rädda",
+       "kaninen",
+       "gömde",
+       "sig"
+      ],
+      "answer": 0,
+      "explain": "Hur är kaninen? **Rädd**! *Rädda* är adjektivet. 🐰",
+      "wrongFeedback": {
+       "1": "Kaninen är ett djur – ett substantiv. **Hur** är den?",
+       "2": "Gömde är något kaninen gör – ett verb.",
+       "3": "Sig är ett litet ord som pekar tillbaka på kaninen."
+      },
+      "nudge": "Fråga: **hur** är kaninen?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Hur många adjektiv finns i meningen? *Den lilla katten har en lång, randig svans.* 🐈",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "answer": 2,
+     "explain": "Tre adjektiv: **lilla**, **lång** och **randig**.",
+     "wrongFeedback": {
+      "0": "Läs hela meningen till slutet – fler ord beskriver.",
+      "1": "Bra början! Läs till slutet – svansen beskrivs också.",
+      "3": "Katten och svans är substantiv. Räkna bara orden som beskriver."
+     },
+     "nudge": "Titta på varje sak i meningen och fråga: **hur** är den?",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Hur många adjektiv finns i meningen? *Det gamla tåget har en lång vagn.* 🚂",
+      "options": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "answer": 1,
+      "explain": "Två adjektiv: **gamla** och **lång**.",
+      "wrongFeedback": {
+       "0": "Läs hela meningen till slutet – vagnen beskrivs också.",
+       "2": "Tåget och vagn är substantiv. Räkna bara orden som beskriver.",
+       "3": "Har är ett verb. Räkna bara orden som beskriver."
+      },
+      "nudge": "Titta på tåget och vagnen och fråga: **hur** är de?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "text",
+     "q": "Skriv adjektivet i meningen: *Steve bygger ett högt torn.* 🧱",
+     "answer": [
+      "högt"
+     ],
+     "explain": "Hur är tornet? Det är **högt**. 🧱",
+     "wrongFeedback": {
+      "steve": "Steve är ett namn – ett substantiv. Vilket ord beskriver tornet?",
+      "torn": "Torn är en sak – ett substantiv. **Hur** är det?",
+      "bygger": "Bygger är något man gör – ett verb.",
+      "hög": "Skriv ordet precis som det står i meningen."
+     },
+     "nudge": "Fråga dig: **hur** är tornet?",
+     "strict": true,
+     "twin": {
+      "type": "text",
+      "q": "Skriv adjektivet i meningen: *Piloten flyger ett litet flygplan.* ✈️",
+      "answer": [
+       "litet"
+      ],
+      "explain": "Hur är flygplanet? Det är **litet**. ✈️",
+      "wrongFeedback": {
+       "piloten": "Piloten är en människa – ett substantiv. Vilket ord beskriver flygplanet?",
+       "flygplan": "Flygplan är en sak – ett substantiv. **Hur** är det?",
+       "flyger": "Flyger är något man gör – ett verb.",
+       "liten": "Skriv ordet precis som det står i meningen."
+      },
+      "nudge": "Fråga dig: **hur** är flygplanet?",
+      "strict": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket ord är adjektivet? *Yoda har gröna öron.* 👂",
+     "options": [
+      "Yoda",
+      "har",
+      "gröna",
+      "öron"
+     ],
+     "answer": 2,
+     "explain": "Hur är öronen? **Gröna**! 💚",
+     "wrongFeedback": {
+      "0": "Yoda är ett namn – ett substantiv.",
+      "1": "Har är ett verb.",
+      "3": "Öron är kroppsdelar – substantiv."
+     },
+     "nudge": "Fråga: **hur** är öronen?",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord är adjektivet? *Grisen i spelet är rosa.* 🐷",
+      "options": [
+       "Grisen",
+       "spelet",
+       "är",
+       "rosa"
+      ],
+      "answer": 3,
+      "explain": "Hur är grisen? **Rosa**! 🐷",
+      "wrongFeedback": {
+       "0": "Grisen är ett djur – ett substantiv.",
+       "1": "Spelet är en sak – ett substantiv.",
+       "2": "Är är ett verb."
+      },
+      "nudge": "Fråga: **hur** är grisen?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Klurig! Skriv adjektivet i meningen: *Rymdraketen var enorm.* 🚀",
+     "answer": [
+      "enorm"
+     ],
+     "explain": "Hur var raketen? **Enorm** – jättestor! 🚀",
+     "wrongFeedback": {
+      "rymdraketen": "Rymdraketen är en sak – ett substantiv. **Hur** var den?",
+      "var": "Var är ett verb här. Vilket ord beskriver raketen?"
+     },
+     "nudge": "Fråga dig: **hur** var raketen?",
+     "strict": true,
+     "twin": {
+      "type": "text",
+      "q": "Klurig! Skriv adjektivet i meningen: *Isbjörnen ser hungrig ut.* 🐻‍❄️",
+      "answer": [
+       "hungrig"
+      ],
+      "explain": "Hur ser isbjörnen ut? **Hungrig**! 🐟",
+      "wrongFeedback": {
+       "isbjörnen": "Isbjörnen är ett djur – ett substantiv. **Hur** ser den ut?",
+       "ser": "Ser är ett verb. Vilket ord beskriver isbjörnen?",
+       "ut": "Ut är ett litet ord som hör ihop med ser."
+      },
+      "nudge": "Fråga dig: **hur** ser isbjörnen ut?",
+      "strict": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "hitta-adjektiven",
+   "title": "Hitta adjektiven – läxbladet",
+   "learn": [
+    {
+     "title": "Fråga: hur är det?",
+     "text": "Leta efter ord som svarar på **Hur är …?** eller **Hur ser … ut?**\n*Tåget körde genom den **mörka** tunneln.*\nHur är tunneln? **Mörk**! Där är adjektivet. 🚆🌑",
+     "visual": {
+      "type": "emoji",
+      "text": "🚆 🌑",
+      "caption": "den mörka tunneln"
+     },
+     "try": {
+      "type": "text",
+      "q": "Skriv adjektivet i meningen: *Pingvinen gled på den hala isen.* 🐧",
+      "answer": [
+       "hala"
+      ],
+      "explain": "Hur är isen? Den är **hal**. *Hala* är adjektivet! 🐧",
+      "wrongFeedback": {
+       "hal": "Skriv ordet precis som det står i meningen.",
+       "isen": "Isen är en sak – ett substantiv. **Hur** är den?",
+       "gled": "Gled är något pingvinen gör – ett verb.",
+       "pingvinen": "Pingvinen är ett djur – ett substantiv. Vilket ord beskriver isen?"
+      },
+      "nudge": "Fråga dig: **hur** är isen?",
+      "strict": true
+     }
+    },
+    {
+     "title": "Adjektivet kan få en ändelse",
+     "text": "Adjektivet ändrar sig lite efter substantivet:\nen **stor** gran · ett **stort** träd · **stora** granar 🎄\nen **glad** hund · ett **glatt** barn · den **glada** hunden 🐕\nDet är fortfarande samma adjektiv!",
+     "visual": {
+      "type": "table",
+      "cols": [
+       {
+        "name": "en-ord"
+       },
+       {
+        "name": "ett-ord"
+       },
+       {
+        "name": "flera/den"
+       }
+      ],
+      "rows": [
+       "stor",
+       "glad"
+      ],
+      "answer": [
+       [
+        "en stor gran",
+        "ett stort träd",
+        "stora granar"
+       ],
+       [
+        "en glad hund",
+        "ett glatt barn",
+        "den glada hunden"
+       ]
+      ]
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket ord är adjektivet? *Skeppet har ett vitt segel.* ⛵",
+      "options": [
+       "Skeppet",
+       "har",
+       "vitt",
+       "segel"
+      ],
+      "answer": 2,
+      "explain": "**Vitt** är adjektivet *vit* – med ett **-t** för att det heter *ett segel*. ⛵",
+      "wrongFeedback": {
+       "0": "Skeppet är en sak – ett substantiv.",
+       "1": "Har är ett verb.",
+       "3": "Segel är en sak – ett substantiv. **Hur** är det?"
+      },
+      "nudge": "Fråga: **hur** är seglet? Ändelsen kan se lite annorlunda ut."
+     }
+    },
+    {
+     "title": "Läxbladets julberättelse",
+     "text": "I läxan finns en berättelse om tomten och julfesten. Den har **19 adjektiv**!\nFråga dig vid varje substantiv: **hur** är det?\nTomten, snögubben och granen är substantiv – men orden som beskriver dem är adjektiv. 🎄⛄",
+     "visual": {
+      "type": "emoji",
+      "text": "🎅 ⭐ 🎁 ⛄",
+      "caption": "tomten · stjärnan · paketen · snögubben"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket ord är adjektivet? *På himlen lyste en klar stjärna.* ⭐",
+      "options": [
+       "himlen",
+       "lyste",
+       "klar",
+       "stjärna"
+      ],
+      "answer": 2,
+      "explain": "Hur är stjärnan? **Klar**! ⭐",
+      "wrongFeedback": {
+       "0": "Himlen är en plats – ett substantiv.",
+       "1": "Lyste är något stjärnan gör – ett verb.",
+       "3": "Stjärna är en sak – ett substantiv. **Hur** är den?"
+      },
+      "nudge": "Fråga: **hur** är stjärnan?"
+     }
+    },
+    {
+     "title": "Flera adjektiv i samma mening",
+     "text": "En mening kan ha **flera** adjektiv. Läs hela meningen till slutet!\n*Den **lilla** ubåten har ett **gult** och **runt** fönster.* 🟡\nTips: titta på varje substantiv och fråga **hur** det är.",
+     "visual": {
+      "type": "emoji",
+      "text": "🔍 🟡 🪟",
+      "caption": "lilla · gult · runt"
+     },
+     "try": {
+      "type": "multi",
+      "q": "Vilka två ord är adjektiv? *Kaptenen har en varm jacka och tjocka vantar.* 🧤 Välj 2.",
+      "options": [
+       "kaptenen",
+       "varm",
+       "tjocka",
+       "vantar"
+      ],
+      "answer": [
+       1,
+       2
+      ],
+      "explain": "Jackan är **varm** och vantarna är **tjocka**. 🧤",
+      "nudge": "Titta på jackan och vantarna. **Hur** är de?"
+     }
+    },
+    {
+     "title": "Fällor i texten",
+     "text": "Några ord i texten ser ut att beskriva – men gör det inte:\n⏰ **snart** säger **när**\n📍 **utanför**, **under** säger **var**\n👥 **alla** säger **hur många**",
+     "visual": {
+      "type": "emoji",
+      "text": "⏰ 📍 👥",
+      "caption": "när · var · hur många"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket ord är **inte** ett adjektiv?",
+      "options": [
+       "snart",
+       "smal",
+       "djup",
+       "mysig"
+      ],
+      "answer": 0,
+      "explain": "**Snart** säger när något händer. Smal, djup och mysig är adjektiv – de beskriver.",
+      "wrongFeedback": {
+       "1": "Den är mycket smal – det fungerar! Smal är ett adjektiv.",
+       "2": "Den är mycket djup – det fungerar! Djup är ett adjektiv.",
+       "3": "Den är mycket mysig – det fungerar! Mysig är ett adjektiv."
+      },
+      "nudge": "Säg *Den är mycket …* framför varje ord. Ordet som låter fel är svaret."
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "multi",
+     "q": "Läxbladet: vilka två ord är adjektiv? *Tomten gick genom den snöiga skogen på sin långa väg till byn.* Välj 2.",
+     "options": [
+      "Tomten",
+      "snöiga",
+      "skogen",
+      "långa"
+     ],
+     "answer": [
+      1,
+      3
+     ],
+     "explain": "Skogen är **snöig** och vägen är **lång**. 🌲",
+     "nudge": "Titta på skogen och vägen. **Hur** är de?",
+     "twin": {
+      "type": "multi",
+      "q": "Läxbladet: vilka två ord är adjektiv? *Under granen låg fina paket med glittriga snören.* Välj 2.",
+      "options": [
+       "granen",
+       "fina",
+       "paket",
+       "glittriga"
+      ],
+      "answer": [
+       1,
+       3
+      ],
+      "explain": "Paketen är **fina** och snörena är **glittriga**. 🎁",
+      "nudge": "Titta på paketen och snörena. **Hur** är de?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet: skriv adjektivet som beskriver pepparkakorna. *I ett hus satt barnen vid en varm brasa och åt goda pepparkakor.* 🍪",
+     "answer": [
+      "goda"
+     ],
+     "explain": "Hur är pepparkakorna? De är **goda**. 🍪",
+     "wrongFeedback": {
+      "varm": "Det är också ett adjektiv – men det beskriver brasan. Vilket ord beskriver pepparkakorna?",
+      "god": "Skriv ordet precis som det står i meningen.",
+      "pepparkakor": "Pepparkakor är saker – ett substantiv. **Hur** är de?",
+      "åt": "Åt är ett verb.",
+      "barnen": "Barnen är människor – ett substantiv.",
+      "hus": "Hus är en sak – ett substantiv."
+     },
+     "nudge": "Fråga dig: **hur** är pepparkakorna?",
+     "strict": true,
+     "twin": {
+      "type": "text",
+      "q": "Läxbladet: skriv adjektivet som beskriver snön. *På gården sprang en glad hund genom den djupa snön.* ❄️",
+      "answer": [
+       "djupa"
+      ],
+      "explain": "Hur är snön? Den är **djup**. *Djupa* är adjektivet! ❄️",
+      "wrongFeedback": {
+       "glad": "Det är också ett adjektiv – men det beskriver hunden. Vilket ord beskriver snön?",
+       "djup": "Skriv ordet precis som det står i meningen.",
+       "snön": "Snön är en sak – ett substantiv. **Hur** är den?",
+       "sprang": "Sprang är ett verb.",
+       "hund": "Hund är ett djur – ett substantiv."
+      },
+      "nudge": "Fråga dig: **hur** är snön?",
+      "strict": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Läxbladet: vilket ord är ett adjektiv? *Alla väntade på den stora julfesten …* 🎉",
+     "options": [
+      "Alla",
+      "väntade",
+      "stora",
+      "julfesten"
+     ],
+     "answer": 2,
+     "explain": "Hur är julfesten? **Stor**! 🎉",
+     "wrongFeedback": {
+      "0": "Alla säger hur många – inte hur något är.",
+      "1": "Väntade är något man gör – ett verb.",
+      "3": "Julfesten är en sak – ett substantiv."
+     },
+     "nudge": "Fråga: **hur** är julfesten?",
+     "twin": {
+      "type": "single",
+      "q": "Läxbladet: vilket ord är ett adjektiv? *… och hoppades att den skulle bli den roligaste dagen på året.* 🎄",
+      "options": [
+       "hoppades",
+       "roligaste",
+       "dagen",
+       "året"
+      ],
+      "answer": 1,
+      "explain": "Hur skulle dagen bli? **Roligast** av alla! Det är ett adjektiv. 🎄",
+      "wrongFeedback": {
+       "0": "Hoppades är ett verb.",
+       "2": "Dagen är en tid – ett substantiv.",
+       "3": "Året är en tid – ett substantiv."
+      },
+      "nudge": "Fråga: **hur** skulle dagen bli?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Läxbladet: hur många adjektiv finns i meningen? *Under granen låg fina paket med glittriga snören.* 🎁",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "answer": 1,
+     "explain": "Två adjektiv: **fina** och **glittriga**. 🎁",
+     "wrongFeedback": {
+      "0": "Läs hela meningen till slutet – snörena beskrivs också.",
+      "2": "Under är inget adjektiv – det säger var. Räkna bara orden som beskriver hur något är.",
+      "3": "Under är inget adjektiv – det säger var. Räkna bara orden som beskriver hur något är."
+     },
+     "nudge": "Titta på varje sak i meningen och fråga: **hur** är den?",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Läxbladet: hur många adjektiv finns i meningen? *I ett hus satt barnen vid en varm brasa och åt goda pepparkakor.* 🍪",
+      "options": [
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "answer": 1,
+      "explain": "Två adjektiv: **varm** och **goda**. 🍪",
+      "wrongFeedback": {
+       "0": "Läs hela meningen till slutet – pepparkakorna beskrivs också.",
+       "2": "Ett och en är små ord, inga adjektiv. Räkna bara orden som beskriver hur något är.",
+       "3": "Ett och en är små ord, inga adjektiv. Räkna bara orden som beskriver hur något är."
+      },
+      "nudge": "Titta på varje sak i meningen och fråga: **hur** är den?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet: skriv adjektivet som beskriver vägen. *… och såg en ljus släde närma sig på den smala vägen.* 🛷",
+     "answer": [
+      "smala"
+     ],
+     "explain": "Hur är vägen? Den är **smal**. *Smala* är adjektivet! 🛷",
+     "wrongFeedback": {
+      "smal": "Skriv ordet precis som det står i meningen.",
+      "ljus": "Det är också ett adjektiv – men det beskriver släden. Vilket ord beskriver vägen?",
+      "vägen": "Vägen är en plats – ett substantiv. **Hur** är den?",
+      "släde": "Släde är en sak – ett substantiv.",
+      "såg": "Såg är ett verb."
+     },
+     "nudge": "Fråga dig: **hur** är vägen?",
+     "strict": true,
+     "twin": {
+      "type": "text",
+      "q": "Läxbladet: skriv adjektivet som beskriver mössan. *… med en röd halsduk och en randig mössa.* 🧢",
+      "answer": [
+       "randig"
+      ],
+      "explain": "Hur är mössan? Den är **randig**. 🧢",
+      "wrongFeedback": {
+       "röd": "Det är också ett adjektiv – men det beskriver halsduken. Vilket ord beskriver mössan?",
+       "mössa": "Mössa är en sak – ett substantiv. **Hur** är den?",
+       "halsduk": "Halsduk är en sak – ett substantiv."
+      },
+      "nudge": "Fråga dig: **hur** är mössan?",
+      "strict": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket ord är **inte** ett adjektiv?",
+     "options": [
+      "kall",
+      "vintrig",
+      "lussekatt",
+      "vit"
+     ],
+     "answer": 2,
+     "explain": "**Lussekatt** är en sak – ett substantiv. De andra beskriver. 🥯",
+     "wrongFeedback": {
+      "0": "Den är mycket kall – det fungerar! Det är ett adjektiv.",
+      "1": "Den är mycket vintrig – det fungerar! Det är ett adjektiv.",
+      "3": "Den är mycket vit – det fungerar! Det är ett adjektiv."
+     },
+     "nudge": "Säg *Den är mycket …* framför varje ord. Ordet som låter fel är svaret.",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord är **inte** ett adjektiv?",
+      "options": [
+       "snäll",
+       "tomte",
+       "sval",
+       "trött"
+      ],
+      "answer": 1,
+      "explain": "**Tomte** är en figur – ett substantiv. De andra beskriver. 🎅",
+      "wrongFeedback": {
+       "0": "Den är mycket snäll – det fungerar! Det är ett adjektiv.",
+       "2": "Den är mycket sval – det fungerar! Det är ett adjektiv.",
+       "3": "Den är mycket trött – det fungerar! Det är ett adjektiv."
+      },
+      "nudge": "Säg *Den är mycket …* framför varje ord. Ordet som låter fel är svaret."
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Läxbladet: vilka två ord är adjektiv? *Snart fylldes rummet av glada skratt och den mysiga doften …* 🧁 Välj 2.",
+     "options": [
+      "glada",
+      "skratt",
+      "mysiga",
+      "doften"
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "Skratten är **glada** och doften är **mysig**. 🧁",
+     "nudge": "Titta på skratten och doften. **Hur** är de?",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två ord är adjektiv? *Barnen hörde ett svagt ljud av bjällror och såg en ljus släde.* 🔔 Välj 2.",
+      "options": [
+       "svagt",
+       "ljud",
+       "ljus",
+       "släde"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "Ljudet är **svagt** och släden är **ljus** – inte mörk. 🔔",
+      "nudge": "Titta på ljudet och släden. **Hur** är de?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Skriv adjektivet i meningen: *Den modiga kaptenen styrde skeppet.* ⚓",
+     "answer": [
+      "modiga"
+     ],
+     "explain": "Hur är kaptenen? **Modig**! *Modiga* är adjektivet. ⚓",
+     "wrongFeedback": {
+      "modig": "Skriv ordet precis som det står i meningen.",
+      "kaptenen": "Kaptenen är en människa – ett substantiv. **Hur** är hen?",
+      "styrde": "Styrde är något man gör – ett verb.",
+      "skeppet": "Skeppet är en sak – ett substantiv."
+     },
+     "nudge": "Fråga dig: **hur** är kaptenen?",
+     "strict": true,
+     "twin": {
+      "type": "text",
+      "q": "Skriv adjektivet i meningen: *Vi åkte med ett nytt tåg.* 🚆",
+      "answer": [
+       "nytt"
+      ],
+      "explain": "Hur är tåget? Det är **nytt**. 🚆",
+      "wrongFeedback": {
+       "ny": "Skriv ordet precis som det står i meningen.",
+       "tåg": "Tåg är en sak – ett substantiv. **Hur** är det?",
+       "åkte": "Åkte är något man gör – ett verb."
+      },
+      "nudge": "Fråga dig: **hur** är tåget?",
+      "strict": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket ord beskriver **flygplanet**? *Ett tungt flygplan lyfte från den långa startbanan.* ✈️",
+     "options": [
+      "tungt",
+      "lyfte",
+      "långa",
+      "startbanan"
+     ],
+     "answer": 0,
+     "explain": "Hur är flygplanet? **Tungt**! ✈️",
+     "wrongFeedback": {
+      "1": "Lyfte är något flygplanet gör – ett verb.",
+      "2": "Det är också ett adjektiv – men det beskriver startbanan. Vilket ord beskriver flygplanet?",
+      "3": "Startbanan är en plats – ett substantiv."
+     },
+     "nudge": "Fråga: **hur** är flygplanet?",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord beskriver **ubåten**? *Den gula ubåten dök i det kalla havet.* 🌊",
+      "options": [
+       "gula",
+       "dök",
+       "kalla",
+       "havet"
+      ],
+      "answer": 0,
+      "explain": "Hur är ubåten? **Gul**! *Gula* är adjektivet. 🟡",
+      "wrongFeedback": {
+       "1": "Dök är något ubåten gör – ett verb.",
+       "2": "Det är också ett adjektiv – men det beskriver havet. Vilket ord beskriver ubåten?",
+       "3": "Havet är en plats – ett substantiv."
+      },
+      "nudge": "Fråga: **hur** är ubåten?"
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Som på läxbladet: tryck på de **tre** adjektiven i meningen. Gå ord för ord. ⛄ Välj 3.",
+     "options": [
+      "Utanför",
+      "huset",
+      "stod",
+      "en",
+      "liten",
+      "snögubbe",
+      "med",
+      "en",
+      "röd",
+      "halsduk",
+      "och",
+      "en",
+      "randig",
+      "mössa."
+     ],
+     "answer": [
+      4,
+      8,
+      12
+     ],
+     "explain": "Snögubben är **liten**, halsduken är **röd** och mössan är **randig**. ⛄",
+     "keepOrder": true,
+     "layout": "words",
+     "nudge": "Gå ord för ord. Vid varje sak: **hur** är den?",
+     "twin": {
+      "type": "multi",
+      "q": "Klurig: tryck på de **tre** adjektiven i meningen. Gå ord för ord. 🐉 Välj 3.",
+      "options": [
+       "En",
+       "stor",
+       "hungrig",
+       "drake",
+       "flög",
+       "över",
+       "det",
+       "mörka",
+       "berget."
+      ],
+      "answer": [
+       1,
+       2,
+       7
+      ],
+      "explain": "Draken är **stor** och **hungrig**, och berget är **mörkt**. 🐉",
+      "keepOrder": true,
+      "layout": "words",
+      "nudge": "Gå ord för ord. Vid varje sak: **hur** är den?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "komparera",
+   "title": "Komparera – jämför",
+   "learn": [
+    {
+     "title": "Jämföra med adjektiv",
+     "text": "Med adjektiv kan man **jämföra**. Det kallas att **komparera**.\n🚲 Cykeln är **snabb**.\n🚗 Bilen är **snabbare**.\n✈️ Flygplanet är **snabbast**.",
+     "visual": {
+      "type": "set",
+      "items": [
+       "🚲",
+       "🚗",
+       "✈️"
+      ],
+      "label": "cykel, bil, flygplan",
+      "caption": "snabb · snabbare · snabbast"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket ord passar? *Tåget är snabbt, men raketen är ännu ___.* 🚀",
+      "options": [
+       "snabbare",
+       "snabbast",
+       "snabb",
+       "snabba"
+      ],
+      "answer": 0,
+      "explain": "*Raketen är **snabbare**.* Två saker jämförs – då används **-are**. 🚀",
+      "wrongFeedback": {
+       "1": "Den formen används när något är mest av alla. Här jämförs bara två saker.",
+       "2": "Det ordet jämför inte. Här ska raketen vinna över tåget.",
+       "3": "Det ordet jämför inte. Här ska raketen vinna över tåget."
+      },
+      "nudge": "Två saker jämförs. Vilken ändelse används då?"
+     }
+    },
+    {
+     "title": "Positiv, komparativ, superlativ",
+     "text": "Formerna har egna namn:\n**Positiv** – grundformen: glad\n**Komparativ** – jämför två: glad**are**\n**Superlativ** – mest av alla: glad**ast**\nLäxans exempel: glad – gladare – gladast 😊\nAlla tre formerna är adjektiv! 🎨",
+     "visual": {
+      "type": "table",
+      "cols": [
+       {
+        "name": "Positiv"
+       },
+       {
+        "name": "Komparativ"
+       },
+       {
+        "name": "Superlativ"
+       }
+      ],
+      "rows": [
+       "😊",
+       "❄️"
+      ],
+      "answer": [
+       [
+        "glad",
+        "gladare",
+        "gladast"
+       ],
+       [
+        "kall",
+        "kallare",
+        "kallast"
+       ]
+      ]
+     },
+     "try": {
+      "type": "single",
+      "q": "Vad heter formen **varmare**?",
+      "options": [
+       "positiv",
+       "komparativ",
+       "superlativ",
+       "infinitiv"
+      ],
+      "answer": 1,
+      "explain": "**Varmare** slutar på -are och jämför två – det är **komparativ**. 🔥",
+      "wrongFeedback": {
+       "0": "Positiv är grundformen – utan ändelse.",
+       "2": "Superlativ är mest av alla och slutar oftast på -ast.",
+       "3": "Infinitiv hör till verb, som *att springa*. Här är det ett adjektiv."
+      },
+      "nudge": "Titta på slutet av ordet och på tabellen på kortet.",
+      "keepOrder": true
+     }
+    },
+    {
+     "title": "-are och -ast",
+     "text": "De flesta adjektiv får **-are** och **-ast**:\nmörk → mörk**are** → mörk**ast** 🌑\nvarm → varm**are** → varm**ast** 🔥\nrolig → rolig**are** → rolig**ast** 😂\nrandig → randig**are** → randig**ast** 🦓",
+     "visual": {
+      "type": "emoji",
+      "text": "🌑 🔥 😂 🦓",
+      "caption": "mörk · varm · rolig · randig"
+     },
+     "try": {
+      "type": "text",
+      "q": "Jämför två – skriv ordet som fattas: *mjuk → ___* 🧸",
+      "answer": [
+       "mjukare"
+      ],
+      "explain": "mjuk → **mjukare**. 🧸",
+      "wrongFeedback": {
+       "mjukast": "Det är superlativ – mest av alla. Här jämför du bara två.",
+       "mjukaste": "Det är superlativ – mest av alla. Här jämför du bara två.",
+       "mjuk": "Det är grundformen. Lägg till en ändelse."
+      },
+      "nudge": "Lägg till ändelsen som jämför två saker.",
+      "strict": true
+     }
+    },
+    {
+     "title": "Några adjektiv krånglar",
+     "text": "Några vanliga adjektiv ändrar sig mer. Lär dig dem utantill:\nbra → **bättre** → **bäst** 👍\nstor → **större** → **störst** 🐘\nliten → **mindre** → **minst** 🐭\nlång → **längre** → **längst** 📏\ngammal → **äldre** → **äldst** 👴",
+     "visual": {
+      "type": "table",
+      "cols": [
+       {
+        "name": "Positiv"
+       },
+       {
+        "name": "Komparativ"
+       },
+       {
+        "name": "Superlativ"
+       }
+      ],
+      "rows": [
+       "👍",
+       "🐘",
+       "🐭",
+       "📏",
+       "👴"
+      ],
+      "answer": [
+       [
+        "bra",
+        "bättre",
+        "bäst"
+       ],
+       [
+        "stor",
+        "större",
+        "störst"
+       ],
+       [
+        "liten",
+        "mindre",
+        "minst"
+       ],
+       [
+        "lång",
+        "längre",
+        "längst"
+       ],
+       [
+        "gammal",
+        "äldre",
+        "äldst"
+       ]
+      ]
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket ord passar? *Ett lok är ___ än en cykel.* 🚂",
+      "options": [
+       "större",
+       "storare",
+       "störst",
+       "storast"
+      ],
+      "answer": 0,
+      "explain": "*Ett lok är **större** än en cykel.* Stor krånglar: stor – större – störst. 🚂",
+      "wrongFeedback": {
+       "1": "Stor krånglar – det får ingen -are. Titta på kortet.",
+       "2": "Det är superlativ – mest av alla. Här jämförs två saker.",
+       "3": "Stor krånglar – titta på kortet."
+      },
+      "nudge": "Stor krånglar! Titta på tabellen på kortet."
+     }
+    },
+    {
+     "title": "Superlativ efter den och det",
+     "text": "Står det **den**, **det** eller **de** framför, får ordet en bokstav till på slutet:\n**-ast** blir **-aste**: den **finaste** dagen · det **mörkaste** rummet 🌑\n**-st** blir **-sta**: det **största** djuret · den **minsta** musen 🐭",
+     "visual": {
+      "type": "emoji",
+      "text": "✨ 🌑 🐘 🐭",
+      "caption": "den finaste · det mörkaste · det största · den minsta"
+     },
+     "try": {
+      "type": "single",
+      "q": "Vilket ord passar? *Vi badade i det ___ vattnet i hela sjön.* 🏊 (varm)",
+      "options": [
+       "varmaste",
+       "varmast",
+       "varmare",
+       "varm"
+      ],
+      "answer": 0,
+      "explain": "*det **varmaste** vattnet* – med **det** framför blir -ast till -aste. 🏊",
+      "wrongFeedback": {
+       "1": "Nästan! Det står **det** framför. Vad händer då med slutet?",
+       "2": "Den formen jämför bara två. Här jämförs vattnet med allt vatten i sjön.",
+       "3": "Det är grundformen. Här jämförs vattnet med allt vatten i sjön."
+      },
+      "nudge": "Det står **det** framför – titta på kortet."
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "text",
+     "q": "Läxbladet: skriv grundformen: ___ – randigare – **randigast** 🦓",
+     "answer": [
+      "randig"
+     ],
+     "explain": "**randig** – randigare – randigast. 🦓",
+     "wrongFeedback": {
+      "randigare": "Det är komparativ. Vi vill ha grundformen, utan ändelse.",
+      "randigaste": "Det är superlativ. Vi vill ha grundformen, utan ändelse.",
+      "randigast": "Det är superlativ. Vi vill ha grundformen, utan ändelse.",
+      "randigt": "Den formen används med ett-ord. Vi vill ha grundformen – så som ordet står i en ordlista."
+     },
+     "nudge": "Grundformen är ordet utan jämförelse. Titta på tabellen på kortet om de tre formerna.",
+     "strict": true,
+     "twin": {
+      "type": "text",
+      "q": "Skriv grundformen: ___ – tjockare – **tjockast** 🧣",
+      "answer": [
+       "tjock"
+      ],
+      "explain": "**tjock** – tjockare – tjockast. 🧣",
+      "wrongFeedback": {
+       "tjockare": "Det är komparativ. Vi vill ha grundformen, utan ändelse.",
+       "tjockast": "Det är superlativ. Vi vill ha grundformen, utan ändelse.",
+       "tjockt": "Den formen används med ett-ord. Vi vill ha grundformen – så som ordet står i en ordlista."
+      },
+      "nudge": "Grundformen är ordet utan jämförelse. Titta på tabellen på kortet om de tre formerna.",
+      "strict": true
+     }
+    },
+    {
+     "type": "text",
+     "q": "Jämför två – skriv ordet som fattas: *Kattungen är söt, men valpen är ännu ___.* 🐶",
+     "answer": [
+      "sötare"
+     ],
+     "explain": "*Valpen är ännu **sötare**.* Två djur jämförs. 🐶",
+     "wrongFeedback": {
+      "sötast": "Det är superlativ – mest av alla. Här jämförs bara två djur.",
+      "sötaste": "Det är superlativ – mest av alla. Här jämförs bara två djur.",
+      "söt": "Det är grundformen. Valpen ska vinna – lägg till en ändelse."
+     },
+     "nudge": "Två djur jämförs. Lägg till rätt ändelse.",
+     "strict": true,
+     "twin": {
+      "type": "text",
+      "q": "Jämför två – skriv ordet som fattas: *Katten är tyst, men ugglan är ännu ___.* 🦉",
+      "answer": [
+       "tystare"
+      ],
+      "explain": "*Ugglan är ännu **tystare**.* Två djur jämförs. 🦉",
+      "wrongFeedback": {
+       "tystast": "Det är superlativ – mest av alla. Här jämförs bara två.",
+       "tystaste": "Det är superlativ – mest av alla. Här jämförs bara två.",
+       "tyst": "Det är grundformen. Ugglan ska vinna – lägg till en ändelse."
+      },
+      "nudge": "Två djur jämförs. Lägg till rätt ändelse.",
+      "strict": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilken form är **kallast**?",
+     "options": [
+      "positiv",
+      "komparativ",
+      "superlativ",
+      "infinitiv"
+     ],
+     "answer": 2,
+     "explain": "**Kallast** slutar på -ast – mest av alla. Det är **superlativ**. ❄️",
+     "wrongFeedback": {
+      "0": "Positiv är grundformen – utan ändelse.",
+      "1": "Komparativ jämför två och slutar oftast på -are.",
+      "3": "Infinitiv hör till verb, som *att springa*. Här är det ett adjektiv."
+     },
+     "nudge": "Titta på slutet av ordet.",
+     "keepOrder": true,
+     "twin": {
+      "type": "single",
+      "q": "Vilken form är **mörk**?",
+      "options": [
+       "positiv",
+       "komparativ",
+       "superlativ",
+       "infinitiv"
+      ],
+      "answer": 0,
+      "explain": "**Mörk** har ingen ändelse – det är grundformen, **positiv**. 🌑",
+      "wrongFeedback": {
+       "1": "Komparativ jämför två och slutar oftast på -are.",
+       "2": "Superlativ är mest av alla och slutar oftast på -ast.",
+       "3": "Infinitiv hör till verb, som *att springa*. Här är det ett adjektiv."
+      },
+      "nudge": "Titta på slutet av ordet. Har det någon ändelse?",
+      "keepOrder": true
+     }
+    },
+    {
+     "type": "text",
+     "q": "Mest av alla – skriv ordet som fattas: *stark – starkare – ___* 💪",
+     "answer": [
+      "starkast"
+     ],
+     "explain": "stark – starkare – **starkast**. 💪",
+     "wrongFeedback": {
+      "starkare": "Det är komparativ. Här vill vi ha mest av alla.",
+      "starkaste": "Nästan! Här står det inget *den* eller *det* framför. Titta på kortet *Superlativ efter den och det*.",
+      "stark": "Det är grundformen. Lägg till en ändelse."
+     },
+     "nudge": "Lägg till ändelsen för mest av alla.",
+     "strict": true,
+     "twin": {
+      "type": "text",
+      "q": "Mest av alla – skriv ordet som fattas: *fin – finare – ___* ✨",
+      "answer": [
+       "finast"
+      ],
+      "explain": "fin – finare – **finast**. ✨",
+      "wrongFeedback": {
+       "finare": "Det är komparativ. Här vill vi ha mest av alla.",
+       "finaste": "Nästan! Här står det inget *den* eller *det* framför. Titta på kortet *Superlativ efter den och det*.",
+       "fin": "Det är grundformen. Lägg till en ändelse."
+      },
+      "nudge": "Lägg till ändelsen för mest av alla.",
+      "strict": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket ord passar? *Musen är liten, men myran är ännu ___.* 🐜",
+     "options": [
+      "mindre",
+      "litnare",
+      "minst",
+      "liten"
+     ],
+     "answer": 0,
+     "explain": "*Myran är ännu **mindre**.* Liten krånglar: liten – mindre – minst. 🐜",
+     "wrongFeedback": {
+      "1": "Liten krånglar – det får ingen -are. Titta på kortet.",
+      "2": "Det är superlativ – mest av alla. Här jämförs två djur.",
+      "3": "Det är grundformen. Myran ska vinna."
+     },
+     "nudge": "Liten krånglar! Titta på kortet *Några adjektiv krånglar*.",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord passar? *Mitt lag är bra, men ditt lag är ännu ___.* ⚽",
+      "options": [
+       "bättre",
+       "braare",
+       "bäst",
+       "bra"
+      ],
+      "answer": 0,
+      "explain": "*Ditt lag är ännu **bättre**.* Bra krånglar: bra – bättre – bäst. ⚽",
+      "wrongFeedback": {
+       "1": "Bra krånglar – det får ingen -are. Titta på kortet.",
+       "2": "Det är superlativ – mest av alla. Här jämförs två lag.",
+       "3": "Det är grundformen. Ditt lag ska vinna."
+      },
+      "nudge": "Bra krånglar! Titta på kortet *Några adjektiv krånglar*."
+     }
+    },
+    {
+     "type": "multi",
+     "q": "Vilka två ord är **superlativ**? Välj 2.",
+     "options": [
+      "varmast",
+      "mjukare",
+      "längst",
+      "större"
+     ],
+     "answer": [
+      0,
+      2
+     ],
+     "explain": "**Varmast** och **längst** är superlativ – mest av alla. 🏆",
+     "nudge": "Superlativ betyder mest av alla. Vilka två ord gör det?",
+     "twin": {
+      "type": "multi",
+      "q": "Vilka två ord är **komparativ**? Välj 2.",
+      "options": [
+       "sötare",
+       "bäst",
+       "längre",
+       "mjukast"
+      ],
+      "answer": [
+       0,
+       2
+      ],
+      "explain": "**Sötare** och **längre** är komparativ – de jämför två. ⚖️",
+      "nudge": "Komparativ jämför två saker. Vilka två ord gör det?"
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilket ord passar? *Av alla planeter är Jupiter ___.* 🪐",
+     "options": [
+      "störst",
+      "större",
+      "stor",
+      "storast"
+     ],
+     "answer": 0,
+     "explain": "*Jupiter är **störst** av alla planeter.* 🪐",
+     "wrongFeedback": {
+      "1": "Den formen jämför bara två. Här jämförs Jupiter med alla planeter.",
+      "2": "Det är grundformen. Här jämförs Jupiter med alla.",
+      "3": "Stor krånglar – titta på kortet."
+     },
+     "nudge": "Jupiter jämförs med **alla** planeter. Vilken form behövs då?",
+     "twin": {
+      "type": "single",
+      "q": "Vilket ord passar? *Av alla ubåtar i hamnen är den gula ___.* 🟡",
+      "options": [
+       "minst",
+       "mindre",
+       "liten",
+       "litenast"
+      ],
+      "answer": 0,
+      "explain": "*Den gula ubåten är **minst** av alla i hamnen.* Liten krånglar: liten – mindre – minst. 🟡",
+      "wrongFeedback": {
+       "1": "Den formen jämför bara två. Här jämförs ubåten med alla i hamnen.",
+       "2": "Det är grundformen. Här jämförs ubåten med alla.",
+       "3": "Liten krånglar – titta på kortet."
+      },
+      "nudge": "Ubåten jämförs med **alla** i hamnen. Vilken form behövs då?"
+     }
+    },
+    {
+     "type": "text",
+     "q": "Jämför två – skriv ordet som fattas: *Bron är lång, men tunneln är ännu ___.* 🚇",
+     "answer": [
+      "längre"
+     ],
+     "explain": "*Tunneln är ännu **längre**.* Lång krånglar: lång – längre – längst. 🚇",
+     "wrongFeedback": {
+      "långare": "Lång krånglar! Titta på kortet *Några adjektiv krånglar*.",
+      "längst": "Det är superlativ – mest av alla. Här jämförs två.",
+      "längsta": "Det är superlativ. Här jämförs bara två.",
+      "lång": "Det är grundformen. Tunneln ska vinna."
+     },
+     "nudge": "Lång krånglar – titta på kortet *Några adjektiv krånglar*.",
+     "strict": true,
+     "twin": {
+      "type": "text",
+      "q": "Jämför två – skriv ordet som fattas: *Båten är gammal, men vikingaskeppet är ännu ___.* ⛵",
+      "answer": [
+       "äldre"
+      ],
+      "explain": "*Vikingaskeppet är ännu **äldre**.* Gammal krånglar: gammal – äldre – äldst. ⛵",
+      "wrongFeedback": {
+       "gammalare": "Gammal krånglar! Titta på kortet *Några adjektiv krånglar*.",
+       "äldst": "Det är superlativ – mest av alla. Här jämförs två.",
+       "äldsta": "Det är superlativ. Här jämförs bara två.",
+       "gammal": "Det är grundformen. Vikingaskeppet ska vinna."
+      },
+      "nudge": "Gammal krånglar – titta på kortet *Några adjektiv krånglar*.",
+      "strict": true
+     }
+    },
+    {
+     "type": "single",
+     "q": "Vilken rad är rätt komparerad?",
+     "options": [
+      "mörk – mörkare – mörkast",
+      "mörk – mörkast – mörkare",
+      "mörkare – mörk – mörkast",
+      "mörk – mörkre – mörkst"
+     ],
+     "answer": 0,
+     "explain": "Rätt ordning: positiv – komparativ – superlativ. 🌑",
+     "wrongFeedback": {
+      "1": "Titta på ordningen: först grundformen, sedan den som jämför två, sist mest av alla.",
+      "2": "Titta på ordningen: grundformen kommer först.",
+      "3": "Titta noga på ändelserna. Jämför med glad – gladare – gladast."
+     },
+     "nudge": "Ordningen är positiv – komparativ – superlativ. Kolla ändelserna.",
+     "twin": {
+      "type": "single",
+      "q": "Vilken rad är rätt komparerad?",
+      "options": [
+       "kall – kallare – kallast",
+       "kall – kallast – kallare",
+       "kallare – kall – kallast",
+       "kall – kallre – kallst"
+      ],
+      "answer": 0,
+      "explain": "Rätt ordning: positiv – komparativ – superlativ. ❄️",
+      "wrongFeedback": {
+       "1": "Titta på ordningen: först grundformen, sedan den som jämför två, sist mest av alla.",
+       "2": "Titta på ordningen: grundformen kommer först.",
+       "3": "Titta noga på ändelserna. Jämför med glad – gladare – gladast."
+      },
+      "nudge": "Ordningen är positiv – komparativ – superlativ. Kolla ändelserna."
+     }
+    },
+    {
+     "type": "text",
+     "q": "Läxbladet, klurig! Fyll i rätt form av **rolig**: *… och hoppades att den skulle bli den ___ dagen på året.* 🎄",
+     "answer": [
+      "roligaste"
+     ],
+     "explain": "*den **roligaste** dagen* – -ast blir -aste, för att det står **den** framför. 🎄",
+     "wrongFeedback": {
+      "roligast": "Nästan! Titta vad som står framför: **den**. Vad händer då?",
+      "roligare": "Det är komparativ. Här jämförs dagen med alla andra dagar.",
+      "rolig": "Det är grundformen. Här jämförs dagen med alla andra dagar."
+     },
+     "nudge": "Det står **den** framför. Titta på kortet *Superlativ efter den och det*.",
+     "strict": true,
+     "twin": {
+      "type": "text",
+      "q": "Klurig! Fyll i rätt form av **stark**: *Det var den ___ stormen på hela året.* 🌬️",
+      "answer": [
+       "starkaste"
+      ],
+      "explain": "*den **starkaste** stormen* – -ast blir -aste, för att det står **den** framför. 🌬️",
+      "wrongFeedback": {
+       "starkast": "Nästan! Titta vad som står framför: **den**. Vad händer då?",
+       "starkare": "Det är komparativ. Här jämförs stormen med alla andra stormar.",
+       "stark": "Det är grundformen. Här jämförs stormen med alla andra."
+      },
+      "nudge": "Det står **den** framför. Titta på kortet *Superlativ efter den och det*.",
+      "strict": true
+     }
+    }
+   ]
+  }
+ ],
+ "mixedTitle": "Slutprov: adjektiv",
+ "mixed": [
+  {
+   "type": "single",
+   "q": "Vad är ett adjektiv?",
+   "options": [
+    "Ett ord som beskriver hur något är.",
+    "Ett ord för det man gör.",
+    "Namnet på en sak eller ett djur.",
+    "Ett ord som säger var något är."
+   ],
+   "answer": 0,
+   "explain": "Rätt! Adjektiv **beskriver**: kall, blå, glad. 🎨",
+   "wrongFeedback": {
+    "1": "Ord för det man gör är verb.",
+    "2": "Namn på saker och djur är substantiv.",
+    "3": "Ord som under och bakom säger var."
+   },
+   "nudge": "Tänk på exemplen kall, blå och glad. Vad gör de orden?",
+   "twin": {
+    "type": "single",
+    "q": "Vilken mening stämmer om adjektiv?",
+    "options": [
+     "Adjektiv talar om hur någon eller något är.",
+     "Adjektiv är ord för det man gör.",
+     "Adjektiv är namn på saker.",
+     "Adjektiv säger var något är."
+    ],
+    "answer": 0,
+    "explain": "Rätt! Adjektiv beskriver: gammal, blå, kall. 🎨",
+    "wrongFeedback": {
+     "1": "Ord för det man gör är verb.",
+     "2": "Namn på saker är substantiv.",
+     "3": "Ord som under och bakom säger var."
+    },
+    "nudge": "Tänk på läxans exempel: ett gammalt hus, en blå dörr. Vad gör orden gammalt och blå?"
+   }
+  },
+  {
+   "type": "text",
+   "q": "Skriv adjektivet i meningen: *Astronauten har en vit rymddräkt.* 👩‍🚀",
+   "answer": [
+    "vit"
+   ],
+   "explain": "Hur är rymddräkten? Den är **vit**. 👩‍🚀",
+   "wrongFeedback": {
+    "astronauten": "Astronauten är en människa – ett substantiv. Vilket ord beskriver dräkten?",
+    "rymddräkt": "Rymddräkt är en sak – ett substantiv. **Hur** är den?",
+    "har": "Har är ett verb."
+   },
+   "nudge": "Fråga dig: **hur** är rymddräkten?",
+   "strict": true,
+   "twin": {
+    "type": "text",
+    "q": "Skriv adjektivet i meningen: *Draken har vassa tänder.* 🐉",
+    "answer": [
+     "vassa"
+    ],
+    "explain": "Hur är tänderna? De är **vassa**. 🐉",
+    "wrongFeedback": {
+     "vass": "Skriv ordet precis som det står i meningen.",
+     "draken": "Draken är ett djur – ett substantiv. Vilket ord beskriver tänderna?",
+     "tänder": "Tänder är kroppsdelar – substantiv. **Hur** är de?",
+     "har": "Har är ett verb."
+    },
+    "nudge": "Fråga dig: **hur** är tänderna?",
+    "strict": true
+   }
+  },
+  {
+   "type": "multi",
+   "q": "Vilka två ord är adjektiv? *Den trötta lokföraren drack en kopp hett te.* ☕ Välj 2.",
+   "options": [
+    "trötta",
+    "lokföraren",
+    "hett",
+    "kopp"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "Lokföraren är **trött** och teet är **hett**. ☕",
+   "nudge": "Titta på lokföraren och teet. **Hur** är de?",
+   "twin": {
+    "type": "multi",
+    "q": "Vilka två ord är adjektiv? *Det nya skeppet har ett tungt ankare.* ⚓ Välj 2.",
+    "options": [
+     "nya",
+     "skeppet",
+     "tungt",
+     "ankare"
+    ],
+    "answer": [
+     0,
+     2
+    ],
+    "explain": "Skeppet är **nytt** och ankaret är **tungt**. ⚓",
+    "nudge": "Titta på skeppet och ankaret. **Hur** är de?"
+   }
+  },
+  {
+   "type": "text",
+   "q": "Jämför två – skriv ordet som fattas: *Hunden är snäll, men katten är ännu ___.* 🐈",
+   "answer": [
+    "snällare"
+   ],
+   "explain": "*Katten är ännu **snällare**.* 🐈",
+   "wrongFeedback": {
+    "snällast": "Det är superlativ – mest av alla. Här jämförs två djur.",
+    "snällaste": "Det är superlativ – mest av alla. Här jämförs två djur.",
+    "snäll": "Det är grundformen. Katten ska vinna – lägg till en ändelse.",
+    "snälare": "Nästan! Titta på mitten av ordet."
+   },
+   "nudge": "Två djur jämförs. Lägg till rätt ändelse.",
+   "strict": true,
+   "twin": {
+    "type": "text",
+    "q": "Jämför två – skriv ordet som fattas: *Sanden är varm, men solen är ännu ___.* ☀️",
+    "answer": [
+     "varmare"
+    ],
+    "explain": "*Solen är ännu **varmare**.* ☀️",
+    "wrongFeedback": {
+     "varmast": "Det är superlativ – mest av alla. Här jämförs två.",
+     "varmaste": "Det är superlativ – mest av alla. Här jämförs två.",
+     "varm": "Det är grundformen. Solen ska vinna – lägg till en ändelse."
+    },
+    "nudge": "Två saker jämförs. Lägg till rätt ändelse.",
+    "strict": true
+   }
+  },
+  {
+   "type": "text",
+   "q": "Skriv **superlativ** av *ny*: *Min cykel är ___ av alla i klassen.* 🚲",
+   "answer": [
+    "nyast"
+   ],
+   "explain": "ny – nyare – **nyast**. Superlativ = mest av alla. 🚲",
+   "wrongFeedback": {
+    "nyare": "Det är komparativ – den jämför två. Här jämförs cykeln med alla.",
+    "nyaste": "Nästan! Här står det inget *den* eller *det* framför. Titta på kortet *Superlativ efter den och det*.",
+    "ny": "Det är positiv – grundformen. Lägg till en ändelse."
+   },
+   "nudge": "Superlativ betyder mest av alla. Vilken ändelse?",
+   "strict": true,
+   "twin": {
+    "type": "text",
+    "q": "Mest av alla – skriv ordet som fattas: *hård – hårdare – ___* 🪨",
+    "answer": [
+     "hårdast"
+    ],
+    "explain": "hård – hårdare – **hårdast**. 🪨",
+    "wrongFeedback": {
+     "hårdare": "Det är komparativ. Här vill vi ha mest av alla.",
+     "hårdaste": "Nästan! Här står det inget *den* eller *det* framför. Titta på kortet *Superlativ efter den och det*.",
+     "hård": "Det är grundformen. Lägg till en ändelse."
+    },
+    "nudge": "Lägg till ändelsen för mest av alla.",
+    "strict": true
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vad kallas det när man jämför med adjektiv, som glad – gladare – gladast?",
+   "options": [
+    "komparera",
+    "böja i plural",
+    "stava",
+    "rimma"
+   ],
+   "answer": 0,
+   "explain": "Rätt! Att jämföra med adjektiv heter att **komparera**. ⚖️",
+   "wrongFeedback": {
+    "1": "Plural hör till substantiv: en båt – flera båtar.",
+    "2": "Att stava är att skriva bokstäverna rätt.",
+    "3": "Att rimma är när ord låter lika i slutet."
+   },
+   "nudge": "Tänk på kortet *Jämföra med adjektiv*.",
+   "twin": {
+    "type": "single",
+    "q": "Vilken form jämför **två** saker, som *Bilen är snabbare än cykeln*?",
+    "options": [
+     "positiv",
+     "komparativ",
+     "superlativ",
+     "infinitiv"
+    ],
+    "answer": 1,
+    "explain": "Rätt! **Komparativ** jämför två: snabbare. 🚗",
+    "wrongFeedback": {
+     "0": "Positiv är grundformen – utan ändelse.",
+     "2": "Superlativ är mest av alla och slutar oftast på -ast.",
+     "3": "Infinitiv hör till verb, som *att springa*. Här är det ett adjektiv."
+    },
+    "nudge": "Titta på slutet: snabb**are**. Vilken form har den ändelsen?",
+    "keepOrder": true
+   }
+  },
+  {
+   "type": "multi",
+   "q": "Som på läxbladet: tryck på de **tre** adjektiven. Gå ord för ord. 🎄 Välj 3.",
+   "options": [
+    "Den",
+    "stora",
+    "granen",
+    "hade",
+    "fina",
+    "kulor",
+    "och",
+    "en",
+    "klar",
+    "stjärna."
+   ],
+   "answer": [
+    1,
+    4,
+    8
+   ],
+   "layout": "words",
+   "keepOrder": true,
+   "explain": "Granen är **stor**, kulorna är **fina** och stjärnan är **klar**. 🎄",
+   "nudge": "Gå ord för ord. Vid varje sak: **hur** är den?",
+   "twin": {
+    "type": "multi",
+    "q": "Som på läxbladet: tryck på de **tre** adjektiven. Gå ord för ord. 🍪 Välj 3.",
+    "options": [
+     "Barnen",
+     "var",
+     "glada",
+     "och",
+     "åt",
+     "goda",
+     "pepparkakor",
+     "i",
+     "det",
+     "mysiga",
+     "huset."
+    ],
+    "answer": [
+     2,
+     5,
+     9
+    ],
+    "layout": "words",
+    "keepOrder": true,
+    "explain": "Barnen är **glada**, pepparkakorna är **goda** och huset är **mysigt**. 🍪",
+    "nudge": "Gå ord för ord. Vid varje sak: **hur** är den?"
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vilken form har adjektivet? *Månen är **mindre** än jorden.* 🌙",
+   "options": [
+    "positiv",
+    "komparativ",
+    "superlativ",
+    "infinitiv"
+   ],
+   "answer": 1,
+   "explain": "**Mindre** jämför två – månen och jorden. Det är **komparativ**. 🌍",
+   "wrongFeedback": {
+    "0": "Positiv är grundformen – utan ändelse.",
+    "2": "Superlativ är mest av alla och slutar oftast på -ast.",
+    "3": "Infinitiv hör till verb, som *att springa*. Här är det ett adjektiv."
+   },
+   "nudge": "Hur många saker jämförs i meningen?",
+   "keepOrder": true,
+   "twin": {
+    "type": "single",
+    "q": "Vilken form har adjektivet? *Mount Everest är det **högsta** berget i världen.* 🏔️",
+    "options": [
+     "positiv",
+     "komparativ",
+     "superlativ",
+     "infinitiv"
+    ],
+    "answer": 2,
+    "explain": "**Högsta** – mest av alla berg. Det är **superlativ** (med -a för att det står *det* framför). 🏔️",
+    "wrongFeedback": {
+     "0": "Positiv är grundformen – utan ändelse.",
+     "1": "Komparativ jämför två och slutar oftast på -are.",
+     "3": "Infinitiv hör till verb, som *att springa*. Här är det ett adjektiv."
+    },
+    "nudge": "Jämförs berget med ett annat berg – eller med alla?",
+    "keepOrder": true
+   }
+  },
+  {
+   "type": "single",
+   "q": "Vilket ord är **inte** ett adjektiv?",
+   "options": [
+    "ljusare",
+    "snabbast",
+    "glittrig",
+    "pepparkaka"
+   ],
+   "answer": 3,
+   "explain": "**Pepparkaka** är en sak – ett substantiv. De andra är adjektiv. 🍪",
+   "wrongFeedback": {
+    "0": "Det är komparativ av ljus – ett adjektiv som jämför.",
+    "1": "Det är superlativ av snabb – ett adjektiv.",
+    "2": "Den är mycket glittrig – det fungerar! Det är ett adjektiv."
+   },
+   "nudge": "Tre ord beskriver eller jämför. Vilket ord gör inget av det?",
+   "twin": {
+    "type": "single",
+    "q": "Vilket ord är **inte** ett adjektiv?",
+    "options": [
+     "större",
+     "modig",
+     "bäst",
+     "springa"
+    ],
+    "answer": 3,
+    "explain": "**Springa** är något man gör – ett verb. De andra är adjektiv. 🏃",
+    "wrongFeedback": {
+     "0": "Det är komparativ av stor – ett adjektiv.",
+     "1": "Den är mycket modig – det fungerar! Det är ett adjektiv.",
+     "2": "Det är superlativ av bra – ett adjektiv."
+    },
+    "nudge": "Tre ord beskriver eller jämför. Vilket ord gör inget av det?"
+   }
+  },
+  {
+   "type": "text",
+   "q": "Skriv grundformen: ___ – bättre – **bäst** 👍",
+   "answer": [
+    "bra",
+    "god"
+   ],
+   "explain": "**bra** – bättre – bäst. Bra krånglar! (Det går också med *god*.) 👍",
+   "wrongFeedback": {
+    "bättre": "Det är komparativ. Vi vill ha grundformen.",
+    "bäst": "Det är superlativ. Vi vill ha grundformen.",
+    "bät": "Det ordet krånglar – grundformen ser helt annorlunda ut. Titta på kortet."
+   },
+   "nudge": "Titta på kortet *Några adjektiv krånglar*.",
+   "strict": true,
+   "twin": {
+    "type": "text",
+    "q": "Skriv grundformen: ___ – äldre – **äldst** 👴",
+    "answer": [
+     "gammal"
+    ],
+    "explain": "**gammal** – äldre – äldst. Gammal krånglar! 👴",
+    "wrongFeedback": {
+     "äldre": "Det är komparativ. Vi vill ha grundformen.",
+     "äldst": "Det är superlativ. Vi vill ha grundformen.",
+     "äld": "Det ordet krånglar – grundformen ser helt annorlunda ut. Titta på kortet."
+    },
+    "nudge": "Titta på kortet *Några adjektiv krånglar*.",
+    "strict": true
+   }
+  }
+ ]
+}

@@ -29,6 +29,19 @@
  ],
  "assignments": [
   {
+   "id": "svenska-adjektiv-v51",
+   "subject": "svenska",
+   "title": "Läxförhör: adjektiv",
+   "icon": "🎨",
+   "week": "Vecka 51",
+   "due": "torsdag 17/12",
+   "dueLabel": "Läxförhör",
+   "summary": "Inför läxförhöret: vad ett adjektiv är, hitta adjektiven i en mening (med läxbladets julberättelse) och komparera: glad – gladare – gladast. Sist ett slutprov.",
+   "parts": 4,
+   "file": "content/svenska-adjektiv-v51.json",
+   "dueDate": "2026-12-17"
+  },
+  {
    "id": "svenska-verb-v50",
    "subject": "svenska",
    "title": "Läxförhör: verb",
