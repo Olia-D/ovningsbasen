@@ -784,7 +784,7 @@
       toks.map(function (ws, si) { return '<p class="wordrow">' + ws.map(function (w, wi) { return '<button type="button" class="wbtn" data-k="' + si + ':' + wi + '">' + fmt(w) + '</button>'; }).join(' ') + '</p>'; }).join('') +
       '<p class="note mcount"></p><div class="sfb" aria-live="polite"></div>';
     var fb = box.querySelector('.sfb'), done_ = {};
-    function count() { box.querySelector('.mcount').textContent = 'Hittat: ' + found + ' av ' + st.find.length; }
+    function count() { box.querySelector('.mcount').textContent = 'Hittat: ' + found + ((ctx.ck || 0) >= 3 ? '' : ' av ' + st.find.length); }
     function mark(k) {
       done_[k] = true; found++;
       Object.keys(owner).forEach(function (key) { if (owner[key] === k) { var b = box.querySelector('.wbtn[data-k="' + key + '"]'); if (b) b.classList.add('hit'); } });
@@ -800,6 +800,7 @@
         else fb.innerHTML = '<div class="fb again pop">✓ ' + fmt(f.why || f.p) + '</div>';
       } else {
         b.classList.add('miss'); setTimeout(function () { b.classList.remove('miss'); }, 900);
+        ctx.markWrong = (ctx.markWrong || 0) + 1;
         fb.innerHTML = '<div class="fb near pop">' + (/\d/.test(b.textContent) ? 'Det talet behövs inte för att svara på frågan. Hoppa över det!' : 'Det ordet behöver du inte. Leta efter tal – och ord som gömmer ett tal.') + '</div>';
       }
     });
@@ -897,7 +898,7 @@
       var v = r[1]; if (v == null) return '';
       var body;
       if (Array.isArray(v)) body = '<ol>' + v.map(function (t) { return '<li>' + fmt(level === 2 && r[0] === 'Räkna' ? lineGap(t) : t) + '</li>'; }).join('') + '</ol>';
-      else body = fmt(level === 2 && (r[0] === 'Svar' || r[0] === 'Rimligt?') ? '______' : v);
+      else body = fmt(level === 2 && (r[0] === 'Svar' || r[0] === 'Rimligt?') ? '______' : level === 2 && r[0] === 'Rita' ? String(v).split(':')[0] + ': rita själv i häftet' : v);
       return '<dt>' + esc(r[0]) + '</dt><dd>' + body + '</dd>';
     }).join('') + '</dl>' + (level === 2 ? '<p class="note">Fyll i luckorna när du skriver av i häftet.</p>' : '') + '</div>';
   }
@@ -976,7 +977,7 @@
       // stage 2: he picks the next pilot question from the visible list; stage 3: the list is hidden and shuffled
       ckShown = -1; renderStrip();
       var div = document.createElement('div'); div.className = 'mstep pop ckask'; ctx.stepBox.appendChild(div);
-      var order = ckMode >= 3 ? shuffle([0, 1, 2, 3, 4]) : [0, 1, 2, 3, 4], want = st.ck - 1;
+      var order = shuffle([0, 1, 2, 3, 4]), want = st.ck - 1;
       div.innerHTML = '<p class="sprompt">✈️ <b>Vilken fråga ställer piloten nu?</b></p><div class="tools alt ckopts">' +
         order.map(function (k) { return '<button type="button" class="toolbtn ckbtn" data-k="' + k + '">' + esc(CK[k]) + '</button>'; }).join('') + '</div>' +
         '<div class="row"><button type="button" class="btn ghost small ckpeek">👀 Kika på checklistan</button></div>' + '<div class="sfb" aria-live="polite"></div>';
@@ -1039,11 +1040,12 @@
         (q.paper ? paperHTML(q.paperFirst ? Object.assign({ compare: true }, q.paper) : q.paper, demo || q.paperFirst ? 1 : (q.paperLevel || ckMode || 1)) : '');
       var gate = !demo && q.paper && (q.paperFirst || (q.paperLevel || ckMode || 1) >= 2);
       if (gate) box.querySelector('.mdone').insertAdjacentHTML('beforeend', '<label class="pgate"><input type="checkbox" class="pgck"> ✏️ ' + (q.paperFirst ? 'Jag har jämfört med mitt häfte' : 'Jag har skrivit lösningen i häftet') + '</label>');
-      onDone(!helpedAny, box.querySelector('.mdone'), ms, undefined, undefined, ckMode ? { peeks: peeks, ckWrong: ckWrong } : null);
+      onDone(!helpedAny, box.querySelector('.mdone'), ms, undefined, undefined, ckMode ? { peeks: peeks, ckWrong: ckWrong, markWrong: ctx.markWrong || 0 } : null);
       if (gate) {
         var nx = box.querySelector('.nextq'), ckb = box.querySelector('.pgck');
         if (nx) { nx.disabled = true; nx.title = 'Bocka först i rutan ovanför'; }
-        ckb.addEventListener('change', function () { if (nx) nx.disabled = !ckb.checked; if (ckb.checked) { progress.paperTicks = (progress.paperTicks || 0) + 1; saveProgress(); } });
+        var counted = false;
+        ckb.addEventListener('change', function () { if (nx) nx.disabled = !ckb.checked; if (ckb.checked && !counted) { counted = true; progress.paperTicks = (progress.paperTicks || 0) + 1; saveProgress(); } });
       }
       try { box.querySelector('.mdone').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { }
     }
@@ -2187,7 +2189,7 @@
       if (ok) s.right++; else s.missed.push(s.idxs[s.pos]);
       if (second) s.second = (s.second || 0) + 1;
       s.att = null;
-      if (ms) { var tr = rec(s.a.id + '/' + s.tid + '#' + s.idxs[s.pos]); tr.times = (tr.times || []).concat([Math.round(ms / 1000)]).slice(-20); tr.self = (tr.self || []).concat([ok ? 1 : 0]).slice(-20); if (extra) { tr.peeks = (tr.peeks || []).concat([extra.peeks]).slice(-20); tr.ckwrong = (tr.ckwrong || []).concat([extra.ckWrong]).slice(-20); } saveProgress(); }
+      if (ms) { var tr = rec(s.a.id + '/' + s.tid + '#' + s.idxs[s.pos]); tr.times = (tr.times || []).concat([Math.round(ms / 1000)]).slice(-20); tr.self = (tr.self || []).concat([ok ? 1 : 0]).slice(-20); if (extra) { tr.peeks = (tr.peeks || []).concat([extra.peeks]).slice(-20); tr.ckwrong = (tr.ckwrong || []).concat([extra.ckWrong]).slice(-20); tr.markwrong = (tr.markwrong || []).concat([extra.markWrong]).slice(-20); } saveProgress(); }
       s.pos++; saveSession(); // answer is locked in even if the page reloads now
       var b = document.createElement('div'); b.className = 'row end';
       b.innerHTML = '<button class="btn nextq" type="button">' + (s.pos < n ? (s.a.kind === 'missions' ? 'Nästa uppdrag →' : 'Nästa fråga →') : 'Se resultatet →') + '</button>';

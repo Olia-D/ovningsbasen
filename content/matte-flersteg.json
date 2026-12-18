@@ -76,11 +76,11 @@
         "options": {
          "a": [
           "",
-          "Hur många som är **15 år eller äldre**"
+          "Hur många som är 15 år eller äldre"
          ],
          "b": [
           "",
-          "Hur många som är **yngre** än 15 år"
+          "Hur många som är yngre än 15 år"
          ],
          "c": [
           "",
@@ -89,7 +89,7 @@
         },
         "answer": "a",
         "why": "Vi söker de som är 15 år eller äldre – resten, inte de yngre.",
-        "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+        "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
        },
        {
         "kind": "bar",
@@ -226,7 +226,7 @@
       "answer": 1,
       "explain": "En rad = en uträkning som stämmer. 1/5 är inte 80, och 80 är inte 6.",
       "wrongFeedback": {
-       "0": "1/5 är inte lika med 80. Skriv en uträkning per rad: 400 / 5 = 80 kr.",
+       "0": "1/5 är inte lika med 80. Skriv en uträkning per rad.",
        "2": "80 är inte lika med 6. Skriv en uträkning per rad."
       }
      }
@@ -307,20 +307,20 @@
        "options": {
         "a": [
          "",
-         "Hur många platser som är **upptagna**"
+         "Hur många platser som är upptagna"
         ],
         "b": [
          "",
-         "Hur många platser som är **tomma**"
+         "Hur många platser som är tomma"
         ],
         "c": [
          "",
-         "Hur många platser det finns på **hela** tåget"
+         "Hur många platser det finns på hela tåget"
         ]
        },
        "answer": "a",
        "why": "Passagerarna sitter på de upptagna platserna.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "bar",
@@ -356,7 +356,7 @@
         "Hur många platser är upptagna?"
        ],
        "extra": [
-        "Vad blir 40 − 25?"
+        "Hur många platser är tomma i varje vagn?"
        ]
       },
       {
@@ -398,7 +398,7 @@
         ],
         "b": [
          "",
-         "Ja – 345 är nära 320, så det stämmer nästan."
+         "Nej – för det måste vara exakt 320."
         ],
         "c": [
          "",
@@ -506,11 +506,11 @@
        "options": {
         "a": [
          "",
-         "Hur mycket bränsle som är **kvar**"
+         "Hur mycket bränsle som är kvar"
         ],
         "b": [
          "",
-         "Hur mycket bränsle som **går åt**"
+         "Hur mycket bränsle som går åt"
         ],
         "c": [
          "",
@@ -519,7 +519,7 @@
        },
        "answer": "a",
        "why": "Vi söker det som blir kvar efter 4 hopp.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "bar",
@@ -556,7 +556,7 @@
         "Hur mycket bränsle är kvar?"
        ],
        "extra": [
-        "Vad blir 500 − 60?"
+        "Hur mycket är kvar efter ett hopp?"
        ]
       },
       {
@@ -591,7 +591,7 @@
        "kind": "tool",
        "ck": 5,
        "label": "Rimligt?",
-       "prompt": "Ditt svar är **260 liter**. Är det rimligt?",
+       "prompt": "En kompis fick **260 liter**. Är det rimligt?",
        "options": {
         "a": [
          "",
@@ -599,11 +599,11 @@
         ],
         "b": [
          "",
-         "Nej – skeppet flög, så det måste bli mer än 500."
+         "Ja – men bara för att 260 är ett jämnt tal."
         ],
         "c": [
          "",
-         "Nej – det måste bli exakt 60, för ett hopp kostar 60."
+         "Nej – skeppet flög, så det måste bli mer än 500."
         ]
        },
        "answer": "a",
@@ -687,20 +687,20 @@
        "options": {
         "a": [
          "",
-         "Hur många block som **saknas**"
+         "Hur många block som saknas"
         ],
         "b": [
          "",
-         "Hur många block **hela** muren har"
+         "Hur många block hela muren har"
         ],
         "c": [
          "",
-         "Hur många block hon **redan** har"
+         "Hur många block hon redan har"
         ]
        },
        "answer": "a",
        "why": "Vi söker de block hon behöver till – det som saknas.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "bar",
@@ -773,7 +773,7 @@
        "options": {
         "a": [
          "",
-         "108 – precis hela muren ✓"
+         "108"
         ],
         "b": [
          "",
@@ -786,7 +786,7 @@
        },
        "answer": "a",
        "why": "70 + 38 = 108. Det är hela muren – svaret stämmer.",
-       "hint": "Räkna baklänges. Blir det samma tal som i texten?"
+       "hint": "Räkna baklänges. Blir det samma tal som helheten du räknade ut?"
       }
      ],
      "explain": "Kolla baklänges: det hon har + det som saknas = hela muren.",
@@ -888,20 +888,20 @@
        "options": {
         "a": [
          "",
-         "Hur mycket **mer** Mira betalar"
+         "Hur mycket mer Mira betalar"
         ],
         "b": [
          "",
-         "Hur mycket de betalar **tillsammans**"
+         "Hur mycket de betalar tillsammans"
         ],
         "c": [
          "",
-         "Hur mycket **Mira** betalar"
+         "Hur mycket Mira betalar"
         ]
        },
        "answer": "a",
        "why": "\"Hur mycket mer\" = skillnaden mellan dem.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "bar",
@@ -1031,12 +1031,12 @@
       "En buss har 12 rader med 4 platser i varje rad.",
       "9 platser är tomma.",
       "Bussen är 12 meter lång.",
-      "Hur många personer sitter på bussen?"
+      "Hur många passagerare sitter på bussen?"
      ],
      "paperFirst": true,
      "paper": {
       "vet": "12 rader · 4 platser i varje · 9 tomma · (12 meter behövs inte)",
-      "soker": "Hur många sitter på bussen?",
+      "soker": "Hur många passagerare?",
       "rita": "Stapel: alla platser (12 × 4) = sitter (?) + tomma (9)",
       "plan": [
        "Alla platser?",
@@ -1044,9 +1044,9 @@
       ],
       "rakna": [
        "12 × 4 = 48 platser",
-       "48 − 9 = 39 personer"
+       "48 − 9 = 39 passagerare"
       ],
-      "svar": "39 personer",
+      "svar": "39 passagerare",
       "kolla": "39 + 9 = 48 ✓"
      },
      "explain": "Bra! Titta nu om ditt häfte ser ut ungefär så här.",
@@ -1059,9 +1059,9 @@
          "answer": [
           "39"
          ],
-         "unit": "personer",
+         "unit": "passagerare",
          "wrongFeedback": {
-          "57": "De 9 tomma platserna har ingen på sig – blir det fler eller färre?",
+          "57": "Ingen sitter på de 9 tomma platserna – blir det fler eller färre?",
           "7": "12 rader med 4 i **varje** rad – gånger först."
          }
         }
@@ -1176,7 +1176,7 @@
         "options": {
          "a": [
           "",
-          "Hur stor **andel** av Sveriges längd han cyklar"
+          "Hur stor andel av Sveriges längd han cyklar"
          ],
          "b": [
           "",
@@ -1189,7 +1189,7 @@
         },
         "answer": "a",
         "why": "Vi söker en andel – ett bråk: hur stor del av 1500 km.",
-        "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+        "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
        },
        {
         "kind": "bar",
@@ -1414,20 +1414,20 @@
        "options": {
         "a": [
          "",
-         "Hur långt hon åker **totalt**, alla lördagar"
+         "Hur långt hon åker totalt, alla lördagar"
         ],
         "b": [
          "",
-         "Hur långt det är **till** farmor"
+         "Hur långt det är till farmor"
         ],
         "c": [
          "",
-         "Hur långt hon åker **en** lördag"
+         "Hur långt hon åker en lördag"
         ]
        },
        "answer": "a",
        "why": "Vi söker allt hon åker på 4 lördagar.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "bar",
@@ -1459,7 +1459,7 @@
         "Hur långt åker hon på 4 lördagar?"
        ],
        "extra": [
-        "Vad blir 4 × 45?"
+        "Hur långt åker hon bara dit på 4 lördagar?"
        ]
       },
       {
@@ -1602,20 +1602,20 @@
        "options": {
         "a": [
          "",
-         "Hur många timmar hon flugit **i år** – allt"
+         "Hur många timmar hon flugit i år – allt"
         ],
         "b": [
          "",
-         "Hur många timmar hon flyger **den här veckan**"
+         "Hur många timmar hon flyger den här veckan"
         ],
         "c": [
          "",
-         "Hur många timmar hon flyger **en** dag"
+         "Hur många timmar hon flyger en dag"
         ]
        },
        "answer": "a",
        "why": "Vi söker alla timmar i år: innan + den här veckan.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "bar",
@@ -1782,11 +1782,11 @@
        "options": {
         "a": [
          "",
-         "Hur många bullar på **ett** fat"
+         "Hur många bullar på ett fat"
         ],
         "b": [
          "",
-         "Hur många bullar det finns **totalt**"
+         "Hur många bullar det finns totalt"
         ],
         "c": [
          "",
@@ -1795,7 +1795,7 @@
        },
        "answer": "a",
        "why": "Vi söker hur många på ett fat.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "bar",
@@ -1868,7 +1868,7 @@
        "options": {
         "a": [
          "",
-         "48 – alla bullarna ✓"
+         "48"
         ],
         "b": [
          "",
@@ -1881,7 +1881,7 @@
        },
        "answer": "a",
        "why": "6 × 8 = 48. Det är alla bullarna – svaret stämmer.",
-       "hint": "Räkna baklänges. Blir det samma tal som i texten?"
+       "hint": "Räkna baklänges. Blir det samma tal som helheten du räknade ut?"
       }
      ],
      "explain": "\"Dussin\" gömmer talet 12. Sedan delar du lika.",
@@ -1973,20 +1973,20 @@
        "options": {
         "a": [
          "",
-         "Hur mycket som finns i spargrisen **nu**, allt"
+         "Hur mycket som finns i spargrisen nu, allt"
         ],
         "b": [
          "",
-         "Hur mycket han sätter **in**"
+         "Hur mycket han sätter in"
         ],
         "c": [
          "",
-         "Hur mycket han hade **från början**"
+         "Hur mycket han hade från början"
         ]
        },
        "answer": "a",
        "why": "Vi söker allt i spargrisen: från början + insatt.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "bar",
@@ -1995,7 +1995,7 @@
         "type": "partwhole",
         "sizes": [
          2,
-         1
+         5
         ]
        },
        "slots": {
@@ -2066,7 +2066,7 @@
         ],
         "b": [
          "",
-         "Ja – han sätter in pengar varje månad, så det blir mycket."
+         "Nej – för han kan inte ha mer än 120 kr."
         ],
         "c": [
          "",
@@ -2118,7 +2118,7 @@
        "7 × 30 = 210 min"
       ],
       "svar": "210 minuter",
-      "kolla": "Ungefär 7 × 30 – rimligt ✓"
+      "kolla": "Mellan 3 timmar (180 min) och 4 timmar (240 min) – rimligt ✓"
      },
      "explain": "Bra! Titta nu om ditt häfte ser ut ungefär så här.",
      "steps": [
@@ -2218,11 +2218,11 @@
         "options": {
          "a": [
           "",
-          "Hur mycket han sparar på **6 månader**"
+          "Hur mycket han sparar på 6 månader"
          ],
          "b": [
           "",
-          "Hur mycket han sparar på **en** månad"
+          "Hur mycket han sparar på en månad"
          ],
          "c": [
           "",
@@ -2231,7 +2231,7 @@
         },
         "answer": "a",
         "why": "Ett halvt år = 6 månader. Vi söker allt han sparar på den tiden.",
-        "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+        "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
        },
        {
         "kind": "bar",
@@ -2388,7 +2388,7 @@
        "options": {
         "a": [
          "",
-         "Temperaturen den **13** mars"
+         "Temperaturen den 13 mars"
         ],
         "b": [
          "",
@@ -2401,7 +2401,7 @@
        },
        "answer": "a",
        "why": "Vi söker temperaturen den 13 mars.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "tool",
@@ -2526,11 +2526,11 @@
     {
      "type": "mission",
      "sentences": [
+      "Hur lång är hela vägen till hamnen?",
       "En lastbil kör 80 km varje timme.",
       "Den kör i 3 timmar.",
       "Sedan är det 60 km kvar till hamnen.",
-      "Lastbilen har 18 hjul.",
-      "Hur lång är hela vägen till hamnen?"
+      "Lastbilen har 18 hjul."
      ],
      "steps": [
       {
@@ -2560,20 +2560,20 @@
        "options": {
         "a": [
          "",
-         "Hur lång **hela** vägen är"
+         "Hur lång hela vägen är"
         ],
         "b": [
          "",
-         "Hur långt lastbilen **har kört**"
+         "Hur långt lastbilen har kört"
         ],
         "c": [
          "",
-         "Hur långt det är **kvar**"
+         "Hur långt det är kvar"
         ]
        },
        "answer": "a",
        "why": "Vi söker hela vägen: kört + kvar.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "tool",
@@ -2724,20 +2724,20 @@
        "options": {
         "a": [
          "",
-         "Var ubåten är **efter** 4 minuter"
+         "Var ubåten är efter 4 minuter"
         ],
         "b": [
          "",
-         "Hur långt den dyker **varje** minut"
+         "Hur långt den dyker varje minut"
         ],
         "c": [
          "",
-         "Var den var **från början**"
+         "Var den var från början"
         ]
        },
        "answer": "a",
        "why": "Vi söker var ubåten är när den har dykt klart.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "numberline",
@@ -2879,11 +2879,11 @@
        "options": {
         "a": [
          "",
-         "Hur mycket som är **kvar** efter köpet"
+         "Hur mycket som är kvar efter köpet"
         ],
         "b": [
          "",
-         "Hur mycket hon har **sparat**"
+         "Hur mycket hon har sparat"
         ],
         "c": [
          "",
@@ -2892,7 +2892,7 @@
        },
        "answer": "a",
        "why": "Vi söker det som blir kvar.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "bar",
@@ -2965,7 +2965,7 @@
        "options": {
         "a": [
          "",
-         "150 – allt hon sparat ✓"
+         "150"
         ],
         "b": [
          "",
@@ -2978,7 +2978,7 @@
        },
        "answer": "a",
        "why": "120 + 30 = 150. Det är precis allt hon sparat.",
-       "hint": "Räkna baklänges. Blir det samma tal som i texten?"
+       "hint": "Räkna baklänges. Blir det samma tal som helheten du räknade ut?"
       }
      ],
      "explain": "Första lilla frågan: hur mycket har hon sparat?",
@@ -3057,199 +3057,8 @@
      "text": "**10 %** = en tiondel · **20 %** = en femtedel · **25 %** = en fjärdedel · **50 %** = hälften\nAndel av något: **dela** helheten i lika delar.\n**Resten** = helheten minus delen. Räkna först hur många delar resten är."
     },
     {
-     "title": "Från ditt prov: idrottsföreningen ⚽",
-     "text": "Fem åttondelar är yngre – vi söker **resten**:",
-     "try": {
-      "type": "mission",
-      "sentences": [
-       "En idrottsförening har 96 medlemmar.",
-       "Fem åttondelar är yngre än 15 år.",
-       "Hur många är 15 år eller äldre?"
-      ],
-      "steps": [
-       {
-        "kind": "know",
-        "ck": 1,
-        "rows": [
-         {
-          "fact": "96 medlemmar",
-          "answer": "alla medlemmar",
-          "options": [
-           "alla medlemmar",
-           "andelen som är yngre än 15 år",
-           "en ålder – inte ett antal",
-           "andelen som är 15 år eller äldre",
-           "behövs inte"
-          ]
-         },
-         {
-          "fact": "fem åttondelar",
-          "answer": "andelen som är yngre än 15 år",
-          "options": [
-           "alla medlemmar",
-           "andelen som är yngre än 15 år",
-           "en ålder – inte ett antal",
-           "andelen som är 15 år eller äldre",
-           "behövs inte"
-          ]
-         },
-         {
-          "fact": "15 år",
-          "answer": "en ålder – inte ett antal",
-          "options": [
-           "alla medlemmar",
-           "andelen som är yngre än 15 år",
-           "en ålder – inte ett antal",
-           "andelen som är 15 år eller äldre"
-          ],
-          "hint": "15 år är en ålder. Det är inte hur många medlemmar det är."
-         }
-        ],
-        "why": "96 är helheten. Fem åttondelar är yngre. 15 år är en ålder – inget antal."
-       },
-       {
-        "kind": "tool",
-        "ck": 2,
-        "label": "Vad söker jag?",
-        "prompt": "Vad söker jag? Läs frågan noga och välj.",
-        "options": {
-         "a": [
-          "",
-          "Hur många som är **15 år eller äldre**"
-         ],
-         "b": [
-          "",
-          "Hur många som är **yngre** än 15 år"
-         ],
-         "c": [
-          "",
-          "Hur många medlemmar det finns"
-         ]
-        },
-        "answer": "a",
-        "why": "Vi söker de som är 15 år eller äldre – resten, inte de yngre.",
-        "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
-       },
-       {
-        "kind": "bar",
-        "ck": 3,
-        "model": {
-         "type": "groups",
-         "n": 8
-        },
-        "slots": {
-         "whole": "96",
-         "per": "?"
-        },
-        "labels": {
-         "whole": "Alla",
-         "parts": "8 delar"
-        },
-        "why": "96 medlemmar i 8 lika delar. 5 delar är yngre, resten – 3 delar – är 15 år eller äldre.",
-        "extra": [
-         "5",
-         "15",
-         "96 − 5"
-        ]
-       },
-       {
-        "kind": "plan",
-        "ck": 4,
-        "items": [
-         [
-          "Hur många åttondelar är 15 år eller äldre?",
-          "Hur många är en åttondel?"
-         ],
-         "Hur många är tre åttondelar?"
-        ],
-        "extra": [
-         "Vad blir 96 − 15?"
-        ]
-       },
-       {
-        "kind": "calcs",
-        "rows": [
-         {
-          "q": "Hur många åttondelar är 15 år eller äldre?",
-          "answer": [
-           "3"
-          ],
-          "unit": "åttondelar",
-          "wrongFeedback": {
-           "5": "Fem åttondelar är de **yngre**. Hur många åttondelar är kvar av 8?"
-          }
-         },
-         {
-          "q": "Hur många är en åttondel?",
-          "answer": [
-           "12"
-          ],
-          "unit": "medlemmar",
-          "wrongFeedback": {
-           "88": "En åttondel: dela 96 i 8 lika delar.",
-           "768": "Dela – inte gånger."
-          }
-         },
-         {
-          "q": "Hur många är tre åttondelar?",
-          "answer": [
-           "36"
-          ],
-          "unit": "medlemmar",
-          "wrongFeedback": {
-           "60": "60 är de yngre (5 åttondelar). Frågan gäller de äldre."
-          }
-         }
-        ],
-        "why": "8 − 5 = 3 åttondelar. 96 / 8 = 12. 3 × 12 = 36.",
-        "ck": 4
-       },
-       {
-        "kind": "tool",
-        "ck": 5,
-        "label": "Rimligt?",
-        "prompt": "En kompis fick **60 medlemmar**. Är det rimligt?",
-        "options": {
-         "a": [
-          "",
-          "Nej – 60 är de yngre. De äldre är bara 3 av 8 delar, färre än hälften."
-         ],
-         "b": [
-          "",
-          "Ja – 5 × 12 = 60, och det står fem åttondelar."
-         ],
-         "c": [
-          "",
-          "Ja – 60 är mindre än 96, så det stämmer."
-         ]
-        },
-        "answer": "a",
-        "why": "Fem åttondelar är de yngre (60). De äldre är 3 åttondelar: 36.",
-        "hint": "Är de äldre fler eller färre än hälften av 96?"
-       }
-      ],
-      "explain": "Resten-frågor: räkna först hur stor andel resten är.",
-      "paper": {
-       "vet": "96 medlemmar · 5/8 yngre än 15 · (15 år är en ålder)",
-       "soker": "Hur många är 15 år eller äldre?",
-       "rita": "Stapel: 96 i 8 lika delar – 5 yngre, 3 äldre",
-       "plan": [
-        "Hur många åttondelar är äldre?",
-        "En åttondel?",
-        "Tre åttondelar?"
-       ],
-       "rakna": [
-        "8 − 5 = 3 åttondelar",
-        "96 / 8 = 12 medlemmar",
-        "3 × 12 = 36 medlemmar"
-       ],
-       "svar": "36 medlemmar",
-       "kolla": "Mindre än hälften (48) – rimligt ✓"
-      },
-      "ck": 1,
-      "paperLevel": 1,
-      "demo": true
-     }
+     "title": "Exempel: resten 🧮",
+     "text": "**120 elever. Tre fjärdedelar äter i matsalen. Resten äter i klassrummet. Hur många äter i klassrummet?**\n1. Resten är 4 − 3 = **1 fjärdedel**.\n2. En fjärdedel av 120: 120 / 4 = **30**.\nSvar: **30 elever**. Rimligt? 30 är mindre än hälften – ja, för 1/4 är mindre än 1/2."
     },
     {
      "title": "På provet ✏️",
@@ -3293,11 +3102,11 @@
        "options": {
         "a": [
          "",
-         "Hur mycket hon sparat på **5 månader**"
+         "Hur mycket hon sparat på 5 månader"
         ],
         "b": [
          "",
-         "Hur mycket hon sparar på **en** månad"
+         "Hur mycket hon sparar på en månad"
         ],
         "c": [
          "",
@@ -3306,7 +3115,7 @@
        },
        "answer": "a",
        "why": "Vi söker allt hon sparat på 5 månader.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "bar",
@@ -3386,7 +3195,7 @@
         ],
         "c": [
          "",
-         "Ja – hon sparar bara lite varje månad."
+         "Nej – hon kan inte spara något alls."
         ]
        },
        "answer": "a",
@@ -3416,10 +3225,10 @@
     {
      "type": "mission",
      "sentences": [
-      "I en hamn ligger 40 båtar.",
+      "Hur många motorbåtar finns det i hamnen?",
+      "I hamnen ligger 40 båtar.",
       "En fjärdedel är segelbåtar.",
-      "Resten är motorbåtar.",
-      "Hur många motorbåtar finns det?"
+      "Resten är motorbåtar."
      ],
      "steps": [
       {
@@ -3449,20 +3258,20 @@
        "options": {
         "a": [
          "",
-         "Hur många **motorbåtar**"
+         "Hur många motorbåtar"
         ],
         "b": [
          "",
-         "Hur många **segelbåtar**"
+         "Hur många segelbåtar"
         ],
         "c": [
          "",
-         "Hur många båtar **totalt**"
+         "Hur många båtar totalt"
         ]
        },
        "answer": "a",
        "why": "Vi söker motorbåtarna – resten.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "bar",
@@ -3509,7 +3318,7 @@
          ],
          "unit": "fjärdedelar",
          "wrongFeedback": {
-          "1": "En fjärdedel är segelbåtarna. Resten är resten av de 4 delarna."
+          "1": "En fjärdedel är segelbåtarna. Motorbåtarna är resten: 4 − 1 delar."
          }
         },
         {
@@ -3542,7 +3351,7 @@
        "kind": "tool",
        "ck": 5,
        "label": "Rimligt?",
-       "prompt": "Ditt svar är **30 motorbåtar**. Är det rimligt?",
+       "prompt": "En kompis fick **30 motorbåtar**. Är det rimligt?",
        "options": {
         "a": [
          "",
@@ -3554,7 +3363,7 @@
         ],
         "c": [
          "",
-         "Nej – det måste vara mer än alla 40 båtar."
+         "Ja – men bara för att 30 är mindre än 40."
         ]
        },
        "answer": "a",
@@ -3615,11 +3424,11 @@
        "options": {
         "a": [
          "",
-         "Hur många platser i **andra** klass"
+         "Hur många platser i andra klass"
         ],
         "b": [
          "",
-         "Hur många platser i **första** klass"
+         "Hur många platser i första klass"
         ],
         "c": [
          "",
@@ -3628,7 +3437,7 @@
        },
        "answer": "a",
        "why": "Vi söker andra klass – resten av platserna.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "bar",
@@ -3636,8 +3445,8 @@
        "model": {
         "type": "partwhole",
         "sizes": [
-         2,
-         1
+         1,
+         3
         ]
        },
        "slots": {
@@ -3770,20 +3579,20 @@
        "options": {
         "a": [
          "",
-         "Hur långt hon har **kvar**"
+         "Hur långt hon har kvar"
         ],
         "b": [
          "",
-         "Hur långt hon **har flugit**"
+         "Hur långt hon har flugit"
         ],
         "c": [
          "",
-         "Hur lång **hela** sträckan är"
+         "Hur lång hela sträckan är"
         ]
        },
        "answer": "a",
        "why": "Vi söker det som är kvar.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "bar",
@@ -3814,8 +3623,7 @@
         [
          "Hur många tredjedelar är kvar?",
          "Hur långt är en tredjedel?"
-        ],
-        "Hur långt har hon kvar?"
+        ]
        ],
        "extra": [
         "Vad blir 900 − 2?"
@@ -3832,23 +3640,14 @@
          "unit": "tredjedel"
         },
         {
-         "q": "Hur långt är en tredjedel?",
+         "q": "Hur långt har hon kvar – en tredjedel av 900 km?",
          "answer": [
           "300"
          ],
          "unit": "km",
          "wrongFeedback": {
           "2700": "Dela – inte gånger. 900 i 3 lika delar.",
-          "450": "Tredjedel: dela i **3** delar, inte 2."
-         }
-        },
-        {
-         "q": "Hur långt har hon kvar?",
-         "answer": [
-          "300"
-         ],
-         "unit": "km",
-         "wrongFeedback": {
+          "450": "Tredjedel: dela i **3** delar, inte 2.",
           "600": "600 km har hon flugit. Frågan gäller det som är kvar."
          }
         }
@@ -4003,7 +3802,7 @@
         "options": {
          "a": [
           "",
-          "Vad klockan är **efter** 45 minuter"
+          "Vad klockan är efter 45 minuter"
          ],
          "b": [
           "",
@@ -4011,12 +3810,12 @@
          ],
          "c": [
           "",
-          "Vad klockan var **före** 11.20"
+          "Vad klockan var före 11.20"
          ]
         },
         "answer": "a",
         "why": "Vi söker ett klockslag: vad klockan är sedan.",
-        "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+        "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
        },
        {
         "kind": "numberline",
@@ -4182,7 +3981,7 @@
        "options": {
         "a": [
          "",
-         "Vad klockan är när tåget **kommer fram**"
+         "Vad klockan är när tåget kommer fram"
         ],
         "b": [
          "",
@@ -4190,12 +3989,12 @@
         ],
         "c": [
          "",
-         "När tåget **går**"
+         "När tåget går"
         ]
        },
        "answer": "a",
        "why": "Vi söker ett klockslag: när tåget är framme.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "numberline",
@@ -4356,11 +4155,11 @@
        "options": {
         "a": [
          "",
-         "Hur många **minuter** filmen är"
+         "Hur många minuter filmen är"
         ],
         "b": [
          "",
-         "Vad klockan är när filmen **slutar**"
+         "Vad klockan är när filmen slutar"
         ],
         "c": [
          "",
@@ -4369,7 +4168,7 @@
        },
        "answer": "a",
        "why": "Vi söker tiden mellan start och slut – i minuter.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "numberline",
@@ -4528,11 +4327,11 @@
        "options": {
         "a": [
          "",
-         "När de måste **åka** hemifrån"
+         "När de måste åka hemifrån"
         ],
         "b": [
          "",
-         "När de **kommer fram**"
+         "När de kommer fram"
         ],
         "c": [
          "",
@@ -4541,7 +4340,7 @@
        },
        "answer": "a",
        "why": "Vi söker en tid **före** 14.10.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "numberline",
@@ -4640,7 +4439,7 @@
         ]
        },
        "answer": "a",
-       "why": "14.50 är efter 14.10 – då har planet redan väntat. Rätt är 13.30.",
+       "why": "14.50 är efter 14.10 – då kommer de för sent. Rätt är 13.30.",
        "hint": "Ska de åka före eller efter 14.10?"
       }
      ],
@@ -4699,7 +4498,7 @@
        "options": {
         "a": [
          "",
-         "Vad klockan är när planet **landar**"
+         "Vad klockan är när planet landar"
         ],
         "b": [
          "",
@@ -4707,12 +4506,12 @@
         ],
         "c": [
          "",
-         "När planet **lyfter**"
+         "När planet lyfter"
         ]
        },
        "answer": "a",
        "why": "Vi söker ett klockslag: när planet landar.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "numberline",
@@ -4791,7 +4590,7 @@
        "kind": "tool",
        "ck": 5,
        "label": "Rimligt?",
-       "prompt": "Ditt svar är **12.15**. Är det rimligt?",
+       "prompt": "En kompis fick **12.15**. Är det rimligt?",
        "options": {
         "a": [
          "",
@@ -4964,7 +4763,7 @@
         "options": {
          "a": [
           "",
-          "Vad **varje** barns termometer visar"
+          "Vad varje barns termometer visar"
          ],
          "b": [
           "",
@@ -4977,7 +4776,7 @@
         },
         "answer": "a",
         "why": "Vi söker allas temperaturer.",
-        "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+        "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
        },
        {
         "kind": "numberline",
@@ -5177,7 +4976,7 @@
        "options": {
         "a": [
          "",
-         "Temperaturen på **varje** planet"
+         "Temperaturen på varje planet"
         ],
         "b": [
          "",
@@ -5190,7 +4989,7 @@
        },
        "answer": "a",
        "why": "Vi söker alla fyra temperaturer.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "numberline",
@@ -5376,7 +5175,7 @@
        "options": {
         "a": [
          "",
-         "Våningen för **var och en**"
+         "Våningen för var och en"
         ],
         "b": [
          "",
@@ -5389,7 +5188,7 @@
        },
        "answer": "a",
        "why": "Vi söker allas våningar.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "numberline",
@@ -5575,7 +5374,7 @@
        "options": {
         "a": [
          "",
-         "Var **var och en** är"
+         "Var var och en är"
         ],
         "b": [
          "",
@@ -5588,7 +5387,7 @@
        },
        "answer": "a",
        "why": "Vi söker allas plats.",
-       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
       },
       {
        "kind": "numberline",
@@ -5806,11 +5605,11 @@
      "options": {
       "a": [
        "",
-       "Hur mycket han sparar på **6 månader**"
+       "Hur mycket han sparar på 6 månader"
       ],
       "b": [
        "",
-       "Hur mycket han sparar på **en** månad"
+       "Hur mycket han sparar på en månad"
       ],
       "c": [
        "",
@@ -5819,7 +5618,7 @@
      },
      "answer": "a",
      "why": "Ett halvt år = 6 månader. Vi söker allt han sparar på den tiden.",
-     "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+     "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
     },
     {
      "kind": "tool",
@@ -5961,7 +5760,7 @@
      "options": {
       "a": [
        "",
-       "Vad klockan är **efter** 45 minuter"
+       "Vad klockan är efter 45 minuter"
       ],
       "b": [
        "",
@@ -5969,12 +5768,12 @@
       ],
       "c": [
        "",
-       "Vad klockan var **före** 11.20"
+       "Vad klockan var före 11.20"
       ]
      },
      "answer": "a",
      "why": "Vi söker ett klockslag: vad klockan är sedan.",
-     "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+     "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
     },
     {
      "kind": "tool",
@@ -6152,7 +5951,7 @@
      "options": {
       "a": [
        "",
-       "Hur stor **andel** av Sveriges längd han cyklar"
+       "Hur stor andel av Sveriges längd han cyklar"
       ],
       "b": [
        "",
@@ -6165,7 +5964,7 @@
      },
      "answer": "a",
      "why": "Vi söker en andel – ett bråk: hur stor del av 1500 km.",
-     "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+     "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
     },
     {
      "kind": "tool",
@@ -6349,11 +6148,11 @@
      "options": {
       "a": [
        "",
-       "Hur många som är **15 år eller äldre**"
+       "Hur många som är 15 år eller äldre"
       ],
       "b": [
        "",
-       "Hur många som är **yngre** än 15 år"
+       "Hur många som är yngre än 15 år"
       ],
       "c": [
        "",
@@ -6362,7 +6161,7 @@
      },
      "answer": "a",
      "why": "Vi söker de som är 15 år eller äldre – resten, inte de yngre.",
-     "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+     "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
     },
     {
      "kind": "tool",
@@ -6528,7 +6327,7 @@
      "options": {
       "a": [
        "",
-       "Temperaturen den **25** november"
+       "Temperaturen den 25 november"
       ],
       "b": [
        "",
@@ -6541,7 +6340,7 @@
      },
      "answer": "a",
      "why": "Vi söker temperaturen den 25.",
-     "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+     "hint": "Leta upp frågan – den kan stå först eller sist. Läs den ord för ord: vem eller vad frågar den om?"
     },
     {
      "kind": "tool",
@@ -6624,7 +6423,7 @@
      "kind": "tool",
      "ck": 5,
      "label": "Rimligt?",
-     "prompt": "Ditt svar är **−9 grader**. Är det rimligt?",
+     "prompt": "En kompis fick **−9 grader**. Är det rimligt?",
      "options": {
       "a": [
        "",
@@ -6632,7 +6431,7 @@
       ],
       "b": [
        "",
-       "Nej – det blir kallare, så det kan inte vara minus."
+       "Ja – men bara för att minus alltid är rätt i november."
       ],
       "c": [
        "",
