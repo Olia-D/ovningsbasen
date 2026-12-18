@@ -550,6 +550,9 @@
     box.addEventListener('click', function (e) {
       var b = e.target.closest('.toolbtn'); if (!b || finished) return;
       if (b.getAttribute('data-t') === st.answer) { fb.innerHTML = '<div class="fb ok pop"><span class="head">Bra val! 🧰</span>' + fmt(st.why || '') + '</div>'; finish(false); }
+      else if (st.label === 'Rimligt?' && st.options && (function () { var w = function (k) { return String(st.options[k][1]).split(/[\s–]/)[0]; }; return w(b.getAttribute('data-t')) === w(st.answer); })()) {
+        b.classList.add('miss'); fb.innerHTML = '<div class="fb near pop">Rätt att ' + (/^Ja/.test(st.options[st.answer][1]) ? 'det stämmer' : 'det inte stämmer') + ' – men skälet håller inte. Vilket skäl visar det?</div>';
+      }
       else { b.classList.add('miss'); fb.innerHTML = '<div class="fb near pop">' + fmt((st.wrong && st.wrong[b.getAttribute('data-t')]) || (st.options ? ({ 'Välj uträkning': 'Hmm, prova en annan uträkning. ', 'Rimligt?': 'Tänk igen: kan det svaret stämma? ', 'Kolla': 'Räkna efter en gång till. ', 'Vad söker jag?': 'Läs frågan igen – noga. Vad ska du ta reda på? ', 'Räkna': 'Inte riktigt. ' }[st.label] || 'Hmm, prova en annan modell. ') : 'Hmm, prova ett annat verktyg. ') + (st.hint || '')) + '</div>'; }
     });
     return { show: function () { fb.innerHTML = '<div class="fb ok pop"><span class="head">Så här:</span>' + fmt(st.why || '') + '</div>'; finish(true); } };

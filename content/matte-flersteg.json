@@ -3054,7 +3054,7 @@
    "learn": [
     {
      "title": "Procent och bråk av ett tal 🍰",
-     "text": "**10 %** = en tiondel · **20 %** = en femtedel · **25 %** = en fjärdedel · **50 %** = hälften\nAndel av något: **dela** helheten i lika delar.\n**Resten** = helheten minus delen. Räkna först hur många delar resten är."
+     "text": "**10 %** = en tiondel · **20 %** = en femtedel · **25 %** = en fjärdedel · **40 %** = två femtedelar · **50 %** = hälften\nAndel av något: **dela** helheten i lika delar.\n**Resten** = helheten minus delen. Räkna först hur många delar resten är."
     },
     {
      "title": "Exempel: resten 🧮",
@@ -5267,23 +5267,23 @@
        "kind": "tool",
        "ck": 5,
        "label": "Kolla",
-       "prompt": "Kolla: Bo (−6) ska vara 6 våningar under Ali (0). Stämmer det?",
+       "prompt": "En kompis skrev att Bo är på våning −5. Stämmer det med ledtråden \"Bo är 6 våningar under Ali\" (Ali = 0)?",
        "options": {
         "a": [
          "",
-         "Ja: 0 − 6 = −6"
+         "Nej: 0 − 6 = −6, inte −5"
         ],
         "b": [
          "",
-         "Nej: 0 − 6 = 6"
+         "Ja: 0 − 6 = −5"
         ],
         "c": [
          "",
-         "Nej: 0 − 6 = −5"
+         "Ja: Bo är under marken, så minus stämmer"
         ]
        },
        "answer": "a",
-       "why": "Från 0 ner 6 våningar: −6. Det stämmer.",
+       "why": "Från 0 ner 6 våningar blir −6. Kompisen hoppade ett steg för lite.",
        "hint": "Börja på talet i parentesen och hoppa så många steg som ledtråden säger."
       }
      ],
