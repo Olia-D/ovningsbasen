@@ -1,0 +1,6669 @@
+{
+ "id": "matte-flersteg",
+ "subject": "matte",
+ "subjectName": "Matte",
+ "kind": "missions",
+ "title": "Pilotens checklista: dela upp problemet",
+ "icon": "✈️",
+ "intro": "Hej, pilot! Svåra textuppgifter blir lätta när du **delar upp dem**.\nDu får en checklista med fem frågor. Den använder du i varje uppgift – tills du kan den utantill.\nKör du fast? Tryck på 💡 **Ledtråd** – det är helt okej.",
+ "mixedTitle": "Provets uppgifter ✈️",
+ "mixedIntro": "Uppgifterna från ditt prov – nu helt själv. Checklistan är gömd: kan du den utantill? Du får kika om du behöver. Efter varje uppgift: skriv lösningen i häftet med rubrikerna.",
+ "topics": [
+  {
+   "id": "vet-soker",
+   "title": "Vad vet jag? Vad söker jag?",
+   "learn": [
+    {
+     "title": "Pilotens checklista ✈️",
+     "text": "Piloter går igenom samma **checklista** före varje flygning – även när de har flugit tusen gånger. Du får en checklista för textuppgifter:\n1. **Vad vet jag?**\n2. **Vad söker jag?**\n3. **Rita!**\n4. **Vad är första lilla frågan?**\n5. **Är svaret rimligt?** – kan svaret stämma?\nSäg frågorna tyst för dig själv – varje gång."
+    },
+    {
+     "title": "Vad vet jag? 🗂️",
+     "text": "Skriv varje tal **med vad det betyder**: inte bara 40, utan **40 platser i varje vagn**.\nVissa tal behövs inte alls – dem stryker du.\nHär är en uppgift från ditt prov:",
+     "try": {
+      "type": "mission",
+      "sentences": [
+       "En idrottsförening har 96 medlemmar.",
+       "Fem åttondelar är yngre än 15 år.",
+       "Hur många är 15 år eller äldre?"
+      ],
+      "steps": [
+       {
+        "kind": "know",
+        "ck": 1,
+        "rows": [
+         {
+          "fact": "96 medlemmar",
+          "answer": "alla medlemmar",
+          "options": [
+           "alla medlemmar",
+           "andelen som är yngre än 15 år",
+           "en ålder – inte ett antal",
+           "andelen som är 15 år eller äldre",
+           "behövs inte"
+          ]
+         },
+         {
+          "fact": "fem åttondelar",
+          "answer": "andelen som är yngre än 15 år",
+          "options": [
+           "alla medlemmar",
+           "andelen som är yngre än 15 år",
+           "en ålder – inte ett antal",
+           "andelen som är 15 år eller äldre",
+           "behövs inte"
+          ]
+         },
+         {
+          "fact": "15 år",
+          "answer": "en ålder – inte ett antal",
+          "options": [
+           "alla medlemmar",
+           "andelen som är yngre än 15 år",
+           "en ålder – inte ett antal",
+           "andelen som är 15 år eller äldre"
+          ],
+          "hint": "15 år är en ålder. Det är inte hur många medlemmar det är."
+         }
+        ],
+        "why": "96 är helheten. Fem åttondelar är yngre. 15 år är en ålder – inget antal."
+       },
+       {
+        "kind": "tool",
+        "ck": 2,
+        "label": "Vad söker jag?",
+        "prompt": "Vad söker jag? Läs frågan noga och välj.",
+        "options": {
+         "a": [
+          "",
+          "Hur många som är **15 år eller äldre**"
+         ],
+         "b": [
+          "",
+          "Hur många som är **yngre** än 15 år"
+         ],
+         "c": [
+          "",
+          "Hur många medlemmar det finns"
+         ]
+        },
+        "answer": "a",
+        "why": "Vi söker de som är 15 år eller äldre – resten, inte de yngre.",
+        "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       },
+       {
+        "kind": "bar",
+        "ck": 3,
+        "model": {
+         "type": "groups",
+         "n": 8
+        },
+        "slots": {
+         "whole": "96",
+         "per": "?"
+        },
+        "labels": {
+         "whole": "Alla",
+         "parts": "8 delar"
+        },
+        "why": "96 medlemmar i 8 lika delar. 5 delar är yngre, resten – 3 delar – är 15 år eller äldre.",
+        "extra": [
+         "5",
+         "15",
+         "96 − 5"
+        ]
+       },
+       {
+        "kind": "plan",
+        "ck": 4,
+        "items": [
+         [
+          "Hur många åttondelar är 15 år eller äldre?",
+          "Hur många är en åttondel?"
+         ],
+         "Hur många är tre åttondelar?"
+        ],
+        "extra": [
+         "Vad blir 96 − 15?"
+        ]
+       },
+       {
+        "kind": "calcs",
+        "rows": [
+         {
+          "q": "Hur många åttondelar är 15 år eller äldre?",
+          "answer": [
+           "3"
+          ],
+          "unit": "åttondelar",
+          "wrongFeedback": {
+           "5": "Fem åttondelar är de **yngre**. Hur många åttondelar är kvar av 8?"
+          }
+         },
+         {
+          "q": "Hur många är en åttondel?",
+          "answer": [
+           "12"
+          ],
+          "unit": "medlemmar",
+          "wrongFeedback": {
+           "88": "En åttondel: dela 96 i 8 lika delar.",
+           "768": "Dela – inte gånger."
+          }
+         },
+         {
+          "q": "Hur många är tre åttondelar?",
+          "answer": [
+           "36"
+          ],
+          "unit": "medlemmar",
+          "wrongFeedback": {
+           "60": "60 är de yngre (5 åttondelar). Frågan gäller de äldre."
+          }
+         }
+        ],
+        "why": "8 − 5 = 3 åttondelar. 96 / 8 = 12. 3 × 12 = 36.",
+        "ck": 4
+       },
+       {
+        "kind": "tool",
+        "ck": 5,
+        "label": "Rimligt?",
+        "prompt": "En kompis fick **60 medlemmar**. Är det rimligt?",
+        "options": {
+         "a": [
+          "",
+          "Nej – 60 är de yngre. De äldre är bara 3 av 8 delar, färre än hälften."
+         ],
+         "b": [
+          "",
+          "Ja – 5 × 12 = 60, och det står fem åttondelar."
+         ],
+         "c": [
+          "",
+          "Ja – 60 är mindre än 96, så det stämmer."
+         ]
+        },
+        "answer": "a",
+        "why": "Fem åttondelar är de yngre (60). De äldre är 3 åttondelar: 36.",
+        "hint": "Är de äldre fler eller färre än hälften av 96?"
+       }
+      ],
+      "explain": "Resten-frågor: räkna först hur stor andel resten är.",
+      "paper": {
+       "vet": "96 medlemmar · 5/8 yngre än 15 · (15 år är en ålder)",
+       "soker": "Hur många är 15 år eller äldre?",
+       "rita": "Stapel: 96 i 8 lika delar – 5 yngre, 3 äldre",
+       "plan": [
+        "Hur många åttondelar är äldre?",
+        "En åttondel?",
+        "Tre åttondelar?"
+       ],
+       "rakna": [
+        "8 − 5 = 3 åttondelar",
+        "96 / 8 = 12 medlemmar",
+        "3 × 12 = 36 medlemmar"
+       ],
+       "svar": "36 medlemmar",
+       "kolla": "Mindre än hälften (48) – rimligt ✓"
+      },
+      "ck": 1,
+      "paperLevel": 1,
+      "demo": true
+     }
+    },
+    {
+     "title": "På provet: skriv så här ✏️",
+     "text": "Gör rubriker i häftet: **Vet – Söker – Rita – Plan – Räkna – Svar – Rimligt?**\nEn rad = en liten fråga. Skriv enheten (kr, km, minuter) på varje rad.\nSkriv aldrig flera = på samma rad.",
+     "try": {
+      "type": "single",
+      "q": "Vilken rad är rätt skriven i häftet?",
+      "options": [
+       "1/5 = 80 = 6",
+       "400 / 5 = 80 kr",
+       "80 = 6 = 480"
+      ],
+      "answer": 1,
+      "explain": "En rad = en uträkning som stämmer. 1/5 är inte 80, och 80 är inte 6.",
+      "wrongFeedback": {
+       "0": "1/5 är inte lika med 80. Skriv en uträkning per rad: 400 / 5 = 80 kr.",
+       "2": "80 är inte lika med 6. Skriv en uträkning per rad."
+      }
+     }
+    }
+   ],
+   "test": [
+    {
+     "type": "mission",
+     "sentences": [
+      "Ett tåg har 8 vagnar.",
+      "Varje vagn har 40 platser.",
+      "25 platser är tomma.",
+      "Tåget kör 120 km i timmen.",
+      "Hur många passagerare sitter på tåget?"
+     ],
+     "steps": [
+      {
+       "kind": "know",
+       "ck": 1,
+       "rows": [
+        {
+         "fact": "8 vagnar",
+         "answer": "antal vagnar",
+         "options": [
+          "antal vagnar",
+          "platser i varje vagn",
+          "tomma platser på hela tåget",
+          "behövs inte",
+          "platser på hela tåget",
+          "tomma platser i varje vagn"
+         ]
+        },
+        {
+         "fact": "40 platser",
+         "answer": "platser i varje vagn",
+         "options": [
+          "antal vagnar",
+          "platser i varje vagn",
+          "tomma platser på hela tåget",
+          "behövs inte",
+          "platser på hela tåget",
+          "tomma platser i varje vagn"
+         ]
+        },
+        {
+         "fact": "25 platser är tomma",
+         "answer": "tomma platser på hela tåget",
+         "options": [
+          "antal vagnar",
+          "platser i varje vagn",
+          "tomma platser på hela tåget",
+          "behövs inte",
+          "platser på hela tåget",
+          "tomma platser i varje vagn"
+         ]
+        },
+        {
+         "fact": "120 km i timmen",
+         "answer": "behövs inte",
+         "options": [
+          "antal vagnar",
+          "platser i varje vagn",
+          "tomma platser på hela tåget",
+          "behövs inte",
+          "platser på hela tåget",
+          "tomma platser i varje vagn"
+         ],
+         "hint": "Frågan handlar om passagerare. Behövs farten?"
+        }
+       ],
+       "why": "120 km i timmen handlar om fart – det behövs inte för frågan."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur många platser som är **upptagna**"
+        ],
+        "b": [
+         "",
+         "Hur många platser som är **tomma**"
+        ],
+        "c": [
+         "",
+         "Hur många platser det finns på **hela** tåget"
+        ]
+       },
+       "answer": "a",
+       "why": "Passagerarna sitter på de upptagna platserna.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "bar",
+       "ck": 3,
+       "model": {
+        "type": "partwhole",
+        "sizes": [
+         2,
+         1
+        ]
+       },
+       "slots": {
+        "whole": "8 × 40",
+        "p0": "?",
+        "p1": "25"
+       },
+       "labels": {
+        "whole": "Alla platser",
+        "parts": "Upptagna | Tomma"
+       },
+       "why": "Alla platser (8 × 40) är helheten. Tomma är en del. Du söker den andra delen.",
+       "extra": [
+        "120",
+        "8 + 40",
+        "40 − 25"
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Hur många platser finns det på hela tåget?",
+        "Hur många platser är upptagna?"
+       ],
+       "extra": [
+        "Vad blir 40 − 25?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur många platser finns det på hela tåget?",
+         "answer": [
+          "320"
+         ],
+         "unit": "platser",
+         "wrongFeedback": {
+          "48": "8 vagnar med 40 platser i **varje** vagn – lika grupper. Gånger!"
+         }
+        },
+        {
+         "q": "Hur många platser är upptagna?",
+         "answer": [
+          "295"
+         ],
+         "unit": "platser",
+         "wrongFeedback": {
+          "345": "Tomma platser har ingen passagerare. Blir det fler eller färre?"
+         }
+        }
+       ],
+       "why": "8 × 40 = 320 platser. 320 − 25 = 295.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "En kompis fick **345 passagerare**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Nej – det är fler än alla 320 platser på tåget."
+        ],
+        "b": [
+         "",
+         "Ja – 345 är nära 320, så det stämmer nästan."
+        ],
+        "c": [
+         "",
+         "Ja – man lägger ihop talen när det står tomma."
+        ]
+       },
+       "answer": "a",
+       "why": "Det kan inte sitta fler passagerare än det finns platser. 295 är rätt.",
+       "hint": "Kan det sitta fler passagerare än det finns platser?"
+      }
+     ],
+     "explain": "Två små frågor: först alla platser, sedan de upptagna.",
+     "paper": {
+      "vet": "8 vagnar · 40 platser i varje · 25 tomma · (120 km i timmen behövs inte)",
+      "soker": "Hur många passagerare?",
+      "rita": "Stapel: alla platser (8 × 40) = upptagna (?) + tomma (25)",
+      "plan": [
+       "Alla platser?",
+       "Upptagna?"
+      ],
+      "rakna": [
+       "8 × 40 = 320 platser",
+       "320 − 25 = 295 platser"
+      ],
+      "svar": "295 passagerare",
+      "kolla": "Färre än 320 – rimligt ✓"
+     },
+     "ck": 1,
+     "paperLevel": 1
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "Ett rymdskepp har 500 liter bränsle.",
+      "Varje hopp mellan två planeter kostar 60 liter.",
+      "Skeppet gör 4 hopp.",
+      "Skeppet är 30 meter långt och har 3 piloter.",
+      "Hur mycket bränsle är kvar?"
+     ],
+     "steps": [
+      {
+       "kind": "know",
+       "ck": 1,
+       "rows": [
+        {
+         "fact": "500 liter bränsle",
+         "answer": "bränsle från början",
+         "options": [
+          "bränsle från början",
+          "bränsle för ett hopp",
+          "antal hopp",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "60 liter",
+         "answer": "bränsle för ett hopp",
+         "options": [
+          "bränsle från början",
+          "bränsle för ett hopp",
+          "antal hopp",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "4 hopp",
+         "answer": "antal hopp",
+         "options": [
+          "bränsle från början",
+          "bränsle för ett hopp",
+          "antal hopp",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "30 meter långt",
+         "answer": "behövs inte",
+         "options": [
+          "bränsle från början",
+          "bränsle för ett hopp",
+          "antal hopp",
+          "behövs inte"
+         ],
+         "hint": "Frågan handlar om bränsle. Behövs längden?"
+        },
+        {
+         "fact": "3 piloter",
+         "answer": "behövs inte",
+         "options": [
+          "bränsle från början",
+          "bränsle för ett hopp",
+          "antal hopp",
+          "behövs inte"
+         ],
+         "hint": "Piloterna använder inget bränsle i den här uppgiften."
+        }
+       ],
+       "why": "Längden och piloterna behövs inte – frågan handlar om bränsle."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur mycket bränsle som är **kvar**"
+        ],
+        "b": [
+         "",
+         "Hur mycket bränsle som **går åt**"
+        ],
+        "c": [
+         "",
+         "Hur mycket bränsle ett hopp kostar"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker det som blir kvar efter 4 hopp.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "bar",
+       "ck": 3,
+       "model": {
+        "type": "partwhole",
+        "sizes": [
+         2,
+         1
+        ]
+       },
+       "slots": {
+        "whole": "500",
+        "p0": "4 × 60",
+        "p1": "?"
+       },
+       "labels": {
+        "whole": "Allt bränsle",
+        "parts": "Använt | Kvar"
+       },
+       "why": "Allt bränsle (500) är helheten. Använt är 4 × 60. Kvar är **?**",
+       "extra": [
+        "30",
+        "3",
+        "4 + 60",
+        "500 − 60"
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Hur mycket bränsle går åt på 4 hopp?",
+        "Hur mycket bränsle är kvar?"
+       ],
+       "extra": [
+        "Vad blir 500 − 60?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur mycket bränsle går åt på 4 hopp?",
+         "answer": [
+          "240"
+         ],
+         "unit": "liter",
+         "wrongFeedback": {
+          "64": "4 hopp med 60 liter i **varje** hopp – gånger!"
+         }
+        },
+        {
+         "q": "Hur mycket bränsle är kvar?",
+         "answer": [
+          "260"
+         ],
+         "unit": "liter",
+         "wrongFeedback": {
+          "740": "Bränslet går åt – blir det mer eller mindre kvar?",
+          "440": "440 är kvar efter **ett** hopp. Skeppet gör 4 hopp."
+         }
+        }
+       ],
+       "why": "4 × 60 = 240 liter. 500 − 240 = 260 liter.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "Ditt svar är **260 liter**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Ja – mindre än 500, för en del bränsle gick åt."
+        ],
+        "b": [
+         "",
+         "Nej – skeppet flög, så det måste bli mer än 500."
+        ],
+        "c": [
+         "",
+         "Nej – det måste bli exakt 60, för ett hopp kostar 60."
+        ]
+       },
+       "answer": "a",
+       "why": "Bränsle går åt, så det blir mindre än 500. 260 är rimligt.",
+       "hint": "Blir bränslet mer eller mindre när skeppet flyger?"
+      }
+     ],
+     "explain": "Först det som gick åt, sedan det som är kvar.",
+     "paper": {
+      "vet": "500 liter från början · 60 liter per hopp · 4 hopp · (30 m och 3 piloter behövs inte)",
+      "soker": "Hur mycket bränsle är kvar?",
+      "rita": "Stapel: 500 = använt (4 × 60) + kvar (?)",
+      "plan": [
+       "Använt?",
+       "Kvar?"
+      ],
+      "rakna": [
+       "4 × 60 = 240 liter",
+       "500 − 240 = 260 liter"
+      ],
+      "svar": "260 liter",
+      "kolla": "Mindre än 500 – rimligt ✓"
+     },
+     "ck": 1,
+     "paperLevel": 1
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "En byggare vill bygga en mur med 9 rader.",
+      "Varje rad har 12 stenblock.",
+      "Hon har redan 70 stenblock.",
+      "Hur många stenblock till behöver hon?"
+     ],
+     "steps": [
+      {
+       "kind": "know",
+       "ck": 1,
+       "rows": [
+        {
+         "fact": "9 rader",
+         "answer": "antal rader",
+         "options": [
+          "antal rader",
+          "block i varje rad",
+          "block hon redan har",
+          "block i hela muren",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "12 stenblock",
+         "answer": "block i varje rad",
+         "options": [
+          "antal rader",
+          "block i varje rad",
+          "block hon redan har",
+          "block i hela muren",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "70 stenblock",
+         "answer": "block hon redan har",
+         "options": [
+          "antal rader",
+          "block i varje rad",
+          "block hon redan har",
+          "block i hela muren",
+          "behövs inte"
+         ]
+        }
+       ],
+       "why": "Här behövs alla tal."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur många block som **saknas**"
+        ],
+        "b": [
+         "",
+         "Hur många block **hela** muren har"
+        ],
+        "c": [
+         "",
+         "Hur många block hon **redan** har"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker de block hon behöver till – det som saknas.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "bar",
+       "ck": 3,
+       "model": {
+        "type": "partwhole",
+        "sizes": [
+         2,
+         1
+        ]
+       },
+       "slots": {
+        "whole": "9 × 12",
+        "p0": "70",
+        "p1": "?"
+       },
+       "labels": {
+        "whole": "Hela muren",
+        "parts": "Har redan | Behöver till"
+       },
+       "why": "Hela muren är 9 × 12. Hon har 70. Det som saknas är **?**",
+       "extra": [
+        "9 + 12",
+        "70 − 12"
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Hur många block behövs till hela muren?",
+        "Hur många block saknas?"
+       ],
+       "extra": [
+        "Vad blir 70 − 12?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur många block behövs till hela muren?",
+         "answer": [
+          "108"
+         ],
+         "unit": "block",
+         "wrongFeedback": {
+          "21": "9 rader med 12 block i **varje** rad – gånger!"
+         }
+        },
+        {
+         "q": "Hur många block saknas?",
+         "answer": [
+          "38"
+         ],
+         "unit": "block",
+         "wrongFeedback": {
+          "178": "Hon har redan 70. Behöver hon fler eller färre än hela muren?"
+         }
+        }
+       ],
+       "why": "9 × 12 = 108. 108 − 70 = 38.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Kolla",
+       "prompt": "Kolla baklänges: **70 + 38 = ?**",
+       "options": {
+        "a": [
+         "",
+         "108 – precis hela muren ✓"
+        ],
+        "b": [
+         "",
+         "98"
+        ],
+        "c": [
+         "",
+         "118"
+        ]
+       },
+       "answer": "a",
+       "why": "70 + 38 = 108. Det är hela muren – svaret stämmer.",
+       "hint": "Räkna baklänges. Blir det samma tal som i texten?"
+      }
+     ],
+     "explain": "Kolla baklänges: det hon har + det som saknas = hela muren.",
+     "paper": {
+      "vet": "9 rader · 12 block i varje · har 70",
+      "soker": "Hur många block saknas?",
+      "rita": "Stapel: hela muren (9 × 12) = har (70) + saknas (?)",
+      "plan": [
+       "Hela muren?",
+       "Saknas?"
+      ],
+      "rakna": [
+       "9 × 12 = 108 block",
+       "108 − 70 = 38 block"
+      ],
+      "svar": "38 block",
+      "kolla": "70 + 38 = 108 ✓"
+     },
+     "ck": 1,
+     "paperLevel": 1
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "Mira köper 3 modellflygplan för 45 kr styck.",
+      "Hennes bror köper 2 tåg för 60 kr styck.",
+      "Affären stänger klockan 18.",
+      "Hur mycket mer betalar Mira än hennes bror?"
+     ],
+     "steps": [
+      {
+       "kind": "know",
+       "ck": 1,
+       "rows": [
+        {
+         "fact": "3 modellflygplan",
+         "answer": "antal plan Mira köper",
+         "options": [
+          "antal plan Mira köper",
+          "pris för ett plan",
+          "antal tåg brodern köper",
+          "pris för ett tåg",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "45 kr styck",
+         "answer": "pris för ett plan",
+         "options": [
+          "antal plan Mira köper",
+          "pris för ett plan",
+          "antal tåg brodern köper",
+          "pris för ett tåg",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "2 tåg",
+         "answer": "antal tåg brodern köper",
+         "options": [
+          "antal plan Mira köper",
+          "pris för ett plan",
+          "antal tåg brodern köper",
+          "pris för ett tåg",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "60 kr styck",
+         "answer": "pris för ett tåg",
+         "options": [
+          "antal plan Mira köper",
+          "pris för ett plan",
+          "antal tåg brodern köper",
+          "pris för ett tåg",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "klockan 18",
+         "answer": "behövs inte",
+         "options": [
+          "antal plan Mira köper",
+          "pris för ett plan",
+          "antal tåg brodern köper",
+          "pris för ett tåg",
+          "behövs inte"
+         ],
+         "hint": "Frågan handlar om pengar. Behövs klockslaget?"
+        }
+       ],
+       "why": "Klockslaget behövs inte."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur mycket **mer** Mira betalar"
+        ],
+        "b": [
+         "",
+         "Hur mycket de betalar **tillsammans**"
+        ],
+        "c": [
+         "",
+         "Hur mycket **Mira** betalar"
+        ]
+       },
+       "answer": "a",
+       "why": "\"Hur mycket mer\" = skillnaden mellan dem.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "bar",
+       "ck": 3,
+       "model": {
+        "type": "compare",
+        "sizes": [
+         135,
+         120
+        ]
+       },
+       "slots": {
+        "big": "3 × 45",
+        "small": "2 × 60",
+        "diff": "?"
+       },
+       "labels": {
+        "big": "Mira",
+        "small": "Brodern"
+       },
+       "why": "Mira betalar mest (3 × 45). Brodern betalar 2 × 60. Skillnaden är **?**",
+       "extra": [
+        "3 + 45",
+        "60 − 45",
+        "18"
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        [
+         "Hur mycket betalar Mira?",
+         "Hur mycket betalar brodern?"
+        ],
+        "Hur mycket mer betalar Mira?"
+       ],
+       "extra": [
+        "Vad blir 60 − 45?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur mycket betalar Mira?",
+         "answer": [
+          "135"
+         ],
+         "unit": "kr",
+         "wrongFeedback": {
+          "48": "3 plan för 45 kr **styck** – gånger!"
+         }
+        },
+        {
+         "q": "Hur mycket betalar brodern?",
+         "answer": [
+          "120"
+         ],
+         "unit": "kr",
+         "wrongFeedback": {
+          "62": "2 tåg för 60 kr **styck** – gånger!"
+         }
+        },
+        {
+         "q": "Hur mycket mer betalar Mira?",
+         "answer": [
+          "15"
+         ],
+         "unit": "kr",
+         "wrongFeedback": {
+          "255": "255 kr betalar de **tillsammans**. \"Hur mycket mer\" är skillnaden."
+         }
+        }
+       ],
+       "why": "3 × 45 = 135 kr. 2 × 60 = 120 kr. 135 − 120 = 15 kr.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "En kompis fick **255 kr**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Nej – 255 kr är vad de betalar tillsammans, inte skillnaden."
+        ],
+        "b": [
+         "",
+         "Ja – Mira betalar mer, så svaret ska vara stort."
+        ],
+        "c": [
+         "",
+         "Ja – när det står \"mer\" ska man lägga ihop."
+        ]
+       },
+       "answer": "a",
+       "why": "\"Hur mycket mer\" betyder skillnaden: 135 − 120 = 15 kr.",
+       "hint": "Frågar uppgiften om båda tillsammans – eller om skillnaden?"
+      }
+     ],
+     "explain": "\"Hur mycket mer\" = skillnaden. Jämför de två beloppen.",
+     "paper": {
+      "vet": "Mira: 3 plan för 45 kr · brodern: 2 tåg för 60 kr · (kl 18 behövs inte)",
+      "soker": "Hur mycket mer betalar Mira?",
+      "rita": "Jämförelse: Mira (3 × 45), brodern (2 × 60), skillnad (?)",
+      "plan": [
+       "Mira?",
+       "Brodern?",
+       "Skillnaden?"
+      ],
+      "rakna": [
+       "3 × 45 = 135 kr",
+       "2 × 60 = 120 kr",
+       "135 − 120 = 15 kr"
+      ],
+      "svar": "15 kr",
+      "kolla": "Mira betalar lite mer – rimligt ✓"
+     },
+     "ck": 1,
+     "paperLevel": 1
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "En buss har 12 rader med 4 platser i varje rad.",
+      "9 platser är tomma.",
+      "Bussen är 12 meter lång.",
+      "Hur många personer sitter på bussen?"
+     ],
+     "paperFirst": true,
+     "paper": {
+      "vet": "12 rader · 4 platser i varje · 9 tomma · (12 meter behövs inte)",
+      "soker": "Hur många sitter på bussen?",
+      "rita": "Stapel: alla platser (12 × 4) = sitter (?) + tomma (9)",
+      "plan": [
+       "Alla platser?",
+       "Sitter?"
+      ],
+      "rakna": [
+       "12 × 4 = 48 platser",
+       "48 − 9 = 39 personer"
+      ],
+      "svar": "39 personer",
+      "kolla": "39 + 9 = 48 ✓"
+     },
+     "explain": "Bra! Titta nu om ditt häfte ser ut ungefär så här.",
+     "steps": [
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Ditt svar",
+         "answer": [
+          "39"
+         ],
+         "unit": "personer",
+         "wrongFeedback": {
+          "57": "De 9 tomma platserna har ingen på sig – blir det fler eller färre?",
+          "7": "12 rader med 4 i **varje** rad – gånger först."
+         }
+        }
+       ],
+       "why": "Rätt svar!",
+       "label": "Skriv svaret",
+       "prompt": "Skriv svaret från ditt häfte."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dolda-tal",
+   "title": "Dolda tal i orden",
+   "learn": [
+    {
+     "title": "Tal som gömmer sig 🕵️",
+     "text": "Ibland står talet inte som siffror. Det gömmer sig i orden:\n**fram och tillbaka** = vägen 2 gånger\n**en vecka** = 7 dagar · **skoldagar i en vecka** = 5\n**ett halvt år** = 6 månader\n**ett dussin** = 12\n**en kvart** = 15 minuter · **en halvtimme** = 30 minuter\n**1 mil** = 10 km"
+    },
+    {
+     "title": "Från ditt prov: Jonas cyklar 🚲",
+     "text": "Den här uppgiften har **två** dolda tal. Titta hur checklistan hittar dem:",
+     "try": {
+      "type": "mission",
+      "sentences": [
+       "Jonas har 2,5 km till skolan.",
+       "Han cyklar fram och tillbaka varje dag.",
+       "Han går i skolan fem dagar i veckan under 40 veckor.",
+       "Hur stor andel av Sveriges längd motsvarar den sträcka som Jonas cyklar, om Sveriges längd är 150 mil?",
+       "Svara med ett bråk i enklaste form."
+      ],
+      "steps": [
+       {
+        "kind": "know",
+        "ck": 1,
+        "rows": [
+         {
+          "fact": "2,5 km till skolan",
+          "answer": "vägen till skolan (en väg)",
+          "options": [
+           "vägen till skolan (en väg)",
+           "två gånger vägen",
+           "skoldagar per vecka",
+           "veckor med skola",
+           "1500 km (Sveriges längd)",
+           "150 km",
+           "behövs inte"
+          ]
+         },
+         {
+          "fact": "fram och tillbaka",
+          "answer": "två gånger vägen",
+          "options": [
+           "vägen till skolan (en väg)",
+           "två gånger vägen",
+           "skoldagar per vecka",
+           "veckor med skola",
+           "1500 km (Sveriges längd)",
+           "150 km",
+           "behövs inte"
+          ]
+         },
+         {
+          "fact": "fem dagar i veckan",
+          "answer": "skoldagar per vecka",
+          "options": [
+           "vägen till skolan (en väg)",
+           "två gånger vägen",
+           "skoldagar per vecka",
+           "veckor med skola",
+           "1500 km (Sveriges längd)",
+           "150 km",
+           "behövs inte"
+          ]
+         },
+         {
+          "fact": "40 veckor",
+          "answer": "veckor med skola",
+          "options": [
+           "vägen till skolan (en väg)",
+           "två gånger vägen",
+           "skoldagar per vecka",
+           "veckor med skola",
+           "1500 km (Sveriges längd)",
+           "150 km",
+           "behövs inte"
+          ]
+         },
+         {
+          "fact": "150 mil",
+          "answer": "1500 km (Sveriges längd)",
+          "options": [
+           "vägen till skolan (en väg)",
+           "två gånger vägen",
+           "skoldagar per vecka",
+           "veckor med skola",
+           "1500 km (Sveriges längd)",
+           "150 km",
+           "behövs inte"
+          ],
+          "hint": "1 mil = 10 km. 150 mil = 150 × 10 km."
+         }
+        ],
+        "why": "Fram och tillbaka = 2 gånger vägen. 150 mil = 1500 km."
+       },
+       {
+        "kind": "tool",
+        "ck": 2,
+        "label": "Vad söker jag?",
+        "prompt": "Vad söker jag? Läs frågan noga och välj.",
+        "options": {
+         "a": [
+          "",
+          "Hur stor **andel** av Sveriges längd han cyklar"
+         ],
+         "b": [
+          "",
+          "Hur många km han cyklar på en vecka"
+         ],
+         "c": [
+          "",
+          "Hur lång Sverige är"
+         ]
+        },
+        "answer": "a",
+        "why": "Vi söker en andel – ett bråk: hur stor del av 1500 km.",
+        "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       },
+       {
+        "kind": "bar",
+        "ck": 3,
+        "model": {
+         "type": "groups",
+         "n": 5
+        },
+        "slots": {
+         "whole": "?",
+         "per": "2 × 2,5"
+        },
+        "labels": {
+         "whole": "En vecka",
+         "parts": "5 skoldagar"
+        },
+        "why": "Varje skoldag cyklar han 2 × 2,5 km. En vecka har 5 sådana dagar.",
+        "extra": [
+         "2,5",
+         "40",
+         "2 + 2,5"
+        ]
+       },
+       {
+        "kind": "plan",
+        "ck": 4,
+        "items": [
+         "Hur långt cyklar han på en dag?",
+         "Hur långt cyklar han på en vecka?",
+         "Hur långt cyklar han på 40 veckor?",
+         "Hur stor andel av 1500 km är det?"
+        ],
+        "extra": [
+         "Vad blir 150 − 40?"
+        ]
+       },
+       {
+        "kind": "calcs",
+        "rows": [
+         {
+          "q": "Hur långt cyklar han på en dag?",
+          "answer": [
+           "5"
+          ],
+          "unit": "km",
+          "wrongFeedback": {
+           "2.5": "Fram **och tillbaka** – två gånger 2,5 km."
+          }
+         },
+         {
+          "q": "Hur långt cyklar han på en vecka?",
+          "answer": [
+           "25"
+          ],
+          "unit": "km"
+         },
+         {
+          "q": "Hur långt cyklar han på 40 veckor?",
+          "answer": [
+           "1000"
+          ],
+          "unit": "km"
+         }
+        ],
+        "why": "2 × 2,5 = 5 km. 5 × 5 = 25 km. 40 × 25 = 1000 km.",
+        "ck": 4
+       },
+       {
+        "kind": "tool",
+        "ck": 4,
+        "label": "Räkna",
+        "prompt": "Hur stor andel av 1500 km är 1000 km? Svara i enklaste form.",
+        "options": {
+         "a": [
+          "",
+          "2/3"
+         ],
+         "b": [
+          "",
+          "1/3"
+         ],
+         "c": [
+          "",
+          "10/15"
+         ],
+         "d": [
+          "",
+          "3/2"
+         ]
+        },
+        "answer": "a",
+        "why": "1000/1500 = 10/15 = 2/3.",
+        "wrong": {
+         "b": "1/3 av 1500 km är 500 km. Han cyklar 1000 km.",
+         "c": "10/15 är rätt storlek – men inte i **enklaste form**. Dela med 5.",
+         "d": "Andelen måste vara mindre än 1 – han cyklar kortare än hela Sverige."
+        }
+       },
+       {
+        "kind": "tool",
+        "ck": 5,
+        "label": "Rimligt?",
+        "prompt": "Ditt svar är **2/3**. Är det rimligt?",
+        "options": {
+         "a": [
+          "",
+          "Ja – 1000 km är mer än hälften av 1500 km, och 2/3 är mer än 1/2."
+         ],
+         "b": [
+          "",
+          "Nej – han kan inte cykla så långt, så det måste vara mindre än 1/2."
+         ],
+         "c": [
+          "",
+          "Nej – han cyklar varje dag, så det måste vara mer än 1."
+         ]
+        },
+        "answer": "a",
+        "why": "Hälften av 1500 är 750. 1000 är mer – och 2/3 är mer än 1/2. Rimligt.",
+        "hint": "Är 1000 km mer eller mindre än hälften av 1500 km?"
+       }
+      ],
+      "explain": "Fyra små frågor – och två dolda tal: fram och tillbaka, och mil.",
+      "paper": {
+       "vet": "2,5 km en väg · fram och tillbaka = × 2 · 5 dagar/vecka · 40 veckor · 150 mil = 1500 km",
+       "soker": "Hur stor andel av 1500 km?",
+       "rita": "Stapel: en vecka = 5 dagar med 2 × 2,5 km",
+       "plan": [
+        "Per dag?",
+        "Per vecka?",
+        "40 veckor?",
+        "Andel?"
+       ],
+       "rakna": [
+        "2 × 2,5 = 5 km",
+        "5 × 5 = 25 km",
+        "40 × 25 = 1000 km",
+        "1000/1500 = 2/3"
+       ],
+       "svar": "2/3",
+       "kolla": "Mer än hälften – rimligt ✓"
+      },
+      "ck": 1,
+      "paperLevel": 1,
+      "demo": true
+     }
+    },
+    {
+     "title": "På provet ✏️",
+     "text": "När du läser: **stryk under** orden som gömmer ett tal. Skriv talet ovanför ordet – till exempel **× 2** ovanför *fram och tillbaka*."
+    }
+   ],
+   "test": [
+    {
+     "type": "mission",
+     "sentences": [
+      "Lisa åker tåg till sin farmor.",
+      "Det är 45 km till farmor.",
+      "Hon åker fram och tillbaka varje lördag i 4 veckor.",
+      "Tåget har 6 vagnar.",
+      "Hur långt åker hon tåg totalt?"
+     ],
+     "steps": [
+      {
+       "kind": "know",
+       "ck": 1,
+       "rows": [
+        {
+         "fact": "45 km",
+         "answer": "vägen dit (en väg)",
+         "options": [
+          "vägen dit (en väg)",
+          "två gånger vägen",
+          "4 lördagar",
+          "behövs inte",
+          "28 dagar"
+         ]
+        },
+        {
+         "fact": "fram och tillbaka",
+         "answer": "två gånger vägen",
+         "options": [
+          "vägen dit (en väg)",
+          "två gånger vägen",
+          "4 lördagar",
+          "behövs inte",
+          "28 dagar"
+         ],
+         "hint": "Fram = dit. Tillbaka = hem igen. Vägen två gånger."
+        },
+        {
+         "fact": "varje lördag i 4 veckor",
+         "answer": "4 lördagar",
+         "options": [
+          "vägen dit (en väg)",
+          "två gånger vägen",
+          "4 lördagar",
+          "behövs inte",
+          "28 dagar"
+         ],
+         "hint": "4 veckor har 4 lördagar."
+        },
+        {
+         "fact": "6 vagnar",
+         "answer": "behövs inte",
+         "options": [
+          "vägen dit (en väg)",
+          "två gånger vägen",
+          "4 lördagar",
+          "behövs inte",
+          "28 dagar"
+         ]
+        }
+       ],
+       "why": "Fram och tillbaka = 2 × 45 km. 4 veckor = 4 lördagar."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur långt hon åker **totalt**, alla lördagar"
+        ],
+        "b": [
+         "",
+         "Hur långt det är **till** farmor"
+        ],
+        "c": [
+         "",
+         "Hur långt hon åker **en** lördag"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker allt hon åker på 4 lördagar.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "bar",
+       "ck": 3,
+       "model": {
+        "type": "groups",
+        "n": 4
+       },
+       "slots": {
+        "whole": "?",
+        "per": "2 × 45"
+       },
+       "labels": {
+        "whole": "Totalt",
+        "parts": "4 lördagar"
+       },
+       "why": "Varje lördag åker hon 2 × 45 km. Fyra lika lördagar. Totalt är **?**",
+       "extra": [
+        "45",
+        "6",
+        "4 × 45"
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Hur långt åker hon en lördag, fram och tillbaka?",
+        "Hur långt åker hon på 4 lördagar?"
+       ],
+       "extra": [
+        "Vad blir 4 × 45?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur långt åker hon en lördag, fram och tillbaka?",
+         "answer": [
+          "90"
+         ],
+         "unit": "km",
+         "wrongFeedback": {
+          "45": "Fram **och tillbaka** – vägen två gånger."
+         }
+        },
+        {
+         "q": "Hur långt åker hon på 4 lördagar?",
+         "answer": [
+          "360"
+         ],
+         "unit": "km",
+         "wrongFeedback": {
+          "180": "180 km är bara vägen dit 4 gånger. Glömde du tillbaka?"
+         }
+        }
+       ],
+       "why": "2 × 45 = 90 km. 4 × 90 = 360 km.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "En kompis fick **180 km**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Nej – då har hon bara åkt dit, aldrig hem igen."
+        ],
+        "b": [
+         "",
+         "Ja – 4 × 45 = 180, och det står 4 veckor."
+        ],
+        "c": [
+         "",
+         "Ja – farmor bor 45 km bort, och det är långt."
+        ]
+       },
+       "answer": "a",
+       "why": "180 km är bara vägen dit. Fram och tillbaka blir dubbelt: 360 km.",
+       "hint": "Har du räknat med vägen hem också?"
+      }
+     ],
+     "explain": "\"Fram och tillbaka\" gömmer talet 2.",
+     "paper": {
+      "vet": "45 km en väg · fram och tillbaka = × 2 · 4 lördagar · (6 vagnar behövs inte)",
+      "soker": "Hur långt totalt?",
+      "rita": "Stapel: 4 lika lördagar med 2 × 45 km",
+      "plan": [
+       "En lördag?",
+       "4 lördagar?"
+      ],
+      "rakna": [
+       "2 × 45 = 90 km",
+       "4 × 90 = 360 km"
+      ],
+      "svar": "360 km",
+      "kolla": "Ungefär 4 × 100 = 400 – rimligt ✓"
+     },
+     "ck": 1,
+     "paperLevel": 1
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "En segelflygare flyger 2 timmar varje dag i en vecka.",
+      "Innan dess hade hon flugit 30 timmar i år.",
+      "Hennes plan har 2 platser.",
+      "Hur många timmar har hon flugit i år nu?"
+     ],
+     "steps": [
+      {
+       "kind": "know",
+       "ck": 1,
+       "rows": [
+        {
+         "fact": "2 timmar varje dag",
+         "answer": "timmar per dag",
+         "options": [
+          "timmar per dag",
+          "7 dagar",
+          "timmar innan den här veckan",
+          "behövs inte",
+          "5 dagar"
+         ]
+        },
+        {
+         "fact": "en vecka",
+         "answer": "7 dagar",
+         "options": [
+          "timmar per dag",
+          "7 dagar",
+          "timmar innan den här veckan",
+          "behövs inte",
+          "5 dagar"
+         ],
+         "hint": "Hon flyger **varje dag** – en hel vecka har 7 dagar."
+        },
+        {
+         "fact": "30 timmar",
+         "answer": "timmar innan den här veckan",
+         "options": [
+          "timmar per dag",
+          "7 dagar",
+          "timmar innan den här veckan",
+          "behövs inte",
+          "5 dagar"
+         ]
+        },
+        {
+         "fact": "2 platser",
+         "answer": "behövs inte",
+         "options": [
+          "timmar per dag",
+          "7 dagar",
+          "timmar innan den här veckan",
+          "behövs inte",
+          "5 dagar"
+         ],
+         "hint": "Två tvåor! Den här handlar om platser – behövs den?"
+        }
+       ],
+       "why": "En vecka = 7 dagar. Platserna i planet behövs inte."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur många timmar hon flugit **i år** – allt"
+        ],
+        "b": [
+         "",
+         "Hur många timmar hon flyger **den här veckan**"
+        ],
+        "c": [
+         "",
+         "Hur många timmar hon flyger **en** dag"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker alla timmar i år: innan + den här veckan.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "bar",
+       "ck": 3,
+       "model": {
+        "type": "partwhole",
+        "sizes": [
+         2,
+         1
+        ]
+       },
+       "slots": {
+        "whole": "?",
+        "p0": "30",
+        "p1": "7 × 2"
+       },
+       "labels": {
+        "whole": "Hela året",
+        "parts": "Innan | Den här veckan"
+       },
+       "why": "Allt hon flugit är helheten. Innan (30) och den här veckan (7 × 2) är delar.",
+       "extra": [
+        "2",
+        "5 × 2",
+        "7 + 2"
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Hur många timmar flyger hon på en vecka?",
+        "Hur många timmar har hon flugit totalt?"
+       ],
+       "extra": [
+        "Vad blir 30 − 2?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur många timmar flyger hon på en vecka?",
+         "answer": [
+          "14"
+         ],
+         "unit": "timmar",
+         "wrongFeedback": {
+          "10": "Hon flyger **varje dag** – en vecka har 7 dagar, inte 5.",
+          "9": "7 dagar med 2 timmar i **varje** – gånger!"
+         }
+        },
+        {
+         "q": "Hur många timmar har hon flugit totalt?",
+         "answer": [
+          "44"
+         ],
+         "unit": "timmar",
+         "wrongFeedback": {
+          "16": "Hon har flugit **mer** – plus, inte minus.",
+          "14": "Glöm inte de 30 timmarna innan!"
+         }
+        }
+       ],
+       "why": "7 × 2 = 14 timmar. 30 + 14 = 44 timmar.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "En kompis fick **16 timmar**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Nej – hon hade redan 30 timmar, så det måste bli mer än 30."
+        ],
+        "b": [
+         "",
+         "Ja – hon flög 2 timmar varje dag, och det är lite."
+        ],
+        "c": [
+         "",
+         "Ja – 16 är mindre än 30, och hon flög inte så mycket."
+        ]
+       },
+       "answer": "a",
+       "why": "Hon flög mer, så det blir fler timmar än 30: 44.",
+       "hint": "Hade hon flugit mer eller mindre än 30 timmar efter veckan?"
+      }
+     ],
+     "explain": "\"En vecka\" gömmer talet 7.",
+     "paper": {
+      "vet": "2 timmar/dag · en vecka = 7 dagar · 30 timmar innan · (2 platser behövs inte)",
+      "soker": "Timmar i år nu?",
+      "rita": "Stapel: alla timmar = innan (30) + veckan (7 × 2)",
+      "plan": [
+       "En vecka?",
+       "Totalt?"
+      ],
+      "rakna": [
+       "7 × 2 = 14 timmar",
+       "30 + 14 = 44 timmar"
+      ],
+      "svar": "44 timmar",
+      "kolla": "Mer än 30 – rimligt ✓"
+     },
+     "ck": 1,
+     "paperLevel": 1
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "Ett bageri bakar 4 dussin kanelbullar.",
+      "Bullarna läggs lika på 6 fat.",
+      "En bulle kostar 15 kr.",
+      "Hur många bullar ligger på varje fat?"
+     ],
+     "steps": [
+      {
+       "kind": "know",
+       "ck": 1,
+       "rows": [
+        {
+         "fact": "4 dussin",
+         "answer": "4 × 12 bullar",
+         "options": [
+          "4 × 12 bullar",
+          "antal fat",
+          "behövs inte",
+          "4 bullar"
+         ],
+         "hint": "Ett dussin = 12 stycken."
+        },
+        {
+         "fact": "6 fat",
+         "answer": "antal fat",
+         "options": [
+          "4 × 12 bullar",
+          "antal fat",
+          "behövs inte",
+          "4 bullar"
+         ]
+        },
+        {
+         "fact": "15 kr",
+         "answer": "behövs inte",
+         "options": [
+          "4 × 12 bullar",
+          "antal fat",
+          "behövs inte",
+          "4 bullar"
+         ],
+         "hint": "Frågan handlar om antal bullar. Behövs priset?"
+        }
+       ],
+       "why": "Ett dussin = 12. Priset behövs inte."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur många bullar på **ett** fat"
+        ],
+        "b": [
+         "",
+         "Hur många bullar det finns **totalt**"
+        ],
+        "c": [
+         "",
+         "Hur mycket alla bullar kostar"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker hur många på ett fat.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "bar",
+       "ck": 3,
+       "model": {
+        "type": "groups",
+        "n": 6
+       },
+       "slots": {
+        "whole": "4 × 12",
+        "per": "?"
+       },
+       "labels": {
+        "whole": "Alla bullar",
+        "parts": "6 fat"
+       },
+       "why": "Alla bullar (4 × 12) delas på 6 lika fat. Ett fat är **?**",
+       "extra": [
+        "15",
+        "4 + 12",
+        "6 × 15"
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Hur många bullar är 4 dussin?",
+        "Hur många bullar ligger på varje fat?"
+       ],
+       "extra": [
+        "Vad blir 6 × 15?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur många bullar är 4 dussin?",
+         "answer": [
+          "48"
+         ],
+         "unit": "bullar",
+         "wrongFeedback": {
+          "16": "Ett dussin = 12. 4 dussin = 4 × 12.",
+          "4": "4 dussin är fler än 4 bullar – ett dussin är 12."
+         }
+        },
+        {
+         "q": "Hur många bullar ligger på varje fat?",
+         "answer": [
+          "8"
+         ],
+         "unit": "bullar",
+         "wrongFeedback": {
+          "288": "Bullarna **delas** på 6 fat – dela, inte gånger.",
+          "42": "Dela lika: 48 i 6 lika delar.",
+          "54": "Dela lika: 48 i 6 lika delar."
+         }
+        }
+       ],
+       "why": "4 × 12 = 48 bullar. 48 / 6 = 8 bullar på varje fat.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Kolla",
+       "prompt": "Kolla baklänges: **6 fat med 8 bullar = ?**",
+       "options": {
+        "a": [
+         "",
+         "48 – alla bullarna ✓"
+        ],
+        "b": [
+         "",
+         "14"
+        ],
+        "c": [
+         "",
+         "68"
+        ]
+       },
+       "answer": "a",
+       "why": "6 × 8 = 48. Det är alla bullarna – svaret stämmer.",
+       "hint": "Räkna baklänges. Blir det samma tal som i texten?"
+      }
+     ],
+     "explain": "\"Dussin\" gömmer talet 12. Sedan delar du lika.",
+     "paper": {
+      "vet": "4 dussin = 4 × 12 · 6 fat · (15 kr behövs inte)",
+      "soker": "Hur många bullar på varje fat?",
+      "rita": "Stapel: alla bullar (4 × 12) i 6 lika delar",
+      "plan": [
+       "Alla bullar?",
+       "Ett fat?"
+      ],
+      "rakna": [
+       "4 × 12 = 48 bullar",
+       "48 / 6 = 8 bullar"
+      ],
+      "svar": "8 bullar",
+      "kolla": "6 × 8 = 48 ✓"
+     },
+     "ck": 1,
+     "paperLevel": 1
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "Noah sätter in 50 kr i spargrisen varje månad i ett halvt år.",
+      "Från början hade han 120 kr i spargrisen.",
+      "Noah är 10 år.",
+      "Hur mycket pengar finns i spargrisen nu?"
+     ],
+     "steps": [
+      {
+       "kind": "know",
+       "ck": 1,
+       "rows": [
+        {
+         "fact": "50 kr varje månad",
+         "answer": "pengar per månad",
+         "options": [
+          "pengar per månad",
+          "6 månader",
+          "pengar från början",
+          "behövs inte",
+          "12 månader"
+         ]
+        },
+        {
+         "fact": "ett halvt år",
+         "answer": "6 månader",
+         "options": [
+          "pengar per månad",
+          "6 månader",
+          "pengar från början",
+          "behövs inte",
+          "12 månader"
+         ],
+         "hint": "Ett helt år har 12 månader. Ett **halvt** år är hälften."
+        },
+        {
+         "fact": "120 kr",
+         "answer": "pengar från början",
+         "options": [
+          "pengar per månad",
+          "6 månader",
+          "pengar från början",
+          "behövs inte",
+          "12 månader"
+         ]
+        },
+        {
+         "fact": "10 år",
+         "answer": "behövs inte",
+         "options": [
+          "pengar per månad",
+          "6 månader",
+          "pengar från början",
+          "behövs inte",
+          "12 månader"
+         ],
+         "hint": "Hans ålder – behövs den för pengarna?"
+        }
+       ],
+       "why": "Ett halvt år = 6 månader. Åldern behövs inte."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur mycket som finns i spargrisen **nu**, allt"
+        ],
+        "b": [
+         "",
+         "Hur mycket han sätter **in**"
+        ],
+        "c": [
+         "",
+         "Hur mycket han hade **från början**"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker allt i spargrisen: från början + insatt.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "bar",
+       "ck": 3,
+       "model": {
+        "type": "partwhole",
+        "sizes": [
+         2,
+         1
+        ]
+       },
+       "slots": {
+        "whole": "?",
+        "p0": "120",
+        "p1": "6 × 50"
+       },
+       "labels": {
+        "whole": "Spargrisen",
+        "parts": "Från början | Insatt"
+       },
+       "why": "Allt i spargrisen är helheten: från början (120) + insatt (6 × 50).",
+       "extra": [
+        "10",
+        "12 × 50",
+        "6 + 50"
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Hur mycket sätter han in på 6 månader?",
+        "Hur mycket finns i spargrisen totalt?"
+       ],
+       "extra": [
+        "Vad blir 120 + 50?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur mycket sätter han in på 6 månader?",
+         "answer": [
+          "300"
+         ],
+         "unit": "kr",
+         "wrongFeedback": {
+          "600": "Ett **halvt** år = 6 månader, inte 12.",
+          "56": "6 månader med 50 kr **varje** månad – gånger!"
+         }
+        },
+        {
+         "q": "Hur mycket finns i spargrisen totalt?",
+         "answer": [
+          "420"
+         ],
+         "unit": "kr",
+         "wrongFeedback": {
+          "180": "Pengarna blir fler – plus de 120 kr han hade.",
+          "720": "Kolla raden ovanför: ett halvt år är 6 månader."
+         }
+        }
+       ],
+       "why": "6 × 50 = 300 kr. 120 + 300 = 420 kr.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "En kompis fick **720 kr**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Nej – den kompisen räknade 12 månader. Ett halvt år är bara 6."
+        ],
+        "b": [
+         "",
+         "Ja – han sätter in pengar varje månad, så det blir mycket."
+        ],
+        "c": [
+         "",
+         "Ja – 720 är mer än 120, så det stämmer."
+        ]
+       },
+       "answer": "a",
+       "why": "720 kr = 120 + 12 × 50. Men ett halvt år är 6 månader: 420 kr.",
+       "hint": "Hur många månader är ett halvt år?"
+      }
+     ],
+     "explain": "\"Ett halvt år\" gömmer talet 6.",
+     "paper": {
+      "vet": "50 kr/månad · halvt år = 6 månader · 120 kr från början · (10 år behövs inte)",
+      "soker": "Hur mycket finns i spargrisen?",
+      "rita": "Stapel: allt = från början (120) + insatt (6 × 50)",
+      "plan": [
+       "Insatt?",
+       "Totalt?"
+      ],
+      "rakna": [
+       "6 × 50 = 300 kr",
+       "120 + 300 = 420 kr"
+      ],
+      "svar": "420 kr",
+      "kolla": "Mer än 120 – rimligt ✓"
+     },
+     "ck": 1,
+     "paperLevel": 1
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "Kim simtränar en halvtimme varje dag i en vecka.",
+      "Simhallen är 25 meter lång.",
+      "Hur många minuter tränar hon?"
+     ],
+     "paperFirst": true,
+     "paper": {
+      "vet": "en halvtimme = 30 min per dag · en vecka = 7 dagar · (25 m behövs inte)",
+      "soker": "Hur många minuter totalt?",
+      "rita": "Stapel: 7 lika dagar med 30 min",
+      "plan": [
+       "Minuter per dag?",
+       "Totalt?"
+      ],
+      "rakna": [
+       "en halvtimme = 30 min",
+       "7 × 30 = 210 min"
+      ],
+      "svar": "210 minuter",
+      "kolla": "Ungefär 7 × 30 – rimligt ✓"
+     },
+     "explain": "Bra! Titta nu om ditt häfte ser ut ungefär så här.",
+     "steps": [
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Ditt svar",
+         "answer": [
+          "210"
+         ],
+         "unit": "minuter",
+         "wrongFeedback": {
+          "150": "Hon tränar **varje dag** – en vecka har 7 dagar.",
+          "175": "Simhallens längd behövs inte. En halvtimme = 30 minuter.",
+          "3.5": "Svara i minuter: en halvtimme = 30 minuter."
+         }
+        }
+       ],
+       "why": "Rätt svar!",
+       "label": "Skriv svaret",
+       "prompt": "Skriv svaret från ditt häfte."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forsta-fragan",
+   "title": "Första lilla frågan",
+   "learn": [
+    {
+     "title": "En stor fråga = flera små 🧩",
+     "text": "Svåra uppgifter är **flera små frågor i rad**.\nFråga dig: **Vilken fråga kan jag svara på direkt, med talen i texten?** Den tar du först.\nSvaret blir ett nytt tal som du använder i nästa fråga."
+    },
+    {
+     "title": "Från ditt prov: Elliot ✅",
+     "text": "Den här löste **du själv** på provet! Så här ser den ut med checklistan:",
+     "try": {
+      "type": "mission",
+      "sentences": [
+       "Elliot får 400 kr i månadspeng.",
+       "Han sparar 20 % varje månad.",
+       "Hur mycket sparar han på ett halvt år?"
+      ],
+      "steps": [
+       {
+        "kind": "know",
+        "ck": 1,
+        "rows": [
+         {
+          "fact": "400 kr i månadspeng",
+          "answer": "pengar per månad",
+          "options": [
+           "pengar per månad",
+           "en femtedel (1/5)",
+           "6 månader",
+           "20 kr",
+           "12 månader",
+           "behövs inte"
+          ]
+         },
+         {
+          "fact": "20 %",
+          "answer": "en femtedel (1/5)",
+          "options": [
+           "pengar per månad",
+           "en femtedel (1/5)",
+           "6 månader",
+           "20 kr",
+           "12 månader",
+           "behövs inte"
+          ],
+          "hint": "20 % = 20 av 100 = 1 av 5."
+         },
+         {
+          "fact": "ett halvt år",
+          "answer": "6 månader",
+          "options": [
+           "pengar per månad",
+           "en femtedel (1/5)",
+           "6 månader",
+           "20 kr",
+           "12 månader",
+           "behövs inte"
+          ],
+          "hint": "Ett helt år har 12 månader. Ett **halvt** år är hälften."
+         }
+        ],
+        "why": "20 % är en femtedel. Ett halvt år är 6 månader – talet gömmer sig i orden."
+       },
+       {
+        "kind": "tool",
+        "ck": 2,
+        "label": "Vad söker jag?",
+        "prompt": "Vad söker jag? Läs frågan noga och välj.",
+        "options": {
+         "a": [
+          "",
+          "Hur mycket han sparar på **6 månader**"
+         ],
+         "b": [
+          "",
+          "Hur mycket han sparar på **en** månad"
+         ],
+         "c": [
+          "",
+          "Hur mycket han gör av med"
+         ]
+        },
+        "answer": "a",
+        "why": "Ett halvt år = 6 månader. Vi söker allt han sparar på den tiden.",
+        "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       },
+       {
+        "kind": "bar",
+        "ck": 3,
+        "model": {
+         "type": "groups",
+         "n": 5
+        },
+        "slots": {
+         "whole": "400",
+         "per": "?"
+        },
+        "labels": {
+         "whole": "Pengen",
+         "parts": "5 delar"
+        },
+        "why": "400 kr i 5 lika delar. En del sparar han varje månad.",
+        "extra": [
+         "20",
+         "6",
+         "400 − 20"
+        ]
+       },
+       {
+        "kind": "plan",
+        "ck": 4,
+        "items": [
+         "Hur mycket sparar han på en månad?",
+         "Hur mycket sparar han på 6 månader?"
+        ],
+        "extra": [
+         "Vad blir 400 − 20?"
+        ]
+       },
+       {
+        "kind": "calcs",
+        "rows": [
+         {
+          "q": "Hur mycket sparar han på en månad?",
+          "answer": [
+           "80"
+          ],
+          "unit": "kr",
+          "wrongFeedback": {
+           "380": "20 % är inte 20 kr. 20 % = en femtedel: 400 / 5.",
+           "20": "20 % är inte 20 kr. 20 % = en femtedel: 400 / 5."
+          }
+         },
+         {
+          "q": "Hur mycket sparar han på 6 månader?",
+          "answer": [
+           "480"
+          ],
+          "unit": "kr",
+          "wrongFeedback": {
+           "960": "Ett **halvt** år = 6 månader, inte 12.",
+           "2400": "Han sparar bara 80 kr varje månad – inte hela pengen."
+          }
+         }
+        ],
+        "why": "400 / 5 = 80 kr i månaden. 80 × 6 = 480 kr.",
+        "ck": 4
+       },
+       {
+        "kind": "tool",
+        "ck": 5,
+        "label": "Rimligt?",
+        "prompt": "En kompis fick **2400 kr**. Är det rimligt?",
+        "options": {
+         "a": [
+          "",
+          "Nej – han sparar bara en del av pengen, 80 kr i månaden."
+         ],
+         "b": [
+          "",
+          "Ja – 400 × 6 = 2400, och han får 400 kr."
+         ],
+         "c": [
+          "",
+          "Ja – det är ett halvt år, och det är lång tid."
+         ]
+        },
+        "answer": "a",
+        "why": "2400 kr är hela pengen i 6 månader. Han sparar bara en femtedel – 480 kr.",
+        "hint": "Sparar han hela pengen eller bara en del av den?"
+       }
+      ],
+      "explain": "Två små frågor: per månad, sedan totalt. Det dolda talet: ett halvt år = 6 månader.",
+      "paper": {
+       "vet": "400 kr/månad · sparar 20 % = 1/5 · halvt år = 6 månader",
+       "soker": "Hur mycket sparar han på 6 månader?",
+       "rita": "Stapel: 400 kr i 5 lika delar, 1 del sparas",
+       "plan": [
+        "Sparar per månad?",
+        "Totalt på 6 månader?"
+       ],
+       "rakna": [
+        "400 / 5 = 80 kr",
+        "80 × 6 = 480 kr"
+       ],
+       "svar": "480 kr",
+       "kolla": "Ungefär 100 × 6 = 600 – 480 är rimligt ✓"
+      },
+      "ck": 1,
+      "paperLevel": 1,
+      "demo": true
+     }
+    },
+    {
+     "title": "Nu väljer du frågan ✈️",
+     "text": "Från och med nu frågar appen: **Vilken fråga ställer piloten nu?** Du väljer själv.\nOch nu letar **du** upp talen i texten – appen skriver dem inte åt dig.\nKommer du inte ihåg? Tryck 👀 **Kika på checklistan**."
+    },
+    {
+     "title": "På provet ✏️",
+     "text": "Skriv planen som små frågor, en per rad. Räkna sedan en rad i taget.\nExempel: *1. Hur mycket per månad? 2. Totalt?*"
+    }
+   ],
+   "test": [
+    {
+     "type": "mission",
+     "sentences": [
+      "Den 10 mars är det 4 grader varmt.",
+      "Temperaturen ska sjunka med 3 grader varje dag.",
+      "Hur många grader blir det den 13 mars?"
+     ],
+     "steps": [
+      {
+       "kind": "mark",
+       "ck": 1,
+       "find": [
+        {
+         "p": "10 mars",
+         "why": "den 10 – startdag"
+        },
+        {
+         "p": "4 grader",
+         "why": "4 grader – start"
+        },
+        {
+         "p": "3 grader",
+         "why": "3 grader – per dag"
+        },
+        {
+         "p": "13 mars",
+         "why": "den 13 – dagen vi söker"
+        }
+       ]
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Temperaturen den **13** mars"
+        ],
+        "b": [
+         "",
+         "Hur många dagar det är mellan datumen"
+        ],
+        "c": [
+         "",
+         "Hur mycket det sjunker per dag"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker temperaturen den 13 mars.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "tool",
+       "ck": 3,
+       "answer": "numberline",
+       "why": "Temperaturen går ner, kanske under noll – tallinjen passar.",
+       "prompt": "Rita! Vilken bild passar den här uppgiften?"
+      },
+      {
+       "kind": "numberline",
+       "ck": 3,
+       "start": 4,
+       "min": -8,
+       "max": 8,
+       "labels": {
+        "up": "Varmare",
+        "down": "Kallare"
+       },
+       "why": "Tre dagar, tre hopp på 3 grader. Du landar på −5.",
+       "jumps": [
+        -3,
+        -3,
+        -3
+       ],
+       "prompt": "Rita: börja på 4. Gör ett hopp för varje dag."
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Hur många dagar är det från den 10 till den 13 mars?",
+        "Hur många grader sjunker det på de dagarna?",
+        "Vilken temperatur blir det?"
+       ],
+       "extra": [
+        "Vad blir 13 − 3?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur många dagar är det från den 10 till den 13?",
+         "answer": [
+          "3"
+         ],
+         "unit": "dagar",
+         "wrongFeedback": {
+          "4": "Räkna hoppen: 10→11, 11→12, 12→13. Det är 3.",
+          "13": "Det är skillnaden mellan dagarna: 13 − 10."
+         }
+        },
+        {
+         "q": "Hur många grader sjunker det?",
+         "answer": [
+          "9"
+         ],
+         "unit": "grader"
+        },
+        {
+         "q": "Vilken temperatur blir det?",
+         "answer": [
+          "-5"
+         ],
+         "unit": "grader",
+         "allowNeg": true,
+         "wrongFeedback": {
+          "5": "Under noll – glöm inte minus! Tryck ±.",
+          "-9": "Du börjar på 4, inte på 0.",
+          "13": "Det **sjunker** – blir det kallare eller varmare?"
+         }
+        }
+       ],
+       "why": "13 − 10 = 3 dagar. 3 × 3 = 9 grader. 4 − 9 = −5.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "Ditt svar är **−5 grader**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Ja – det blir kallare, och 9 grader ner från 4 går under noll."
+        ],
+        "b": [
+         "",
+         "Nej – det ska bli varmare för att dagarna går."
+        ],
+        "c": [
+         "",
+         "Nej – det blir kallare, men det kan aldrig bli minus."
+        ]
+       },
+       "answer": "a",
+       "why": "9 grader ner från 4: först 4 till noll, sedan 5 till. −5 är rimligt.",
+       "hint": "Blir det kallare eller varmare? Hamnar vi under noll?"
+      }
+     ],
+     "explain": "Första lilla frågan: hur många dagar?",
+     "paper": {
+      "vet": "Start 4 grader den 10 mars · −3 per dag · söker 13 mars",
+      "soker": "Temperaturen den 13 mars",
+      "rita": "Tallinje: från 4, tre hopp på −3",
+      "plan": [
+       "Hur många dagar?",
+       "Hur mycket sjunker det?",
+       "Temperatur?"
+      ],
+      "rakna": [
+       "13 − 10 = 3 dagar",
+       "3 × 3 = 9 grader",
+       "4 − 9 = −5 grader"
+      ],
+      "svar": "−5 grader",
+      "kolla": "Kallare, under noll – rimligt ✓"
+     },
+     "ck": 2,
+     "paperLevel": 2
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "En lastbil kör 80 km varje timme.",
+      "Den kör i 3 timmar.",
+      "Sedan är det 60 km kvar till hamnen.",
+      "Lastbilen har 18 hjul.",
+      "Hur lång är hela vägen till hamnen?"
+     ],
+     "steps": [
+      {
+       "kind": "mark",
+       "ck": 1,
+       "find": [
+        {
+         "p": "80 km",
+         "why": "80 km – varje timme"
+        },
+        {
+         "p": "3 timmar",
+         "why": "3 timmar"
+        },
+        {
+         "p": "60 km",
+         "why": "60 km – kvar"
+        }
+       ],
+       "why": "18 hjul behövs inte."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur lång **hela** vägen är"
+        ],
+        "b": [
+         "",
+         "Hur långt lastbilen **har kört**"
+        ],
+        "c": [
+         "",
+         "Hur långt det är **kvar**"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker hela vägen: kört + kvar.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "tool",
+       "ck": 3,
+       "answer": "bar",
+       "why": "Hela vägen är delar som läggs ihop – en stapelmodell passar.",
+       "prompt": "Rita! Vilken bild passar den här uppgiften?"
+      },
+      {
+       "kind": "bar",
+       "ck": 3,
+       "model": {
+        "type": "partwhole",
+        "sizes": [
+         2,
+         1
+        ]
+       },
+       "slots": {
+        "whole": "?",
+        "p0": "3 × 80",
+        "p1": "60"
+       },
+       "labels": {
+        "whole": "Hela vägen",
+        "parts": "Har kört | Kvar"
+       },
+       "why": "Hela vägen är helheten: det den har kört (3 × 80) + det som är kvar (60).",
+       "extra": [
+        "18",
+        "3 + 80",
+        "80 − 60"
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Hur långt har lastbilen kört på 3 timmar?",
+        "Hur lång är hela vägen?"
+       ],
+       "extra": [
+        "Vad blir 80 − 60?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur långt har lastbilen kört på 3 timmar?",
+         "answer": [
+          "240"
+         ],
+         "unit": "km",
+         "wrongFeedback": {
+          "83": "80 km i **varje** timme, i 3 timmar – gånger!"
+         }
+        },
+        {
+         "q": "Hur lång är hela vägen?",
+         "answer": [
+          "300"
+         ],
+         "unit": "km",
+         "wrongFeedback": {
+          "180": "Vägen som är kvar ska **läggas till** – hela vägen är längre."
+         }
+        }
+       ],
+       "why": "3 × 80 = 240 km. 240 + 60 = 300 km.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "En kompis fick **180 km**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Nej – det är kortare än de 240 km den redan har kört."
+        ],
+        "b": [
+         "",
+         "Ja – det är 60 km kvar, så man ska ta minus."
+        ],
+        "c": [
+         "",
+         "Ja – 180 km är en vanlig väg för en lastbil."
+        ]
+       },
+       "answer": "a",
+       "why": "Hela vägen måste vara längre än det den redan har kört: 300 km.",
+       "hint": "Kan hela vägen vara kortare än det den redan har kört?"
+      }
+     ],
+     "explain": "Första lilla frågan: hur långt har den kört?",
+     "paper": {
+      "vet": "80 km i timmen · 3 timmar · 60 km kvar · (18 hjul behövs inte)",
+      "soker": "Hela vägen?",
+      "rita": "Stapel: hela vägen = kört (3 × 80) + kvar (60)",
+      "plan": [
+       "Kört?",
+       "Hela vägen?"
+      ],
+      "rakna": [
+       "3 × 80 = 240 km",
+       "240 + 60 = 300 km"
+      ],
+      "svar": "300 km",
+      "kolla": "Mer än 240 – rimligt ✓"
+     },
+     "ck": 2,
+     "paperLevel": 2
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "En ubåt är 10 meter under havsytan.",
+      "Den dyker 15 meter varje minut.",
+      "Den dyker i 4 minuter.",
+      "Var är ubåten då?"
+     ],
+     "steps": [
+      {
+       "kind": "mark",
+       "ck": 1,
+       "find": [
+        {
+         "p": "10 meter under havsytan",
+         "why": "10 meter under – start på −10"
+        },
+        {
+         "p": "15 meter",
+         "why": "15 meter – varje minut"
+        },
+        {
+         "p": "4 minuter",
+         "why": "4 minuter"
+        }
+       ]
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Var ubåten är **efter** 4 minuter"
+        ],
+        "b": [
+         "",
+         "Hur långt den dyker **varje** minut"
+        ],
+        "c": [
+         "",
+         "Var den var **från början**"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker var ubåten är när den har dykt klart.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "numberline",
+       "ck": 3,
+       "start": -10,
+       "min": -80,
+       "max": 10,
+       "labels": {
+        "up": "Upp",
+        "down": "Ner"
+       },
+       "why": "Fyra hopp på 15 meter neråt från −10. Du landar på −70.",
+       "jumps": [
+        -15,
+        -15,
+        -15,
+        -15
+       ],
+       "prompt": "Rita: börja på −10. Gör ett hopp för varje minut.",
+       "tick": 5,
+       "labelEvery": 10
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Hur många meter dyker ubåten på 4 minuter?",
+        "Var är ubåten då?"
+       ],
+       "extra": [
+        "Vad blir 15 − 10?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur många meter dyker ubåten på 4 minuter?",
+         "answer": [
+          "60"
+         ],
+         "unit": "meter",
+         "wrongFeedback": {
+          "19": "15 meter **varje** minut i 4 minuter – gånger!"
+         }
+        },
+        {
+         "q": "Var är ubåten då?",
+         "answer": [
+          "-70"
+         ],
+         "unit": "meter",
+         "allowNeg": true,
+         "wrongFeedback": {
+          "70": "Under havsytan – glöm inte minus! Tryck ±.",
+          "-60": "Ubåten började inte på 0 – den var redan 10 meter under.",
+          "-50": "Den dyker **neråt** från −10. Blir det mer eller mindre minus?"
+         }
+        }
+       ],
+       "why": "4 × 15 = 60 meter. −10 − 60 = −70.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "En kompis fick **−50 meter**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Nej – den dök neråt från −10, så den måste vara djupare än −60."
+        ],
+        "b": [
+         "",
+         "Ja – −50 är under havsytan, och ubåten dyker."
+        ],
+        "c": [
+         "",
+         "Ja – 60 − 10 = 50, och den dök 60 meter."
+        ]
+       },
+       "answer": "a",
+       "why": "Ubåten var redan på −10 och dök 60 meter till: −70.",
+       "hint": "Började ubåten på 0 eller redan under havsytan?"
+      }
+     ],
+     "explain": "Första lilla frågan: hur långt dyker den?",
+     "paper": {
+      "vet": "Start −10 m · 15 m neråt per minut · 4 minuter",
+      "soker": "Var är ubåten?",
+      "rita": "Tallinje: från −10, fyra hopp på −15",
+      "plan": [
+       "Hur långt dyker den?",
+       "Var är den?"
+      ],
+      "rakna": [
+       "4 × 15 = 60 m",
+       "−10 − 60 = −70 m"
+      ],
+      "svar": "70 meter under havsytan (−70 m)",
+      "kolla": "Djupare än −10 – rimligt ✓"
+     },
+     "ck": 2,
+     "paperLevel": 2
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "Ella får 25 kr i veckopeng.",
+      "Hon sparar allt i 6 veckor.",
+      "Sedan köper hon ett legoflygplan för 120 kr.",
+      "Hur mycket pengar har hon kvar?"
+     ],
+     "steps": [
+      {
+       "kind": "mark",
+       "ck": 1,
+       "find": [
+        {
+         "p": "25 kr",
+         "why": "25 kr – varje vecka"
+        },
+        {
+         "p": "6 veckor",
+         "why": "6 veckor"
+        },
+        {
+         "p": "120 kr",
+         "why": "120 kr – flygplanet"
+        }
+       ]
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur mycket som är **kvar** efter köpet"
+        ],
+        "b": [
+         "",
+         "Hur mycket hon har **sparat**"
+        ],
+        "c": [
+         "",
+         "Hur mycket flygplanet kostar"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker det som blir kvar.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "bar",
+       "ck": 3,
+       "model": {
+        "type": "partwhole",
+        "sizes": [
+         2,
+         1
+        ]
+       },
+       "slots": {
+        "whole": "6 × 25",
+        "p0": "120",
+        "p1": "?"
+       },
+       "labels": {
+        "whole": "Sparat",
+        "parts": "Flygplanet | Kvar"
+       },
+       "why": "Allt hon sparat (6 × 25) är helheten. Flygplanet (120) är en del. Kvar är **?**",
+       "extra": [
+        "6 + 25",
+        "120 − 25"
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Hur mycket har hon sparat på 6 veckor?",
+        "Hur mycket har hon kvar?"
+       ],
+       "extra": [
+        "Vad blir 120 − 25?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur mycket har hon sparat på 6 veckor?",
+         "answer": [
+          "150"
+         ],
+         "unit": "kr",
+         "wrongFeedback": {
+          "31": "25 kr **varje** vecka i 6 veckor – gånger!"
+         }
+        },
+        {
+         "q": "Hur mycket har hon kvar?",
+         "answer": [
+          "30"
+         ],
+         "unit": "kr",
+         "wrongFeedback": {
+          "270": "Hon **köper** något – blir pengarna fler eller färre?"
+         }
+        }
+       ],
+       "why": "6 × 25 = 150 kr. 150 − 120 = 30 kr.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Kolla",
+       "prompt": "Kolla baklänges: **120 + 30 = ?**",
+       "options": {
+        "a": [
+         "",
+         "150 – allt hon sparat ✓"
+        ],
+        "b": [
+         "",
+         "140"
+        ],
+        "c": [
+         "",
+         "160"
+        ]
+       },
+       "answer": "a",
+       "why": "120 + 30 = 150. Det är precis allt hon sparat.",
+       "hint": "Räkna baklänges. Blir det samma tal som i texten?"
+      }
+     ],
+     "explain": "Första lilla frågan: hur mycket har hon sparat?",
+     "paper": {
+      "vet": "25 kr/vecka · 6 veckor · flygplan 120 kr",
+      "soker": "Hur mycket är kvar?",
+      "rita": "Stapel: sparat (6 × 25) = flygplan (120) + kvar (?)",
+      "plan": [
+       "Sparat?",
+       "Kvar?"
+      ],
+      "rakna": [
+       "6 × 25 = 150 kr",
+       "150 − 120 = 30 kr"
+      ],
+      "svar": "30 kr",
+      "kolla": "120 + 30 = 150 ✓"
+     },
+     "ck": 2,
+     "paperLevel": 2
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "Ett flygplan har 180 platser.",
+      "Tre grupper med 25 personer i varje bokar platser.",
+      "Hur många platser är kvar?"
+     ],
+     "paperFirst": true,
+     "paper": {
+      "vet": "180 platser · 3 grupper · 25 i varje",
+      "soker": "Hur många platser är kvar?",
+      "rita": "Stapel: 180 = bokade (3 × 25) + kvar (?)",
+      "plan": [
+       "Bokade?",
+       "Kvar?"
+      ],
+      "rakna": [
+       "3 × 25 = 75 platser",
+       "180 − 75 = 105 platser"
+      ],
+      "svar": "105 platser",
+      "kolla": "75 + 105 = 180 ✓"
+     },
+     "explain": "Bra! Titta nu om ditt häfte ser ut ungefär så här.",
+     "steps": [
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Ditt svar",
+         "answer": [
+          "105"
+         ],
+         "unit": "platser",
+         "wrongFeedback": {
+          "155": "Det är **tre** grupper med 25 i varje.",
+          "152": "Tre grupper med 25 i **varje** – gånger först."
+         }
+        }
+       ],
+       "why": "Rätt svar!",
+       "label": "Skriv svaret",
+       "prompt": "Skriv svaret från ditt häfte."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "andel",
+   "title": "Andel av något",
+   "learn": [
+    {
+     "title": "Procent och bråk av ett tal 🍰",
+     "text": "**10 %** = en tiondel · **20 %** = en femtedel · **25 %** = en fjärdedel · **50 %** = hälften\nAndel av något: **dela** helheten i lika delar.\n**Resten** = helheten minus delen. Räkna först hur många delar resten är."
+    },
+    {
+     "title": "Från ditt prov: idrottsföreningen ⚽",
+     "text": "Fem åttondelar är yngre – vi söker **resten**:",
+     "try": {
+      "type": "mission",
+      "sentences": [
+       "En idrottsförening har 96 medlemmar.",
+       "Fem åttondelar är yngre än 15 år.",
+       "Hur många är 15 år eller äldre?"
+      ],
+      "steps": [
+       {
+        "kind": "know",
+        "ck": 1,
+        "rows": [
+         {
+          "fact": "96 medlemmar",
+          "answer": "alla medlemmar",
+          "options": [
+           "alla medlemmar",
+           "andelen som är yngre än 15 år",
+           "en ålder – inte ett antal",
+           "andelen som är 15 år eller äldre",
+           "behövs inte"
+          ]
+         },
+         {
+          "fact": "fem åttondelar",
+          "answer": "andelen som är yngre än 15 år",
+          "options": [
+           "alla medlemmar",
+           "andelen som är yngre än 15 år",
+           "en ålder – inte ett antal",
+           "andelen som är 15 år eller äldre",
+           "behövs inte"
+          ]
+         },
+         {
+          "fact": "15 år",
+          "answer": "en ålder – inte ett antal",
+          "options": [
+           "alla medlemmar",
+           "andelen som är yngre än 15 år",
+           "en ålder – inte ett antal",
+           "andelen som är 15 år eller äldre"
+          ],
+          "hint": "15 år är en ålder. Det är inte hur många medlemmar det är."
+         }
+        ],
+        "why": "96 är helheten. Fem åttondelar är yngre. 15 år är en ålder – inget antal."
+       },
+       {
+        "kind": "tool",
+        "ck": 2,
+        "label": "Vad söker jag?",
+        "prompt": "Vad söker jag? Läs frågan noga och välj.",
+        "options": {
+         "a": [
+          "",
+          "Hur många som är **15 år eller äldre**"
+         ],
+         "b": [
+          "",
+          "Hur många som är **yngre** än 15 år"
+         ],
+         "c": [
+          "",
+          "Hur många medlemmar det finns"
+         ]
+        },
+        "answer": "a",
+        "why": "Vi söker de som är 15 år eller äldre – resten, inte de yngre.",
+        "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       },
+       {
+        "kind": "bar",
+        "ck": 3,
+        "model": {
+         "type": "groups",
+         "n": 8
+        },
+        "slots": {
+         "whole": "96",
+         "per": "?"
+        },
+        "labels": {
+         "whole": "Alla",
+         "parts": "8 delar"
+        },
+        "why": "96 medlemmar i 8 lika delar. 5 delar är yngre, resten – 3 delar – är 15 år eller äldre.",
+        "extra": [
+         "5",
+         "15",
+         "96 − 5"
+        ]
+       },
+       {
+        "kind": "plan",
+        "ck": 4,
+        "items": [
+         [
+          "Hur många åttondelar är 15 år eller äldre?",
+          "Hur många är en åttondel?"
+         ],
+         "Hur många är tre åttondelar?"
+        ],
+        "extra": [
+         "Vad blir 96 − 15?"
+        ]
+       },
+       {
+        "kind": "calcs",
+        "rows": [
+         {
+          "q": "Hur många åttondelar är 15 år eller äldre?",
+          "answer": [
+           "3"
+          ],
+          "unit": "åttondelar",
+          "wrongFeedback": {
+           "5": "Fem åttondelar är de **yngre**. Hur många åttondelar är kvar av 8?"
+          }
+         },
+         {
+          "q": "Hur många är en åttondel?",
+          "answer": [
+           "12"
+          ],
+          "unit": "medlemmar",
+          "wrongFeedback": {
+           "88": "En åttondel: dela 96 i 8 lika delar.",
+           "768": "Dela – inte gånger."
+          }
+         },
+         {
+          "q": "Hur många är tre åttondelar?",
+          "answer": [
+           "36"
+          ],
+          "unit": "medlemmar",
+          "wrongFeedback": {
+           "60": "60 är de yngre (5 åttondelar). Frågan gäller de äldre."
+          }
+         }
+        ],
+        "why": "8 − 5 = 3 åttondelar. 96 / 8 = 12. 3 × 12 = 36.",
+        "ck": 4
+       },
+       {
+        "kind": "tool",
+        "ck": 5,
+        "label": "Rimligt?",
+        "prompt": "En kompis fick **60 medlemmar**. Är det rimligt?",
+        "options": {
+         "a": [
+          "",
+          "Nej – 60 är de yngre. De äldre är bara 3 av 8 delar, färre än hälften."
+         ],
+         "b": [
+          "",
+          "Ja – 5 × 12 = 60, och det står fem åttondelar."
+         ],
+         "c": [
+          "",
+          "Ja – 60 är mindre än 96, så det stämmer."
+         ]
+        },
+        "answer": "a",
+        "why": "Fem åttondelar är de yngre (60). De äldre är 3 åttondelar: 36.",
+        "hint": "Är de äldre fler eller färre än hälften av 96?"
+       }
+      ],
+      "explain": "Resten-frågor: räkna först hur stor andel resten är.",
+      "paper": {
+       "vet": "96 medlemmar · 5/8 yngre än 15 · (15 år är en ålder)",
+       "soker": "Hur många är 15 år eller äldre?",
+       "rita": "Stapel: 96 i 8 lika delar – 5 yngre, 3 äldre",
+       "plan": [
+        "Hur många åttondelar är äldre?",
+        "En åttondel?",
+        "Tre åttondelar?"
+       ],
+       "rakna": [
+        "8 − 5 = 3 åttondelar",
+        "96 / 8 = 12 medlemmar",
+        "3 × 12 = 36 medlemmar"
+       ],
+       "svar": "36 medlemmar",
+       "kolla": "Mindre än hälften (48) – rimligt ✓"
+      },
+      "ck": 1,
+      "paperLevel": 1,
+      "demo": true
+     }
+    },
+    {
+     "title": "På provet ✏️",
+     "text": "Rita en stapel och dela den i lika delar. Skriv vilka delar som är vad.\nSe upp: **10 %** är inte 10 kronor!"
+    }
+   ],
+   "test": [
+    {
+     "type": "mission",
+     "sentences": [
+      "Sara får 250 kr i månadspeng.",
+      "Hon sparar 10 % varje månad.",
+      "Sara är 11 år.",
+      "Hur mycket har hon sparat efter 5 månader?"
+     ],
+     "steps": [
+      {
+       "kind": "mark",
+       "ck": 1,
+       "find": [
+        {
+         "p": "250 kr",
+         "why": "250 kr – pengar per månad"
+        },
+        {
+         "p": "10 %",
+         "why": "10 % – en tiondel"
+        },
+        {
+         "p": "5 månader",
+         "why": "5 månader"
+        }
+       ],
+       "why": "Åldern behövs inte."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur mycket hon sparat på **5 månader**"
+        ],
+        "b": [
+         "",
+         "Hur mycket hon sparar på **en** månad"
+        ],
+        "c": [
+         "",
+         "Hur mycket hon gör av med"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker allt hon sparat på 5 månader.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "bar",
+       "ck": 3,
+       "model": {
+        "type": "groups",
+        "n": 10
+       },
+       "slots": {
+        "whole": "250",
+        "per": "?"
+       },
+       "labels": {
+        "whole": "Pengen",
+        "parts": "10 delar"
+       },
+       "why": "10 % = en tiondel. 250 kr i 10 lika delar – en del sparas varje månad.",
+       "extra": [
+        "10",
+        "11",
+        "250 − 10"
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Hur mycket sparar hon på en månad?",
+        "Hur mycket har hon sparat efter 5 månader?"
+       ],
+       "extra": [
+        "Vad blir 250 − 10?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur mycket sparar hon på en månad?",
+         "answer": [
+          "25"
+         ],
+         "unit": "kr",
+         "wrongFeedback": {
+          "10": "10 % är inte 10 kr. 10 % = en tiondel: 250 / 10.",
+          "240": "10 % är inte 10 kr. 10 % = en tiondel: 250 / 10."
+         }
+        },
+        {
+         "q": "Hur mycket har hon sparat efter 5 månader?",
+         "answer": [
+          "125"
+         ],
+         "unit": "kr",
+         "wrongFeedback": {
+          "1250": "Hon sparar bara 10 % – inte hela pengen.",
+          "50": "Kolla raden ovanför: 10 % av 250 är inte 10."
+         }
+        }
+       ],
+       "why": "250 / 10 = 25 kr. 5 × 25 = 125 kr.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "En kompis fick **50 kr**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Nej – 10 % av 250 kr är 25 kr, inte 10 kr. Det blir 5 × 25."
+        ],
+        "b": [
+         "",
+         "Ja – 5 × 10 = 50, och det står 10 %."
+        ],
+        "c": [
+         "",
+         "Ja – hon sparar bara lite varje månad."
+        ]
+       },
+       "answer": "a",
+       "why": "10 % betyder en tiondel av pengen: 25 kr. 5 × 25 = 125 kr.",
+       "hint": "Är 10 % samma sak som 10 kronor?"
+      }
+     ],
+     "explain": "Procent av något: gör om till ett bråk och dela.",
+     "paper": {
+      "vet": "250 kr/månad · 10 % = 1/10 · 5 månader · (11 år behövs inte)",
+      "soker": "Sparat på 5 månader?",
+      "rita": "Stapel: 250 i 10 lika delar, 1 del sparas",
+      "plan": [
+       "Per månad?",
+       "5 månader?"
+      ],
+      "rakna": [
+       "250 / 10 = 25 kr",
+       "5 × 25 = 125 kr"
+      ],
+      "svar": "125 kr",
+      "kolla": "Mindre än en hel månadspeng – rimligt ✓"
+     },
+     "ck": 2,
+     "paperLevel": 2
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "I en hamn ligger 40 båtar.",
+      "En fjärdedel är segelbåtar.",
+      "Resten är motorbåtar.",
+      "Hur många motorbåtar finns det?"
+     ],
+     "steps": [
+      {
+       "kind": "mark",
+       "ck": 1,
+       "find": [
+        {
+         "p": "40 båtar",
+         "why": "40 – alla båtar"
+        },
+        {
+         "p": "en fjärdedel",
+         "why": "en fjärdedel – segelbåtar"
+        },
+        {
+         "p": "resten",
+         "why": "resten – motorbåtarna"
+        }
+       ],
+       "why": "\"Resten\" betyder: alla minus segelbåtarna."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur många **motorbåtar**"
+        ],
+        "b": [
+         "",
+         "Hur många **segelbåtar**"
+        ],
+        "c": [
+         "",
+         "Hur många båtar **totalt**"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker motorbåtarna – resten.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "bar",
+       "ck": 3,
+       "model": {
+        "type": "groups",
+        "n": 4
+       },
+       "slots": {
+        "whole": "40",
+        "per": "?"
+       },
+       "labels": {
+        "whole": "Alla",
+        "parts": "4 delar"
+       },
+       "why": "40 båtar i 4 lika delar. 1 del är segelbåtar, resten – 3 delar – motorbåtar.",
+       "extra": [
+        "4",
+        "40 − 4"
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        [
+         "Hur många fjärdedelar är motorbåtar?",
+         "Hur många båtar är en fjärdedel?"
+        ],
+        "Hur många motorbåtar finns det?"
+       ],
+       "extra": [
+        "Vad blir 40 − 4?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur många fjärdedelar är motorbåtar?",
+         "answer": [
+          "3"
+         ],
+         "unit": "fjärdedelar",
+         "wrongFeedback": {
+          "1": "En fjärdedel är segelbåtarna. Resten är resten av de 4 delarna."
+         }
+        },
+        {
+         "q": "Hur många båtar är en fjärdedel?",
+         "answer": [
+          "10"
+         ],
+         "unit": "båtar",
+         "wrongFeedback": {
+          "160": "Dela – inte gånger. 40 i 4 lika delar.",
+          "36": "En fjärdedel är inte 40 − 4. Dela 40 i 4 lika delar."
+         }
+        },
+        {
+         "q": "Hur många motorbåtar finns det?",
+         "answer": [
+          "30"
+         ],
+         "unit": "båtar",
+         "wrongFeedback": {
+          "10": "10 är segelbåtarna. Frågan gäller resten.",
+          "36": "En fjärdedel av 40 är 10, inte 4."
+         }
+        }
+       ],
+       "why": "4 − 1 = 3 fjärdedelar. 40 / 4 = 10. 3 × 10 = 30.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "Ditt svar är **30 motorbåtar**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Ja – motorbåtarna är 3 av 4 delar, mer än hälften av 40."
+        ],
+        "b": [
+         "",
+         "Nej – det måste finnas färre motorbåtar än segelbåtar."
+        ],
+        "c": [
+         "",
+         "Nej – det måste vara mer än alla 40 båtar."
+        ]
+       },
+       "answer": "a",
+       "why": "3/4 är mer än hälften. 30 av 40 är rimligt.",
+       "hint": "Är motorbåtarna fler eller färre än hälften?"
+      }
+     ],
+     "explain": "\"Resten\" – räkna först hur många delar resten är.",
+     "paper": {
+      "vet": "40 båtar · 1/4 segelbåtar · resten motorbåtar",
+      "soker": "Hur många motorbåtar?",
+      "rita": "Stapel: 40 i 4 lika delar – 1 segel, 3 motor",
+      "plan": [
+       "Hur många fjärdedelar?",
+       "En fjärdedel?",
+       "Tre fjärdedelar?"
+      ],
+      "rakna": [
+       "4 − 1 = 3 fjärdedelar",
+       "40 / 4 = 10 båtar",
+       "3 × 10 = 30 båtar"
+      ],
+      "svar": "30 motorbåtar",
+      "kolla": "Mer än hälften – rimligt ✓"
+     },
+     "ck": 2,
+     "paperLevel": 2
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "Ett tåg har 60 platser.",
+      "25 % av platserna är i första klass.",
+      "En biljett kostar 200 kr.",
+      "Hur många platser finns i andra klass?"
+     ],
+     "steps": [
+      {
+       "kind": "mark",
+       "ck": 1,
+       "find": [
+        {
+         "p": "60 platser",
+         "why": "60 – alla platser"
+        },
+        {
+         "p": "25 %",
+         "why": "25 % – en fjärdedel"
+        }
+       ],
+       "why": "Priset behövs inte. Andra klass = resten."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur många platser i **andra** klass"
+        ],
+        "b": [
+         "",
+         "Hur många platser i **första** klass"
+        ],
+        "c": [
+         "",
+         "Hur mycket en biljett kostar"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker andra klass – resten av platserna.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "bar",
+       "ck": 3,
+       "model": {
+        "type": "partwhole",
+        "sizes": [
+         2,
+         1
+        ]
+       },
+       "slots": {
+        "whole": "60",
+        "p0": "?",
+        "p1": "?"
+       },
+       "labels": {
+        "whole": "Alla platser",
+        "parts": "Första | Andra"
+       },
+       "why": "Alla 60 platser är helheten. Första klass (25 %) och andra klass är delar.",
+       "extra": [
+        "25",
+        "200",
+        "60 − 25"
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Hur många platser är i första klass?",
+        "Hur många platser är i andra klass?"
+       ],
+       "extra": [
+        "Vad blir 60 − 25?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur många platser är i första klass?",
+         "answer": [
+          "15"
+         ],
+         "unit": "platser",
+         "wrongFeedback": {
+          "25": "25 % är inte 25 platser. 25 % = en fjärdedel: 60 / 4."
+         }
+        },
+        {
+         "q": "Hur många platser är i andra klass?",
+         "answer": [
+          "45"
+         ],
+         "unit": "platser",
+         "wrongFeedback": {
+          "15": "15 är första klass. Frågan gäller andra klass.",
+          "35": "25 % är inte 25 platser. Kolla raden ovanför."
+         }
+        }
+       ],
+       "why": "25 % = 1/4. 60 / 4 = 15. 60 − 15 = 45.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "En kompis fick **35 platser**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Nej – 25 % är inte 25 platser. 25 % av 60 är 15, så det blir 45."
+        ],
+        "b": [
+         "",
+         "Ja – 60 − 25 = 35, och det står 25."
+        ],
+        "c": [
+         "",
+         "Ja – andra klass har alltid färre platser."
+        ]
+       },
+       "answer": "a",
+       "why": "25 % betyder en fjärdedel, inte 25 stycken. 60 − 15 = 45.",
+       "hint": "Är 25 % samma sak som 25 platser?"
+      }
+     ],
+     "explain": "25 % = en fjärdedel. Resten = alla minus den delen.",
+     "paper": {
+      "vet": "60 platser · 25 % = 1/4 första klass · (200 kr behövs inte)",
+      "soker": "Platser i andra klass?",
+      "rita": "Stapel: 60 = första (?) + andra (?)",
+      "plan": [
+       "Första klass?",
+       "Andra klass?"
+      ],
+      "rakna": [
+       "60 / 4 = 15 platser",
+       "60 − 15 = 45 platser"
+      ],
+      "svar": "45 platser",
+      "kolla": "15 + 45 = 60 ✓"
+     },
+     "ck": 2,
+     "paperLevel": 2
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "En pilot ska flyga 900 km.",
+      "Hon har flugit två tredjedelar av sträckan.",
+      "Planet har 4 motorer.",
+      "Hur långt har hon kvar?"
+     ],
+     "steps": [
+      {
+       "kind": "mark",
+       "ck": 1,
+       "find": [
+        {
+         "p": "900 km",
+         "why": "900 km – hela sträckan"
+        },
+        {
+         "p": "två tredjedelar",
+         "why": "två tredjedelar – flugit"
+        }
+       ],
+       "why": "Motorerna behövs inte."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur långt hon har **kvar**"
+        ],
+        "b": [
+         "",
+         "Hur långt hon **har flugit**"
+        ],
+        "c": [
+         "",
+         "Hur lång **hela** sträckan är"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker det som är kvar.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "bar",
+       "ck": 3,
+       "model": {
+        "type": "groups",
+        "n": 3
+       },
+       "slots": {
+        "whole": "900",
+        "per": "?"
+       },
+       "labels": {
+        "whole": "Hela",
+        "parts": "3 delar"
+       },
+       "why": "900 km i 3 lika delar. 2 delar har hon flugit, 1 del är kvar.",
+       "extra": [
+        "2",
+        "4",
+        "900 − 2"
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        [
+         "Hur många tredjedelar är kvar?",
+         "Hur långt är en tredjedel?"
+        ],
+        "Hur långt har hon kvar?"
+       ],
+       "extra": [
+        "Vad blir 900 − 2?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur många tredjedelar är kvar?",
+         "answer": [
+          "1"
+         ],
+         "unit": "tredjedel"
+        },
+        {
+         "q": "Hur långt är en tredjedel?",
+         "answer": [
+          "300"
+         ],
+         "unit": "km",
+         "wrongFeedback": {
+          "2700": "Dela – inte gånger. 900 i 3 lika delar.",
+          "450": "Tredjedel: dela i **3** delar, inte 2."
+         }
+        },
+        {
+         "q": "Hur långt har hon kvar?",
+         "answer": [
+          "300"
+         ],
+         "unit": "km",
+         "wrongFeedback": {
+          "600": "600 km har hon flugit. Frågan gäller det som är kvar."
+         }
+        }
+       ],
+       "why": "3 − 2 = 1 tredjedel. 900 / 3 = 300 km.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "Ditt svar är **300 km**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Ja – det är en tredjedel av 900 km, mindre än hälften."
+        ],
+        "b": [
+         "",
+         "Nej – hon har flugit mest, så det måste vara 600 km."
+        ],
+        "c": [
+         "",
+         "Nej – det måste vara mer än hela 900 km."
+        ]
+       },
+       "answer": "a",
+       "why": "En tredjedel är mindre än hälften. 300 km är rimligt.",
+       "hint": "Har hon mer eller mindre än hälften kvar?"
+      }
+     ],
+     "explain": "Kvar = de delar som inte är flugna än.",
+     "paper": {
+      "vet": "900 km · flugit 2/3 · (4 motorer behövs inte)",
+      "soker": "Hur långt kvar?",
+      "rita": "Stapel: 900 i 3 lika delar – 2 flugna, 1 kvar",
+      "plan": [
+       "Hur många tredjedelar kvar?",
+       "En tredjedel?"
+      ],
+      "rakna": [
+       "3 − 2 = 1 tredjedel",
+       "900 / 3 = 300 km"
+      ],
+      "svar": "300 km",
+      "kolla": "Mindre än hälften – rimligt ✓"
+     },
+     "ck": 2,
+     "paperLevel": 2
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "En klass har 28 elever.",
+      "En fjärdedel åker buss till skolan.",
+      "Resten går eller cyklar.",
+      "Hur många går eller cyklar?"
+     ],
+     "paperFirst": true,
+     "paper": {
+      "vet": "28 elever · 1/4 åker buss · resten går eller cyklar",
+      "soker": "Hur många går eller cyklar?",
+      "rita": "Stapel: 28 i 4 lika delar – 1 buss, 3 resten",
+      "plan": [
+       "En fjärdedel?",
+       "Tre fjärdedelar?"
+      ],
+      "rakna": [
+       "28 / 4 = 7 elever",
+       "3 × 7 = 21 elever"
+      ],
+      "svar": "21 elever",
+      "kolla": "7 + 21 = 28 ✓"
+     },
+     "explain": "Bra! Titta nu om ditt häfte ser ut ungefär så här.",
+     "steps": [
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Ditt svar",
+         "answer": [
+          "21"
+         ],
+         "unit": "elever",
+         "wrongFeedback": {
+          "7": "7 åker buss. Frågan gäller resten.",
+          "24": "En fjärdedel av 28 är inte 4. Dela 28 i 4 lika delar."
+         }
+        }
+       ],
+       "why": "Rätt svar!",
+       "label": "Skriv svaret",
+       "prompt": "Skriv svaret från ditt häfte."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tid",
+   "title": "Tid och klockan",
+   "learn": [
+    {
+     "title": "Tidslinjen ⏱️",
+     "text": "Tid ritar du på en **tidslinje**. Hoppa först till närmaste **hela timme**, sedan resten.\n**En timme = 60 minuter.**\n1/4 timme = 15 min · 1/2 timme = 30 min · 3/4 timme = 45 min · 1/3 timme = 20 min · 2/3 timme = 40 min"
+    },
+    {
+     "title": "Från ditt prov: klockan 11.20 ⏰",
+     "text": "Titta hur hoppet via **12.00** gör uppgiften lätt:",
+     "try": {
+      "type": "mission",
+      "sentences": [
+       "Hur mycket är klockan 3/4 timme efter klockan 11.20?"
+      ],
+      "steps": [
+       {
+        "kind": "know",
+        "ck": 1,
+        "rows": [
+         {
+          "fact": "3/4 timme",
+          "answer": "45 minuter",
+          "options": [
+           "45 minuter",
+           "starttid",
+           "34 minuter",
+           "75 minuter",
+           "behövs inte"
+          ],
+          "hint": "En timme = 60 minuter. 1/4 timme = 15 minuter. 3/4 = 3 × 15."
+         },
+         {
+          "fact": "klockan 11.20",
+          "answer": "starttid",
+          "options": [
+           "45 minuter",
+           "starttid",
+           "34 minuter",
+           "75 minuter",
+           "behövs inte"
+          ]
+         }
+        ],
+        "why": "3/4 timme = 45 minuter. Vi börjar klockan 11.20."
+       },
+       {
+        "kind": "tool",
+        "ck": 2,
+        "label": "Vad söker jag?",
+        "prompt": "Vad söker jag? Läs frågan noga och välj.",
+        "options": {
+         "a": [
+          "",
+          "Vad klockan är **efter** 45 minuter"
+         ],
+         "b": [
+          "",
+          "Hur många minuter 3/4 timme är"
+         ],
+         "c": [
+          "",
+          "Vad klockan var **före** 11.20"
+         ]
+        },
+        "answer": "a",
+        "why": "Vi söker ett klockslag: vad klockan är sedan.",
+        "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       },
+       {
+        "kind": "numberline",
+        "ck": 3,
+        "start": 680,
+        "min": 660,
+        "max": 750,
+        "labels": {
+         "up": "Senare",
+         "down": "Tidigare"
+        },
+        "why": "Från 11.20 till 12.00 är 40 minuter. Sedan 5 till: 12.05.",
+        "jumps": [
+         40,
+         5
+        ],
+        "prompt": "Rita på tidslinjen: hoppa först till klockan 12.00, sedan resten.",
+        "time": true,
+        "tick": 5,
+        "labelEvery": 30
+       },
+       {
+        "kind": "plan",
+        "ck": 4,
+        "items": [
+         [
+          "Hur många minuter är 3/4 timme?",
+          "Hur många minuter är det till 12.00?"
+         ],
+         "Hur många minuter blir kvar efter 12.00?",
+         "Vad är klockan då?"
+        ],
+        "extra": [
+         "Vad blir 20 + 45?"
+        ]
+       },
+       {
+        "kind": "calcs",
+        "rows": [
+         {
+          "q": "Hur många minuter är 3/4 timme?",
+          "answer": [
+           "45"
+          ],
+          "unit": "minuter",
+          "wrongFeedback": {
+           "34": "3/4 är inte 34. En fjärdedels timme är 15 minuter – tre av dem.",
+           "75": "3/4 timme är mindre än en hel timme (60 minuter)."
+          }
+         },
+         {
+          "q": "Hur många minuter är det till 12.00?",
+          "answer": [
+           "40"
+          ],
+          "unit": "minuter"
+         },
+         {
+          "q": "Hur många minuter blir kvar efter 12.00?",
+          "answer": [
+           "5"
+          ],
+          "unit": "minuter"
+         },
+         {
+          "q": "Vad är klockan då?",
+          "answer": [
+           "12.05"
+          ],
+          "time": true,
+          "wrongFeedback": {
+           "11.65": "En timme har bara 60 minuter – efter 11.59 kommer 12.00."
+          }
+         }
+        ],
+        "why": "45 = 40 + 5. Från 11.20 till 12.00: 40 minuter. Sedan 5 till: 12.05.",
+        "ck": 4
+       },
+       {
+        "kind": "tool",
+        "ck": 5,
+        "label": "Rimligt?",
+        "prompt": "En kompis fick **11.65**. Är det rimligt?",
+        "options": {
+         "a": [
+          "",
+          "Nej – en timme har bara 60 minuter. Efter 11.59 kommer 12.00."
+         ],
+         "b": [
+          "",
+          "Ja – 11.20 + 45 = 11.65."
+         ],
+         "c": [
+          "",
+          "Ja – det är lite efter 11.20."
+         ]
+        },
+        "answer": "a",
+        "why": "Klockslag som 11.65 finns inte. Hoppa via 12.00: svaret är 12.05.",
+        "hint": "Finns klockslaget 11.65 på en klocka?"
+       }
+      ],
+      "explain": "Hoppa till hel timme först – då blir tid lätt.",
+      "paper": {
+       "vet": "Start 11.20 · 3/4 timme = 45 min",
+       "soker": "Vad är klockan efter 45 minuter?",
+       "rita": "Tidslinje: 11.20 → 12.00 (+40) → 12.05 (+5)",
+       "plan": [
+        "Hur många minuter?",
+        "Till 12.00?",
+        "Kvar efter 12.00?",
+        "Klockan?"
+       ],
+       "rakna": [
+        "3/4 timme = 45 min",
+        "Från 11.20 till 12.00: 40 min",
+        "45 − 40 = 5 min",
+        "Från 12.00, 5 min till: 12.05"
+       ],
+       "svar": "12.05",
+       "kolla": "Mindre än en timme senare – rimligt ✓"
+      },
+      "ck": 1,
+      "paperLevel": 1,
+      "demo": true
+     }
+    },
+    {
+     "title": "På provet ✏️",
+     "text": "Rita en linje. Skriv starttiden. Hoppa till hel timme och skriv minuterna över hoppen.\nSvara med ett klockslag: **12.05**."
+    }
+   ],
+   "test": [
+    {
+     "type": "mission",
+     "sentences": [
+      "Tåget går klockan 9.50.",
+      "Resan tar 3/4 timme.",
+      "Tåget har 5 vagnar.",
+      "När kommer tåget fram?"
+     ],
+     "steps": [
+      {
+       "kind": "mark",
+       "ck": 1,
+       "find": [
+        {
+         "p": "9.50",
+         "why": "9.50 – starttid"
+        },
+        {
+         "p": "3/4 timme",
+         "why": "3/4 timme – 45 minuter"
+        }
+       ],
+       "why": "Vagnarna behövs inte."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Vad klockan är när tåget **kommer fram**"
+        ],
+        "b": [
+         "",
+         "Hur lång resan är"
+        ],
+        "c": [
+         "",
+         "När tåget **går**"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker ett klockslag: när tåget är framme.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "numberline",
+       "ck": 3,
+       "start": 590,
+       "min": 570,
+       "max": 660,
+       "labels": {
+        "up": "Senare",
+        "down": "Tidigare"
+       },
+       "why": "Först 10 minuter till 10.00. Sedan 35 minuter till: 10.35.",
+       "jumps": [
+        10,
+        35
+       ],
+       "prompt": "Rita på tidslinjen: hoppa först till klockan 10.00, sedan resten.",
+       "time": true,
+       "tick": 5,
+       "labelEvery": 30
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        [
+         "Hur många minuter är 3/4 timme?",
+         "Hur många minuter är det till klockan 10.00?"
+        ],
+        "Hur många minuter är kvar efter 10.00?",
+        "När kommer tåget fram?"
+       ],
+       "extra": [
+        "Vad blir 50 + 45?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur många minuter är 3/4 timme?",
+         "answer": [
+          "45"
+         ],
+         "unit": "minuter",
+         "wrongFeedback": {
+          "34": "3/4 är inte 34. En fjärdedels timme är 15 minuter – tre av dem."
+         }
+        },
+        {
+         "q": "Hur många minuter är det till 10.00?",
+         "answer": [
+          "10"
+         ],
+         "unit": "minuter"
+        },
+        {
+         "q": "Hur många minuter är kvar efter 10.00?",
+         "answer": [
+          "35"
+         ],
+         "unit": "minuter",
+         "wrongFeedback": {
+          "25": "45 − 10 = 35."
+         }
+        },
+        {
+         "q": "När kommer tåget fram?",
+         "answer": [
+          "10.35"
+         ],
+         "time": true,
+         "wrongFeedback": {
+          "9.95": "En timme har bara 60 minuter – efter 9.59 kommer 10.00.",
+          "10.45": "Du började på 9.50, inte 10.00."
+         }
+        }
+       ],
+       "why": "Från 9.50 till 10.00: 10 minuter. Sedan 35 minuter till: 10.35.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "En kompis fick **9.95**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Nej – en timme har bara 60 minuter. Efter 9.59 kommer 10.00."
+        ],
+        "b": [
+         "",
+         "Ja – 9.50 + 45 = 9.95."
+        ],
+        "c": [
+         "",
+         "Ja – det är strax före 10."
+        ]
+       },
+       "answer": "a",
+       "why": "Klockslaget 9.95 finns inte. Rätt är 10.35.",
+       "hint": "Finns klockslaget 9.95 på en klocka?"
+      }
+     ],
+     "explain": "Hoppa till hel timme först.",
+     "paper": {
+      "vet": "Start 9.50 · 3/4 timme = 45 min · (5 vagnar behövs inte)",
+      "soker": "När kommer tåget fram?",
+      "rita": "Tidslinje: 9.50 → 10.00 (+10) → 10.35 (+35)",
+      "plan": [
+       "Minuter?",
+       "Till 10.00?",
+       "Kvar?",
+       "Klockan?"
+      ],
+      "rakna": [
+       "3/4 timme = 45 min",
+       "Från 9.50 till 10.00: 10 min",
+       "45 − 10 = 35 min",
+       "Från 10.00, 35 min till: 10.35"
+      ],
+      "svar": "10.35",
+      "kolla": "Mindre än en timme – rimligt ✓"
+     },
+     "ck": 2,
+     "paperLevel": 2
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "En film börjar klockan 18.45.",
+      "Den slutar klockan 20.10.",
+      "En biljett kostar 90 kr.",
+      "Hur många minuter är filmen?"
+     ],
+     "steps": [
+      {
+       "kind": "mark",
+       "ck": 1,
+       "find": [
+        {
+         "p": "18.45",
+         "why": "18.45 – start"
+        },
+        {
+         "p": "20.10",
+         "why": "20.10 – slut"
+        }
+       ],
+       "why": "Priset behövs inte."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Hur många **minuter** filmen är"
+        ],
+        "b": [
+         "",
+         "Vad klockan är när filmen **slutar**"
+        ],
+        "c": [
+         "",
+         "Hur mycket en biljett kostar"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker tiden mellan start och slut – i minuter.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "numberline",
+       "ck": 3,
+       "start": 1125,
+       "min": 1110,
+       "max": 1230,
+       "labels": {
+        "up": "Senare",
+        "down": "Tidigare"
+       },
+       "why": "Till 19.00 är 15 minuter. Till 20.00 en timme till (60). Sedan 10 minuter.",
+       "prompt": "Rita: hoppa från 18.45 till 20.10. Tips: först till 19.00, sedan en hel timme, sedan resten.",
+       "time": true,
+       "tick": 5,
+       "labelEvery": 30,
+       "target": 1210,
+       "targetLabel": "slut",
+       "showJumps": [
+        15,
+        60,
+        10
+       ]
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        [
+         "Hur många minuter är det från 18.45 till 19.00?",
+         "Hur många minuter är det från 19.00 till 20.00?",
+         "Hur många minuter är det från 20.00 till 20.10?"
+        ],
+        "Hur många minuter är det totalt?"
+       ],
+       "extra": [
+        "Vad blir 20.10 − 18.45?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Från 18.45 till 19.00?",
+         "answer": [
+          "15"
+         ],
+         "unit": "minuter"
+        },
+        {
+         "q": "Från 19.00 till 20.00?",
+         "answer": [
+          "60"
+         ],
+         "unit": "minuter",
+         "wrongFeedback": {
+          "100": "En timme har 60 minuter, inte 100."
+         }
+        },
+        {
+         "q": "Från 20.00 till 20.10?",
+         "answer": [
+          "10"
+         ],
+         "unit": "minuter"
+        },
+        {
+         "q": "Hur många minuter är filmen totalt?",
+         "answer": [
+          "85"
+         ],
+         "unit": "minuter",
+         "wrongFeedback": {
+          "165": "20.10 − 18.45 fungerar inte med klockslag – en timme har 60 minuter, inte 100. Lägg ihop hoppen.",
+          "25": "Glöm inte timmen mellan 19.00 och 20.00."
+         }
+        }
+       ],
+       "why": "15 + 60 + 10 = 85 minuter.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "En kompis fick **165 minuter**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Nej – 165 minuter är nästan 3 timmar. Filmen är lite mer än en timme."
+        ],
+        "b": [
+         "",
+         "Ja – 20.10 − 18.45 = 165."
+        ],
+        "c": [
+         "",
+         "Ja – filmer är ofta långa."
+        ]
+       },
+       "answer": "a",
+       "why": "Man kan inte ta klockslag minus klockslag som vanliga tal. Hoppen ger 85 minuter.",
+       "hint": "Hur många hela timmar är det från 18.45 till 20.10 – ungefär?"
+      }
+     ],
+     "explain": "Hur lång tid? Hoppa och lägg ihop hoppen.",
+     "paper": {
+      "vet": "Start 18.45 · slut 20.10 · (90 kr behövs inte)",
+      "soker": "Hur många minuter?",
+      "rita": "Tidslinje: 18.45 → 19.00 (+15) → 20.00 (+60) → 20.10 (+10)",
+      "plan": [
+       "Till 19.00?",
+       "Till 20.00?",
+       "Till 20.10?",
+       "Totalt?"
+      ],
+      "rakna": [
+       "Från 18.45 till 19.00: 15 min",
+       "Från 19.00 till 20.00: 60 min",
+       "Från 20.00 till 20.10: 10 min",
+       "15 + 60 + 10 = 85 min"
+      ],
+      "svar": "85 minuter",
+      "kolla": "Lite mer än en timme – rimligt ✓"
+     },
+     "ck": 2,
+     "paperLevel": 2
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "Leo och hans pappa ska vara på flygplatsen klockan 14.10.",
+      "Bilresan dit tar 2/3 timme.",
+      "När måste de åka hemifrån senast?"
+     ],
+     "steps": [
+      {
+       "kind": "mark",
+       "ck": 1,
+       "find": [
+        {
+         "p": "14.10",
+         "why": "14.10 – då ska de vara framme"
+        },
+        {
+         "p": "2/3 timme",
+         "why": "2/3 timme – 40 minuter"
+        }
+       ]
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "När de måste **åka** hemifrån"
+        ],
+        "b": [
+         "",
+         "När de **kommer fram**"
+        ],
+        "c": [
+         "",
+         "Hur lång bilresan är"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker en tid **före** 14.10.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "numberline",
+       "ck": 3,
+       "start": 850,
+       "min": 780,
+       "max": 870,
+       "labels": {
+        "up": "Senare",
+        "down": "Tidigare"
+       },
+       "why": "Först 10 minuter bakåt till 14.00. Sedan 30 minuter till: 13.30.",
+       "jumps": [
+        -10,
+        -30
+       ],
+       "prompt": "Rita: börja på 14.10 och hoppa **bakåt** i tiden. Först till 14.00.",
+       "time": true,
+       "tick": 5,
+       "labelEvery": 30
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        [
+         "Hur många minuter är 2/3 timme?",
+         "Hur många minuter är det tillbaka till 14.00?"
+        ],
+        "Hur många minuter till ska vi gå tillbaka?",
+        "Vad är klockan då?"
+       ],
+       "extra": [
+        "Vad blir 14.10 + 40?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Hur många minuter är 2/3 timme?",
+         "answer": [
+          "40"
+         ],
+         "unit": "minuter",
+         "wrongFeedback": {
+          "23": "2/3 är inte 23. En tredjedels timme är 20 minuter – två av dem."
+         }
+        },
+        {
+         "q": "Hur många minuter är det tillbaka till 14.00?",
+         "answer": [
+          "10"
+         ],
+         "unit": "minuter"
+        },
+        {
+         "q": "Hur många minuter till ska vi gå tillbaka?",
+         "answer": [
+          "30"
+         ],
+         "unit": "minuter"
+        },
+        {
+         "q": "När måste de åka?",
+         "answer": [
+          "13.30"
+         ],
+         "time": true,
+         "wrongFeedback": {
+          "14.50": "De ska åka **innan** – hoppa bakåt i tiden.",
+          "13.70": "En timme har bara 60 minuter."
+         }
+        }
+       ],
+       "why": "Från 14.10 bakåt till 14.00: 10 minuter. 30 minuter till bakåt: 13.30.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "En kompis fick **14.50**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Nej – de måste åka **innan** 14.10, inte efter."
+        ],
+        "b": [
+         "",
+         "Ja – 14.10 + 40 minuter = 14.50."
+        ],
+        "c": [
+         "",
+         "Ja – det är bra att ha god tid på sig."
+        ]
+       },
+       "answer": "a",
+       "why": "14.50 är efter 14.10 – då har planet redan väntat. Rätt är 13.30.",
+       "hint": "Ska de åka före eller efter 14.10?"
+      }
+     ],
+     "explain": "Bakåt i tiden: hoppa till hel timme först, sedan resten.",
+     "paper": {
+      "vet": "Framme 14.10 · 2/3 timme = 40 min",
+      "soker": "När måste de åka?",
+      "rita": "Tidslinje bakåt: 14.10 → 14.00 (−10) → 13.30 (−30)",
+      "plan": [
+       "Minuter?",
+       "Till 14.00?",
+       "Kvar?",
+       "Klockan?"
+      ],
+      "rakna": [
+       "2/3 timme = 40 min",
+       "Från 14.10 bakåt till 14.00: 10 min",
+       "40 − 10 = 30 min",
+       "Från 14.00, 30 min bakåt: 13.30"
+      ],
+      "svar": "13.30",
+      "kolla": "Före 14.10 – rimligt ✓"
+     },
+     "ck": 2,
+     "paperLevel": 2
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "Ett plan lyfter klockan 10.35.",
+      "Flygresan tar 1 timme och 40 minuter.",
+      "Planet flyger 800 km i timmen.",
+      "När landar planet?"
+     ],
+     "steps": [
+      {
+       "kind": "mark",
+       "ck": 1,
+       "find": [
+        {
+         "p": "10.35",
+         "why": "10.35 – starttid"
+        },
+        {
+         "p": "1 timme och 40 minuter",
+         "why": "1 timme och 40 minuter – resan"
+        }
+       ],
+       "why": "Farten behövs inte."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Vad klockan är när planet **landar**"
+        ],
+        "b": [
+         "",
+         "Hur lång flygresan är"
+        ],
+        "c": [
+         "",
+         "När planet **lyfter**"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker ett klockslag: när planet landar.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "numberline",
+       "ck": 3,
+       "start": 635,
+       "min": 630,
+       "max": 750,
+       "labels": {
+        "up": "Senare",
+        "down": "Tidigare"
+       },
+       "why": "En timme: 11.35. Till 12.00 är 25 minuter. Sedan 15 till: 12.15.",
+       "jumps": [
+        60,
+        25,
+        15
+       ],
+       "prompt": "Rita: hoppa först en hel timme, sedan till närmaste hela timme, sedan resten.",
+       "time": true,
+       "tick": 5,
+       "labelEvery": 30
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Vad är klockan efter 1 timme?",
+        "Hur många minuter är det därifrån till 12.00?",
+        "Hur många minuter är kvar av de 40?",
+        "När landar planet?"
+       ],
+       "extra": [
+        "Vad blir 10.35 + 1.40?"
+       ]
+      },
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Vad är klockan efter 1 timme?",
+         "answer": [
+          "11.35"
+         ],
+         "time": true
+        },
+        {
+         "q": "Hur många minuter är det därifrån till 12.00?",
+         "answer": [
+          "25"
+         ],
+         "unit": "minuter"
+        },
+        {
+         "q": "Hur många minuter är kvar av de 40?",
+         "answer": [
+          "15"
+         ],
+         "unit": "minuter"
+        },
+        {
+         "q": "När landar planet?",
+         "answer": [
+          "12.15"
+         ],
+         "time": true,
+         "wrongFeedback": {
+          "11.75": "En timme har bara 60 minuter – efter 11.59 kommer 12.00.",
+          "12.40": "Du räknade 40 minuter efter 12.00 – men 25 av dem gick redan före 12.00."
+         }
+        }
+       ],
+       "why": "10.35 + 1 timme = 11.35. 25 minuter till 12.00. 15 minuter till: 12.15.",
+       "ck": 4
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Rimligt?",
+       "prompt": "Ditt svar är **12.15**. Är det rimligt?",
+       "options": {
+        "a": [
+         "",
+         "Ja – nästan 2 timmar efter 10.35."
+        ],
+        "b": [
+         "",
+         "Nej – det måste vara före 11.00."
+        ],
+        "c": [
+         "",
+         "Nej – det måste vara 14.15, för resan är lång."
+        ]
+       },
+       "answer": "a",
+       "why": "1 timme och 40 minuter är nästan 2 timmar. 12.15 är rimligt.",
+       "hint": "Ungefär hur många timmar tar resan?"
+      }
+     ],
+     "explain": "Timmar först, sedan minuter – och hoppa via hel timme.",
+     "paper": {
+      "vet": "Start 10.35 · 1 timme och 40 minuter · (800 km i timmen behövs inte)",
+      "soker": "När landar planet?",
+      "rita": "Tidslinje: 10.35 → 11.35 (+60) → 12.00 (+25) → 12.15 (+15)",
+      "plan": [
+       "Efter 1 timme?",
+       "Till 12.00?",
+       "Kvar?",
+       "Klockan?"
+      ],
+      "rakna": [
+       "10.35 + 1 timme: 11.35",
+       "Från 11.35 till 12.00: 25 min",
+       "40 − 25 = 15 min",
+       "Från 12.00, 15 min till: 12.15"
+      ],
+      "svar": "12.15",
+      "kolla": "Nästan 2 timmar senare – rimligt ✓"
+     },
+     "ck": 3,
+     "paperLevel": 3
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "En hockeymatch börjar klockan 17.40.",
+      "Den är 1 timme och 30 minuter lång.",
+      "När slutar matchen?"
+     ],
+     "paperFirst": true,
+     "paper": {
+      "vet": "Start 17.40 · 1 timme och 30 minuter",
+      "soker": "När slutar matchen?",
+      "rita": "Tidslinje: 17.40 → 18.40 (+60) → 19.00 (+20) → 19.10 (+10)",
+      "plan": [
+       "Efter 1 timme?",
+       "Till 19.00?",
+       "Kvar?",
+       "Klockan?"
+      ],
+      "rakna": [
+       "17.40 + 1 timme: 18.40",
+       "Från 18.40 till 19.00: 20 min",
+       "30 − 20 = 10 min",
+       "Från 19.00, 10 min till: 19.10"
+      ],
+      "svar": "19.10",
+      "kolla": "1,5 timme efter 17.40 – rimligt ✓"
+     },
+     "explain": "Bra! Titta nu om ditt häfte ser ut ungefär så här.",
+     "steps": [
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Ditt svar",
+         "answer": [
+          "19.10"
+         ],
+         "time": true,
+         "wrongFeedback": {
+          "18.70": "En timme har bara 60 minuter – efter 18.59 kommer 19.00.",
+          "19.40": "Matchen är 1 timme och **30** minuter – inte 2 timmar."
+         }
+        }
+       ],
+       "why": "Rätt svar!",
+       "label": "Skriv svaret",
+       "prompt": "Skriv svaret från ditt häfte."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kedja",
+   "title": "Ledtrådar i kedja",
+   "learn": [
+    {
+     "title": "Börja med det du vet 🔗",
+     "text": "I kedjeuppgifter hänger ledtrådarna ihop.\nLeta först efter ledtråden som ger ett **tal du vet direkt**.\nSedan tar du ledtråden som jämför med den – och så vidare, som en kedja."
+    },
+    {
+     "title": "Från boken: termometrarna 🌡️",
+     "text": "Samma sorts uppgift som i matteboken:",
+     "try": {
+      "type": "mission",
+      "sentences": [
+       "Fem barn har var sin termometer.",
+       "Vad visar varje barns termometer?"
+      ],
+      "steps": [
+       {
+        "kind": "know",
+        "ck": 1,
+        "rows": [
+         {
+          "fact": "Atilla: varken positivt eller negativt",
+          "answer": "ett tal vi vet direkt (0)",
+          "options": [
+           "ett tal vi vet direkt (0)",
+           "jämför med någon annan",
+           "behövs inte"
+          ]
+         },
+         {
+          "fact": "Yasmin: 2 grader lägre än Atilla",
+          "answer": "jämför med någon annan",
+          "options": [
+           "ett tal vi vet direkt (0)",
+           "jämför med någon annan",
+           "behövs inte"
+          ]
+         },
+         {
+          "fact": "Ebba: 4 grader högre än Yasmin",
+          "answer": "jämför med någon annan",
+          "options": [
+           "ett tal vi vet direkt (0)",
+           "jämför med någon annan",
+           "behövs inte"
+          ]
+         },
+         {
+          "fact": "Erik: 7 grader lägre än Ebba",
+          "answer": "jämför med någon annan",
+          "options": [
+           "ett tal vi vet direkt (0)",
+           "jämför med någon annan",
+           "behövs inte"
+          ]
+         },
+         {
+          "fact": "Ester: 10 grader högre än Erik",
+          "answer": "jämför med någon annan",
+          "options": [
+           "ett tal vi vet direkt (0)",
+           "jämför med någon annan",
+           "behövs inte"
+          ]
+         }
+        ],
+        "why": "Bara en ledtråd ger ett tal du vet direkt. Där börjar kedjan."
+       },
+       {
+        "kind": "tool",
+        "ck": 2,
+        "label": "Vad söker jag?",
+        "prompt": "Vad söker jag? Läs frågan noga och välj.",
+        "options": {
+         "a": [
+          "",
+          "Vad **varje** barns termometer visar"
+         ],
+         "b": [
+          "",
+          "Vem som har varmast"
+         ],
+         "c": [
+          "",
+          "Hur många barn det är"
+         ]
+        },
+        "answer": "a",
+        "why": "Vi söker allas temperaturer.",
+        "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+       },
+       {
+        "kind": "numberline",
+        "ck": 3,
+        "start": 0,
+        "min": -10,
+        "max": 10,
+        "labels": {
+         "up": "Varmare",
+         "down": "Kallare"
+        },
+        "why": "Från 0: ner 2, upp 4, ner 7, upp 10.",
+        "jumps": [
+         -2,
+         4,
+         -7,
+         10
+        ],
+        "prompt": "Rita: börja på talet du vet direkt. Gör ett hopp för varje ledtråd, i den ordning de hänger ihop.",
+        "free": true,
+        "nextMsg": "Nästa ledtråd!"
+       },
+       {
+        "kind": "plan",
+        "ck": 4,
+        "items": [
+         "Vad visar Atilla?",
+         "Vad visar Yasmin?",
+         "Vad visar Ebba?",
+         "Vad visar Erik?",
+         "Vad visar Ester?"
+        ],
+        "why": "Kedjan: varje svar behövs för nästa."
+       },
+       {
+        "kind": "table",
+        "ck": 4,
+        "label": "Räkna",
+        "rows": [
+         "Atilla",
+         "Yasmin",
+         "Ebba",
+         "Erik",
+         "Ester"
+        ],
+        "cols": [
+         {
+          "name": "Grader",
+          "options": [
+           "−5",
+           "−2",
+           "0",
+           "2",
+           "5"
+          ]
+         }
+        ],
+        "answer": [
+         [
+          "0"
+         ],
+         [
+          "−2"
+         ],
+         [
+          "2"
+         ],
+         [
+          "−5"
+         ],
+         [
+          "5"
+         ]
+        ],
+        "prompt": "Skriv in allas tal. Titta på din tallinje.",
+        "why": "Alla tal stämmer med kedjan."
+       },
+       {
+        "kind": "tool",
+        "ck": 5,
+        "label": "Kolla",
+        "prompt": "Kolla med en ledtråd: Ebba (2) ska visa fyra grader högre än Yasmin (−2). Stämmer det?",
+        "options": {
+         "a": [
+          "",
+          "Ja: −2 + 4 = 2"
+         ],
+         "b": [
+          "",
+          "Nej: −2 + 4 = −6"
+         ],
+         "c": [
+          "",
+          "Nej: −2 + 4 = 6"
+         ]
+        },
+        "answer": "a",
+        "why": "Från −2 upp 4 steg: −1, 0, 1, 2. Det stämmer.",
+        "hint": "Börja på talet i parentesen och hoppa så många steg som ledtråden säger."
+       }
+      ],
+      "explain": "Börja med det du vet direkt (0) och följ kedjan.",
+      "paper": {
+       "vet": "Atilla = 0 (vet direkt) · de andra jämförs i en kedja",
+       "soker": "Allas temperatur",
+       "rita": "Tallinje: 0 → −2 → 2 → −5 → 5",
+       "plan": [
+        "Atilla",
+        "Yasmin",
+        "Ebba",
+        "Erik",
+        "Ester"
+       ],
+       "rakna": [
+        "Atilla 0",
+        "Yasmin 0 − 2 = −2",
+        "Ebba −2 + 4 = 2",
+        "Erik 2 − 7 = −5",
+        "Ester −5 + 10 = 5"
+       ],
+       "svar": "0, −2, 2, −5, 5",
+       "kolla": "Kolla en ledtråd: −2 + 4 = 2 ✓"
+      },
+      "ck": 1,
+      "paperLevel": 1,
+      "clues": [
+       "Atillas temperatur är varken ett positivt eller ett negativt tal.",
+       "Yasmins termometer visar två grader lägre än Atillas.",
+       "Ebbas termometer visar fyra grader högre än Yasmins.",
+       "Eriks termometer visar sju grader lägre än Ebbas.",
+       "Esters termometer visar tio grader högre än Eriks."
+      ],
+      "demo": true
+     }
+    },
+    {
+     "title": "På provet ✏️",
+     "text": "Rita en termometer eller en tallinje. Sätt ut talet du **vet direkt** först.\nSkriv varje namn vid sitt tal. Kolla till sist med en ledtråd."
+    }
+   ],
+   "test": [
+    {
+     "type": "mission",
+     "sentences": [
+      "Rymdkadetter mäter temperaturen på fyra planeter.",
+      "Vilken temperatur är det på varje planet?"
+     ],
+     "steps": [
+      {
+       "kind": "know",
+       "ck": 1,
+       "rows": [
+        {
+         "fact": "Boreal: 6 grader kallare än Ares",
+         "answer": "jämför med någon annan",
+         "options": [
+          "jämför med någon annan",
+          "ett tal vi vet direkt",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "Dion: 9 grader varmare än Ceto",
+         "answer": "jämför med någon annan",
+         "options": [
+          "jämför med någon annan",
+          "ett tal vi vet direkt",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "Ares: precis 0 grader",
+         "answer": "ett tal vi vet direkt",
+         "options": [
+          "jämför med någon annan",
+          "ett tal vi vet direkt",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "Ceto: 4 grader varmare än Boreal",
+         "answer": "jämför med någon annan",
+         "options": [
+          "jämför med någon annan",
+          "ett tal vi vet direkt",
+          "behövs inte"
+         ]
+        }
+       ],
+       "why": "Bara en ledtråd ger ett tal du vet direkt. Där börjar kedjan."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Temperaturen på **varje** planet"
+        ],
+        "b": [
+         "",
+         "Vilken planet som är kallast"
+        ],
+        "c": [
+         "",
+         "Hur många planeter det är"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker alla fyra temperaturer.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "numberline",
+       "ck": 3,
+       "start": 0,
+       "min": -10,
+       "max": 10,
+       "labels": {
+        "up": "Varmare",
+        "down": "Kallare"
+       },
+       "why": "Från 0: ner 6, upp 4, upp 9.",
+       "jumps": [
+        -6,
+        4,
+        9
+       ],
+       "prompt": "Rita: börja på talet du vet direkt. Gör ett hopp för varje ledtråd, i den ordning de hänger ihop.",
+       "free": true,
+       "nextMsg": "Nästa ledtråd!",
+       "askStart": true,
+       "startWrong": "Börja med ledtråden som ger ett tal du **vet direkt**."
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Vad är det på Ares?",
+        "Vad är det på Boreal?",
+        "Vad är det på Ceto?",
+        "Vad är det på Dion?"
+       ],
+       "why": "Kedjan: varje svar behövs för nästa."
+      },
+      {
+       "kind": "table",
+       "ck": 4,
+       "label": "Räkna",
+       "rows": [
+        "Ares",
+        "Boreal",
+        "Ceto",
+        "Dion"
+       ],
+       "cols": [
+        {
+         "name": "Grader",
+         "options": [
+          "−6",
+          "−2",
+          "0",
+          "4",
+          "7",
+          "9"
+         ]
+        }
+       ],
+       "answer": [
+        [
+         "0"
+        ],
+        [
+         "−6"
+        ],
+        [
+         "−2"
+        ],
+        [
+         "7"
+        ]
+       ],
+       "prompt": "Skriv in allas tal. Titta på din tallinje.",
+       "why": "Alla tal stämmer med kedjan."
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Kolla",
+       "prompt": "Kolla: Dion (7) ska vara 9 grader varmare än Ceto (−2). Stämmer det?",
+       "options": {
+        "a": [
+         "",
+         "Ja: −2 + 9 = 7"
+        ],
+        "b": [
+         "",
+         "Nej: −2 + 9 = 11"
+        ],
+        "c": [
+         "",
+         "Nej: −2 + 9 = −11"
+        ]
+       },
+       "answer": "a",
+       "why": "Från −2 upp 9: två steg till noll, sedan 7 till. Det stämmer.",
+       "hint": "Börja på talet i parentesen och hoppa så många steg som ledtråden säger."
+      }
+     ],
+     "explain": "Ledtrådarna stod i fel ordning – du hittade kedjan själv.",
+     "paper": {
+      "vet": "Ares = 0 (vet direkt) · Boreal, Ceto, Dion jämförs",
+      "soker": "Varje planets temperatur",
+      "rita": "Tallinje: 0 → −6 → −2 → 7",
+      "plan": [
+       "Ares",
+       "Boreal",
+       "Ceto",
+       "Dion"
+      ],
+      "rakna": [
+       "Ares 0",
+       "Boreal 0 − 6 = −6",
+       "Ceto −6 + 4 = −2",
+       "Dion −2 + 9 = 7"
+      ],
+      "svar": "0, −6, −2, 7",
+      "kolla": "−2 + 9 = 7 ✓"
+     },
+     "ck": 2,
+     "paperLevel": 2,
+     "clues": [
+      "På Boreal är det 6 grader kallare än på Ares.",
+      "På Dion är det 9 grader varmare än på Ceto.",
+      "På Ares är det precis 0 grader.",
+      "På Ceto är det 4 grader varmare än på Boreal."
+     ]
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "Fyra kompisar är i samma höga hus. Under marken finns garage på flera våningar.",
+      "På vilken våning är var och en?"
+     ],
+     "steps": [
+      {
+       "kind": "know",
+       "ck": 1,
+       "rows": [
+        {
+         "fact": "Ali: 2 våningar över Sam",
+         "answer": "jämför med någon annan",
+         "options": [
+          "jämför med någon annan",
+          "ett tal vi vet direkt",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "Kim: våning 3",
+         "answer": "ett tal vi vet direkt",
+         "options": [
+          "jämför med någon annan",
+          "ett tal vi vet direkt",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "Bo: 6 våningar under Ali",
+         "answer": "jämför med någon annan",
+         "options": [
+          "jämför med någon annan",
+          "ett tal vi vet direkt",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "Sam: 5 våningar under Kim",
+         "answer": "jämför med någon annan",
+         "options": [
+          "jämför med någon annan",
+          "ett tal vi vet direkt",
+          "behövs inte"
+         ]
+        }
+       ],
+       "why": "Bara en ledtråd ger ett tal du vet direkt. Där börjar kedjan."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Våningen för **var och en**"
+        ],
+        "b": [
+         "",
+         "Hur högt huset är"
+        ],
+        "c": [
+         "",
+         "Hur många våningar garaget har"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker allas våningar.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "numberline",
+       "ck": 3,
+       "start": 3,
+       "min": -8,
+       "max": 6,
+       "labels": {
+        "up": "Upp",
+        "down": "Ner"
+       },
+       "why": "Från 3: ner 5, upp 2, ner 6.",
+       "jumps": [
+        -5,
+        2,
+        -6
+       ],
+       "prompt": "Rita: börja på talet du vet direkt. Gör ett hopp för varje ledtråd, i den ordning de hänger ihop.",
+       "free": true,
+       "nextMsg": "Nästa ledtråd!",
+       "askStart": true,
+       "startWrong": "Börja med ledtråden som ger ett tal du **vet direkt**."
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Var är Kim?",
+        "Var är Sam?",
+        "Var är Ali?",
+        "Var är Bo?"
+       ],
+       "why": "Kedjan: varje svar behövs för nästa."
+      },
+      {
+       "kind": "table",
+       "ck": 4,
+       "label": "Räkna",
+       "rows": [
+        "Kim",
+        "Sam",
+        "Ali",
+        "Bo"
+       ],
+       "cols": [
+        {
+         "name": "Våning",
+         "options": [
+          "−6",
+          "−4",
+          "−2",
+          "0",
+          "3",
+          "5"
+         ]
+        }
+       ],
+       "answer": [
+        [
+         "3"
+        ],
+        [
+         "−2"
+        ],
+        [
+         "0"
+        ],
+        [
+         "−6"
+        ]
+       ],
+       "prompt": "Skriv in allas tal. Titta på din tallinje.",
+       "why": "Alla tal stämmer med kedjan."
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Kolla",
+       "prompt": "Kolla: Bo (−6) ska vara 6 våningar under Ali (0). Stämmer det?",
+       "options": {
+        "a": [
+         "",
+         "Ja: 0 − 6 = −6"
+        ],
+        "b": [
+         "",
+         "Nej: 0 − 6 = 6"
+        ],
+        "c": [
+         "",
+         "Nej: 0 − 6 = −5"
+        ]
+       },
+       "answer": "a",
+       "why": "Från 0 ner 6 våningar: −6. Det stämmer.",
+       "hint": "Börja på talet i parentesen och hoppa så många steg som ledtråden säger."
+      }
+     ],
+     "explain": "Kim var den du visste direkt – resten följde i kedjan.",
+     "paper": {
+      "vet": "Kim = 3 (vet direkt) · Sam, Ali, Bo jämförs",
+      "soker": "Allas våning",
+      "rita": "Tallinje: 3 → −2 → 0 → −6",
+      "plan": [
+       "Kim",
+       "Sam",
+       "Ali",
+       "Bo"
+      ],
+      "rakna": [
+       "Kim 3",
+       "Sam 3 − 5 = −2",
+       "Ali −2 + 2 = 0",
+       "Bo 0 − 6 = −6"
+      ],
+      "svar": "3, −2, 0, −6",
+      "kolla": "0 − 6 = −6 ✓"
+     },
+     "ck": 2,
+     "paperLevel": 2,
+     "clues": [
+      "Ali är 2 våningar över Sam.",
+      "Kim är på våning 3.",
+      "Bo är 6 våningar under Ali.",
+      "Sam är 5 våningar under Kim."
+     ]
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "Vid havsytan är det 0 meter.",
+      "Var är var och en?"
+     ],
+     "steps": [
+      {
+       "kind": "know",
+       "ck": 1,
+       "rows": [
+        {
+         "fact": "Valen: 15 meter ovanför ubåten",
+         "answer": "jämför med någon annan",
+         "options": [
+          "jämför med någon annan",
+          "ett tal vi vet direkt",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "Ubåten: 20 meter under havsytan",
+         "answer": "ett tal vi vet direkt",
+         "options": [
+          "jämför med någon annan",
+          "ett tal vi vet direkt",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "Fiskmåsen: 40 meter ovanför fisken",
+         "answer": "jämför med någon annan",
+         "options": [
+          "jämför med någon annan",
+          "ett tal vi vet direkt",
+          "behövs inte"
+         ]
+        },
+        {
+         "fact": "Fisken: 30 meter under valen",
+         "answer": "jämför med någon annan",
+         "options": [
+          "jämför med någon annan",
+          "ett tal vi vet direkt",
+          "behövs inte"
+         ]
+        }
+       ],
+       "why": "Bara en ledtråd ger ett tal du vet direkt. Där börjar kedjan."
+      },
+      {
+       "kind": "tool",
+       "ck": 2,
+       "label": "Vad söker jag?",
+       "prompt": "Vad söker jag? Läs frågan noga och välj.",
+       "options": {
+        "a": [
+         "",
+         "Var **var och en** är"
+        ],
+        "b": [
+         "",
+         "Hur djupt havet är"
+        ],
+        "c": [
+         "",
+         "Vem som är närmast havsytan"
+        ]
+       },
+       "answer": "a",
+       "why": "Vi söker allas plats.",
+       "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+      },
+      {
+       "kind": "numberline",
+       "ck": 3,
+       "start": -20,
+       "min": -40,
+       "max": 10,
+       "labels": {
+        "up": "Upp",
+        "down": "Ner"
+       },
+       "why": "Från −20: upp 15, ner 30, upp 40.",
+       "jumps": [
+        15,
+        -30,
+        40
+       ],
+       "prompt": "Rita: börja på talet du vet direkt. Gör ett hopp för varje ledtråd, i den ordning de hänger ihop.",
+       "free": true,
+       "nextMsg": "Nästa ledtråd!",
+       "askStart": true,
+       "startWrong": "Börja med ledtråden som ger ett tal du **vet direkt**.",
+       "tick": 5,
+       "labelEvery": 10
+      },
+      {
+       "kind": "plan",
+       "ck": 4,
+       "items": [
+        "Var är ubåten?",
+        "Var är valen?",
+        "Var är fisken?",
+        "Var är fiskmåsen?"
+       ],
+       "why": "Kedjan: varje svar behövs för nästa."
+      },
+      {
+       "kind": "table",
+       "ck": 4,
+       "label": "Räkna",
+       "rows": [
+        "Ubåten",
+        "Valen",
+        "Fisken",
+        "Fiskmåsen"
+       ],
+       "cols": [
+        {
+         "name": "Meter",
+         "options": [
+          "−35",
+          "−20",
+          "−5",
+          "5",
+          "15",
+          "40"
+         ]
+        }
+       ],
+       "answer": [
+        [
+         "−20"
+        ],
+        [
+         "−5"
+        ],
+        [
+         "−35"
+        ],
+        [
+         "5"
+        ]
+       ],
+       "prompt": "Skriv in allas tal. Titta på din tallinje.",
+       "why": "Alla tal stämmer med kedjan."
+      },
+      {
+       "kind": "tool",
+       "ck": 5,
+       "label": "Kolla",
+       "prompt": "Kolla: fiskmåsen (5) ska vara 40 meter ovanför fisken (−35). Stämmer det?",
+       "options": {
+        "a": [
+         "",
+         "Ja: −35 + 40 = 5"
+        ],
+        "b": [
+         "",
+         "Nej: −35 + 40 = 75"
+        ],
+        "c": [
+         "",
+         "Nej: −35 + 40 = −75"
+        ]
+       },
+       "answer": "a",
+       "why": "Från −35 upp 35 till havsytan, sedan 5 till. Det stämmer.",
+       "hint": "Börja på talet i parentesen och hoppa så många steg som ledtråden säger."
+      }
+     ],
+     "explain": "Under havsytan = minus. Ubåten var den du visste direkt.",
+     "paper": {
+      "vet": "Ubåten = −20 (vet direkt) · valen, fisken, måsen jämförs",
+      "soker": "Var är var och en?",
+      "rita": "Tallinje: −20 → −5 → −35 → 5",
+      "plan": [
+       "Ubåten",
+       "Valen",
+       "Fisken",
+       "Måsen"
+      ],
+      "rakna": [
+       "Ubåten −20",
+       "Valen −20 + 15 = −5",
+       "Fisken −5 − 30 = −35",
+       "Måsen −35 + 40 = 5"
+      ],
+      "svar": "−20, −5, −35, 5",
+      "kolla": "−35 + 40 = 5 ✓"
+     },
+     "ck": 3,
+     "paperLevel": 3,
+     "clues": [
+      "En val simmar 15 meter ovanför ubåten.",
+      "En ubåt är 20 meter under havsytan.",
+      "En fiskmås flyger 40 meter ovanför fisken.",
+      "En fisk simmar 30 meter under valen."
+     ]
+    },
+    {
+     "type": "mission",
+     "sentences": [
+      "Sams termometer visar 0 grader.",
+      "Kims termometer visar 3 grader lägre än Sams.",
+      "Alvas termometer visar 8 grader högre än Kims.",
+      "Vad visar Alvas termometer?"
+     ],
+     "paperFirst": true,
+     "paper": {
+      "vet": "Sam = 0 (vet direkt) · Kim 3 lägre · Alva 8 högre än Kim",
+      "soker": "Alvas temperatur",
+      "rita": "Tallinje: 0 → −3 → 5",
+      "plan": [
+       "Kim?",
+       "Alva?"
+      ],
+      "rakna": [
+       "Kim 0 − 3 = −3",
+       "Alva −3 + 8 = 5"
+      ],
+      "svar": "5 grader",
+      "kolla": "Kolla: −3 + 8 = 5 ✓"
+     },
+     "explain": "Bra! Titta nu om ditt häfte ser ut ungefär så här.",
+     "steps": [
+      {
+       "kind": "calcs",
+       "rows": [
+        {
+         "q": "Ditt svar",
+         "answer": [
+          "5"
+         ],
+         "unit": "grader",
+         "allowNeg": true,
+         "wrongFeedback": {
+          "8": "Alva jämförs med **Kim** – inte med Sam.",
+          "11": "Kim visar 3 grader **lägre** än Sam: −3.",
+          "-11": "Alva visar **högre** än Kim."
+         }
+        }
+       ],
+       "why": "Rätt svar!",
+       "label": "Skriv svaret",
+       "prompt": "Skriv svaret från ditt häfte."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "mixed": [
+  {
+   "type": "mission",
+   "sentences": [
+    "Elliot får 400 kr i månadspeng.",
+    "Han sparar 20 % varje månad.",
+    "Hur mycket sparar han på ett halvt år?"
+   ],
+   "steps": [
+    {
+     "kind": "mark",
+     "ck": 1,
+     "find": [
+      {
+       "p": "400 kr",
+       "why": "400 kr – pengar per månad"
+      },
+      {
+       "p": "20 %",
+       "why": "20 % – en femtedel"
+      },
+      {
+       "p": "ett halvt år",
+       "why": "ett halvt år – 6 månader"
+      }
+     ],
+     "why": "Ett halvt år är ett dolt tal: 6 månader."
+    },
+    {
+     "kind": "tool",
+     "ck": 2,
+     "label": "Vad söker jag?",
+     "prompt": "Vad söker jag? Läs frågan noga och välj.",
+     "options": {
+      "a": [
+       "",
+       "Hur mycket han sparar på **6 månader**"
+      ],
+      "b": [
+       "",
+       "Hur mycket han sparar på **en** månad"
+      ],
+      "c": [
+       "",
+       "Hur mycket han gör av med"
+      ]
+     },
+     "answer": "a",
+     "why": "Ett halvt år = 6 månader. Vi söker allt han sparar på den tiden.",
+     "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+    },
+    {
+     "kind": "tool",
+     "ck": 3,
+     "answer": "bar",
+     "why": "Månadspengen delas i 5 lika delar – en stapelmodell passar.",
+     "prompt": "Rita! Vilken bild passar den här uppgiften?"
+    },
+    {
+     "kind": "bar",
+     "ck": 3,
+     "model": {
+      "type": "groups",
+      "n": 5
+     },
+     "slots": {
+      "whole": "400",
+      "per": "?"
+     },
+     "labels": {
+      "whole": "Pengen",
+      "parts": "5 delar"
+     },
+     "why": "400 kr i 5 lika delar. En del sparar han varje månad.",
+     "extra": [
+      "20",
+      "6",
+      "400 − 20"
+     ]
+    },
+    {
+     "kind": "plan",
+     "ck": 4,
+     "items": [
+      "Hur mycket sparar han på en månad?",
+      "Hur mycket sparar han på 6 månader?"
+     ],
+     "extra": [
+      "Vad blir 400 − 20?"
+     ]
+    },
+    {
+     "kind": "calcs",
+     "rows": [
+      {
+       "q": "Hur mycket sparar han på en månad?",
+       "answer": [
+        "80"
+       ],
+       "unit": "kr",
+       "wrongFeedback": {
+        "380": "20 % är inte 20 kr. 20 % = en femtedel: 400 / 5.",
+        "20": "20 % är inte 20 kr. 20 % = en femtedel: 400 / 5."
+       }
+      },
+      {
+       "q": "Hur mycket sparar han på 6 månader?",
+       "answer": [
+        "480"
+       ],
+       "unit": "kr",
+       "wrongFeedback": {
+        "960": "Ett **halvt** år = 6 månader, inte 12.",
+        "2400": "Han sparar bara 80 kr varje månad – inte hela pengen."
+       }
+      }
+     ],
+     "why": "400 / 5 = 80 kr i månaden. 80 × 6 = 480 kr.",
+     "ck": 4
+    },
+    {
+     "kind": "tool",
+     "ck": 5,
+     "label": "Rimligt?",
+     "prompt": "En kompis fick **2400 kr**. Är det rimligt?",
+     "options": {
+      "a": [
+       "",
+       "Nej – han sparar bara en del av pengen, 80 kr i månaden."
+      ],
+      "b": [
+       "",
+       "Ja – 400 × 6 = 2400, och han får 400 kr."
+      ],
+      "c": [
+       "",
+       "Ja – det är ett halvt år, och det är lång tid."
+      ]
+     },
+     "answer": "a",
+     "why": "2400 kr är hela pengen i 6 månader. Han sparar bara en femtedel – 480 kr.",
+     "hint": "Sparar han hela pengen eller bara en del av den?"
+    }
+   ],
+   "explain": "Två små frågor: per månad, sedan totalt. Det dolda talet: ett halvt år = 6 månader.",
+   "paper": {
+    "vet": "400 kr/månad · sparar 20 % = 1/5 · halvt år = 6 månader",
+    "soker": "Hur mycket sparar han på 6 månader?",
+    "rita": "Stapel: 400 kr i 5 lika delar, 1 del sparas",
+    "plan": [
+     "Sparar per månad?",
+     "Totalt på 6 månader?"
+    ],
+    "rakna": [
+     "400 / 5 = 80 kr",
+     "80 × 6 = 480 kr"
+    ],
+    "svar": "480 kr",
+    "kolla": "Ungefär 100 × 6 = 600 – 480 är rimligt ✓"
+   },
+   "ck": 3,
+   "paperLevel": 3
+  },
+  {
+   "type": "mission",
+   "sentences": [
+    "Hur mycket är klockan 3/4 timme efter klockan 11.20?"
+   ],
+   "steps": [
+    {
+     "kind": "mark",
+     "ck": 1,
+     "find": [
+      {
+       "p": "3/4 timme",
+       "why": "3/4 timme – 45 minuter"
+      },
+      {
+       "p": "11.20",
+       "why": "11.20 – starttiden"
+      }
+     ]
+    },
+    {
+     "kind": "tool",
+     "ck": 2,
+     "label": "Vad söker jag?",
+     "prompt": "Vad söker jag? Läs frågan noga och välj.",
+     "options": {
+      "a": [
+       "",
+       "Vad klockan är **efter** 45 minuter"
+      ],
+      "b": [
+       "",
+       "Hur många minuter 3/4 timme är"
+      ],
+      "c": [
+       "",
+       "Vad klockan var **före** 11.20"
+      ]
+     },
+     "answer": "a",
+     "why": "Vi söker ett klockslag: vad klockan är sedan.",
+     "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+    },
+    {
+     "kind": "tool",
+     "ck": 3,
+     "answer": "numberline",
+     "why": "Tid som går framåt ritar du på en tidslinje.",
+     "prompt": "Rita! Vilken bild passar den här uppgiften?"
+    },
+    {
+     "kind": "numberline",
+     "ck": 3,
+     "start": 680,
+     "min": 660,
+     "max": 750,
+     "labels": {
+      "up": "Senare",
+      "down": "Tidigare"
+     },
+     "why": "Från 11.20 till 12.00 är 40 minuter. Sedan 5 till: 12.05.",
+     "jumps": [
+      40,
+      5
+     ],
+     "prompt": "Rita på tidslinjen: hoppa först till klockan 12.00, sedan resten.",
+     "time": true,
+     "tick": 5,
+     "labelEvery": 30
+    },
+    {
+     "kind": "plan",
+     "ck": 4,
+     "items": [
+      [
+       "Hur många minuter är 3/4 timme?",
+       "Hur många minuter är det till 12.00?"
+      ],
+      "Hur många minuter blir kvar efter 12.00?",
+      "Vad är klockan då?"
+     ],
+     "extra": [
+      "Vad blir 20 + 45?"
+     ]
+    },
+    {
+     "kind": "calcs",
+     "rows": [
+      {
+       "q": "Hur många minuter är 3/4 timme?",
+       "answer": [
+        "45"
+       ],
+       "unit": "minuter",
+       "wrongFeedback": {
+        "34": "3/4 är inte 34. En fjärdedels timme är 15 minuter – tre av dem.",
+        "75": "3/4 timme är mindre än en hel timme (60 minuter)."
+       }
+      },
+      {
+       "q": "Hur många minuter är det till 12.00?",
+       "answer": [
+        "40"
+       ],
+       "unit": "minuter"
+      },
+      {
+       "q": "Hur många minuter blir kvar efter 12.00?",
+       "answer": [
+        "5"
+       ],
+       "unit": "minuter"
+      },
+      {
+       "q": "Vad är klockan då?",
+       "answer": [
+        "12.05"
+       ],
+       "time": true,
+       "wrongFeedback": {
+        "11.65": "En timme har bara 60 minuter – efter 11.59 kommer 12.00."
+       }
+      }
+     ],
+     "why": "45 = 40 + 5. Från 11.20 till 12.00: 40 minuter. Sedan 5 till: 12.05.",
+     "ck": 4
+    },
+    {
+     "kind": "tool",
+     "ck": 5,
+     "label": "Rimligt?",
+     "prompt": "En kompis fick **11.65**. Är det rimligt?",
+     "options": {
+      "a": [
+       "",
+       "Nej – en timme har bara 60 minuter. Efter 11.59 kommer 12.00."
+      ],
+      "b": [
+       "",
+       "Ja – 11.20 + 45 = 11.65."
+      ],
+      "c": [
+       "",
+       "Ja – det är lite efter 11.20."
+      ]
+     },
+     "answer": "a",
+     "why": "Klockslag som 11.65 finns inte. Hoppa via 12.00: svaret är 12.05.",
+     "hint": "Finns klockslaget 11.65 på en klocka?"
+    }
+   ],
+   "explain": "Hoppa till hel timme först – då blir tid lätt.",
+   "paper": {
+    "vet": "Start 11.20 · 3/4 timme = 45 min",
+    "soker": "Vad är klockan efter 45 minuter?",
+    "rita": "Tidslinje: 11.20 → 12.00 (+40) → 12.05 (+5)",
+    "plan": [
+     "Hur många minuter?",
+     "Till 12.00?",
+     "Kvar efter 12.00?",
+     "Klockan?"
+    ],
+    "rakna": [
+     "3/4 timme = 45 min",
+     "Från 11.20 till 12.00: 40 min",
+     "45 − 40 = 5 min",
+     "Från 12.00, 5 min till: 12.05"
+    ],
+    "svar": "12.05",
+    "kolla": "Mindre än en timme senare – rimligt ✓"
+   },
+   "ck": 3,
+   "paperLevel": 3
+  },
+  {
+   "type": "mission",
+   "sentences": [
+    "Jonas har 2,5 km till skolan.",
+    "Han cyklar fram och tillbaka varje dag.",
+    "Han går i skolan fem dagar i veckan under 40 veckor.",
+    "Hur stor andel av Sveriges längd motsvarar den sträcka som Jonas cyklar, om Sveriges längd är 150 mil?",
+    "Svara med ett bråk i enklaste form."
+   ],
+   "steps": [
+    {
+     "kind": "mark",
+     "ck": 1,
+     "find": [
+      {
+       "p": "2,5 km",
+       "why": "2,5 km – en väg"
+      },
+      {
+       "p": "fram och tillbaka",
+       "why": "fram och tillbaka – vägen 2 gånger"
+      },
+      {
+       "p": "fem dagar",
+       "why": "fem dagar i veckan"
+      },
+      {
+       "p": "40 veckor",
+       "why": "40 veckor"
+      },
+      {
+       "p": "150 mil",
+       "why": "150 mil – 1500 km"
+      }
+     ],
+     "why": "Två dolda tal: fram och tillbaka (× 2) och mil (1 mil = 10 km)."
+    },
+    {
+     "kind": "tool",
+     "ck": 2,
+     "label": "Vad söker jag?",
+     "prompt": "Vad söker jag? Läs frågan noga och välj.",
+     "options": {
+      "a": [
+       "",
+       "Hur stor **andel** av Sveriges längd han cyklar"
+      ],
+      "b": [
+       "",
+       "Hur många km han cyklar på en vecka"
+      ],
+      "c": [
+       "",
+       "Hur lång Sverige är"
+      ]
+     },
+     "answer": "a",
+     "why": "Vi söker en andel – ett bråk: hur stor del av 1500 km.",
+     "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+    },
+    {
+     "kind": "tool",
+     "ck": 3,
+     "answer": "bar",
+     "why": "Samma sträcka varje skoldag – lika grupper i en stapelmodell.",
+     "prompt": "Rita! Vilken bild passar den här uppgiften?"
+    },
+    {
+     "kind": "bar",
+     "ck": 3,
+     "model": {
+      "type": "groups",
+      "n": 5
+     },
+     "slots": {
+      "whole": "?",
+      "per": "2 × 2,5"
+     },
+     "labels": {
+      "whole": "En vecka",
+      "parts": "5 skoldagar"
+     },
+     "why": "Varje skoldag cyklar han 2 × 2,5 km. En vecka har 5 sådana dagar.",
+     "extra": [
+      "2,5",
+      "40",
+      "2 + 2,5"
+     ]
+    },
+    {
+     "kind": "plan",
+     "ck": 4,
+     "items": [
+      "Hur långt cyklar han på en dag?",
+      "Hur långt cyklar han på en vecka?",
+      "Hur långt cyklar han på 40 veckor?",
+      "Hur stor andel av 1500 km är det?"
+     ],
+     "extra": [
+      "Vad blir 150 − 40?"
+     ]
+    },
+    {
+     "kind": "calcs",
+     "rows": [
+      {
+       "q": "Hur långt cyklar han på en dag?",
+       "answer": [
+        "5"
+       ],
+       "unit": "km",
+       "wrongFeedback": {
+        "2.5": "Fram **och tillbaka** – två gånger 2,5 km."
+       }
+      },
+      {
+       "q": "Hur långt cyklar han på en vecka?",
+       "answer": [
+        "25"
+       ],
+       "unit": "km"
+      },
+      {
+       "q": "Hur långt cyklar han på 40 veckor?",
+       "answer": [
+        "1000"
+       ],
+       "unit": "km"
+      }
+     ],
+     "why": "2 × 2,5 = 5 km. 5 × 5 = 25 km. 40 × 25 = 1000 km.",
+     "ck": 4
+    },
+    {
+     "kind": "tool",
+     "ck": 4,
+     "label": "Räkna",
+     "prompt": "Hur stor andel av 1500 km är 1000 km? Svara i enklaste form.",
+     "options": {
+      "a": [
+       "",
+       "2/3"
+      ],
+      "b": [
+       "",
+       "1/3"
+      ],
+      "c": [
+       "",
+       "10/15"
+      ],
+      "d": [
+       "",
+       "3/2"
+      ]
+     },
+     "answer": "a",
+     "why": "1000/1500 = 10/15 = 2/3.",
+     "wrong": {
+      "b": "1/3 av 1500 km är 500 km. Han cyklar 1000 km.",
+      "c": "10/15 är rätt storlek – men inte i **enklaste form**. Dela med 5.",
+      "d": "Andelen måste vara mindre än 1 – han cyklar kortare än hela Sverige."
+     }
+    },
+    {
+     "kind": "tool",
+     "ck": 5,
+     "label": "Rimligt?",
+     "prompt": "Ditt svar är **2/3**. Är det rimligt?",
+     "options": {
+      "a": [
+       "",
+       "Ja – 1000 km är mer än hälften av 1500 km, och 2/3 är mer än 1/2."
+      ],
+      "b": [
+       "",
+       "Nej – han kan inte cykla så långt, så det måste vara mindre än 1/2."
+      ],
+      "c": [
+       "",
+       "Nej – han cyklar varje dag, så det måste vara mer än 1."
+      ]
+     },
+     "answer": "a",
+     "why": "Hälften av 1500 är 750. 1000 är mer – och 2/3 är mer än 1/2. Rimligt.",
+     "hint": "Är 1000 km mer eller mindre än hälften av 1500 km?"
+    }
+   ],
+   "explain": "Fyra små frågor – och två dolda tal: fram och tillbaka, och mil.",
+   "paper": {
+    "vet": "2,5 km en väg · fram och tillbaka = × 2 · 5 dagar/vecka · 40 veckor · 150 mil = 1500 km",
+    "soker": "Hur stor andel av 1500 km?",
+    "rita": "Stapel: en vecka = 5 dagar med 2 × 2,5 km",
+    "plan": [
+     "Per dag?",
+     "Per vecka?",
+     "40 veckor?",
+     "Andel?"
+    ],
+    "rakna": [
+     "2 × 2,5 = 5 km",
+     "5 × 5 = 25 km",
+     "40 × 25 = 1000 km",
+     "1000/1500 = 2/3"
+    ],
+    "svar": "2/3",
+    "kolla": "Mer än hälften – rimligt ✓"
+   },
+   "ck": 3,
+   "paperLevel": 3
+  },
+  {
+   "type": "mission",
+   "sentences": [
+    "En idrottsförening har 96 medlemmar.",
+    "Fem åttondelar är yngre än 15 år.",
+    "Hur många är 15 år eller äldre?"
+   ],
+   "steps": [
+    {
+     "kind": "mark",
+     "ck": 1,
+     "find": [
+      {
+       "p": "96 medlemmar",
+       "why": "96 – alla medlemmar"
+      },
+      {
+       "p": "fem åttondelar",
+       "why": "fem åttondelar är yngre"
+      }
+     ],
+     "why": "15 år är en ålder – den räknar du inte med."
+    },
+    {
+     "kind": "tool",
+     "ck": 2,
+     "label": "Vad söker jag?",
+     "prompt": "Vad söker jag? Läs frågan noga och välj.",
+     "options": {
+      "a": [
+       "",
+       "Hur många som är **15 år eller äldre**"
+      ],
+      "b": [
+       "",
+       "Hur många som är **yngre** än 15 år"
+      ],
+      "c": [
+       "",
+       "Hur många medlemmar det finns"
+      ]
+     },
+     "answer": "a",
+     "why": "Vi söker de som är 15 år eller äldre – resten, inte de yngre.",
+     "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+    },
+    {
+     "kind": "tool",
+     "ck": 3,
+     "answer": "bar",
+     "why": "Det finns en helhet (96) som delas i lika delar – en stapelmodell passar.",
+     "prompt": "Rita! Vilken bild passar den här uppgiften?"
+    },
+    {
+     "kind": "bar",
+     "ck": 3,
+     "model": {
+      "type": "groups",
+      "n": 8
+     },
+     "slots": {
+      "whole": "96",
+      "per": "?"
+     },
+     "labels": {
+      "whole": "Alla",
+      "parts": "8 delar"
+     },
+     "why": "96 medlemmar i 8 lika delar. 5 delar är yngre, resten – 3 delar – är 15 år eller äldre.",
+     "extra": [
+      "5",
+      "15",
+      "96 − 5"
+     ]
+    },
+    {
+     "kind": "plan",
+     "ck": 4,
+     "items": [
+      [
+       "Hur många åttondelar är 15 år eller äldre?",
+       "Hur många är en åttondel?"
+      ],
+      "Hur många är tre åttondelar?"
+     ],
+     "extra": [
+      "Vad blir 96 − 15?"
+     ]
+    },
+    {
+     "kind": "calcs",
+     "rows": [
+      {
+       "q": "Hur många åttondelar är 15 år eller äldre?",
+       "answer": [
+        "3"
+       ],
+       "unit": "åttondelar",
+       "wrongFeedback": {
+        "5": "Fem åttondelar är de **yngre**. Hur många åttondelar är kvar av 8?"
+       }
+      },
+      {
+       "q": "Hur många är en åttondel?",
+       "answer": [
+        "12"
+       ],
+       "unit": "medlemmar",
+       "wrongFeedback": {
+        "88": "En åttondel: dela 96 i 8 lika delar.",
+        "768": "Dela – inte gånger."
+       }
+      },
+      {
+       "q": "Hur många är tre åttondelar?",
+       "answer": [
+        "36"
+       ],
+       "unit": "medlemmar",
+       "wrongFeedback": {
+        "60": "60 är de yngre (5 åttondelar). Frågan gäller de äldre."
+       }
+      }
+     ],
+     "why": "8 − 5 = 3 åttondelar. 96 / 8 = 12. 3 × 12 = 36.",
+     "ck": 4
+    },
+    {
+     "kind": "tool",
+     "ck": 5,
+     "label": "Rimligt?",
+     "prompt": "En kompis fick **60 medlemmar**. Är det rimligt?",
+     "options": {
+      "a": [
+       "",
+       "Nej – 60 är de yngre. De äldre är bara 3 av 8 delar, färre än hälften."
+      ],
+      "b": [
+       "",
+       "Ja – 5 × 12 = 60, och det står fem åttondelar."
+      ],
+      "c": [
+       "",
+       "Ja – 60 är mindre än 96, så det stämmer."
+      ]
+     },
+     "answer": "a",
+     "why": "Fem åttondelar är de yngre (60). De äldre är 3 åttondelar: 36.",
+     "hint": "Är de äldre fler eller färre än hälften av 96?"
+    }
+   ],
+   "explain": "Resten-frågor: räkna först hur stor andel resten är.",
+   "paper": {
+    "vet": "96 medlemmar · 5/8 yngre än 15 · (15 år är en ålder)",
+    "soker": "Hur många är 15 år eller äldre?",
+    "rita": "Stapel: 96 i 8 lika delar – 5 yngre, 3 äldre",
+    "plan": [
+     "Hur många åttondelar är äldre?",
+     "En åttondel?",
+     "Tre åttondelar?"
+    ],
+    "rakna": [
+     "8 − 5 = 3 åttondelar",
+     "96 / 8 = 12 medlemmar",
+     "3 × 12 = 36 medlemmar"
+    ],
+    "svar": "36 medlemmar",
+    "kolla": "Mindre än hälften (48) – rimligt ✓"
+   },
+   "ck": 3,
+   "paperLevel": 3
+  },
+  {
+   "type": "mission",
+   "sentences": [
+    "Den 19 november är temperaturen 3 °C.",
+    "Temperaturen ska sjunka med två grader varje dag.",
+    "Hur många grader är det den 25 november?"
+   ],
+   "steps": [
+    {
+     "kind": "mark",
+     "ck": 1,
+     "find": [
+      {
+       "p": "19 november",
+       "why": "den 19 – startdagen"
+      },
+      {
+       "p": "3 °C",
+       "why": "3 grader – start"
+      },
+      {
+       "p": "två grader",
+       "why": "två grader – per dag"
+      },
+      {
+       "p": "25 november",
+       "why": "den 25 – dagen vi söker"
+      }
+     ]
+    },
+    {
+     "kind": "tool",
+     "ck": 2,
+     "label": "Vad söker jag?",
+     "prompt": "Vad söker jag? Läs frågan noga och välj.",
+     "options": {
+      "a": [
+       "",
+       "Temperaturen den **25** november"
+      ],
+      "b": [
+       "",
+       "Hur många grader det sjunker per dag"
+      ],
+      "c": [
+       "",
+       "Temperaturen den 19 november"
+      ]
+     },
+     "answer": "a",
+     "why": "Vi söker temperaturen den 25.",
+     "hint": "Läs den sista frågan ord för ord. Vem eller vad frågar den om?"
+    },
+    {
+     "kind": "tool",
+     "ck": 3,
+     "answer": "numberline",
+     "why": "Temperaturen går ner, kanske under noll – tallinjen passar.",
+     "prompt": "Rita! Vilken bild passar den här uppgiften?"
+    },
+    {
+     "kind": "numberline",
+     "ck": 3,
+     "start": 3,
+     "min": -12,
+     "max": 6,
+     "labels": {
+      "up": "Varmare",
+      "down": "Kallare"
+     },
+     "why": "6 dagar, 2 grader varje dag: 12 grader ner från 3. Du landar på −9.",
+     "jumps": [
+      -2,
+      -2,
+      -2,
+      -2,
+      -2,
+      -2
+     ],
+     "prompt": "Rita: börja på 3. Gör ett hopp för varje dag."
+    },
+    {
+     "kind": "plan",
+     "ck": 4,
+     "items": [
+      "Hur många dagar är det från den 19 till den 25?",
+      "Hur många grader sjunker det på de dagarna?",
+      "Vilken temperatur blir det?"
+     ],
+     "extra": [
+      "Vad blir 25 − 2?"
+     ]
+    },
+    {
+     "kind": "calcs",
+     "rows": [
+      {
+       "q": "Hur många dagar är det från den 19 till den 25?",
+       "answer": [
+        "6"
+       ],
+       "unit": "dagar",
+       "wrongFeedback": {
+        "7": "Räkna hoppen: 19→20, 20→21 … 24→25. Det blir 6."
+       }
+      },
+      {
+       "q": "Hur många grader sjunker det?",
+       "answer": [
+        "12"
+       ],
+       "unit": "grader"
+      },
+      {
+       "q": "Vilken temperatur blir det?",
+       "answer": [
+        "-9"
+       ],
+       "unit": "grader",
+       "allowNeg": true,
+       "wrongFeedback": {
+        "9": "Under noll – glöm inte minus! Tryck ±.",
+        "-12": "Du börjar på 3, inte på 0.",
+        "-15": "Du börjar på 3 – plus, inte minus."
+       }
+      }
+     ],
+     "why": "25 − 19 = 6 dagar. 6 × 2 = 12 grader. 3 − 12 = −9.",
+     "ck": 4
+    },
+    {
+     "kind": "tool",
+     "ck": 5,
+     "label": "Rimligt?",
+     "prompt": "Ditt svar är **−9 grader**. Är det rimligt?",
+     "options": {
+      "a": [
+       "",
+       "Ja – det blir kallare, och 12 grader ner från 3 går under noll."
+      ],
+      "b": [
+       "",
+       "Nej – det blir kallare, så det kan inte vara minus."
+      ],
+      "c": [
+       "",
+       "Nej – det ska bli varmare för att dagarna går."
+      ]
+     },
+     "answer": "a",
+     "why": "Det sjunker 12 grader från 3. Då hamnar vi under noll: −9.",
+     "hint": "Blir det kallare eller varmare? Hamnar vi under noll?"
+    }
+   ],
+   "explain": "Först: hur många dagar? Sedan: hur mycket sjunker det?",
+   "paper": {
+    "vet": "Start 3 °C den 19 nov · −2 grader per dag · söker 25 nov",
+    "soker": "Temperaturen den 25 november",
+    "rita": "Tallinje: från 3, sex hopp på −2",
+    "plan": [
+     "Hur många dagar?",
+     "Hur mycket sjunker det?",
+     "Temperatur?"
+    ],
+    "rakna": [
+     "25 − 19 = 6 dagar",
+     "6 × 2 = 12 grader",
+     "3 − 12 = −9 grader"
+    ],
+    "svar": "−9 °C",
+    "kolla": "Kallare och under noll – rimligt ✓"
+   },
+   "ck": 3,
+   "paperLevel": 3
+  }
+ ]
+}

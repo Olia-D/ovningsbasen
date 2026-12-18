@@ -29,6 +29,27 @@
  ],
  "assignments": [
   {
+   "id": "matte-problemlosning-koll",
+   "subject": "matte",
+   "title": "Problemlösning: startkoll",
+   "icon": "🎯",
+   "week": "Pågående",
+   "summary": "Fyra textuppgifter helt själv. Gör den före Pilotens checklista – om några veckor kommer en slutkoll.",
+   "parts": 1,
+   "file": "content/matte-problemlosning-koll.json"
+  },
+  {
+   "id": "matte-flersteg",
+   "subject": "matte",
+   "title": "Pilotens checklista: dela upp problemet",
+   "icon": "✈️",
+   "week": "Pågående",
+   "summary": "Fem frågor för varje textuppgift: Vad vet jag? Vad söker jag? Rita! Första lilla frågan? Rimligt? Med uppgifterna från provet.",
+   "parts": 6,
+   "file": "content/matte-flersteg.json",
+   "kind": "missions"
+  },
+  {
    "id": "svenska-adjektiv-v51",
    "subject": "svenska",
    "title": "Läxförhör: adjektiv",

@@ -442,14 +442,14 @@
     for (var v = Math.ceil(o.min / tick) * tick; v <= o.max; v += tick) {
       var big = v % lab === 0, zero = v === 0;
       s += '<line x1="' + X(v) + '" y1="' + (y - (big ? 9 : 5)) + '" x2="' + X(v) + '" y2="' + (y + (big ? 9 : 5)) + '" stroke="' + (zero ? '#e85d04' : C.line) + '" stroke-width="' + (zero ? 3 : 1.5) + '"/>';
-      if (big) s += '<text x="' + X(v) + '" y="' + (y + 28) + '" font-size="13" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="' + (zero ? 700 : 600) + '" fill="' + (zero ? '#b54700' : C.line) + '">' + (v < 0 ? '−' + (-v) : v) + '</text>';
+      if (big) s += '<text x="' + X(v) + '" y="' + (y + 28) + '" font-size="13" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="' + (zero && !o.fmt ? 700 : 600) + '" fill="' + (zero && !o.fmt ? '#b54700' : C.line) + '">' + (o.fmt ? o.fmt(v) : (v < 0 ? '−' + (-v) : v)) + '</text>';
     }
     (o.jumps || []).forEach(function (j, i) {
       var a = X(j.from), b = X(j.to), mid = (a + b) / 2, h = 18 + Math.min(26, Math.abs(b - a) / 5), up = j.to > j.from;
       s += '<path d="M' + a + ' ' + (y - 6) + ' Q ' + mid + ' ' + (y - 6 - h * 2) + ' ' + b + ' ' + (y - 6) + '" fill="none" stroke="' + (up ? '#e85d04' : '#1d6fa3') + '" stroke-width="2.5"/>';
       s += '<path d="M' + b + ' ' + (y - 6) + ' l' + (up ? '-7 -6' : '7 -6') + ' m' + (up ? '7 6' : '-7 6') + ' l' + (up ? '-2 -9' : '2 -9') + '" stroke="' + (up ? '#e85d04' : '#1d6fa3') + '" stroke-width="2.5" fill="none"/>';
       var d = j.to - j.from;
-      s += '<text x="' + mid + '" y="' + (y - 10 - h) + '" font-size="13" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" fill="' + (up ? '#b54700' : '#155a85') + '">' + (d > 0 ? '+' + d : '−' + (-d)) + '</text>';
+      s += '<text x="' + mid + '" y="' + (y - 10 - h) + '" font-size="13" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" fill="' + (up ? '#b54700' : '#155a85') + '">' + (d > 0 ? '+' + d : '−' + (-d)) + (o.unit ? ' ' + o.unit : '') + '</text>';
     });
     (o.marks || []).forEach(function (m) {
       s += '<circle cx="' + X(m.at) + '" cy="' + y + '" r="7" fill="' + (m.color || '#1d6fa3') + '" stroke="#fff" stroke-width="2"/>';
@@ -458,6 +458,7 @@
     return '<svg class="intline" viewBox="0 0 320 ' + (o.marks && o.marks.some(function (m) { return m.label; }) ? 124 : 108) + '" role="img" aria-label="' + esc(o.label || ('Tallinje från ' + o.min + ' till ' + o.max)) + '">' + s + '</svg>';
   }
   function fmtNum(v) { v = +v; return v < 0 ? '−' + (-v) : String(v); }
+  function fmtTime(m) { m = +m; var h = Math.floor(m / 60), mm = m - h * 60; return h + '.' + (mm < 10 ? '0' : '') + mm; }
 
   function barHTML(model, vals, labels, editable) {
     // vals: slot -> display string; editable: wrap slots as buttons
@@ -541,27 +542,31 @@
     box.innerHTML = '<p class="sprompt">' + fmt(st.prompt || 'Vilket verktyg passar för den här uppgiften?') + '</p><div class="tools' + (st.options ? ' alt' : '') + '">' +
       shuffleKeys(Object.keys(opts), !!st.options).map(function (k) { return '<button type="button" class="toolbtn" data-t="' + esc(k) + '">' + (opts[k][0] ? '<span class="ti">' + opts[k][0] + '</span>' : '') + esc(opts[k][1]) + '</button>'; }).join('') + '</div><div class="sfb" aria-live="polite"></div>';
     var fb = box.querySelector('.sfb'), finished = false;
-    function finish(helped) { finished = true; Array.prototype.forEach.call(box.querySelectorAll('.toolbtn'), function (b) { b.disabled = true; if (b.getAttribute('data-t') === st.answer) b.classList.add('hit'); }); done(helped); }
+    function finish(helped) {
+      finished = true; Array.prototype.forEach.call(box.querySelectorAll('.toolbtn'), function (b) { b.disabled = true; if (b.getAttribute('data-t') === st.answer) b.classList.add('hit'); });
+      if (st.options && st.options[st.answer]) box.insertAdjacentHTML('beforeend', '<p class="chosen">→ ' + fmt(st.options[st.answer][1]) + '</p>');
+      done(helped);
+    }
     box.addEventListener('click', function (e) {
       var b = e.target.closest('.toolbtn'); if (!b || finished) return;
       if (b.getAttribute('data-t') === st.answer) { fb.innerHTML = '<div class="fb ok pop"><span class="head">Bra val! 🧰</span>' + fmt(st.why || '') + '</div>'; finish(false); }
-      else { b.classList.add('miss'); fb.innerHTML = '<div class="fb near pop">' + fmt((st.wrong && st.wrong[b.getAttribute('data-t')]) || (st.options ? (st.label === 'Välj uträkning' ? 'Hmm, prova en annan uträkning. ' : 'Hmm, prova en annan modell. ') : 'Hmm, prova ett annat verktyg. ') + (st.hint || '')) + '</div>'; }
+      else { b.classList.add('miss'); fb.innerHTML = '<div class="fb near pop">' + fmt((st.wrong && st.wrong[b.getAttribute('data-t')]) || (st.options ? ({ 'Välj uträkning': 'Hmm, prova en annan uträkning. ', 'Rimligt?': 'Tänk igen: kan det svaret stämma? ', 'Kolla': 'Räkna efter en gång till. ', 'Vad söker jag?': 'Läs frågan igen – noga. Vad ska du ta reda på? ', 'Räkna': 'Inte riktigt. ' }[st.label] || 'Hmm, prova en annan modell. ') : 'Hmm, prova ett annat verktyg. ') + (st.hint || '')) + '</div>'; }
     });
     return { show: function () { fb.innerHTML = '<div class="fb ok pop"><span class="head">Så här:</span>' + fmt(st.why || '') + '</div>'; finish(true); } };
   };
   STEP.numberline = function (st, ctx, done) {
     var box = ctx.stepBox, pos = null, jumps = [], finished = false, dir = st.firstDir || null;
     var up = (st.labels && st.labels.up) || 'Uppåt (+)', down = (st.labels && st.labels.down) || 'Nedåt (−)';
-    var mode = st.target != null ? 'target' : 'jumps';
+    var mode = st.target != null ? 'target' : 'jumps', F = st.time ? fmtTime : fmtNum;
     var end = mode === 'target' ? st.target : st.start + (st.jumps || []).reduce(function (a, b) { return a + b; }, 0);
     function draw() {
       var marks = [];
       if (pos != null) {
         if (mode === 'target') marks.push({ at: st.target, color: '#2a9d8f', label: st.targetLabel || 'mål' });
         marks.push({ at: jumps.length ? jumps[0].from : pos, color: '#1d6fa3', label: jumps.length ? '' : 'start' });
-        if (jumps.length) marks.push({ at: pos, color: '#e85d04', label: (mode === 'target' && pos === st.target) ? '' : 'nu: ' + fmtNum(pos) });
+        if (jumps.length) marks.push({ at: pos, color: '#e85d04', label: (mode === 'target' && pos === st.target) ? '' : 'nu: ' + F(pos) });
       }
-      box.querySelector('.nlwrap').innerHTML = intLineSVG({ min: st.min, max: st.max, tick: st.tick, labelEvery: st.labelEvery, marks: marks, jumps: jumps });
+      box.querySelector('.nlwrap').innerHTML = intLineSVG({ min: st.min, max: st.max, tick: st.tick, labelEvery: st.labelEvery, marks: marks, jumps: jumps, fmt: st.time ? fmtTime : null, unit: st.time ? 'min' : st.unit });
       box.querySelector('.undo').disabled = finished || !jumps.length;
       box.querySelector('.jlog').textContent = jumps.length ? 'Dina hopp: ' + jumps.map(function (j) { var d = j.to - j.from; return d > 0 ? '+' + d : '−' + (-d); }).join('  ') : '';
     }
@@ -595,10 +600,11 @@
         if (to < st.min || to > st.max) { fb.innerHTML = '<div class="fb near pop">Det hoppet går utanför tallinjen. Kolla talet en gång till.</div>'; return; }
         jumps.push({ from: pos, to: to }); pos = to; fb.innerHTML = ''; box.querySelector('.jn').value = ''; draw();
         if (pos === end) { fb.innerHTML = '<div class="fb ok pop"><span class="head">Snyggt hoppat! 🚀</span>' + fmt(st.why || '') + '</div>'; finish(false); return; }
+        if (st.free) { fb.innerHTML = '<div class="fb again pop">Du står på ' + F(pos) + '. ' + esc(st.nextMsg || 'Nästa hopp!') + '</div>'; return; }
         var sg = end > st.start ? 1 : -1;
         if ((pos - end) * sg > 0) fb.innerHTML = '<div class="fb near pop">Du hoppade för långt – förbi rätt ställe. Tryck ↶ Ångra och prova igen.</div>';
         else if ((pos - st.start) * sg < 0) fb.innerHTML = '<div class="fb near pop">Åt vilket håll? Läs berättelsen igen. Tryck ↶ Ångra och prova igen.</div>';
-        else fb.innerHTML = '<div class="fb again pop">Du står på ' + fmtNum(pos) + '. Hoppa vidare!</div>';
+        else fb.innerHTML = '<div class="fb again pop">Du står på ' + F(pos) + '. Hoppa vidare!</div>';
         return;
       }
       if (t.classList.contains('undo')) { var j = jumps.pop(); if (j) pos = j.from; fb.innerHTML = ''; draw(); return; }
@@ -635,12 +641,13 @@
       var c = []; slots.forEach(function (k) { if (c.indexOf(st.slots[k]) < 0) c.push(st.slots[k]); });
       (st.extra || []).forEach(function (x) { if (c.indexOf(String(x)) < 0) c.push(String(x)); });
       if (c.indexOf('?') < 0) c.push('?');
-      return c.sort(function (a, b) { return a === '?' ? 1 : b === '?' ? -1 : (+a) - (+b); });
+      var num = function (x) { var v = +String(x).replace(',', '.'); return isNaN(v) ? null : v; };
+      return c.sort(function (a, b) { if (a === '?') return 1; if (b === '?') return -1; var x = num(a), y = num(b); if (x != null && y != null) return x - y; if (x != null) return -1; if (y != null) return 1; return a < b ? -1 : a > b ? 1 : 0; });
     })();
     function render() {
       box.querySelector('.bmwrap').innerHTML = barHTML(st.model, vals, st.labels || {}, !finished);
     }
-    box.innerHTML = '<p class="sprompt">' + fmt(st.prompt || 'Bygg modellen: tryck på ett tal, sedan på rätt ruta. Det du ska ta reda på blir **?**') + '</p>' +
+    box.innerHTML = '<p class="sprompt">' + fmt(st.prompt || 'Bygg modellen: tryck på ett tal, sedan på rätt ruta. Det du inte vet än blir **?**') + '</p>' +
       '<div class="chips">' + chips.map(function (c) { return '<button type="button" class="chip" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
       '<div class="bmwrap"></div><div class="row end"><button type="button" class="btn small bmdone">Kolla modellen</button></div><div class="sfb" aria-live="polite"></div>';
     var fb = box.querySelector('.sfb');
@@ -702,12 +709,19 @@
     var box = ctx.stepBox, finished = false, tries = 0;
     box.innerHTML = '<p class="sprompt">' + fmt(st.prompt || 'Nu räknar du. Titta på din modell.') + '</p>' +
       (st.expr ? '<p class="expr">' + fmt(st.expr) + '</p>' : '') +
-      '<div class="calcrow"><label>Svar: ' + (st.allowNeg ? numInput('cn') : '<input class="txt small cn" inputmode="numeric" pattern="[0-9]*" autocomplete="off">') + (st.unit ? ' <span class="unit">' + esc(st.unit) + '</span>' : '') + '</label><button type="button" class="btn small ccheck">Kolla</button></div>' +
+      '<div class="calcrow"><label>Svar: ' + (st.allowNeg ? numInput('cn') : st.time ? '<input class="txt small cn" inputmode="decimal" autocomplete="off" placeholder="t.ex. 9.05">' : '<input class="txt small cn" inputmode="numeric" pattern="[0-9]*" autocomplete="off">') + (st.unit ? ' <span class="unit">' + esc(st.unit) + '</span>' : '') + '</label><button type="button" class="btn small ccheck">Kolla</button></div>' +
       '<div class="sfb" aria-live="polite"></div>';
     var fb = box.querySelector('.sfb'), inp = box.querySelector('.cn');
     function check() {
       if (finished) return;
       var v = normNum(inp.value).replace(/[a-zåäö°]+$/i, '');
+      if (st.time) {
+        v = v.replace(/^kl(ockan)?\.?/i, '').replace(/[:,]/, '.');
+        if (!/^\d{1,2}\.\d{2}$/.test(v)) { fb.innerHTML = '<div class="fb near pop">Skriv klockslaget med timmar, punkt och två siffror för minuterna – till exempel 9.05.</div>'; return; }
+        if (st.answer.indexOf(v) >= 0) { fb.innerHTML = '<div class="fb ok pop"><span class="head">' + pick(['Rätt! 🎉', 'Snyggt! ⭐', 'Precis! 🚀']) + '</span>' + fmt(st.why || '') + '</div>'; finish(false); }
+        else { tries++; fb.innerHTML = '<div class="fb near pop">' + fmt((st.wrongFeedback && st.wrongFeedback[v]) || (tries === 1 ? 'Inte riktigt. Titta på tidslinjen igen.' : 'Fortfarande inte. Tryck på **💡 Ledtråd** om du vill ha ett tips.')) + '</div>'; }
+        return;
+      }
       if (v === '' || isNaN(+v)) { fb.innerHTML = '<div class="fb near pop">Skriv svaret med siffror' + (st.allowNeg ? ' (tryck ± för minus)' : '') + '.</div>'; return; }
       if (st.answer.map(normNum).indexOf(String(+v)) >= 0) { fb.innerHTML = '<div class="fb ok pop"><span class="head">' + pick(['Rätt! 🎉', 'Snyggt! ⭐', 'Precis! 🚀']) + '</span>' + fmt(st.why || '') + '</div>'; finish(false); }
       else {
@@ -719,10 +733,176 @@
     box.querySelector('.ccheck').addEventListener('click', check);
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); check(); } });
     function finish(helped) { finished = true; Array.prototype.forEach.call(box.querySelectorAll('button,input'), function (b) { b.disabled = true; }); done(helped); }
-    return { show: function () { inp.value = fmtNum(st.answer[0]); fb.innerHTML = '<div class="fb ok pop"><span class="head">Så här:</span>' + fmt(st.why || '') + '</div>'; finish(true); } };
+    return { show: function () { inp.value = st.time ? st.answer[0] : fmtNum(st.answer[0]); fb.innerHTML = '<div class="fb ok pop"><span class="head">Så här:</span>' + fmt(st.why || '') + '</div>'; finish(true); } };
   };
 
-  var STEPNAME = { tap: 'Hitta frågan', word: 'Hitta nyckelordet', tool: 'Välj verktyg', numberline: 'Bygg på tallinjen', bar: 'Bygg modellen', table: 'Fyll i tabellen', calc: 'Räkna' };
+  STEP.know = function (st, ctx, done) {
+    // st.rows: [{fact, options, answer, why?}] – each fact from the story gets its meaning; distractors get "behövs inte"
+    var box = ctx.stepBox, finished = false;
+    var h = '<p class="sprompt">' + fmt(st.prompt || 'Vad betyder varje uppgift? Välj för varje rad. Behövs den inte för frågan väljer du **behövs inte**.') + '</p><div class="knowlist">';
+    st.rows.forEach(function (r, i) {
+      h += '<div class="krow"><span class="kfact">' + fmt(r.fact) + '</span><select data-k="' + i + '" aria-label="' + esc(String(r.fact).replace(/\*\*/g, '')) + '"><option value="">välj …</option>' + shuffle(r.options).map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select></div>';
+    });
+    h += '</div><div class="row end"><button type="button" class="btn small kdone">Kolla</button></div><div class="sfb" aria-live="polite"></div>';
+    box.innerHTML = h;
+    var fb = box.querySelector('.sfb');
+    box.querySelector('.kdone').addEventListener('click', function () {
+      if (finished) return;
+      var sels = box.querySelectorAll('select'), empty = 0, wrong = [];
+      Array.prototype.forEach.call(sels, function (s) {
+        var r = st.rows[+s.getAttribute('data-k')]; s.classList.remove('bad');
+        if (!s.value) empty++; else if (s.value !== r.answer) { wrong.push(r); s.classList.add('bad'); }
+      });
+      if (empty) { fb.innerHTML = '<div class="fb near pop">Välj för alla rader först (' + empty + ' kvar).</div>'; return; }
+      if (wrong.length) { fb.innerHTML = '<div class="fb near pop">' + (wrong.length === 1 ? 'En rad' : wrong.length + ' rader') + ' stämmer inte än (markerade). ' + fmt(wrong[0].hint || 'Läs meningen där talet står en gång till.') + '</div>'; return; }
+      fb.innerHTML = '<div class="fb ok pop"><span class="head">Nu vet du vad talen betyder! 🗂️</span>' + fmt(st.why || '') + '</div>'; finish(false);
+    });
+    function finish(helped) { finished = true; Array.prototype.forEach.call(box.querySelectorAll('select,button'), function (b) { b.disabled = true; }); done(helped); }
+    return { show: function () {
+      Array.prototype.forEach.call(box.querySelectorAll('select'), function (s) { s.value = st.rows[+s.getAttribute('data-k')].answer; s.classList.remove('bad'); });
+      fb.innerHTML = '<div class="fb ok pop"><span class="head">Så här:</span>' + fmt(st.why || '') + '</div>'; finish(true);
+    } };
+  };
+  STEP.mark = function (st, ctx, done) {
+    // st.find: [{p: phrase, why?}] – every phrase must be found; other numbers in the text are not needed
+    var box = ctx.stepBox, finished = false, found = 0;
+    var clean = function (w) { return w.toLowerCase().replace(/^[("'“]+|[.,!?:;)"'”]+$/g, ''); };
+    var toks = ctx.sentences.map(function (s) { return s.split(/\s+/).filter(Boolean); });
+    var owner = {};
+    st.find.forEach(function (f, k) {
+      var pt = f.p.split(/\s+/).map(clean), hit = false;
+      toks.forEach(function (ws, si) {
+        if (hit) return;
+        for (var w = 0; w + pt.length <= ws.length; w++) {
+          var ok = true; for (var j = 0; j < pt.length; j++) if (clean(ws[w + j]) !== pt[j]) { ok = false; break; }
+          if (ok) { for (var j2 = 0; j2 < pt.length; j2++) owner[si + ':' + (w + j2)] = k; hit = true; break; }
+        }
+      });
+      if (!hit && window.console) console.warn('mark: phrase not found: ' + f.p);
+    });
+    box.innerHTML = '<p class="sprompt">' + fmt(st.prompt || 'Tryck på allt du **behöver** för att svara: talen – och ord som gömmer ett tal. Hoppa över det som inte behövs.') + '</p>' +
+      toks.map(function (ws, si) { return '<p class="wordrow">' + ws.map(function (w, wi) { return '<button type="button" class="wbtn" data-k="' + si + ':' + wi + '">' + fmt(w) + '</button>'; }).join(' ') + '</p>'; }).join('') +
+      '<p class="note mcount"></p><div class="sfb" aria-live="polite"></div>';
+    var fb = box.querySelector('.sfb'), done_ = {};
+    function count() { box.querySelector('.mcount').textContent = 'Hittat: ' + found + ' av ' + st.find.length; }
+    function mark(k) {
+      done_[k] = true; found++;
+      Object.keys(owner).forEach(function (key) { if (owner[key] === k) { var b = box.querySelector('.wbtn[data-k="' + key + '"]'); if (b) b.classList.add('hit'); } });
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.wbtn'); if (!b || finished) return;
+      var key = b.getAttribute('data-k'), k = owner[key];
+      if (k != null) {
+        if (done_[k]) return;
+        mark(k); count();
+        var f = st.find[k];
+        if (found === st.find.length) { fb.innerHTML = '<div class="fb ok pop"><span class="head">Allt hittat! 🔎</span>' + fmt(st.why || '') + '</div>'; finish(false); }
+        else fb.innerHTML = '<div class="fb again pop">✓ ' + fmt(f.why || f.p) + '</div>';
+      } else {
+        b.classList.add('miss'); setTimeout(function () { b.classList.remove('miss'); }, 900);
+        fb.innerHTML = '<div class="fb near pop">' + (/\d/.test(b.textContent) ? 'Det talet behövs inte för att svara på frågan. Hoppa över det!' : 'Det ordet behöver du inte. Leta efter tal – och ord som gömmer ett tal.') + '</div>';
+      }
+    });
+    function finish(helped) {
+      finished = true; Array.prototype.forEach.call(box.querySelectorAll('.wbtn'), function (x) { x.disabled = true; });
+      box.insertAdjacentHTML('beforeend', '<p class="chosen">' + st.find.map(function (f) { return fmt(f.why || f.p); }).join(' · ') + '</p>');
+      done(helped);
+    }
+    count();
+    return { show: function () {
+      st.find.forEach(function (f, k) { if (!done_[k]) mark(k); }); count();
+      fb.innerHTML = '<div class="fb ok pop"><span class="head">Så här:</span>' + fmt(st.why || st.find.map(function (f) { return f.p; }).join(' · ')) + '</div>'; finish(true);
+    } };
+  };
+  STEP.plan = function (st, ctx, done) {
+    // st.items: the small questions in the order to solve them; st.extra: questions that are not needed
+    // items: strings, or an array of strings that may come in any order (they don't depend on each other)
+    var box = ctx.stepBox, finished = false, got = 0, flat = [], grp = [];
+    st.items.forEach(function (it, g) { (Array.isArray(it) ? it : [it]).forEach(function (t) { flat.push(t); grp.push(g); }); });
+    var all = shuffle(flat.map(function (t, i) { return { t: t, i: i }; }).concat((st.extra || []).map(function (t) { return { t: t, i: -1 }; })));
+    box.innerHTML = '<p class="sprompt">' + fmt(st.prompt || ('Gör en plan: tryck på de små frågorna i den ordning du ska räkna dem.' + ((st.extra || []).length && (ctx.ck || 0) <= 1 ? ' En fråga behövs inte.' : ''))) + '</p>' +
+      '<ol class="planlist"></ol><div class="tools alt planopts">' + all.map(function (o) { return '<button type="button" class="toolbtn" data-i="' + o.i + '">' + fmt(o.t) + '</button>'; }).join('') + '</div><div class="sfb" aria-live="polite"></div>';
+    var fb = box.querySelector('.sfb'), list = box.querySelector('.planlist');
+    var placed = {};
+    function curGroup() { for (var i = 0; i < flat.length; i++) if (!placed[i]) return grp[i]; return -1; }
+    function place(b) { var i = +b.getAttribute('data-i'); var li = document.createElement('li'); li.innerHTML = fmt(flat[i]); list.appendChild(li); b.disabled = true; b.classList.add('hit'); b.hidden = true; placed[i] = true; got++; }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.toolbtn'); if (!b || finished || b.disabled) return;
+      var i = +b.getAttribute('data-i');
+      if (i >= 0 && grp[i] === curGroup()) {
+        place(b);
+        if (got === flat.length) { fb.innerHTML = '<div class="fb ok pop"><span class="head">Planen är klar! 🗺️</span>' + fmt(st.why || 'Nu räknar du en liten fråga i taget.') + '</div>'; finish(false); }
+        else fb.innerHTML = '<div class="fb again pop">Bra! Vilken fråga kan du svara på härnäst?</div>';
+      } else if (i < 0) { b.classList.add('miss'); fb.innerHTML = '<div class="fb near pop">' + fmt(st.extraWhy || 'Den frågan behövs inte för att svara på uppgiften.') + '</div>'; }
+      else { b.classList.add('miss'); fb.innerHTML = '<div class="fb near pop">' + (got === 0 ? 'Inte först. För den frågan behöver du ett svar som du inte har räknat ut än. Vilken fråga kan du svara på direkt med talen i texten?' : 'Inte än. Vilken fråga kan du svara på nu, med det du just har tagit reda på?') + '</div>'; }
+      setTimeout(function () { Array.prototype.forEach.call(box.querySelectorAll('.toolbtn.miss'), function (x) { x.classList.remove('miss'); }); }, 900);
+    });
+    function finish(helped) { finished = true; Array.prototype.forEach.call(box.querySelectorAll('.toolbtn'), function (b) { b.disabled = true; if (+b.getAttribute('data-i') < 0) b.hidden = true; }); done(helped); }
+    return { show: function () {
+      for (var i = 0; i < flat.length; i++) if (!placed[i]) place(box.querySelector('.toolbtn[data-i="' + i + '"]'));
+      fb.innerHTML = '<div class="fb ok pop"><span class="head">Så här:</span>' + fmt(st.why || 'Först det du kan räkna direkt, sedan nästa.') + '</div>'; finish(true);
+    } };
+  };
+
+  STEP.calcs = function (st, ctx, done) {
+    // several small calculations, one row per small question from the plan; time rows take a clock time (12.05)
+    var box = ctx.stepBox, finished = false, tries = 0;
+    box.innerHTML = '<p class="sprompt">' + fmt(st.prompt || 'Räkna en liten fråga i taget, uppifrån och ner.') + '</p><div class="crows">' +
+      st.rows.map(function (r, i) {
+        var inp = r.time ? '<input class="txt small cn" data-r="' + i + '" inputmode="decimal" autocomplete="off" placeholder="t.ex. 9.05">' :
+          r.allowNeg ? numInput('cn" data-r="' + i) : '<input class="txt small cn" data-r="' + i + '" inputmode="numeric" pattern="[0-9]*" autocomplete="off">';
+        return '<div class="crow"><p class="cq">' + (i + 1) + '. ' + fmt(r.q) + '</p>' + (r.expr ? '<p class="expr">' + fmt(r.expr) + '</p>' : '') + '<label class="ansline">Svar: ' + inp + (r.unit ? ' <span class="unit">' + esc(r.unit) + '</span>' : '') + '</label></div>';
+      }).join('') + '</div><div class="row end"><button type="button" class="btn small ccheck">Kolla</button></div><div class="sfb" aria-live="polite"></div>';
+    var fb = box.querySelector('.sfb'), inps = box.querySelectorAll('input.cn');
+    function val(r, raw) {
+      var v = normNum(raw).replace(/[a-zåäö°%]+$/i, '');
+      if (r.time) { v = v.replace(/^kl(ockan)?\.?/i, '').replace(/[:,]/, '.'); return /^\d{1,2}\.\d{2}$/.test(v) ? v : null; }
+      v = v.replace(',', '.');
+      return v === '' || isNaN(+v) ? null : String(+v);
+    }
+    function check() {
+      if (finished) return;
+      var first = null, bad = 0, empty = 0;
+      st.rows.forEach(function (r, i) {
+        var inp = inps[i], v = val(r, inp.value); inp.classList.remove('bad');
+        if (!inp.value.trim()) { empty++; return; }
+        var ok = v != null && r.answer.map(function (a) { return r.time ? a : String(+normNum(a)); }).indexOf(v) >= 0;
+        if (!ok) { bad++; inp.classList.add('bad'); if (!first) first = { r: r, v: v, i: i }; }
+      });
+      if (empty) { fb.innerHTML = '<div class="fb near pop">Svara på alla rader först (' + empty + ' kvar). Börja uppifrån.</div>'; return; }
+      if (!bad) { fb.innerHTML = '<div class="fb ok pop"><span class="head">' + pick(['Rätt! 🎉', 'Snyggt! ⭐', 'Precis! 🚀']) + '</span>' + fmt(st.why || '') + '</div>'; finish(false); return; }
+      tries++;
+      var custom = first.v != null && first.r.wrongFeedback && first.r.wrongFeedback[first.v];
+      var msg = first.v == null ? (first.r.time ? 'Rad ' + (first.i + 1) + ': skriv klockslaget som 9.05 – timmar, punkt, två siffror.' : 'Rad ' + (first.i + 1) + ': skriv svaret med siffror.') :
+        custom || ('Rad ' + (first.i + 1) + ' stämmer inte än. ' + (tries === 1 ? 'Använd svaret från raden ovanför.' : 'Tryck på **💡 Ledtråd** om du vill ha ett tips.'));
+      fb.innerHTML = '<div class="fb near pop">' + fmt(msg) + '</div>';
+    }
+    box.querySelector('.ccheck').addEventListener('click', check);
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.classList.contains('cn')) { e.preventDefault(); var i = +e.target.getAttribute('data-r'); if (inps[i + 1]) inps[i + 1].focus(); else check(); } });
+    function finish(helped) { finished = true; Array.prototype.forEach.call(box.querySelectorAll('button,input'), function (b) { b.disabled = true; }); done(helped); }
+    return { show: function () {
+      st.rows.forEach(function (r, i) { inps[i].value = r.time ? r.answer[0] : fmtNum(r.answer[0]); inps[i].classList.remove('bad'); });
+      fb.innerHTML = '<div class="fb ok pop"><span class="head">Så här:</span>' + fmt(st.why || '') + '</div>'; finish(true);
+    } };
+  };
+
+  var CK = ['Vad vet jag?', 'Vad söker jag?', 'Rita!', 'Vad är första lilla frågan?', 'Är svaret rimligt?'];
+  function paperHTML(p, level) {
+    // level 1: the whole solution, 2: the calculations have gaps, 3: headings only – he writes it himself
+    function lineGap(t) { var k = t.lastIndexOf('='); if (k < 0) return t.replace(/\d+([.,]\d+)?\s*(min|minuter|kr|km)?$/, '______'); return t.slice(0, k).replace(/\s[×·\/+−-]\s/g, ' ☐ ') + '= ______'; }
+    var rows = [['Vet', p.vet], ['Söker', p.soker], ['Rita', p.rita], ['Plan', p.plan], ['Räkna', p.rakna], ['Svar', p.svar], ['Rimligt?', p.kolla]];
+    var h = '<div class="paper"><p class="phead">' + (p.compare ? '✏️ Jämför med ditt häfte' : '✏️ Så skriver du i häftet') + '</p>';
+    if (level >= 3) return h + '<p class="note">Nu skriver du själv i häftet. Använd rubrikerna:</p><ol class="pheads">' + rows.map(function (r) { return '<li>' + esc(r[0]) + '</li>'; }).join('') + '</ol><p class="note">En rad = en liten fråga. Skriv enheten på varje rad.</p></div>';
+    return h + '<dl class="pgrid">' + rows.map(function (r) {
+      var v = r[1]; if (v == null) return '';
+      var body;
+      if (Array.isArray(v)) body = '<ol>' + v.map(function (t) { return '<li>' + fmt(level === 2 && r[0] === 'Räkna' ? lineGap(t) : t) + '</li>'; }).join('') + '</ol>';
+      else body = fmt(level === 2 && (r[0] === 'Svar' || r[0] === 'Rimligt?') ? '______' : v);
+      return '<dt>' + esc(r[0]) + '</dt><dd>' + body + '</dd>';
+    }).join('') + '</dl>' + (level === 2 ? '<p class="note">Fyll i luckorna när du skriver av i häftet.</p>' : '') + '</div>';
+  }
+
+  var STEPNAME = { know: 'Vad vet jag?', mark: 'Vad vet jag?', plan: 'Plan', calcs: 'Räkna', tap: 'Hitta frågan', word: 'Hitta nyckelordet', tool: 'Välj verktyg', numberline: 'Bygg på tallinjen', bar: 'Bygg modellen', table: 'Fyll i tabellen', calc: 'Räkna' };
   function renderMission(q, box, onDone, opts) {
     opts = opts || {};
     var demo = !!q.demo, t0 = Date.now(), helpedAny = !!(opts.resume && opts.resume.helped && !q.demo), idx = -1;
@@ -733,16 +913,25 @@
       (q.visual ? visual(q.visual) : '') +
       '<div class="row end">' + speakBtn((q.title ? q.title + '. ' : '') + sentences.join(' ') + (q.clues ? ' Ledtrådar: ' + q.clues.join(' ') : '')) + '</div></div>';
     box.innerHTML = panel + '<ol class="msteps" aria-label="Steg"></ol><div class="stepbox"></div><div class="mfoot row between"><span class="note mprog"></span>' + (demo ? '' : '<button type="button" class="btn ghost showme">💡 Ledtråd</button>') + '</div><div class="mdone"></div>';
-    var ctx = { panel: box.querySelector('.story'), stepBox: box.querySelector('.stepbox'), sentences: sentences, result: {}, onSent: null };
+    var ctx = { panel: box.querySelector('.story'), stepBox: box.querySelector('.stepbox'), sentences: sentences, result: {}, onSent: null, ck: demo ? Math.min(q.ck || 0, 1) : (q.ck || 0) };
+    if (q.paperFirst) box.querySelector('.stepbox').insertAdjacentHTML('beforebegin', '<div class="paper first"><p class="phead">✏️ Häftesuppdrag</p><p>Lös uppgiften <b>i häftet</b> med rubrikerna: <b>Vet – Söker – Rita – Plan – Räkna – Svar – Rimligt?</b></p><p class="note">Skriv sedan bara svaret här i appen.</p></div>');
     box.querySelector('.story').addEventListener('click', function (e) { var b = e.target.closest('.sent'); if (b && ctx.onSent) ctx.onSent(+b.getAttribute('data-s')); });
     Array.prototype.forEach.call(box.querySelectorAll('.clue-ck'), function (c) { c.addEventListener('change', function () { c.closest('li').classList.toggle('used', c.checked); }); });
     var stepsOl = box.querySelector('.msteps');
+    var ckMode = demo ? Math.min(q.ck || 0, 1) : (q.ck || 0), ckDone = {}, ckShown = -1, peeks = 0, ckWrong = 0, peekOn = false;
+    if (ckMode) { stepsOl.classList.add('pilot'); stepsOl.setAttribute('aria-label', 'Pilotens checklista'); }
+    function renderStrip() {
+      stepsOl.innerHTML = CK.map(function (n, k) {
+        var known = ckMode < 2 || peekOn || ckDone[k] || k === ckShown;
+        return '<li class="' + (ckDone[k] ? 'done' : k === ckShown ? 'now' : '') + '">' + esc(known ? n : '?') + '</li>';
+      }).join('');
+    }
     // In "choose the tool yourself" missions the step names would give the tool away, so later steps stay hidden until the tool is chosen.
     var hideAhead = q.steps[0] && q.steps[0].kind === 'tool' && !q.steps[0].options;
     function stepName(s, i) { return (hideAhead && i > 0 && idx < 1) ? 'Steg ' + (i + 1) : (s.label || STEPNAME[s.kind] || 'Steg'); }
     var current = null, showBtn = box.querySelector('.showme'), stepFin = true, completed = false;
     function guard() { box.classList.add('guard'); setTimeout(function () { box.classList.remove('guard'); }, 450); }
-    var finalAns = (function () { var c = q.steps.filter(function (x) { return x.kind === 'calc'; }).pop(); return c ? c.answer.map(normNum) : []; })();
+    var finalAns = (function () { var c = q.steps.filter(function (x) { return x.kind === 'calc' || x.kind === 'calcs'; }).pop(); return !c ? [] : c.rows ? c.rows[c.rows.length - 1].answer.map(normNum) : c.answer.map(normNum); })();
     function noAnswer(t) { if (!t) return ''; var n = normNum(String(t).replace(/−/g, '-')); return finalAns.some(function (a) { return new RegExp('(^|[^\\d])' + a.replace('-', '\\-') + '(?![\\d])').test(n); }) ? '' : t; }
     function plainHint(t) { return t ? String(t).replace(/^Inte det ordet\.\s*/, '').replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1**$2**') : ''; }
     function stepHint(st) {
@@ -753,7 +942,11 @@
         numberline: noAnswer(st.hint) || 'Läs berättelsen igen: åt vilket håll ska du hoppa, och hur många steg?',
         bar: noAnswer(st.wrong) || 'Läs berättelsen igen: vad är helheten, och vad är delarna? Det du inte vet blir **?**',
         table: 'Börja med ledtråden som säger något säkert. Bocka av den när du har använt den.',
-        calc: 'Titta på din modell. Vilket räknesätt visar den? Räkna ett steg i taget.'
+        calc: 'Titta på din modell. Vilket räknesätt visar den? Räkna ett steg i taget.',
+        calcs: st.hint || 'Räkna raderna i ordning. Svaret på en rad behöver du ofta på nästa rad.',
+        mark: st.hint || 'Leta efter talen i texten – och efter ord som gömmer ett tal, som **fram och tillbaka**, **en vecka** eller **dussin**.',
+        know: st.hint || 'Läs meningen där uppgiften står. Handlar den om pengar, tid eller sträcka? Behövs den för frågan?',
+        plan: st.hint || 'Vilken fråga kan du svara på direkt, med talen i texten? Den tar du först.'
       };
       return H[st.kind] || 'Läs berättelsen en gång till.';
     }
@@ -766,10 +959,49 @@
     function next() {
       idx++;
       guard();
-      stepsOl.innerHTML = q.steps.map(function (s, i) { return '<li data-i="' + i + '" class="' + (i < idx ? 'done' : i === idx ? 'now' : '') + '">' + esc(stepName(s, i)) + '</li>'; }).join('');
+      if (ckMode) {
+        if (idx > 0 && q.steps[idx - 1].ck && (idx >= q.steps.length || q.steps[idx].ck !== q.steps[idx - 1].ck)) ckDone[q.steps[idx - 1].ck - 1] = true;
+        if (idx >= q.steps.length) { ckShown = -1; renderStrip(); }
+      } else stepsOl.innerHTML = q.steps.map(function (s, i) { return '<li data-i="' + i + '" class="' + (i < idx ? 'done' : i === idx ? 'now' : '') + '">' + esc(stepName(s, i)) + '</li>'; }).join('');
       if (idx >= q.steps.length) return complete();
       box.querySelector('.mprog').textContent = 'Steg ' + (idx + 1) + ' av ' + q.steps.length;
-      var st = q.steps[idx], div = document.createElement('div');
+      var st = q.steps[idx];
+      var newCk = ckMode && st.ck && (idx === 0 || q.steps[idx - 1].ck !== st.ck);
+      if (!ckMode || !st.ck) return runStep(st, false);
+      if (!newCk) { renderStrip(); return runStep(st, false); }
+      if (ckMode === 1) { ckShown = st.ck - 1; renderStrip(); return runStep(st, true); }
+      askCk(st);
+    }
+    function askCk(st) {
+      // stage 2: he picks the next pilot question from the visible list; stage 3: the list is hidden and shuffled
+      ckShown = -1; renderStrip();
+      var div = document.createElement('div'); div.className = 'mstep pop ckask'; ctx.stepBox.appendChild(div);
+      var order = ckMode >= 3 ? shuffle([0, 1, 2, 3, 4]) : [0, 1, 2, 3, 4], want = st.ck - 1;
+      div.innerHTML = '<p class="sprompt">✈️ <b>Vilken fråga ställer piloten nu?</b></p><div class="tools alt ckopts">' +
+        order.map(function (k) { return '<button type="button" class="toolbtn ckbtn" data-k="' + k + '">' + esc(CK[k]) + '</button>'; }).join('') + '</div>' +
+        '<div class="row"><button type="button" class="btn ghost small ckpeek">👀 Kika på checklistan</button></div>' + '<div class="sfb" aria-live="polite"></div>';
+      var fb = div.querySelector('.sfb'), ok = false;
+      stepFin = false;
+      current = { hint: function () { peeks++; var b = div.querySelector('.ckbtn[data-k="' + want + '"]'); if (b) b.classList.add('hit'); fb.innerHTML = '<div class="fb again pop"><span class="head">💡 Ledtråd</span>Piloten tar checklistan i ordning: ' + esc(CK.join(' → ')) + '</div>'; } };
+      if (showBtn) showBtn.hidden = false;
+      div.addEventListener('click', function (e) {
+        var pk = e.target.closest('.ckpeek');
+        if (pk) { peeks++; peekOn = true; renderStrip(); setTimeout(function () { peekOn = false; renderStrip(); }, 2500); return; }
+        var b = e.target.closest('.ckbtn'); if (!b || ok) return;
+        var k = +b.getAttribute('data-k');
+        if (k === want) {
+          ok = true; div.classList.remove('ckask'); div.classList.add('ckdone');
+          div.innerHTML = '<p class="ckq">✈️ ' + esc(CK[want]) + '</p>';
+          ckShown = want; renderStrip(); div.remove(); runStep(st, true);
+        } else {
+          ckWrong++; b.classList.add('miss'); setTimeout(function () { b.classList.remove('miss'); }, 900);
+          fb.innerHTML = '<div class="fb near pop">' + (ckDone[k] ? 'Den frågan har du redan svarat på. Vad kommer sedan?' : 'Inte än. Vad gör piloten innan dess?') + '</div>';
+        }
+      });
+      if (idx > 0) bringIntoView(div, false);
+    }
+    function runStep(st, ckHead) {
+      var div = document.createElement('div');
       div.className = 'mstep pop'; ctx.stepBox.appendChild(div);
       ctx.stepBox = div; ctx.onSent = null;
       stepFin = false;
@@ -783,13 +1015,16 @@
           if (used) return; used = true;
           // fold the finished step: keep its model (the next step may need it), hide its controls and the button
           div.classList.add('past'); b.remove();
-          div.insertAdjacentHTML('afterbegin', '<p class="steptag">✓ ' + esc(stepName(st, idx)) + '</p>');
+          var ckh = div.querySelector('.ckq');
+          if (ckh) { ckh.classList.add('steptag'); ckh.textContent = '✓ ' + CK[st.ck - 1]; }
+          else div.insertAdjacentHTML('afterbegin', '<p class="steptag">✓ ' + esc(stepName(st, idx)) + '</p>');
           ctx.stepBox = box.querySelector('.stepbox'); next();
         });
         try { b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { }
         if (showBtn) showBtn.hidden = true;
       };
       current = STEP[st.kind](st, ctx, stepDone);
+      if (ckHead) div.insertAdjacentHTML('afterbegin', '<p class="ckq">✈️ ' + esc(CK[st.ck - 1]) + '</p>');
       current.hint = function () { helpedAny = true; if (opts.onMiss && !demo) opts.onMiss({ helped: true }); var f = div.querySelector('.sfb'); if (f) f.innerHTML = '<div class="fb again pop"><span class="head">💡 Ledtråd</span>' + fmt(stepHint(st)) + '</div>'; };
       if (showBtn) showBtn.hidden = false;
       if (idx > 0 && !demo) bringIntoView(div, true);
@@ -800,8 +1035,16 @@
       if (showBtn) showBtn.hidden = true;
       box.querySelector('.mprog').textContent = '';
       var ms = Date.now() - t0;
-      box.querySelector('.mdone').innerHTML = '<div class="fb ok pop"><span class="head">' + (demo ? 'Så löser man den! 💡' : helpedAny ? 'Uppdraget klart! 🎖️' : 'Uppdraget klart – helt själv! 🏅') + '</span>' + fmt(q.explain || '') + '</div>';
-      onDone(!helpedAny, box.querySelector('.mdone'), ms);
+      box.querySelector('.mdone').innerHTML = '<div class="fb ok pop"><span class="head">' + (demo ? 'Så löser man den! 💡' : helpedAny ? 'Uppdraget klart! 🎖️' : 'Uppdraget klart – helt själv! 🏅') + '</span>' + fmt(q.explain || '') + '</div>' +
+        (q.paper ? paperHTML(q.paperFirst ? Object.assign({ compare: true }, q.paper) : q.paper, demo || q.paperFirst ? 1 : (q.paperLevel || ckMode || 1)) : '');
+      var gate = !demo && q.paper && (q.paperFirst || (q.paperLevel || ckMode || 1) >= 2);
+      if (gate) box.querySelector('.mdone').insertAdjacentHTML('beforeend', '<label class="pgate"><input type="checkbox" class="pgck"> ✏️ ' + (q.paperFirst ? 'Jag har jämfört med mitt häfte' : 'Jag har skrivit lösningen i häftet') + '</label>');
+      onDone(!helpedAny, box.querySelector('.mdone'), ms, undefined, undefined, ckMode ? { peeks: peeks, ckWrong: ckWrong } : null);
+      if (gate) {
+        var nx = box.querySelector('.nextq'), ckb = box.querySelector('.pgck');
+        if (nx) { nx.disabled = true; nx.title = 'Bocka först i rutan ovanför'; }
+        ckb.addEventListener('change', function () { if (nx) nx.disabled = !ckb.checked; if (ckb.checked) { progress.paperTicks = (progress.paperTicks || 0) + 1; saveProgress(); } });
+      }
       try { box.querySelector('.mdone').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { }
     }
     if (showBtn) showBtn.addEventListener('click', function () { if (current && !stepFin && !completed) current.hint(); });
@@ -844,7 +1087,7 @@
   function examPool(all, sid) {
     var out = [];
     all.list.forEach(function (x) {
-      if (x.d.kind === 'missions' || !x.d.topics || (sid !== 'all' && x.a.subject !== sid)) return;
+      if (x.d.kind === 'missions' || x.d.noExam || !x.d.topics || (sid !== 'all' && x.a.subject !== sid)) return;
       x.d.topics.forEach(function (t) {
         var r = peek(x.a.id + '/' + t.id);
         t.test.forEach(function (q, i) {
@@ -1938,13 +2181,13 @@
     if (testMode) app.querySelector('.qbox').insertAdjacentHTML('beforebegin', '<p class="note testnote">🔒 Ett försök per fråga. Rätt och fel ser du i slutet.</p>');
     var resume = s.att && s.att.pos === s.pos ? s.att : null;
     var bkey = s.a.id + '/' + s.tid, curIdx = s.idxs[s.pos], burnedQ = (peek(bkey).burned || []).indexOf(curIdx) >= 0;
-    renderQuestion(q, app.querySelector('.qbox'), function (ok, fbw, ms, second, given) {
+    renderQuestion(q, app.querySelector('.qbox'), function (ok, fbw, ms, second, given, extra) {
       if (!ok && given != null) { s.given = s.given || {}; s.given[s.idxs[s.pos]] = given; }
       if (burnedQ) { var br = rec(bkey); br.burned = (br.burned || []).filter(function (i) { return i !== curIdx; }); saveProgress(); }
       if (ok) s.right++; else s.missed.push(s.idxs[s.pos]);
       if (second) s.second = (s.second || 0) + 1;
       s.att = null;
-      if (ms) { var tr = rec(s.a.id + '/' + s.tid + '#' + s.idxs[s.pos]); tr.times = (tr.times || []).concat([Math.round(ms / 1000)]).slice(-20); tr.self = (tr.self || []).concat([ok ? 1 : 0]).slice(-20); saveProgress(); }
+      if (ms) { var tr = rec(s.a.id + '/' + s.tid + '#' + s.idxs[s.pos]); tr.times = (tr.times || []).concat([Math.round(ms / 1000)]).slice(-20); tr.self = (tr.self || []).concat([ok ? 1 : 0]).slice(-20); if (extra) { tr.peeks = (tr.peeks || []).concat([extra.peeks]).slice(-20); tr.ckwrong = (tr.ckwrong || []).concat([extra.ckWrong]).slice(-20); } saveProgress(); }
       s.pos++; saveSession(); // answer is locked in even if the page reloads now
       var b = document.createElement('div'); b.className = 'row end';
       b.innerHTML = '<button class="btn nextq" type="button">' + (s.pos < n ? (s.a.kind === 'missions' ? 'Nästa uppdrag →' : 'Nästa fråga →') : 'Se resultatet →') + '</button>';

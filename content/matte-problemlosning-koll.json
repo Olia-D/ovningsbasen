@@ -1,0 +1,68 @@
+{
+ "id": "matte-problemlosning-koll",
+ "subject": "matte",
+ "subjectName": "Matte",
+ "title": "Problemlösning: startkoll",
+ "icon": "🎯",
+ "noExam": true,
+ "intro": "Fyra textuppgifter som du löser **helt själv**. Rita gärna på papper.\nDet är okej om det blir fel – kollen visar vad vi ska träna.\nOm några veckor kommer en **slutkoll** med nya tal.",
+ "topics": [
+  {
+   "id": "startkoll",
+   "title": "Startkoll",
+   "learn": [
+    {
+     "title": "Så går kollen till 🎯",
+     "text": "Fyra textuppgifter. **Ingen ledtråd** och ett försök per uppgift.\nTa fram papper och penna. Använd checklistan om du kan den.\nEfteråt ser vi hur det gick – det finns inget fel sätt att börja."
+    }
+   ],
+   "test": [
+    {
+     "type": "text",
+     "q": "Maja får 300 kr i månadspeng. Hon sparar 10 % varje månad. Hur mycket sparar hon på 8 månader?",
+     "answer": [
+      "240"
+     ],
+     "explain": "10 % = 1/10: 300 / 10 = 30 kr. 8 × 30 = 240 kr.",
+     "input": "number"
+    },
+    {
+     "type": "text",
+     "q": "Hur mycket är klockan 3/4 timme efter klockan 9.35?",
+     "answer": [
+      "10.20",
+      "10:20",
+      "10,20",
+      "kl 10.20",
+      "kl. 10.20",
+      "klockan 10.20",
+      "kl 10:20",
+      "kl. 10:20",
+      "klockan 10:20"
+     ],
+     "explain": "3/4 timme = 45 min. 9.35 + 25 min = 10.00, plus 20 min = 10.20.",
+     "strict": true,
+     "nudge": "Hoppa till hel timme först. En timme har 60 minuter."
+    },
+    {
+     "type": "text",
+     "q": "En klubb har 72 medlemmar. Tre åttondelar spelar fotboll. Hur många spelar inte fotboll?",
+     "answer": [
+      "45"
+     ],
+     "explain": "72 / 8 = 9. Fem åttondelar spelar inte: 5 × 9 = 45.",
+     "input": "number"
+    },
+    {
+     "type": "text",
+     "q": "Ida är 10 år. Hon bor 3 km från simhallen. Hon cyklar dit och hem igen 2 gånger i veckan i 10 veckor. Hur långt cyklar hon?",
+     "answer": [
+      "120"
+     ],
+     "explain": "Dit och hem: 6 km. 2 gånger i veckan: 12 km. 10 veckor: 120 km.",
+     "input": "number"
+    }
+   ]
+  }
+ ]
+}
