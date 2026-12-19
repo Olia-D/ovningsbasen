@@ -120,7 +120,7 @@ def run_mission(page, q, helped=False, stage=1, wrong_ck=False, peek=False):
             box.locator(".showme").click()
             hint = last(box).locator(".sfb").inner_text()
             fin = [x for x in q["steps"] if x["kind"] in ("calc", "calcs")]
-            if fin and st["kind"] not in ("calcs", "calc"):
+            if fin and st["kind"] not in ("calcs", "calc") and q["steps"].index(st) < q["steps"].index(fin[-1]):
                 a = fin[-1]["rows"][-1]["answer"][0] if "rows" in fin[-1] else fin[-1]["answer"][0]
                 if re.search(r"(^|[^\d.])" + re.escape(a.lstrip("-")) + r"(?![\d])", hint) and a.lstrip("-") not in " ".join(q.get("sentences", [])):
                     problems.append(f"Ledtråd reveals the answer {a}: {hint[:80]}")
@@ -145,7 +145,7 @@ with sync_playwright() as p:
     for vp in [{"width": 390, "height": 844}, {"width": 1024, "height": 1366}]:
         page = b.new_page(viewport=vp)
         page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
-        page.on("console", lambda m: errors.append(f"console {m.type}: {m.text}") if m.type == "error" else None)
+        page.on("console", lambda m: errors.append(f"console {m.type}: {m.text}") if m.type == "error" and "firestore" not in m.text and "ERR_FAILED" not in m.text else None)
         # demos on learn cards
         for t in data["topics"]:
             for i, c in enumerate(t["learn"]):

@@ -2408,7 +2408,8 @@
        "ck": 3,
        "answer": "numberline",
        "why": "Temperaturen går ner, kanske under noll – tallinjen passar.",
-       "prompt": "Rita! Vilken bild passar den här uppgiften?"
+       "prompt": "Rita! Vilken bild passar den här uppgiften?",
+       "hint": "Ändras något uppåt eller nedåt, eller går tiden? Då passar tallinjen. Finns det delar, en helhet eller lika grupper? Då passar en stapelmodell."
       },
       {
        "kind": "numberline",
@@ -2580,7 +2581,8 @@
        "ck": 3,
        "answer": "bar",
        "why": "Hela vägen är delar som läggs ihop – en stapelmodell passar.",
-       "prompt": "Rita! Vilken bild passar den här uppgiften?"
+       "prompt": "Rita! Vilken bild passar den här uppgiften?",
+       "hint": "Ändras något uppåt eller nedåt, eller går tiden? Då passar tallinjen. Finns det delar, en helhet eller lika grupper? Då passar en stapelmodell."
       },
       {
        "kind": "bar",
@@ -5625,7 +5627,8 @@
      "ck": 3,
      "answer": "bar",
      "why": "Månadspengen delas i 5 lika delar – en stapelmodell passar.",
-     "prompt": "Rita! Vilken bild passar den här uppgiften?"
+     "prompt": "Rita! Vilken bild passar den här uppgiften?",
+     "hint": "Ändras något uppåt eller nedåt, eller går tiden? Då passar tallinjen. Finns det delar, en helhet eller lika grupper? Då passar en stapelmodell."
     },
     {
      "kind": "bar",
@@ -5780,7 +5783,8 @@
      "ck": 3,
      "answer": "numberline",
      "why": "Tid som går framåt ritar du på en tidslinje.",
-     "prompt": "Rita! Vilken bild passar den här uppgiften?"
+     "prompt": "Rita! Vilken bild passar den här uppgiften?",
+     "hint": "Ändras något uppåt eller nedåt, eller går tiden? Då passar tallinjen. Finns det delar, en helhet eller lika grupper? Då passar en stapelmodell."
     },
     {
      "kind": "numberline",
@@ -5971,7 +5975,8 @@
      "ck": 3,
      "answer": "bar",
      "why": "Samma sträcka varje skoldag – lika grupper i en stapelmodell.",
-     "prompt": "Rita! Vilken bild passar den här uppgiften?"
+     "prompt": "Rita! Vilken bild passar den här uppgiften?",
+     "hint": "Ändras något uppåt eller nedåt, eller går tiden? Då passar tallinjen. Finns det delar, en helhet eller lika grupper? Då passar en stapelmodell."
     },
     {
      "kind": "bar",
@@ -6168,7 +6173,8 @@
      "ck": 3,
      "answer": "bar",
      "why": "Det finns en helhet (96) som delas i lika delar – en stapelmodell passar.",
-     "prompt": "Rita! Vilken bild passar den här uppgiften?"
+     "prompt": "Rita! Vilken bild passar den här uppgiften?",
+     "hint": "Ändras något uppåt eller nedåt, eller går tiden? Då passar tallinjen. Finns det delar, en helhet eller lika grupper? Då passar en stapelmodell."
     },
     {
      "kind": "bar",
@@ -6347,7 +6353,8 @@
      "ck": 3,
      "answer": "numberline",
      "why": "Temperaturen går ner, kanske under noll – tallinjen passar.",
-     "prompt": "Rita! Vilken bild passar den här uppgiften?"
+     "prompt": "Rita! Vilken bild passar den här uppgiften?",
+     "hint": "Ändras något uppåt eller nedåt, eller går tiden? Då passar tallinjen. Finns det delar, en helhet eller lika grupper? Då passar en stapelmodell."
     },
     {
      "kind": "numberline",
