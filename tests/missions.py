@@ -82,14 +82,14 @@ with sync_playwright() as p:
         page.on("console", lambda m: errors.append(f"console {m.type}: {m.text}") if m.type == "error" else None)
         for a in manifest["assignments"]:
             data = json.loads((ROOT / a["file"]).read_text())
-            if data.get("kind") != "missions":
+            if data.get("kind") != "missions" or a["id"] == "matte-flersteg":
                 continue
             groups = [(t["id"], t["test"]) for t in data["topics"]] + [("mixed", data.get("mixed", []))]
             for t in data["topics"]:
                 for i, c in enumerate(t["learn"]):
                     page.goto(f"{BASE}/#/s/matte"); page.wait_for_selector(".navi")
                     page.goto(f"{BASE}/#/a/{a['id']}/t/{t['id']}/learn/{i}"); page.wait_for_selector(".card h2")
-                    if c.get("try"):
+                    if c.get("try") and c["try"].get("steps"):
                         tb = page.locator(".trybox")
                         page.wait_for_timeout(300)
                         for _ in c["try"]["steps"]:

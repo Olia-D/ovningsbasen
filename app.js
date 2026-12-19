@@ -1479,6 +1479,7 @@
     var r = s.r, miss = d.kind === 'missions';
     if (s.status === 'new') return '<span class="note">Inte startad</span>';
     if (s.status === 'learning') return '<span class="note">Lär dig klar · ' + (miss ? 'uppdragen' : 'testet') + ' kvar</span>';
+    if (d.noExam && s.status !== 'learning') return '<span class="note">📋 Gjord · ' + ((r.first ? r.first.right : r.best)) + ' av ' + s.len + ' rätt</span>';
     if (s.status === 'lost') return '<span class="lostline">' + r.best + ' av ' + s.len + ' · öva mer här</span>';
     if (miss) return '<span class="note">Klara · helt själv ' + r.best + ' av ' + s.len + '</span>';
     return starHTML(starsFor(r.best, s.len) || 2) + ' <span class="note">' + r.best + ' av ' + s.len + (r.practiced && r.best / s.len < 0.7 ? ' · övat' : '') + '</span>';
@@ -2277,13 +2278,13 @@
     var msg = s.right === n ? 'Fullpott! Alla rätt!' : ratio >= 0.7 ? 'Riktigt bra jobbat!' : 'Bra kämpat! Varje försök gör hjärnan starkare.';
     var nextTip = '';
     if (!s.retry && ratio >= 0.7) nextTip = s.tid === 'mixed' ? '🎖️ Blandat test klart! Ta en välförtjänt paus.' : '🎖️ Bra jobbat! Ta en paus när du vill.';
-    if (!s.retry && ratio < 0.5 && s.t) nextTip = '📘 Tips: titta på Lär dig en gång till och gör sedan testet igen.';
+    if (!s.retry && ratio < 0.5 && s.t && !s.a.noExam) nextTip = '📘 Tips: titta på Lär dig en gång till och gör sedan testet igen.';
     var m = s.missed.length;
     var retryLabel = s.retry ? (m === 1 ? 'Öva igen på frågan' : 'Öva igen på ' + m + ' frågor') : (m === 1 ? 'Öva på misstaget' : 'Öva på de ' + m + ' misstagen');
     var learnBtn = (m && s.t) ? '<a class="btn secondary wide" href="#/a/' + s.a.id + '/t/' + s.t.id + '/learn/0">📘 Repetera Lär dig</a>' : '';
     var retryBtn = m ? '<button class="btn wide retry" type="button">' + retryLabel + '</button>' : '';
     var html = '<div class="card result pop"><div class="big">' + big + '</div><p class="score">' + s.right + ' av ' + n + ' rätt</p>' + (s.second ? '<p class="note">+ ' + s.second + ' rätt efter fler försök</p>' : '') +
-      (stars != null ? '<p>' + starHTML(stars) + '</p>' : '') + '<p class="lead">' + msg + '</p>' +
+      (stars != null && !s.a.noExam ? '<p>' + starHTML(stars) + '</p>' : '') + '<p class="lead">' + msg + '</p>' +
       '<p><span class="badge">' + (gained ? '+' + gained + ' m' : 'Bra övat!') + '</span></p>' +
       (capped ? '<p class="note">Du har redan fått extrapoäng för det här testet i dag (eller nått dagens max på 60 m). Att öva mer hjälper ändå – och i morgon ger det poäng igen!</p>' : '') +
       (before !== after ? '<p class="lead">🎖️ Ny grad: <b>' + after + '</b>!</p>' : '') +
