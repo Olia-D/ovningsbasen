@@ -159,7 +159,7 @@ with sync_playwright() as p:
                     score = page.locator(".score").inner_text()
                     exp = len(t["test"]) - (1 if mode == "first-wrong" else 0)
                     if not score.startswith(f"{exp} av"): problems.append(f"score {score} expected {exp} ({t['id']},{mode})")
-                    if mode == "first-wrong":
+                    if mode == "first-wrong" and not data.get("noExam"):
                         if page.locator(".review li").count() != 1: problems.append(f"review list should show 1 mistake ({t['id']})")
                         if page.locator(".review .opt.right").count(): problems.append(f"review shows the right option ({t['id']})")
                         page.locator(".retry").click(); page.wait_for_selector(".qbox")
@@ -173,7 +173,7 @@ with sync_playwright() as p:
                     q = shown(page.locator(".qbox"), data["mixed"][int(page.locator(".qbox").get_attribute("data-idx"))])
                     answer_test(page, q, page.locator(".qbox"), True); page.locator(".nextq").click()
                 page.wait_for_selector(".result")
-            page.goto(f"{BASE}/#/s/{a['subject']}"); page.wait_for_selector(".navi"); page.goto(f"{BASE}/#/a/{a['id']}"); page.wait_for_selector(".stars")
+            page.goto(f"{BASE}/#/s/{a['subject']}"); page.wait_for_selector(".navi"); page.goto(f"{BASE}/#/a/{a['id']}"); page.wait_for_selector(".sechead.won" if data.get("noExam") else ".stars")
         # typo logic
         r = page.evaluate("""() => { const c = window.__ovbTest.checkText; return [
           c({answer:['spindel']}, 'spindell').status,

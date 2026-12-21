@@ -424,7 +424,7 @@
       checkBtn.remove();
       onDone(first, fbw, undefined, !first);
     });
-    var firstIn = box.querySelector('input'); if (firstIn && q.type === 'text' && opts.autofocus !== false) setTimeout(function () { try { firstIn.focus(); } catch (e) { } }, 60);
+    var firstIn = box.querySelector('input'); if (firstIn && q.type === 'text' && opts.autofocus !== false) setTimeout(function () { autoFocus(firstIn, {}); }, 60);
   }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
@@ -631,6 +631,15 @@
       }
     };
   };
+  // iPhone/iPad: an input focused by script (not by a finger) gets the caret but no keyboard, and a later tap on it
+  // may not open the keyboard either. So: never focus inputs by script on touch screens, and if a tapped input
+  // already has focus, release it first so the tap itself focuses it and the keyboard comes up.
+  var TOUCH = (function () { try { return window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window; } catch (e) { return false; } })();
+  function autoFocus(el, opt) { if (!el || TOUCH) return; try { el.focus(opt || { preventScroll: true }); } catch (e) { } }
+  document.addEventListener('touchstart', function (e) {
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') && document.activeElement === t && !t.disabled) { try { t.blur(); } catch (er) { } }
+  }, { passive: true, capture: true });
   function numInput(cls) {
     return '<span class="numwrap"><button type="button" class="pm" data-for="' + cls + '" aria-label="Byt plus eller minus">±</button><input class="txt small ' + cls + '" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></span>';
   }
@@ -976,7 +985,7 @@
     function bringIntoView(el, focusFirst) {
       if (!el) return;
       try { window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - headerOffset()), behavior: 'smooth' }); } catch (e) { }
-      if (focusFirst) { var f = el.querySelector('input:not([disabled]), select:not([disabled]), button:not([disabled])'); if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) { } }, 350); }
+      if (focusFirst) { var f = el.querySelector('input:not([disabled]), select:not([disabled]), button:not([disabled])'); if (f) setTimeout(function () { autoFocus(f); }, 350); }
     }
     function next() {
       idx++;
@@ -1241,7 +1250,7 @@
     if (n === 0) return '<span class="note">Öva igen så kommer stjärnorna ✨</span>';
     return '<span class="stars" aria-label="' + n + ' av 3 stjärnor">' + '★★★'.slice(0, n) + '<span class="off">' + '★★★'.slice(n) + '</span></span>';
   }
-  function setView(html) { app.innerHTML = html; window.scrollTo(0, 0); try { app.focus({ preventScroll: true }); } catch (e) { } }
+  function setView(html) { app.innerHTML = html; window.scrollTo(0, 0); try { if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); app.focus({ preventScroll: true }); } catch (e) { } }
   function assignmentStatus(a) {
     // a = manifest entry; counts finished tests (needs topic ids, stored on manifest entry as parts)
     var items = (progress.items || {}), done = 0, total = 0;
@@ -1941,7 +1950,7 @@
       var mine = all.list.filter(function (x) { return x.a.subject === sid; });
       var act = sortActive(mine);
       var pick = act[0] || yearOrder(mine)[mine.length - 1];
-      if (pick) return renderWeeksMap(all, sid);
+      if (pick) return renderSubjectMap(all, sid, null);
       var subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0];
       if (!subj) { location.replace('#/'); return; }
       applyTheme(subj.id); renderSide(all, subj.id);
@@ -1950,7 +1959,11 @@
   }
   function viewAssignment(aid) {
     focusMode(false);
-    loadAll().then(function (all) { renderAssignmentMap(all, aid); }).catch(showError);
+    loadAll().then(function (all) {
+      var x = all.list.filter(function (y) { return y.a.id === aid; })[0];
+      if (!x) throw new Error('Hittar inte uppdraget');
+      renderSubjectMap(all, x.a.subject, aid);
+    }).catch(showError);
   }
   function banner(subj) {
     return storageBanner() + '<section class="banner"><div class="brow"><h1>' + subjIco(subj.id, 26) + ' ' + esc(subj.name) + '</h1><div class="bcadet">' + cadetSVG(rankIdx(progress.xp || 0), medalCount(), 54) + xpBar() + '</div></div>' + (SHOW_HANGAR ? '<a class="hangbtn" href="#/hangar">' + ico('hangar', 18) + ' Hangaren</a> ' : '') + '<a class="hangbtn" href="#/year/all">' + ico('cal', 18) + ' ' + esc(yearName()) + '</a></section>';
@@ -1989,90 +2002,76 @@
     var ci = currentIdx(x.a.id, st, false), s = st[Math.min(ci, st.length - 1)];
     return s ? actions(x.d, s).main[1] : '#/a/' + x.a.id;
   }
-  function renderWeeksMap(all, sid, keepY) {
+  // ONE map per subject: every assignment is its own section of the route (a sign with its name), followed by its parts
+  // (Del 1, Del 2 … Slutuppdrag) and its goal. Nothing is nested: the parts sit right on the subject map.
+  // Finished assignments shrink to their sign + goal (tap the sign to show the parts again); the oldest finished ones fold into "Klara veckor".
+  var openA = {};
+  function renderSubjectMap(all, sid, focusAid, keepY) {
     var subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0] || { id: sid, name: '' };
-    applyTheme(sid);
-    var mine = yearOrder(all.list.filter(function (y) { return y.a.subject === sid; })), act = sortActive(mine), cur = act[0] ? act[0].a.id : null;
-    mine.forEach(function (x) { x.won = allWon(stationsFor(x.d)); if (x.won && !isPreDone(x.a.id)) awardMedal(x.a.id); });
-    // the finished weeks at the start fold into one stop (the last two finished weeks stay in view)
+    applyTheme(sid); renderSide(all, sid);
+    var TT = THEME_TXT[themeOf(sid)];
+    var mine = yearOrder(all.list.filter(function (y) { return y.a.subject === sid; })), act = sortActive(mine);
+    var cur = focusAid || (act[0] ? act[0].a.id : null);
+    mine.forEach(function (x) { x.st = stationsFor(x.d); x.won = allWon(x.st); if (x.won && !isPreDone(x.a.id)) awardMedal(x.a.id); });
+    if (focusAid) markSeenA(focusAid);
     var lead = 0; while (lead < mine.length && mine[lead].won && mine[lead].a.id !== cur) lead++;
     var nfold = lead - 2 >= 3 ? lead - 2 : 0, foldOpen = !!openMonths[sid];
-    renderSide(all, sid);
-    var n = 0, ci = -1, html = banner(subj) + '<section class="route year weeks" aria-label="' + esc(subj.name) + ' vecka för vecka"><svg class="path" aria-hidden="true"></svg><div class="ship" aria-hidden="true">' + marker(sid) + '</div><ol class="stns">';
-    function sway() { var w = WSEQ[n % WSEQ.length]; n++; return w; }
-    function stopCls(w) { return 'stn wk' + (w[1] ? ' r' : ''); }
+    var k = 0, ci = -1, html = banner(subj) + '<section class="route smap" aria-label="' + esc(subj.name) + ': karta"><svg class="path" aria-hidden="true"></svg><div class="ship" aria-hidden="true">' + marker(sid) + '</div><ol class="stns">';
+    function sw() { return SWAY[k++ % SWAY.length]; }
     if (nfold) {
-      var w0 = sway(), f0 = w0[0];
-      html += '<li class="' + stopCls(w0) + ' month won" style="--f:' + f0 + '"><span class="wklabel">Klara veckor</span><button class="node monthnode" type="button" data-m="1" aria-expanded="' + foldOpen + '" aria-label="Klara veckor: ' + nfold + ' av ' + nfold + '. ' + (foldOpen ? 'Dölj' : 'Visa') + '">' + ico('check', 28) + '</button>' +
-        '<span class="wkmore">' + (foldOpen ? 'dölj ▴' : 'visa ▾') + '</span></li>';
+      html += '<li class="stn goal won month" style="--f:' + sw() + '"><button class="node monthnode" type="button" data-m="1" aria-expanded="' + foldOpen + '" aria-label="Klara veckor: ' + nfold + '. ' + (foldOpen ? 'Dölj' : 'Visa') + '">' + ico('check', 26) + '</button>' +
+        '<div class="scard"><span class="sk">Klara veckor</span><b class="stt">' + nfold + ' uppdrag klara</b><span class="sl note">' + (foldOpen ? 'dölj ▴' : 'visa ▾') + '</span></div></li>';
     }
-    mine.forEach(function (x, i) {
-      if (i < nfold && !foldOpen) return;
-      var st = stationsFor(x.d), t = starTotals(x), isCur = x.a.id === cur, w = sway(), f = w[0], fresh = isNewA(x);
-      if (isCur) ci = n - 1;
-      html += '<li class="' + stopCls(w) + (x.won ? ' won' : '') + (isCur ? ' cur' : '') + '" style="--f:' + f + '">' +
-        '<span class="wklabel">' + esc(mapTitle(x.a.title)) + (fresh ? ' <span class="newpill">Nytt!</span>' : '') + '</span>' +
-        '<a class="node chestnode" href="' + esc(trainHref(x, st)) + '" data-a="' + esc(x.a.id) + '" aria-label="' + esc(x.a.title + ': ' + t.done + ' av ' + st.length + ' delar klara') + '"' + (isCur ? ' aria-current="step"' : '') + '>' + (x.a.icon ? '<span class="topic" aria-hidden="true">' + x.a.icon + '</span>' : goalSVG(sid, x.won)) + '<span class="wkstars" aria-hidden="true">' + mapStars(weekProgress(x, st, t)) + '</span></a></li>';
+    mine.forEach(function (x, xi) {
+      if (xi < nfold && !foldOpen) return;
+      var a = x.a, d = x.d, st = x.st, isCur = a.id === cur, done = st.filter(function (q) { return q.status === 'won'; }).length;
+      var expanded = !x.won || isCur || openA[a.id];
+      html += '<li class="sechead' + (isCur ? ' cur' : '') + (x.won ? ' won' : '') + '" id="sec-' + esc(a.id) + '"><div class="sign">' +
+        '<p class="sgt">' + tile(a, d, 20) + ' <b>' + esc(a.title) + '</b>' + (isNewA(x) ? ' <span class="newpill">Nytt!</span>' : '') + '</p>' +
+        '<p class="row sgm">' + dueChip(a) + '<span class="note">' + (x.won ? '🏅 ' : '') + done + ' av ' + st.length + ' klara</span>' +
+        (x.won && !isCur ? '<button type="button" class="linkbtn" data-x="' + esc(a.id) + '" aria-expanded="' + !!expanded + '">' + (expanded ? 'dölj delar ▴' : 'visa delar ▾') + '</button>' : '') + '</p>' +
+        (expanded && d.intro ? '<details class="intro"><summary>' + ico('speech', 18) + ' Vad handlar uppdraget om?</summary><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><p class="lead" style="margin:0;flex:1">' + fmt(d.intro) + '</p>' + speakBtn(d.intro) + '</div></details>' : '') +
+        '</div></li>';
+      var ai = isCur ? currentIdx(a.id, st, true) : -1;
+      if (expanded) st.forEach(function (q, i) {
+        var here = isCur && i === ai, ac = actions(d, q);
+        if (here) ci = k;
+        var node = here && q.status !== 'won' ? ico('play', 30) : q.status === 'won' ? ico('check', 26) : q.status === 'lost' ? ico('repeat', 24) : q.status === 'learning' ? ico('book', 22) : q.kind === 'mixed' ? ico('trophy', 24) : q.n;
+        var label = q.kind === 'mixed' ? (d.kind === 'missions' ? 'Slutuppdrag' : 'Alla delar') : 'Del ' + q.n;
+        html += '<li class="stn ' + q.status + (here ? ' cur' : '') + '" style="--f:' + sw() + '">' +
+          '<a class="node" href="' + ac.main[1] + '" data-go="' + q.id + '" data-aid="' + esc(a.id) + '" aria-label="' + esc(a.title + ', ' + label + ': ' + q.title + ' – ' + ac.main[0]) + '"' + (here ? ' aria-current="step"' : '') + '>' + node + '</a>' +
+          '<div class="scard' + (here ? ' open' : '') + '"><span class="sk">' + label + '</span><b class="stt">' + esc(q.title) + '</b><span class="sl">' + statusLine(d, q) + '</span>' +
+          (here ? '<span class="tap">' + ico('play', 14) + ' ' + esc(ac.main[0]) + '</span>' : '') +
+          (here && ac.more.length ? '<p class="morelinks">' + ac.more.map(function (m) { return '<a href="' + m[1] + '">' + esc(m[0]) + '</a>'; }).join('') + '</p>' : '') + '</div></li>';
+      });
+      if (isCur && ai >= st.length) ci = k;
+      html += '<li class="stn goal' + (x.won ? ' won' : '') + '" style="--f:' + sw() + '"><span class="node chestnode" aria-hidden="true">' + goalSVG(sid, x.won) + '</span><div class="scard"><span class="sk">Mål</span><b class="stt">' + (x.won ? TT.won : 'Klara alla delar') + '</b></div></li>';
     });
-    if (ci < 0) ci = n;
-    var w1 = sway(), w2 = sway(), f1 = w1[0], f2 = w2[0];
-    html += '<li class="' + stopCls(w1) + ' ahead2" style="--f:' + f1 + '"><span class="wklabel">Nya läxor kommer</span><button class="node" type="button" data-tip="Här dyker nästa vecka upp när skolan ger nya läxor." aria-label="Nya läxor kommer: tryck för mer">…</button><span class="wktip" role="status"></span></li>';
-    html += '<li class="' + stopCls(w2) + ' examstop locked" style="--f:' + f2 + '"><span class="wklabel">Årsprov</span><button class="node" type="button" data-tip="Årsprovet öppnas i ' + esc(yearEnds()) + '. Då samlas allt du har övat på." aria-label="Årsprov: låst, tryck för mer">' + ico('lock', 28) + '</button><span class="wktip" role="status"></span></li>';
+    if (ci < 0) ci = k;
+    html += '<li class="stn goal ahead2" style="--f:' + sw() + '"><button class="node" type="button" data-tip="Här dyker nästa uppdrag upp när skolan ger nya läxor." aria-label="Nya läxor kommer: tryck för mer">…</button><div class="scard"><span class="sk">Snart</span><b class="stt">Nya läxor kommer</b><span class="wktip note" role="status"></span></div></li>';
+    html += '<li class="stn goal examstop locked" style="--f:' + sw() + '"><button class="node" type="button" data-tip="Årsprovet öppnas i ' + esc(yearEnds()) + '. Då samlas allt du har övat på." aria-label="Årsprov: låst, tryck för mer">' + ico('lock', 26) + '</button><div class="scard"><span class="sk">Årsprov</span><b class="stt">Låst</b><span class="wktip note" role="status"></span></div></li>';
     html += '</ol><span class="seabed" aria-hidden="true"></span></section>';
     setView(html);
-    lastShip['w:' + sid] = ci;
-    drawRoute('w:' + sid, ci, ci);
-    app.querySelectorAll('a.node[data-a]').forEach(function (a) {
-      a.addEventListener('click', function () { markSeenA(a.getAttribute('data-a')); });
+    drawRoute('s:' + sid, ci, ci);
+    app.querySelectorAll('[data-go]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var aid = b.getAttribute('data-aid'), qid = b.getAttribute('data-go'); markSeenA(aid); selected[aid] = qid;
+        var x = mine.filter(function (y) { return y.a.id === aid; })[0];
+        if (x) x.st.forEach(function (q) { if (q.id === qid && q.status !== 'won') { progress.pos = progress.pos || {}; progress.pos[aid] = qid; saveProgress(); } });
+      });
     });
     app.querySelectorAll('[data-tip]').forEach(function (b) {
       b.addEventListener('click', function () { var t = b.parentNode.querySelector('.wktip'); t.textContent = t.textContent ? '' : b.getAttribute('data-tip'); });
     });
-    app.querySelectorAll('[data-m]').forEach(function (b) {
-      b.addEventListener('click', function () { openMonths[sid] = !openMonths[sid]; renderWeeksMap(all, sid, window.scrollY); });
-    });
+    app.querySelectorAll('[data-m]').forEach(function (b) { b.addEventListener('click', function () { openMonths[sid] = !openMonths[sid]; renderSubjectMap(all, sid, focusAid, window.scrollY); }); });
+    app.querySelectorAll('[data-x]').forEach(function (b) { b.addEventListener('click', function () { var id = b.getAttribute('data-x'); openA[id] = !openA[id]; renderSubjectMap(all, sid, focusAid, window.scrollY); }); });
     try {
       if (keepY != null) { window.scrollTo(0, keepY); return; }
-      var c = app.querySelector('.route .stn.cur') || app.querySelector('.route .stn.ahead2'); var r = c.getBoundingClientRect(); window.scrollTo(0, r.top + window.scrollY + r.height / 2 - window.innerHeight * 0.4);
+      var c = (focusAid && app.querySelector('#sec-' + CSS.escape(focusAid))) || app.querySelector('.route .stn.cur') || app.querySelector('.route .stn.ahead2');
+      var r = c.getBoundingClientRect(); window.scrollTo(0, r.top + window.scrollY - (focusAid ? headerH() : window.innerHeight * 0.35));
     } catch (e) { }
   }
-  // one assignment: its parts (Del 1, Del 2, Alla delar) and its destination
-  function renderAssignmentMap(all, aid) {
-    var x = all.list.filter(function (y) { return y.a.id === aid; })[0];
-    if (!x) throw new Error('Hittar inte uppdraget');
-    var d = x.d, a = x.a, subj = all.m.subjects.filter(function (s) { return s.id === a.subject; })[0] || { icon: '', name: '' };
-    applyTheme(a.subject); renderSide(all, subj.id);
-    var mine = all.list.filter(function (y) { return y.a.subject === a.subject; });
-    var st = stationsFor(d), ci = currentIdx(aid, st, true), done = st.filter(function (s) { return s.status === 'won'; }).length;
-    if (allWon(st) && !isPreDone(aid)) awardMedal(aid);
-    markSeenA(aid);
-    var html = banner(subj) + '<p class="backweeks"><a class="crumb" href="#/s/' + subj.id + '">← Alla veckor i ' + esc(subj.name) + '</a></p>';
-    html += '<section class="ahead"><h2>' + tile(a, d, 22) + ' ' + esc(a.title) + '</h2><p class="row" style="gap:8px">' + dueChip(a) + '<span class="note">' + done + ' av ' + st.length + ' klara</span></p>' +
-      (d.intro ? '<details class="intro"><summary>' + ico('speech', 18) + ' Vad handlar uppdraget om?</summary><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><p class="lead" style="margin:0;flex:1">' + fmt(d.intro) + '</p>' + speakBtn(d.intro) + '</div></details>' : '') + '</section>';
-    var TT = THEME_TXT[themeOf(a.subject)];
-    html += '<section class="route" aria-label="Karta"><svg class="path" aria-hidden="true"></svg><div class="ship" aria-hidden="true">' + marker(a.subject) + '</div><ol class="stns">';
-    st.forEach(function (s, i) {
-      var cur = i === ci, side = '', sway = SWAY[i % SWAY.length];
-      var node = cur && s.status !== 'won' ? ico('play', 30) : s.status === 'won' ? ico('check', 26) : s.status === 'lost' ? ico('repeat', 24) : s.status === 'learning' ? ico('book', 22) : s.kind === 'mixed' ? ico('trophy', 24) : s.n;
-      var label = s.kind === 'mixed' ? (d.kind === 'missions' ? 'Slutuppdrag' : 'Alla delar') : 'Del ' + s.n;
-      var ac = actions(d, s);
-      // the circle is the button: tapping it starts this station; the bubble only shows how it went
-      html += '<li class="stn' + side + ' ' + s.status + (cur ? ' cur' : '') + '" style="--f:' + sway + '" data-i="' + i + '">' +
-        '<a class="node" href="' + ac.main[1] + '" data-go="' + s.id + '" data-depth="' + (i + 1) * 10 + ' ' + TT.unit + '" aria-label="' + esc(label + ': ' + s.title + ' – ' + ac.main[0]) + '"' + (cur ? ' aria-current="step"' : '') + '>' + node + '</a>' +
-        '<div class="scard' + (cur ? ' open' : '') + '"><span class="sk">' + label + '</span><b class="stt">' + esc(s.title) + '</b><span class="sl">' + statusLine(d, s) + '</span>' +
-        (cur ? '<span class="tap">' + ico('play', 14) + ' ' + esc(ac.main[0]) + '</span>' : '') +
-        (cur && ac.more.length ? '<p class="morelinks">' + ac.more.map(function (m) { return '<a href="' + m[1] + '">' + esc(m[0]) + '</a>'; }).join('') + '</p>' : '') + '</div>';
-      html += '</li>';
-    });
-    var won = allWon(st);
-    html += '<li class="stn goal' + (won ? ' won' : '') + (ci === st.length ? ' cur' : '') + '" data-i="' + st.length + '"><span class="node chestnode" aria-hidden="true">' + goalSVG(a.subject, won) + '</span><div class="scard' + (won ? ' open' : '') + '"><span class="sk">Mål · ' + (st.length + 1) * 10 + ' ' + TT.unit + '</span><b class="stt">' + (won ? TT.won : TT.wait) + '</b></div></li>';
-    html += '</ol><span class="seabed" aria-hidden="true"></span></section>';
-    setView(html);
-    app.querySelectorAll('[data-go]').forEach(function (b) {
-      b.addEventListener('click', function () { var sid = b.getAttribute('data-go'); selected[aid] = sid; st.forEach(function (x) { if (x.id === sid && x.status !== 'won') { progress.pos = progress.pos || {}; progress.pos[aid] = sid; saveProgress(); } }); });
-    });
-    drawRoute(aid, ci, currentIdx(aid, st, false));
-  }
+  function headerH() { var t = document.querySelector('.top'); return (t ? t.offsetHeight : 0) + 12; }
   // railway track for the train route: sleepers (short dashes across the line) + two steel rails (a mask cuts the middle out of a wide stroke)
   function trackSVG(done, rest, W, H) {
     function one(d, id, faded) {

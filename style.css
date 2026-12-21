@@ -696,3 +696,15 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 .mcount{margin:2px 0}
 .mstep.past .wordrow{display:none}
 .chosen{margin:4px 0 0;color:var(--muted);font-size:16px}.mstep:not(.past) .chosen{display:none}
+/* one map per subject: a sign for each assignment, its parts right below */
+.smap .sechead{list-style:none;margin:8px 0 34px;position:relative;z-index:2}
+.smap .sechead .sign{background:rgba(255,255,255,.96);border-radius:18px;padding:12px 14px;box-shadow:0 6px 18px rgba(4,24,48,.22);border-left:6px solid var(--gold2,#FFD166)}
+.smap .sechead.won .sign{border-left-color:#2f9e55;opacity:.95}
+.smap .sechead.cur .sign{border-left-color:var(--coral,#e85d04)}
+.smap .sgt{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:17px;line-height:1.25}
+.smap .sgm{margin:6px 0 0;gap:8px;flex-wrap:wrap;align-items:center}
+.smap .sechead details.intro{margin-top:8px}
+.linkbtn{background:none;border:0;padding:6px 4px;min-height:36px;font:inherit;font-weight:700;color:#0F5E95;text-decoration:underline;cursor:pointer}
+.smap .stn.goal .scard .sk{font-size:13px}
+.smap .wktip:empty{display:none}
+.smap .examstop .node{color:#0D4272;background:#E5F1FB}.smap .sechead{margin-top:26px}
