@@ -636,9 +636,22 @@
   // already has focus, release it first so the tap itself focuses it and the keyboard comes up.
   var TOUCH = (function () { try { return window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window; } catch (e) { return false; } })();
   function autoFocus(el, opt) { if (!el || TOUCH) return; try { el.focus(opt || { preventScroll: true }); } catch (e) { } }
+  // Home-screen apps (and Safari tabs) can keep running an old copy for days. Compare the version in index.html on the server with the one
+  // this page loaded; if they differ, reload (never in the middle of a quiz or mission).
+  var BUILD = (function () { try { var m = /app\.js\?v=([^"&]+)/.exec(Array.prototype.map.call(document.scripts, function (x) { return x.src; }).join(' ')); return m ? m[1] : ''; } catch (e) { return ''; } })();
+  function checkUpdate() {
+    if (!BUILD || !window.fetch) return;
+    fetch('index.html?_=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = /app\.js\?v=([^"&]+)/.exec(t);
+      if (m && m[1] !== BUILD && !/\/(learn|test|retry|mixed)/.test(location.hash)) location.reload();
+    }).catch(function () { });
+  }
+  setTimeout(checkUpdate, 1500);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') checkUpdate(); });
+  var STANDALONE = !!navigator.standalone;
   document.addEventListener('touchstart', function (e) {
     var t = e.target;
-    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') && document.activeElement === t && !t.disabled) { try { t.blur(); } catch (er) { } }
+    if (!STANDALONE && t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') && document.activeElement === t && !t.disabled) { try { t.blur(); } catch (er) { } }
   }, { passive: true, capture: true });
   function numInput(cls) {
     return '<span class="numwrap"><button type="button" class="pm" data-for="' + cls + '" aria-label="Byt plus eller minus">±</button><input class="txt small ' + cls + '" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></span>';
