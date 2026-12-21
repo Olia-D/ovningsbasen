@@ -697,10 +697,16 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 .mstep.past .wordrow{display:none}
 .chosen{margin:4px 0 0;color:var(--muted);font-size:16px}.mstep:not(.past) .chosen{display:none}
 /* one map per subject: a sign for each assignment, its parts right below */
-.smap .sechead{list-style:none;margin:8px 0 34px;position:relative;z-index:2}
-.smap .sechead .sign{background:rgba(255,255,255,.96);border-radius:18px;padding:12px 14px;box-shadow:0 6px 18px rgba(4,24,48,.22);border-left:6px solid var(--gold2,#FFD166)}
-.smap .sechead.won .sign{border-left-color:#2f9e55;opacity:.95}
-.smap .sechead.cur .sign{border-left-color:var(--coral,#e85d04)}
+.smap .sechead{list-style:none;margin:8px 0 22px;position:relative;z-index:2;display:flex;align-items:flex-end;gap:10px}
+.smap .sechead .isle{flex:0 0 auto;filter:drop-shadow(0 4px 6px rgba(4,24,48,.3))}
+.smap .sechead .sign{flex:1 1 auto;min-width:0;padding:0 0 6px;color:#0b2e55;text-shadow:0 0 4px rgba(255,255,255,.9),0 0 8px rgba(255,255,255,.7)}
+.smap .sechead .sign .note{color:#0b2e55}
+.smap .sechead.won .sign b::after{content:" ✓";color:#1d7a43}
+.smap .sechead.cur .sign b{color:#b84400}
+.smap .sechead .sign details.intro{background:rgba(255,255,255,.95);color:var(--navy,#0b2e55);text-shadow:none;border-radius:14px;padding:8px 12px}
+.smap .sechead .sign details.intro summary{color:#0F5E95}
+.smap .secend{list-style:none;display:flex;justify-content:center;margin:2px 0 18px;position:relative;z-index:2}
+.smap .secend .isle{filter:drop-shadow(0 4px 6px rgba(4,24,48,.3))}
 .smap .sgt{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:17px;line-height:1.25}
 .smap .sgm{margin:6px 0 0;gap:8px;flex-wrap:wrap;align-items:center}
 .smap .sechead details.intro{margin-top:8px}

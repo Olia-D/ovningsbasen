@@ -2005,6 +2005,8 @@
   // ONE map per subject: every assignment is its own section of the route (a sign with its name), followed by its parts
   // (Del 1, Del 2 … Slutuppdrag) and its goal. Nothing is nested: the parts sit right on the subject map.
   // Finished assignments shrink to their sign + goal (tap the sign to show the parts again); the oldest finished ones fold into "Klara veckor".
+  var ISLE_START = '<svg class="isle" width="84" height="64" viewBox="0 0 84 64" aria-hidden="true"><ellipse cx="42" cy="56" rx="38" ry="6" fill="#0a3f66" opacity=".25"/><path d="M6 54 Q14 38 42 38 Q70 38 78 54 Q42 62 6 54Z" fill="#F2D38B"/><path d="M14 50 Q42 56 70 50 Q64 44 42 44 Q20 44 14 50Z" fill="#E6BE6B"/><path d="M44 42 Q48 28 42 10" stroke="#8A5A2B" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M42 11 Q28 4 16 14 Q30 9 42 11Z" fill="#2E9E5B"/><path d="M42 11 Q56 2 70 12 Q54 8 42 11Z" fill="#2E9E5B"/><path d="M42 11 Q30 14 24 26 Q34 16 42 11Z" fill="#228B4E"/><path d="M42 11 Q54 14 60 26 Q50 16 42 11Z" fill="#228B4E"/><circle cx="41" cy="14" r="2.4" fill="#6B4423"/><circle cx="45" cy="15" r="2.2" fill="#6B4423"/></svg>';
+  var ISLE_END = '<svg class="isle" width="84" height="56" viewBox="0 0 84 56" aria-hidden="true"><ellipse cx="42" cy="50" rx="34" ry="5" fill="#0a3f66" opacity=".25"/><path d="M12 48 Q18 36 42 36 Q66 36 72 48 Q42 55 12 48Z" fill="#F2D38B"/><path d="M42 38 V8" stroke="#6B4423" stroke-width="3" stroke-linecap="round"/><path d="M43 9 L66 16 L43 24Z" fill="#E85D04"/><path d="M26 44 Q32 40 38 44" stroke="#C9A24E" stroke-width="2" fill="none"/></svg>';
   var openA = {};
   function renderSubjectMap(all, sid, focusAid, keepY) {
     var subj = all.m.subjects.filter(function (s) { return s.id === sid; })[0] || { id: sid, name: '' };
@@ -2026,8 +2028,8 @@
       if (xi < nfold && !foldOpen) return;
       var a = x.a, d = x.d, st = x.st, isCur = a.id === cur, done = st.filter(function (q) { return q.status === 'won'; }).length;
       var expanded = !x.won || isCur || openA[a.id];
-      html += '<li class="sechead' + (isCur ? ' cur' : '') + (x.won ? ' won' : '') + '" id="sec-' + esc(a.id) + '"><div class="sign">' +
-        '<p class="sgt">' + tile(a, d, 20) + ' <b>' + esc(a.title) + '</b>' + (isNewA(x) ? ' <span class="newpill">Nytt!</span>' : '') + '</p>' +
+      html += '<li class="sechead' + (isCur ? ' cur' : '') + (x.won ? ' won' : '') + '" id="sec-' + esc(a.id) + '">' + ISLE_START +
+        '<div class="sign"><p class="sgt">' + tile(a, d, 20) + ' <b>' + esc(a.title) + '</b>' + (isNewA(x) ? ' <span class="newpill">Nytt!</span>' : '') + '</p>' +
         '<p class="row sgm">' + dueChip(a) + '<span class="note">' + (x.won ? '🏅 ' : '') + done + ' av ' + st.length + ' klara</span>' +
         (x.won && !isCur ? '<button type="button" class="linkbtn" data-x="' + esc(a.id) + '" aria-expanded="' + !!expanded + '">' + (expanded ? 'dölj delar ▴' : 'visa delar ▾') + '</button>' : '') + '</p>' +
         (expanded && d.intro ? '<details class="intro"><summary>' + ico('speech', 18) + ' Vad handlar uppdraget om?</summary><div class="row between" style="flex-wrap:nowrap;align-items:flex-start"><p class="lead" style="margin:0;flex:1">' + fmt(d.intro) + '</p>' + speakBtn(d.intro) + '</div></details>' : '') +
@@ -2045,7 +2047,8 @@
           (here && ac.more.length ? '<p class="morelinks">' + ac.more.map(function (m) { return '<a href="' + m[1] + '">' + esc(m[0]) + '</a>'; }).join('') + '</p>' : '') + '</div></li>';
       });
       if (isCur && ai >= st.length) ci = k;
-      html += '<li class="stn goal' + (x.won ? ' won' : '') + '" style="--f:' + sw() + '"><span class="node chestnode" aria-hidden="true">' + goalSVG(sid, x.won) + '</span><div class="scard"><span class="sk">Mål</span><b class="stt">' + (x.won ? TT.won : 'Klara alla delar') + '</b></div></li>';
+      html += '<li class="stn goal' + (x.won ? ' won' : '') + '" style="--f:' + sw() + '"><span class="node chestnode" aria-hidden="true">' + goalSVG(sid, x.won) + '</span><div class="scard"><span class="sk">Mål</span><b class="stt">' + (x.won ? TT.won : 'Klara alla delar') + '</b></div></li>' +
+        '<li class="secend" aria-hidden="true">' + ISLE_END + '</li>';
     });
     if (ci < 0) ci = k;
     html += '<li class="stn goal ahead2" style="--f:' + sw() + '"><button class="node" type="button" data-tip="Här dyker nästa uppdrag upp när skolan ger nya läxor." aria-label="Nya läxor kommer: tryck för mer">…</button><div class="scard"><span class="sk">Snart</span><b class="stt">Nya läxor kommer</b><span class="wktip note" role="status"></span></div></li>';
