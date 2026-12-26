@@ -2079,8 +2079,14 @@
     app.querySelectorAll('[data-x]').forEach(function (b) { b.addEventListener('click', function () { var id = b.getAttribute('data-x'); openA[id] = !openA[id]; renderSubjectMap(all, sid, focusAid, window.scrollY); }); });
     try {
       if (keepY != null) { window.scrollTo(0, keepY); return; }
-      var c = (focusAid && app.querySelector('#sec-' + CSS.escape(focusAid))) || app.querySelector('.route .stn.cur') || app.querySelector('.route .stn.ahead2');
-      var r = c.getBoundingClientRect(); window.scrollTo(0, r.top + window.scrollY - (focusAid ? headerH() : window.innerHeight * 0.35));
+      // coming back from a task: land on the stop you just worked on (not on the far-away "current" stop of another assignment)
+      var last = null; try { last = JSON.parse(sessionStorage.getItem('ovb-lasta') || 'null'); } catch (e) { }
+      var back = null;
+      if (!focusAid && last && last.a) {
+        back = (last.t && app.querySelector('.route a.node[data-aid="' + CSS.escape(last.a) + '"][data-go$="' + CSS.escape(last.t === 'mixed' ? 'mixed' : last.t) + '"]')) || app.querySelector('#sec-' + CSS.escape(last.a));
+      }
+      var c = back || (focusAid && app.querySelector('#sec-' + CSS.escape(focusAid))) || app.querySelector('.route .stn.cur') || app.querySelector('.route .stn.ahead2');
+      var r = c.getBoundingClientRect(); window.scrollTo(0, r.top + window.scrollY - (focusAid && !back ? headerH() : window.innerHeight * 0.35));
     } catch (e) { }
   }
   function headerH() { var t = document.querySelector('.top'); return (t ? t.offsetHeight : 0) + 12; }
@@ -2354,6 +2360,7 @@
     if (h[0] === 'hangar') { if (!SHOW_HANGAR) { location.replace('#/'); return; } applyTheme(null); return viewHangar(); }
     if (h[0] === 's' && h[1]) { applyTheme(h[1]); return viewSubject(h[1]); }
     if (h[0] === 'a' && h[1]) {
+      try { sessionStorage.setItem('ovb-lasta', JSON.stringify({ a: h[1], t: h[2] === 't' ? h[3] : (h[2] === 'mixed' ? 'mixed' : '') })); } catch (e) { }
       if (h[1].indexOf('exam-') === 0 && !examOpen()) { location.replace(h[1] === 'exam-all' ? '#/year/all' : '#/s/' + h[1].slice(5)); return; }
       if (h[1].indexOf('exam-') === 0 && h[2] !== 'mixed') { location.replace('#/year/' + h[1].slice(5)); return; }
       if (h[1].indexOf('exam-') === 0 && h[3] === 'retry') { location.replace('#/year/' + h[1].slice(5)); return; }
