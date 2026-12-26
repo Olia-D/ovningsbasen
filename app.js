@@ -648,11 +648,7 @@
   }
   setTimeout(checkUpdate, 1500);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') checkUpdate(); });
-  var STANDALONE = !!navigator.standalone;
-  document.addEventListener('touchstart', function (e) {
-    var t = e.target;
-    if (!STANDALONE && t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') && document.activeElement === t && !t.disabled) { try { t.blur(); } catch (er) { } }
-  }, { passive: true, capture: true });
+
   function numInput(cls) {
     return '<span class="numwrap"><button type="button" class="pm" data-for="' + cls + '" aria-label="Byt plus eller minus">±</button><input class="txt small ' + cls + '" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></span>';
   }

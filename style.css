@@ -13,7 +13,7 @@ html,body{margin:0}
 body{font-family:Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;-webkit-text-size-adjust:100%}
 a{color:var(--sea)}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:var(--navy);color:#fff}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:20px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;text-decoration:none;font-weight:700;font-size:20px}
 .brand-sub{width:44px;height:22px}
 .rank{font-size:15px;text-align:right;line-height:1.25}
 .rank b{color:var(--gold)}
@@ -96,7 +96,7 @@ p{margin:8px 0}
 .pop{animation:pop .35s ease-out}
 @keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:scale(1);opacity:1}}
 /* QA round 1 */
-.guard{pointer-events:none}
+.guard button,.guard a,.guard .opt,.guard .chip,.guard [data-slot],.guard .sent,.guard .wbtn,.guard summary{pointer-events:none} /* buttons wait 450 ms after a new question (no double-tap), but input fields must always accept a tap */
 .opt .otext{flex:1}
 .opt .mark{font-size:15px;font-weight:700;white-space:nowrap}
 .opt.right .mark{color:var(--ok)}
@@ -131,12 +131,12 @@ details.hint summary{min-height:44px;display:flex;align-items:center;cursor:poin
 .mtitle{font-weight:700;color:var(--navy);margin-bottom:6px}
 .sents{margin:0;line-height:1.9}
 .sent{font:inherit;font-size:19px;text-align:left;background:none;border:0;padding:2px 4px;border-radius:8px;color:inherit;cursor:default}
-.sent.tappable{background:#eef5fc;outline:2px dashed #9cc3e4;cursor:pointer;margin:2px 0}
+.sent.tappable{background:#eef5fc;outline:2px dashed #9cc3e4;cursor:pointer;margin:2px 0;min-height:48px;padding-top:8px;padding-bottom:8px}
 .sent.isq{background:#fff1a8;box-shadow:inset 0 -3px 0 #f2c200}
 .clues{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .clues li{background:#fff;border:2px solid #e3e9f1;border-radius:12px;padding:8px 10px}
-.clues li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:18px}
-.clues input{width:22px;height:22px;flex:0 0 22px;margin-top:3px;accent-color:var(--ok)}
+.clues li label{display:flex;gap:12px;align-items:center;cursor:pointer;font-size:18px;min-height:44px}
+.clues input{width:28px;height:28px;flex:0 0 28px;margin-top:0;accent-color:var(--ok)}
 .clues li.used{opacity:.55;text-decoration:line-through}
 .msteps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 8px;counter-reset:st}
 .msteps li{counter-increment:st;font-size:14px;padding:4px 10px;border-radius:999px;background:#e6edf5;color:var(--muted)}
@@ -147,7 +147,7 @@ details.hint summary{min-height:44px;display:flex;align-items:center;cursor:poin
 .sprompt{font-weight:600;font-size:19px;margin:4px 0 10px}
 .wordrow{line-height:2.2}
 .wbtn,.toolbtn,.chip,.dirbtn{font:inherit;border:2px solid #c9d5e3;background:#fff;border-radius:12px;min-height:44px;padding:6px 12px;cursor:pointer}
-.wbtn{font-size:19px}
+.wbtn{font-size:19px;min-width:46px;min-height:48px}
 .wbtn.hit,.toolbtn.hit{border-color:var(--ok);background:var(--okbg)}
 .wbtn.miss,.toolbtn.miss{border-color:#e9b98d;background:#fff6ee}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -167,7 +167,7 @@ details.hint summary{min-height:44px;display:flex;align-items:center;cursor:poin
 .chip{font-weight:700;font-size:20px;min-width:52px}
 .barmodel{display:grid;gap:8px;margin:8px 0}
 .bm-row{display:flex;align-items:center;gap:8px}
-.bm-lab{width:84px;flex:0 0 84px;font-size:14px;color:var(--muted);text-align:right}
+.bm-lab{width:84px;flex:0 0 84px;font-size:16px;color:var(--muted);text-align:right}
 .bm-bar{display:flex;flex:1;gap:3px;min-width:0}
 .bm-box{font:inherit;font-weight:700;font-size:20px;min-height:48px;min-width:44px;display:flex;align-items:center;justify-content:center;border:2px solid #1b2333;border-radius:8px;background:#fff;color:var(--ink);padding:0 4px}
 button.bm-box{cursor:pointer}
@@ -194,7 +194,7 @@ button.bm-box{cursor:pointer}
 @media (max-width:420px){.bm-lab{width:62px;flex-basis:62px;font-size:12px}.bm-box{min-width:34px;font-size:18px}.tools{gap:6px}.toolbtn{font-size:14px}}
 .bm-lab{overflow-wrap:anywhere;hyphens:auto}
 .bm-box.named{flex-direction:column;line-height:1.1;padding:4px 3px}
-.bm-box .bn{font-size:11px;font-weight:600;color:var(--muted);overflow-wrap:anywhere;text-align:center}
+.bm-box .bn{font-size:14px;font-weight:600;color:var(--muted);overflow-wrap:anywhere;text-align:center}
 .tools.alt{grid-template-columns:1fr}.tools.alt .toolbtn{font-size:19px;flex-direction:row;justify-content:center;gap:10px}
 /* ---------- navigation + map (progressive disclosure) ---------- */
 .shell{max-width:1180px;margin:0 auto}
@@ -430,7 +430,7 @@ a.node:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .jrow .jsize{margin:0}
 .calcrow .btn{margin-left:4px}
 /* finished mission steps fold away; their model stays visible */
-.steptag{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--ok)}
+.steptag{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--ok)}
 .mstep.past .sprompt,.mstep.past .sfb,.mstep.past .nl-ctrl,.mstep.past .nl-start,.mstep.past .chips,.mstep.past .row,.mstep.past .calcrow,.mstep.past .tools,.mstep.past .wordrow,.mstep.past .jlog{display:none}
 .mstep.past{opacity:.8}
 body.focus main{padding-bottom:55vh}
@@ -661,7 +661,7 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 .stn.wk.cur .node.chestnode .wkstars{font-size:16px}
 .stn.wk.cur.won .node.chestnode{background:#FFF6D8}
 /* Pilotens checklista */
-.msteps.pilot li{font-size:13px}
+.msteps.pilot li{font-size:15px}
 .msteps.pilot li::before{content:"✈️ " counter(st) ". "}
 .ckq{margin:0 0 6px;font-weight:700;color:var(--navy);font-size:17px}
 .ckopts{grid-template-columns:1fr}
@@ -699,10 +699,10 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 /* one map per subject: a sign for each assignment, its parts right below */
 .smap .sechead{list-style:none;margin:8px 0 22px;position:relative;z-index:2;display:flex;align-items:flex-end;gap:10px}
 .smap .sechead .isle{flex:0 0 auto;filter:drop-shadow(0 4px 6px rgba(4,24,48,.3))}
-.smap .sechead .sign{flex:1 1 auto;min-width:0;padding:0 0 6px;color:#0b2e55;text-shadow:0 0 4px rgba(255,255,255,.9),0 0 8px rgba(255,255,255,.7)}
-.smap .sechead .sign .note{color:#0b2e55}
-.smap .sechead.won .sign b::after{content:" ✓";color:#1d7a43}
-.smap .sechead.cur .sign b{color:#b84400}
+.smap .sechead .sign{flex:1 1 auto;min-width:0;padding:0 0 6px;color:#fff;text-shadow:0 1px 2px rgba(4,24,48,.95),0 0 8px rgba(4,24,48,.65)}
+.smap .sechead .sign .note{color:#fff}.smap .sechead .sign .linkbtn{color:#fff}
+.smap .sechead.won .sign b::after{content:" ✓";color:#9be8b3}
+.smap .sechead.cur .sign b{color:#FFD166}
 .smap .sechead .sign details.intro{background:rgba(255,255,255,.95);color:var(--navy,#0b2e55);text-shadow:none;border-radius:14px;padding:8px 12px}
 .smap .sechead .sign details.intro summary{color:#0F5E95}
 .smap .secend{list-style:none;display:flex;justify-content:center;margin:2px 0 18px;position:relative;z-index:2}
@@ -714,3 +714,4 @@ body.focus{--sea:#0F5E95;--acc:#0F5E95;--acc2:#3fa7d6;--sky:#e8f2fa;--bg:#f4f7fb
 .smap .stn.goal .scard .sk{font-size:13px}
 .smap .wktip:empty{display:none}
 .smap .examstop .node{color:#0D4272;background:#E5F1FB}.smap .sechead{margin-top:26px}
+.smap .sechead .sign .newpill,.smap .sechead .sign [class*="chip"],.smap .sechead .sign .pill,.smap .sechead .sign .due{text-shadow:none}
