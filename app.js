@@ -697,6 +697,28 @@
     render();
     return { show: function () { slots.forEach(function (k) { vals[k] = st.slots[k]; }); fb.innerHTML = '<div class="fb ok pop"><span class="head">Så här:</span>' + fmt(st.why || '') + '</div>'; finish(true); } };
   };
+  // Big tap buttons instead of the browser's own dropdown (iPad's native picker has been unreliable for Lev). The real <select> stays in the DOM, hidden, as the source of truth.
+  function pickerize(sel) {
+    sel.classList.add('nsel'); sel.setAttribute('tabindex', '-1'); sel.setAttribute('aria-hidden', 'true');
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'kpick'; btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', sel.getAttribute('aria-label') || 'Välj');
+    var list = document.createElement('div'); list.className = 'kopts'; list.hidden = true;
+    function label() { btn.textContent = sel.value || (sel.options[0] ? sel.options[0].text : 'välj …'); btn.classList.toggle('has', !!sel.value); }
+    Array.prototype.forEach.call(sel.options, function (o) {
+      if (!o.value) return;
+      var c = document.createElement('button'); c.type = 'button'; c.className = 'kopt'; c.textContent = o.value;
+      c.addEventListener('click', function () { sel.value = o.value; sel.classList.remove('bad'); sel.dispatchEvent(new Event('change', { bubbles: true })); list.hidden = true; btn.setAttribute('aria-expanded', 'false'); });
+      list.appendChild(c);
+    });
+    btn.addEventListener('click', function () {
+      var open = list.hidden, root = sel.closest('.knowlist, .ptable') || document;
+      Array.prototype.forEach.call(root.querySelectorAll('.kopts'), function (l) { l.hidden = true; });
+      Array.prototype.forEach.call(root.querySelectorAll('.kpick'), function (b) { b.setAttribute('aria-expanded', 'false'); });
+      list.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+    });
+    sel.addEventListener('change', label);
+    sel.parentNode.insertBefore(btn, sel.nextSibling); btn.parentNode.insertBefore(list, btn.nextSibling); label();
+  }
   STEP.table = function (st, ctx, done) {
     var box = ctx.stepBox, finished = false;
     var h = '<p class="sprompt">' + fmt(st.prompt || 'Fyll i tabellen med hjälp av ledtrådarna. Bocka av ledtrådarna du har använt.') + '</p><div class="tscroll"><table class="ptable edit"><thead><tr><th></th>' +
@@ -708,6 +730,7 @@
     });
     h += '</tbody></table></div><div class="row end"><button type="button" class="btn small tdone">Kolla tabellen</button></div><div class="sfb" aria-live="polite"></div>';
     box.innerHTML = h;
+    Array.prototype.forEach.call(box.querySelectorAll('select'), pickerize);
     var fb = box.querySelector('.sfb');
     box.querySelector('.tdone').addEventListener('click', function () {
       if (finished) return;
@@ -723,7 +746,7 @@
     });
     function finish(helped) { finished = true; Array.prototype.forEach.call(box.querySelectorAll('select,button'), function (b) { b.disabled = true; }); done(helped); }
     return { show: function () {
-      Array.prototype.forEach.call(box.querySelectorAll('select'), function (s) { s.value = st.answer[+s.getAttribute('data-r')][+s.getAttribute('data-c')]; s.classList.remove('bad'); });
+      Array.prototype.forEach.call(box.querySelectorAll('select'), function (s) { s.value = st.answer[+s.getAttribute('data-r')][+s.getAttribute('data-c')]; s.classList.remove('bad'); s.dispatchEvent(new Event('change')); });
       fb.innerHTML = '<div class="fb ok pop"><span class="head">Så här:</span>' + fmt(st.why || '') + '</div>'; finish(true);
     } };
   };
@@ -767,6 +790,7 @@
     });
     h += '</div><div class="row end"><button type="button" class="btn small kdone">Kolla</button></div><div class="sfb" aria-live="polite"></div>';
     box.innerHTML = h;
+    Array.prototype.forEach.call(box.querySelectorAll('select'), pickerize);
     var fb = box.querySelector('.sfb');
     box.querySelector('.kdone').addEventListener('click', function () {
       if (finished) return;
@@ -781,7 +805,7 @@
     });
     function finish(helped) { finished = true; Array.prototype.forEach.call(box.querySelectorAll('select,button'), function (b) { b.disabled = true; }); done(helped); }
     return { show: function () {
-      Array.prototype.forEach.call(box.querySelectorAll('select'), function (s) { s.value = st.rows[+s.getAttribute('data-k')].answer; s.classList.remove('bad'); });
+      Array.prototype.forEach.call(box.querySelectorAll('select'), function (s) { s.value = st.rows[+s.getAttribute('data-k')].answer; s.classList.remove('bad'); s.dispatchEvent(new Event('change')); });
       fb.innerHTML = '<div class="fb ok pop"><span class="head">Så här:</span>' + fmt(st.why || '') + '</div>'; finish(true);
     } };
   };
@@ -2180,11 +2204,11 @@
   // quiz session survives reloads (iPad Safari reloads background tabs)
   var SKEY = 'ovb-session-v1';
   function saveSession() {
-    try { sessionStorage.setItem(SKEY, JSON.stringify({ aid: session.a.id, tid: session.tid, idxs: session.idxs, pos: session.pos, right: session.right, second: session.second, missed: session.missed, retry: session.retry, twinRun: session.twinRun, att: session.att || null, given: session.given || {} })); } catch (e) { }
+    try { localStorage.setItem(SKEY, JSON.stringify({ t: Date.now(), aid: session.a.id, tid: session.tid, idxs: session.idxs, pos: session.pos, right: session.right, second: session.second, missed: session.missed, retry: session.retry, twinRun: session.twinRun, att: session.att || null, given: session.given || {} })); } catch (e) { }
   }
-  function clearSession() { try { sessionStorage.removeItem(SKEY); sessionStorage.removeItem(EKEY); } catch (e) { } }
+  function clearSession() { try { localStorage.removeItem(SKEY); sessionStorage.removeItem(SKEY); sessionStorage.removeItem(EKEY); } catch (e) { } }
   function readSession(aid, tid, wantRetry) {
-    try { var s = JSON.parse(sessionStorage.getItem(SKEY)); if (s && s.aid === aid && s.tid === tid && !!s.retry === !!wantRetry && s.pos <= s.idxs.length) return s; } catch (e) { }
+    try { var s = JSON.parse(localStorage.getItem(SKEY)); if (s && s.t && Date.now() - s.t > 12 * 3600 * 1000) s = null; if (s && s.aid === aid && s.tid === tid && !!s.retry === !!wantRetry && s.pos <= s.idxs.length) return s; } catch (e) { }
     return null;
   }
 
