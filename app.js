@@ -2203,12 +2203,13 @@
 
   // quiz session survives reloads (iPad Safari reloads background tabs)
   var SKEY = 'ovb-session-v1';
+  function sigOf(all) { var s = JSON.stringify(all), h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return h; }
   function saveSession() {
-    try { localStorage.setItem(SKEY, JSON.stringify({ t: Date.now(), aid: session.a.id, tid: session.tid, idxs: session.idxs, pos: session.pos, right: session.right, second: session.second, missed: session.missed, retry: session.retry, twinRun: session.twinRun, att: session.att || null, given: session.given || {} })); } catch (e) { }
+    try { localStorage.setItem(SKEY, JSON.stringify({ t: Date.now(), sig: sigOf(session.all), aid: session.a.id, tid: session.tid, idxs: session.idxs, pos: session.pos, right: session.right, second: session.second, missed: session.missed, retry: session.retry, twinRun: session.twinRun, att: session.att || null, given: session.given || {} })); } catch (e) { }
   }
   function clearSession() { try { localStorage.removeItem(SKEY); sessionStorage.removeItem(SKEY); sessionStorage.removeItem(EKEY); } catch (e) { } }
   function readSession(aid, tid, wantRetry) {
-    try { var s = JSON.parse(localStorage.getItem(SKEY)); if (s && s.t && Date.now() - s.t > 12 * 3600 * 1000) s = null; if (s && s.aid === aid && s.tid === tid && !!s.retry === !!wantRetry && s.pos <= s.idxs.length) return s; } catch (e) { }
+    try { var s = JSON.parse(localStorage.getItem(SKEY)); if (s && s.aid === aid && s.tid === tid && !!s.retry === !!wantRetry && s.pos <= s.idxs.length) return s; } catch (e) { }
     return null;
   }
 
@@ -2225,6 +2226,7 @@
       // every new session uses the other variant (original or twin) than the one shown last time
       var twinRun = a.kind !== 'missions' && peek(a.id + '/' + tid).shown === 0;
       session = { t: t, a: a, tid: tid, title: tid === 'mixed' ? (a.mixedTitle || 'Blandat test') : t.title, all: all, idxs: idxs, pos: 0, right: 0, second: 0, missed: [], retry: !!onlyIdx, twinRun: twinRun };
+      if (saved && saved.sig !== sigOf(all)) { saved = null; clearSession(); } // the test was changed since: an old saved position could point at the wrong questions
       if (saved && saved.idxs.every(function (i) { return i < all.length; })) { session.idxs = saved.idxs; session.pos = saved.pos; session.right = saved.right; session.missed = saved.missed; session.retry = saved.retry; session.second = saved.second || 0; session.twinRun = !!saved.twinRun; session.att = saved.att || null; session.given = saved.given || {}; }
       else if (a.kind !== 'missions') { rec(a.id + '/' + tid).shown = twinRun ? 1 : 0; saveProgress(); } // a restart (Avbryt) gets the other variant
       renderQuizStep();
@@ -2239,9 +2241,14 @@
     if (s.a.exam) answerLang = base._lang || null;
     var html = '<div class="row between"><a class="crumb cancel" href="' + (s.a.exam ? '#/year/' + s.a.id.slice(5) : '#/a/' + s.a.id) + '">← Avbryt</a><span class="note">' + (s.retry ? 'Öva igen · ' : '') + esc(s.title) + '</span></div>' +
       '<div class="progress" aria-hidden="true"><i style="width:' + Math.round(100 * s.pos / n) + '%"></i></div>' +
-      '<p class="note" style="margin:0 0 4px">' + (s.a.kind === 'missions' ? 'Uppdrag ' : 'Fråga ') + (s.pos + 1) + ' av ' + n + '</p>' +
+      '<p class="note" style="margin:0 0 4px">' + (s.a.kind === 'missions' ? 'Uppdrag ' : 'Fråga ') + (s.pos + 1) + ' av ' + n + (s.pos > 0 && !s.retry ? ' · <button type="button" class="linkbtn restartq">Börja om från början</button>' : '') + '</p>' +
       '<div class="card qbox pop"></div>';
     setView(html);
+    var rq = app.querySelector('.restartq');
+    if (rq) rq.addEventListener('click', function () {
+      if (!rq.getAttribute('data-sure')) { rq.setAttribute('data-sure', '1'); rq.textContent = 'Säker? Tryck igen för att börja om'; return; }
+      var aid = s.a.id, tid = s.tid; clearSession(); startQuiz(aid, tid);
+    });
     app.querySelector('.qbox').setAttribute('data-idx', s.idxs[s.pos]);
     if (useTwin) app.querySelector('.qbox').setAttribute('data-twin', '1');
     var testMode = !s.retry && s.a.kind !== 'missions';
